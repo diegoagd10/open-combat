@@ -16,7 +16,7 @@ La música instrumental y los efectos se generaron con inteligencia artificial, 
 
 ## Origen y permisos
 
-- Diego confirmó que las 18 pistas salieron de ChatGPT. No contienen voces.
+- Diego confirmó que las 18 pistas salieron de ChatGPT. Son música instrumental, ambiente y efectos.
 - Los [términos de uso de OpenAI](https://openai.com/policies/row-terms-of-use/) (vigentes desde el 1 de enero de 2026) asignan al usuario los derechos sobre lo generado. No prohíben publicarlo.
 - Los [términos por servicio](https://openai.com/policies/service-terms/) (14 de diciembre de 2026) prohíben distribuir como archivo la voz de las conversaciones habladas con ChatGPT. Estas pistas no vienen de ahí. No hay una regla específica para música o efectos.
 - No presentes estas pistas como hechas por una persona ni las uses para entrenar modelos que compitan con OpenAI.

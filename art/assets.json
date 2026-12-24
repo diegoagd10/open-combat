@@ -1,0 +1,261 @@
+{
+  "base": "repository-root",
+  "audio": {
+    "music.intro": {
+      "title": "Después del apagón",
+      "wav": "art/audio/zocalo/intro.wav",
+      "mp3": "art/audio/zocalo/intro.mp3",
+      "seconds": 9.8,
+      "loop": false
+    },
+    "music.explore": {
+      "title": "La última luz",
+      "wav": "art/audio/zocalo/exploracion.wav",
+      "mp3": "art/audio/zocalo/exploracion.mp3",
+      "seconds": 32.0,
+      "loop": true
+    },
+    "music.combat": {
+      "title": "Pulso de cobre",
+      "wav": "art/audio/zocalo/combate.wav",
+      "mp3": "art/audio/zocalo/combate.mp3",
+      "seconds": 32.0,
+      "loop": true
+    },
+    "ambience.plaza": {
+      "title": "Zócalo de noche",
+      "wav": "art/audio/zocalo/zocalo.wav",
+      "mp3": "art/audio/zocalo/zocalo.mp3",
+      "seconds": 17.0,
+      "loop": true
+    },
+    "ui.move": {
+      "title": "Cambiar de opción",
+      "wav": "art/audio/zocalo/menu-mover.wav",
+      "mp3": "art/audio/zocalo/menu-mover.mp3",
+      "seconds": 0.2,
+      "loop": false
+    },
+    "ui.confirm": {
+      "title": "Confirmar",
+      "wav": "art/audio/zocalo/menu-aceptar.wav",
+      "mp3": "art/audio/zocalo/menu-aceptar.mp3",
+      "seconds": 1.0,
+      "loop": false
+    },
+    "ui.back": {
+      "title": "Volver",
+      "wav": "art/audio/zocalo/menu-volver.wav",
+      "mp3": "art/audio/zocalo/menu-volver.mp3",
+      "seconds": 0.65,
+      "loop": false
+    },
+    "player.walk": {
+      "title": "Caminar",
+      "wav": "art/audio/zocalo/pasos.wav",
+      "mp3": "art/audio/zocalo/pasos.mp3",
+      "seconds": 4.46,
+      "loop": true
+    },
+    "player.run": {
+      "title": "Correr",
+      "wav": "art/audio/zocalo/correr.wav",
+      "mp3": "art/audio/zocalo/correr.mp3",
+      "seconds": 3.09,
+      "loop": true
+    },
+    "player.roll": {
+      "title": "Rodar",
+      "wav": "art/audio/zocalo/rodar.wav",
+      "mp3": "art/audio/zocalo/rodar.mp3",
+      "seconds": 1.05,
+      "loop": false
+    },
+    "player.death": {
+      "title": "Muerte",
+      "wav": "art/audio/zocalo/muerte.wav",
+      "mp3": "art/audio/zocalo/muerte.mp3",
+      "seconds": 2.4,
+      "loop": false
+    },
+    "weapon.colibri": {
+      "title": "Colibrí",
+      "wav": "art/audio/zocalo/colibri.wav",
+      "mp3": "art/audio/zocalo/colibri.mp3",
+      "seconds": 0.58,
+      "loop": false
+    },
+    "weapon.garza": {
+      "title": "Garza",
+      "wav": "art/audio/zocalo/garza.wav",
+      "mp3": "art/audio/zocalo/garza.mp3",
+      "seconds": 1.66,
+      "loop": false
+    },
+    "weapon.jaguar": {
+      "title": "Jaguar",
+      "wav": "art/audio/zocalo/jaguar.wav",
+      "mp3": "art/audio/zocalo/jaguar.mp3",
+      "seconds": 0.936,
+      "loop": false
+    },
+    "hit.character": {
+      "title": "Personaje",
+      "wav": "art/audio/zocalo/impacto-personaje.wav",
+      "mp3": "art/audio/zocalo/impacto-personaje.mp3",
+      "seconds": 0.51,
+      "loop": false
+    },
+    "hit.concrete": {
+      "title": "Muro",
+      "wav": "art/audio/zocalo/impacto-muro.wav",
+      "mp3": "art/audio/zocalo/impacto-muro.mp3",
+      "seconds": 0.85,
+      "loop": false
+    },
+    "hit.wood": {
+      "title": "Madera",
+      "wav": "art/audio/zocalo/impacto-madera.wav",
+      "mp3": "art/audio/zocalo/impacto-madera.mp3",
+      "seconds": 0.76,
+      "loop": false
+    },
+    "hit.metal": {
+      "title": "Metal",
+      "wav": "art/audio/zocalo/impacto-metal.wav",
+      "mp3": "art/audio/zocalo/impacto-metal.mp3",
+      "seconds": 1.28,
+      "loop": false
+    }
+  },
+  "images": [
+    {
+      "name": "El Zócalo de noche",
+      "path": "art/concept/zocalo/noche/07-plaza.png"
+    },
+    {
+      "name": "Tianguis",
+      "path": "art/concept/zocalo/noche/01-tianguis.png"
+    },
+    {
+      "name": "Catedral",
+      "path": "art/concept/zocalo/noche/02-catedral.png"
+    },
+    {
+      "name": "Calle alta",
+      "path": "art/concept/zocalo/noche/03-calle-alta.png"
+    },
+    {
+      "name": "Monte de Piedad",
+      "path": "art/concept/zocalo/noche/04-monte-de-piedad.png"
+    },
+    {
+      "name": "Asta bandera",
+      "path": "art/concept/zocalo/noche/05-asta-bandera.png"
+    },
+    {
+      "name": "Palacio Nacional",
+      "path": "art/concept/zocalo/noche/06-palacio-nacional.png"
+    },
+    {
+      "name": "Luz y El Patrón",
+      "path": "art/concept/zocalo/noche/08-personajes.png"
+    },
+    {
+      "name": "Luz · Frente",
+      "path": "art/concept/zocalo/noche/luz-frente.png"
+    },
+    {
+      "name": "Luz · Espalda",
+      "path": "art/concept/zocalo/noche/luz-espalda.png"
+    },
+    {
+      "name": "Luz · Perfil",
+      "path": "art/concept/zocalo/noche/luz-perfil.png"
+    },
+    {
+      "name": "El Patrón · Frente",
+      "path": "art/concept/zocalo/noche/patron-frente.png"
+    },
+    {
+      "name": "El Patrón · Espalda",
+      "path": "art/concept/zocalo/noche/patron-espalda.png"
+    },
+    {
+      "name": "El Patrón · Perfil",
+      "path": "art/concept/zocalo/noche/patron-perfil.png"
+    },
+    {
+      "name": "Metralleta · Colibrí",
+      "path": "art/concept/zocalo/noche/arma-metralleta.png"
+    },
+    {
+      "name": "Rifle · Garza",
+      "path": "art/concept/zocalo/noche/arma-rifle.png"
+    },
+    {
+      "name": "Escopeta · Jaguar",
+      "path": "art/concept/zocalo/noche/arma-escopeta.png"
+    },
+    {
+      "name": "Tianguis y quioscos",
+      "path": "art/concept/zocalo/noche/kit-puestos.png"
+    },
+    {
+      "name": "Tiendas y mobiliario",
+      "path": "art/concept/zocalo/noche/kit-comercio.png"
+    },
+    {
+      "name": "Camiones y autos",
+      "path": "art/concept/zocalo/noche/kit-vehiculos.png"
+    },
+    {
+      "name": "Bandera y asta",
+      "path": "art/concept/zocalo/noche/kit-bandera.png"
+    },
+    {
+      "name": "Carpa y escenario",
+      "path": "art/concept/zocalo/noche/kit-carpa.png"
+    },
+    {
+      "name": "Ofrenda",
+      "path": "art/concept/zocalo/noche/kit-ofrenda.png"
+    },
+    {
+      "name": "Paredes, vanos y suelos",
+      "path": "art/concept/zocalo/noche/kit-muros.png"
+    },
+    {
+      "name": "Puentes y escaleras",
+      "path": "art/concept/zocalo/noche/kit-puentes.png"
+    },
+    {
+      "name": "Barreras y vegetación",
+      "path": "art/concept/zocalo/noche/kit-calle.png"
+    },
+    {
+      "name": "Metro",
+      "path": "art/concept/zocalo/noche/kit-metro.png"
+    },
+    {
+      "name": "Catedral y Sagrario",
+      "path": "art/concept/zocalo/noche/kit-catedral.png"
+    },
+    {
+      "name": "Palacio Nacional",
+      "path": "art/concept/zocalo/noche/kit-palacio.png"
+    },
+    {
+      "name": "Ruinas del Templo",
+      "path": "art/concept/zocalo/noche/kit-ruinas.png"
+    },
+    {
+      "name": "Edificios del perímetro",
+      "path": "art/concept/zocalo/noche/kit-fachadas.png"
+    },
+    {
+      "name": "Energía y señalización",
+      "path": "art/concept/zocalo/noche/kit-energia.png"
+    }
+  ]
+}

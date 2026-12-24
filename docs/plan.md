@@ -25,8 +25,9 @@
 
 - [x] La cámara principal es en tercera persona.
 - [x] Los personajes pueden saltar y esquivar con un brinco a la izquierda o a la derecha. No ruedan.
-- [x] Animar a Luz con las 14 animaciones.
+- [x] Animar a Luz con las 17 animaciones, incluidas caminar de lado y hacia atrás mientras apunta.
+- [ ] Que Diego apruebe las animaciones de Luz.
 - [ ] Decidir si se agrega caminar de lado y hacia atrás mientras apunta.
-- [ ] Hacer a El Patrón con las mismas 14 animaciones.
+- [ ] Hacer a El Patrón con las mismas 17 animaciones, después de que Diego apruebe las de Luz.
 
 Quedan fuera de estas entregas las mecánicas de combate y la sustitución del graybox en el juego.

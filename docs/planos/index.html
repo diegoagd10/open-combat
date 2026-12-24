@@ -401,8 +401,8 @@ section a{color:inherit;text-underline-offset:3px}
   </section>
   <section id="animaciones">
     <h2>Animaciones de Luz</h2>
-    <p>Son 14, y todos los personajes llevarán las mismas. Cada video muestra dos ángulos a la vez. Los de movimiento se repiten solos. Los demás se detienen al terminar y se repiten con el botón de reproducir. Empiezan sin sonido. Actívalo en los marcados «con sonido».</p>
-    <p>Caminar, sigilo y trotar parten del movimiento capturado de personas reales. La postura de apuntar, disparar, recargar, agacharse y cambiar de arma también. En saltar y esquivar, la captura mueve el torso, y las piernas se animaron para el alto y la distancia del juego. Los brazos, las manos y el arma se animaron aparte. Capturas: <a href="https://zenodo.org/records/8127870">100STYLE</a>, de Ian Mason, Sebastian Starke y Taku Komura (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), y <a href="https://accad.osu.edu/research/motion-lab/mocap-system-and-data">Open Motion Project</a>, de ACCAD, The Ohio State University (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), <a href="../../art/modelos/README.md#capturas-usadas">adaptadas a Luz</a>.</p>
+    <p>Son 17, y todos los personajes llevarán las mismas. Cada video muestra dos ángulos a la vez. Los de movimiento se repiten solos. Los demás se detienen al terminar y se repiten con el botón de reproducir. Empiezan sin sonido. Actívalo en los marcados «con sonido».</p>
+    <p>Caminar en todas las direcciones, sigilo y trotar parten del movimiento capturado de personas reales. La postura de apuntar, disparar, recargar, agacharse y cambiar de arma también. En cambiar de arma, el brazo derecho y el torso siguen a una persona que saca un arma. Morir usa una animación completa hecha para juegos, con brazos y manos incluidos. En saltar y esquivar, la captura mueve el torso, y las piernas se animaron para el alto y la distancia del juego. En las demás, los brazos, las manos y el arma se animaron aparte. Fuentes: <a href="https://zenodo.org/records/8127870">100STYLE</a>, de Ian Mason, Sebastian Starke y Taku Komura (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); <a href="https://accad.osu.edu/research/motion-lab/mocap-system-and-data">Open Motion Project</a>, de ACCAD, The Ohio State University (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>); <a href="http://mocap.cs.cmu.edu/">mocap.cs.cmu.edu</a>, de Carnegie Mellon University, creada con fondos de NSF EIA-0196217 (uso libre), y <a href="https://quaternius.com/packs/universalanimationlibrary.html">Universal Animation Library</a>, de Quaternius (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). Todas están <a href="../../art/modelos/README.md#capturas-usadas">adaptadas a Luz</a>.</p>
     <div class="clips" id="clips"></div>
   </section>
   <section id="modelo-colibri">
@@ -477,8 +477,10 @@ section a{color:inherit;text-underline-offset:3px}
         <li>Intensidad de las luces turquesa</li>
         <li>Peso y velocidad de las animaciones</li>
         <li>Cadencia, tambor y tiempo de recarga</li>
-        <li>Distancia del esquive: 1.8 m</li>
-        <li>Propuesta: caminar de lado y hacia atrás mientras apunta. En tercera persona se nota si faltan. Aún no están hechas.</li>
+        <li>Muerte y cambio de arma nuevos</li>
+        <li>Distancia del esquive: 3 m en 0.6 s</li>
+        <li>Propuesta: caminar de lado y hacia atrás mientras apunta. Ya están hechas. En tercera persona se nota si faltan.</li>
+        <li>Propuesta: esquivar con doble toque de la tecla de lado, con 1 s de espera entre esquives. Así no hace falta otra tecla.</li>
       </ul></div>
       <div><h3>Detalles por corregir</h3><ul>
         <li>La placa trasera del taxi salió inventada e ilegible.</li>
@@ -666,18 +668,21 @@ const fig=([v,t,d])=>`<figure><video data-v="${v}" controls aria-label="${t}"></
 rows('clips',[
 ['luz-sigilo','Sigilo','1 m/s. Agachada y encorvada, sin dejar de apuntar. Con sonido, y con los pasos más suaves.'],
 ['luz-caminar','Caminar','1.7 m/s. Encorvada, con el arma lista. Con sonido.'],
+['luz-retroceder','Caminar hacia atrás','0.8 m/s, sin dejar de apuntar. Con sonido.'],
+['luz-ladoizq','Caminar a la izquierda','0.7 m/s, sin dejar de apuntar. Con sonido.'],
+['luz-ladoder','Caminar a la derecha','0.9 m/s, sin dejar de apuntar. Con sonido.'],
 ['luz-trotar','Trotar','4.3 m/s, con el arma cruzada. Con sonido.'],
 ['luz-esprintar','Esprintar','7.5 m/s, con zancada más larga y el torso inclinado. Con sonido.'],
-['luz-saltar','Saltar','Sube 1 m y dura 0.67 s en el aire, igual que en el mapa. Con sonido.'],
-['luz-esquivarizq','Esquivar a la izquierda','Brinco de 1.8 m para evitar las balas. Baja un poco el arma y vuelve a apuntar. Con sonido.'],
+['luz-saltar','Saltar','Despega en 0.12 s, sube 1 m y dura 0.67 s en el aire, igual que en el mapa. Con sonido.'],
+['luz-esquivarizq','Esquivar a la izquierda','Brinco de 3 m en 0.6 s para evitar las balas. Baja un poco el arma y vuelve a apuntar. Con sonido.'],
 ['luz-esquivarder','Esquivar a la derecha','El mismo brinco hacia el otro lado. Con sonido.'],
 ['luz-apuntar','Apuntar','Sube el arma en 0.3 s, con la mira a la altura del ojo, y la vuelve a bajar.'],
 ['luz-disparar','Disparar','Ráfaga de 9 disparos con el dedo en el gatillo. La luz del tambor baja. Con sonido.'],
 ['luz-recargar','Recargar','2.8 s. Suelta el tambor vacío y toma otro del cinturón. Con sonido provisional.'],
 ['luz-agacharse','Agacharse','Baja en 0.55 s con un pie atrás, sin dejar de apuntar, y se levanta.'],
-['luz-cambiar','Cambiar de arma','2.6 s. Guarda la Colibrí en la cadera y saca la otra por el costado. Con sonido provisional.'],
+['luz-cambiar','Cambiar de arma','2.1 s. La mano izquierda baja la Colibrí a su costado y la derecha saca la otra de la cadera. Con sonido provisional.'],
 ['luz-dano','Recibir daño','1.7 s. El golpe le mueve hombros, torso y cadera, sin soltar el arma. Con sonido.'],
-['luz-morir','Morir','3.2 s. Cae de rodillas, suelta el arma y termina boca abajo. Con sonido.']],fig);
+['luz-morir','Morir','2.9 s. Recula, suelta el arma, cae de espaldas y queda tendida con los brazos sueltos. Con sonido.']],fig);
 rows('arma',[
 ['colibri-piezas','Piezas separadas','Tambor, gatillo y boca se mueven por su cuenta.'],
 ['colibri-disparo','Disparo','2 s a 600 disparos por minuto. Gasta 20 cargas. Con sonido.'],
@@ -689,13 +694,13 @@ $('patron').innerHTML=[0,3,6,9].map(y=>`<path d="M70 ${Y(y)}H350" stroke="light-
 rows('lista',[
 ['Luz','Tripo, Blender y capturas','Con movimiento capturado, lista para revisar',1],['Colibrí','Tripo y Blender','Lista para revisar; falta versión ligera',1],['Taxi','Tripo y Blender','Listo para revisar; falta versión ligera',1],
 ['Banco de sonido, 18 audios','Sound','Listo; recarga y cambio de arma provisionales, aparte',1],
-['El Patrón','Tripo y Blender','Pendiente; llevará las mismas 14 animaciones que Luz, con el mismo método y las mismas capturas'],['Garza, rifle','Tripo y Blender','Pendiente'],['Jaguar, escopeta','Tripo y Blender','Pendiente'],
+['El Patrón','Tripo y Blender','Pendiente; llevará las mismas 17 animaciones que Luz, con el mismo método y las mismas capturas'],['Garza, rifle','Tripo y Blender','Pendiente'],['Jaguar, escopeta','Tripo y Blender','Pendiente'],
 ['Camión de caja, camión de lona y auto','Tripo y Blender','Pendiente'],['Batería con la X, generador y carrete','Tripo','Pendiente'],['Calavera y calavera cúbica','Tripo','Pendiente'],['Catedral, portada y retablo','Blender','Dos niveles de detalle listos; faltan correcciones e integrarla en el mapa',1],['Báscula','Tripo','Pendiente'],
 ['Puestos, comercio, carpa y escenario','Blender','Pendiente'],['Bandera, ofrenda y objetos de calle','Blender','Pendiente'],['Muros, puentes, Metro y fachadas','Blender','Pendiente'],['Palacio y ruinas','Blender','Pendiente'],['Caja eléctrica, lámpara y neones','Blender','Pendiente']],
 ([a,b,c,d])=>`<tr><td>${a}</td><td>${b}</td><td${d?' class="done"':''}>${c}</td></tr>`);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const seen=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){if(!v.src)v.src='modelos/'+v.dataset.v+'.mp4';if(!still&&!v.ended)v.play().catch(()=>{})}else v.pause()}},{rootMargin:'120px'});
-for(const v of document.querySelectorAll('#modelos video')){v.muted=v.playsInline=true;v.loop=/giro|piezas|caminar|trotar|esprintar|sigilo/.test(v.dataset.v);v.preload='none';v.poster='modelos/'+v.dataset.v+'.jpg';if(still)v.controls=true;seen.observe(v)}
+for(const v of document.querySelectorAll('#modelos video')){v.muted=v.playsInline=true;v.loop=/giro|piezas|caminar|retroceder|lado|trotar|esprintar|sigilo/.test(v.dataset.v);v.preload='none';v.poster='modelos/'+v.dataset.v+'.jpg';if(still)v.controls=true;seen.observe(v)}
 }</script>
 </body>
 </html>

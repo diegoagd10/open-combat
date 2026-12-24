@@ -28,10 +28,12 @@ Las mallas, las texturas y el esqueleto de Luz, la Colibrí y el taxi se generar
 
 ## Capturas de movimiento de terceros
 
-Algunas animaciones de `luz.blend` y `luz.glb` parten de capturas publicadas por otros autores. Esas capturas conservan su propia licencia, y las restricciones de este archivo no se aplican a ellas:
+Algunas animaciones de `luz.blend` y `luz.glb` parten de capturas y animaciones publicadas por otros autores. Ese material conserva su propia licencia, y las restricciones de este archivo no se aplican a él:
 
 - [100STYLE](https://zenodo.org/records/8127870), de Ian Mason, Sebastian Starke y Taku Komura: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - [Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data), de ACCAD, The Ohio State University: [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+- [CMU Graphics Lab Motion Capture Database](http://mocap.cs.cmu.edu/), de Carnegie Mellon University: uso libre. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+- [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html), de Quaternius: [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 El [README](README.md#capturas-usadas) indica qué animación usa cada una y qué se cambió. Los autores no avalan este proyecto.
 
@@ -47,6 +49,6 @@ You may view and download the models, use them to play open-combat, and use and 
 
 The models are provided as is, without warranty of any kind. Luz, the Colibrí and the taxi were generated with AI in Tripo under a paid subscription and edited in Blender. The cathedral was modeled in Blender. Do not remove the identifiers that disclose that origin.
 
-Some animations in `luz.blend` and `luz.glb` are adapted from third-party motion capture that keeps its own license, and the restrictions above do not apply to that material: [100STYLE](https://zenodo.org/records/8127870) by Ian Mason, Sebastian Starke and Taku Komura ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) and the [Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data) by ACCAD, The Ohio State University ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)). The [README](README.md#capturas-usadas) lists each use and the changes made. The authors do not endorse this project.
+Some animations in `luz.blend` and `luz.glb` are adapted from third-party motion capture and animation that keeps its own license, and the restrictions above do not apply to that material: [100STYLE](https://zenodo.org/records/8127870) by Ian Mason, Sebastian Starke and Taku Komura ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), the [Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data) by ACCAD, The Ohio State University ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)), the [CMU Graphics Lab Motion Capture Database](http://mocap.cs.cmu.edu/) by Carnegie Mellon University (free to use; the data used in this project was obtained from mocap.cs.cmu.edu; the database was created with funding from NSF EIA-0196217) and the [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html) by Quaternius ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). The [README](README.md#capturas-usadas) lists each use and the changes made. The authors do not endorse this project.
 
 If the two versions differ, the Spanish one prevails.

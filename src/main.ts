@@ -1,3 +1,4 @@
+import { readSettings } from './menu/settings';
 import * as THREE from 'three';
 import './style.css';
 import { Character } from './character';
@@ -14,7 +15,9 @@ const CAMERA_DISTANCE = 3.6;
 const SHOULDER = 0.6;
 const WALKING_LENS = { fov: 70, near: 0.05, far: 600 };
 const AERIAL_LENS = { fov: 12, near: 100, far: 2500 };
-const LOOK_SPEED = 0.0023;
+const settings = readSettings();
+document.querySelector('#layout')!.textContent = settings.layout;
+const LOOK_SPEED = 0.0023 * settings.speed / 100;
 const FALL_LIMIT = -20;
 const INTERACTION_RANGE = 8;
 const UPPER_FLOOR = 3.5;
@@ -119,8 +122,8 @@ window.addEventListener('blur', () => keys.clear());
 const pressed = (...codes: string[]) => (codes.some((code) => keys.has(code)) ? 1 : 0);
 
 function step(seconds: number): void {
-  const forward = pressed('KeyW', 'ArrowUp') - pressed('KeyS', 'ArrowDown');
-  const right = pressed('KeyD', 'ArrowRight') - pressed('KeyA', 'ArrowLeft');
+  const forward = pressed('Key' + settings.layout[0], 'ArrowUp') - pressed('KeyS', 'ArrowDown');
+  const right = pressed('KeyD', 'ArrowRight') - pressed('Key' + settings.layout[1], 'ArrowLeft');
   const length = Math.hypot(forward, right) || 1;
   const speed = pressed('ShiftLeft', 'ShiftRight') ? RUN_SPEED : WALK_SPEED;
   const heading = view === 'aerial' ? 0 : yaw;
@@ -192,7 +195,8 @@ function showZone(): void {
 function resize(): void {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  const ratio = settings.quality === 'Baja' ? 0.75 : settings.quality === 'Media' ? 1 : 2;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, ratio));
   renderer.setSize(window.innerWidth, window.innerHeight);
 }
 window.addEventListener('resize', resize);

@@ -24,6 +24,8 @@ npm install
 npm run dev
 ```
 
+Consulta el [plan de entregas](docs/plan.md). Para abrir el mapa directamente usa `/mapa.html`.
+
 Abre la dirección que aparece en la terminal, normalmente http://localhost:5173.
 
 Para compilar la versión final: `npm run build`.

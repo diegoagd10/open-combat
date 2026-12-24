@@ -1,0 +1,63 @@
+// Ejecutar con node scripts/check-menu.mjs después de npm run build.
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright-core';
+import { preview } from 'vite';
+
+const server = await preview({ preview: { host: '127.0.0.1', port: 0 } });
+let browser;
+try {
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium' });
+  const page = await browser.newPage({ reducedMotion: 'no-preference' });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('response', response => {
+    if (response.status() >= 400) errors.push(response.url());
+  });
+  await page.goto(server.resolvedUrls.local[0]);
+  const music = page.locator('#theme');
+  const scene = page.locator('#scene');
+  const press = key => page.keyboard.press(key);
+  await page.waitForFunction(() => document.querySelector('#scene').currentTime > 0);
+  assert(await music.evaluate(audio => audio.paused));
+  await press('Enter');
+  await page.waitForFunction(() => document.querySelector('#theme').currentTime > 0.5);
+  const position = await music.evaluate(audio => audio.currentTime);
+  await press('ArrowDown');
+  await press('Enter');
+  await page.locator('#volume').waitFor();
+  await press('ArrowRight');
+  await press('Escape');
+  await press('Escape');
+  assert(await music.evaluate((audio, position) => audio.currentTime >= position && !audio.paused, position));
+  assert.equal(await music.evaluate(audio => audio.volume), 0.61);
+
+  for (const media of [music, scene]) {
+    await media.evaluate(element => { element.currentTime = element.duration - 0.3; });
+    await page.waitForFunction(element => !element.paused && element.currentTime < 2,
+      await media.elementHandle(), { timeout: 5000 });
+  }
+  await page.locator('#motion').click();
+  assert(await scene.evaluate(video => video.paused));
+  assert(await music.evaluate(audio => !audio.paused));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  assert(await scene.evaluate(video => video.paused));
+  for (const [width, height] of [[320, 640], [390, 844], [844, 390], [1280, 720], [1920, 1080]]) {
+    await page.setViewportSize({ width, height });
+    for (const target of ['principal', 'opciones', 'principal', 'partida', 'principal', 'inicio']) {
+      await page.locator(`[data-to="${target}"]:visible`).click();
+      await page.locator('#' + target).waitFor();
+      assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth), width + ' ' + target);
+    }
+  }
+  assert.equal(await page.locator('#volume').inputValue(), '61');
+  await press('Enter');
+  await press('Enter');
+  await page.locator('#partida a').click();
+  await page.waitForURL('**/mapa.html');
+  assert.deepEqual(errors, []);
+  console.log('Menú, música, fondo y navegación correctos.');
+} finally {
+  await browser?.close();
+  await server.close();
+}

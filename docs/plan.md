@@ -1,0 +1,23 @@
+# Plan de entregas del Zócalo
+
+[Ver el menú en los planos](planos/index.html#entregas) · [Ver la Catedral](planos/index.html#catedral)
+
+## 1. Menús · [PR #5](https://github.com/diegoagd10/open-combat/pull/5)
+
+- [x] Inicio, menú principal, opciones y nueva partida con ratón y teclado.
+- [x] Guardar volumen, sensibilidad, calidad y controles en el navegador.
+- [x] Abrir el recorrido actual con Jugar y conservar el acceso directo en `/mapa.html`.
+- [x] Documentar las [pantallas](menus) y comprobar el flujo en Chromium.
+- [x] Sustituir la plaza estática por una animación de Luz en reposo, con pausa y modo de movimiento reducido.
+- [x] Mantener el tema instrumental Guardia en bucle al navegar entre pantallas.
+- [x] Diego autorizó la integración del menú.
+
+## 2. Edificios · [PR #6](https://github.com/diegoagd10/open-combat/pull/6)
+
+- [x] Modelar solo la Catedral con el kit nocturno y las cotas de `src/zocalo.ts`.
+- [x] Verificar puertas, mirador, escaleras, galerías y conexiones de ambos puentes.
+- [x] Presentar GLB, fuente de Blender, giro y triángulos en un PR separado. La versión de cerca tiene 140 909 triángulos y la de distancia tiene 33 642.
+- [x] Diego autorizó la integración de la Catedral en el repositorio.
+- [ ] Probar el recorrido tras sustituir la geometría visible del mapa en una entrega posterior.
+
+Quedan fuera de estas entregas las mecánicas de combate y la sustitución del graybox en el juego.

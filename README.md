@@ -33,6 +33,7 @@ Para compilar la versión final: `npm run build`.
 En [docs/planos](docs/planos) están las plantas, el corte, el alzado del Palacio y un video del modelo 3D girando.
 Abre [el documento completo](docs/planos/index.html) en el navegador para ver también las escenas nocturnas, las poses en T, las armas y los objetos del mapa.
 Los [PNG originales](art/concept/zocalo/noche) sirven de referencia para modelado 3D.
+Los [primeros modelos 3D](docs/planos/index.html#modelos) son Luz, la Colibrí y el taxi. Incluyen videos de sus animaciones y las mecánicas propuestas del arma.
 En el mismo documento puedes [probar el audio y el menú](docs/planos/index.html#sonido).
 El [inventario de assets](art/assets.json) reúne las rutas de las imágenes y los sonidos. La [guía de audio](art/audio/README.md) describe cuándo reproducir cada clip.
 

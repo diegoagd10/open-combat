@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zócalo · Planos, arte y sonido</title>
-<meta name="claude:search" content="Architectural drawing set for a town square game map: a rotating 3D model video, ground floor and upper floor plans, a section and a palace elevation, in black and white with yellow bridges. Zoom into each drawing. Also known as floor plans, blueprints or level design layout for a shooter.">
+<title>Zócalo · Planos, arte, modelos y sonido</title>
+<meta name="claude:search" content="Architectural drawing set for a town square game map: a rotating 3D model video, ground floor and upper floor plans, a section and a palace elevation, in black and white with yellow bridges. Also concept art, rotating 3D models, animation videos, weapon mechanics and a sound bank to play. Zoom into each drawing. Also known as floor plans, blueprints or level design layout for a shooter.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f1f1ee);--soft:light-dark(#5a5a57,#b4b4ae);--line:light-dark(#111,#6d6d69)}
@@ -68,12 +68,35 @@ section a{color:inherit;text-underline-offset:3px}
   .audition output{width:100%}
 }
 @media(max-width:760px){.gallery,.gallery.three{grid-template-columns:1fr}}
+#modelos{padding-bottom:16px}
+#modelos section>p{margin:0 0 16px;color:var(--soft);max-width:44em}
+#modelos h3{margin:36px 0 10px}
+#modelos video{display:block;width:100%;aspect-ratio:16/9;background:#02030a}
+#modelos figure{margin:0}
+#modelos figcaption{margin-top:8px;font-size:15px;color:var(--soft)}
+#modelos figcaption strong{display:block;font-size:17px;font-weight:600;color:var(--ink)}
+#modelos .pair{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:20px;align-items:start}
+#modelos .pair img{display:block;width:100%}
+.clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.cols p{font-size:15px}
+#modelos td,#modelos th{padding:8px 12px 8px 0;vertical-align:top;text-align:left}
+#modelos .num td:last-child{padding-right:0;text-align:right}
+.steps{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:15px}
+.steps li{display:grid;grid-template-columns:11em 1fr 6em;gap:12px;align-items:center}
+.steps i{display:block;height:14px;background:linear-gradient(var(--ink),var(--ink)) no-repeat light-dark(#d8d8d4,#3b3b39)}
+.steps b{font-weight:400;text-align:right;font-variant-numeric:tabular-nums}
+#patron{display:block;width:100%;height:auto;max-width:420px}
+#patron text{font-size:12px;fill:var(--soft)}
+#modelos ul{margin:0;padding-left:20px}
+#modelos .done{font-weight:600}
+@media(max-width:760px){.clips,.cols,#modelos .pair{grid-template-columns:1fr}#modelos .pair img{max-width:320px}.steps li{grid-template-columns:1fr 6em}.steps i{grid-column:1/-1;grid-row:2}}
 @media print{.gallery figure{break-inside:avoid}}
 </style>
 </head>
 <body>
 <header class="hero">
-  <div class="wrap top"><h1>Zócalo, Mapa 1</h1><p>Planos, modelo 3D, arte conceptual y sonido. El terreno mide 200 × 170 m.</p></div>
+  <div class="wrap top"><h1>Zócalo, Mapa 1</h1><p>Planos, arte conceptual, modelos 3D con sus animaciones y sonido. El terreno mide 200 × 170 m.</p></div>
   <video src="giro.mp4" poster="poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Modelo 3D del Zócalo girando"></video>
   <p class="wrap cap">El modelo da dos vueltas. En la segunda, un corte horizontal baja y deja ver los interiores. En amarillo, los puentes.</p>
 </header>
@@ -84,6 +107,7 @@ section a{color:inherit;text-underline-offset:3px}
     <a href="#armas">Armas</a><a href="#objetos">Objetos y arquitectura</a>
     <a href="#sonido">Música y efectos</a><a href="../../art/assets.json">Inventario JSON</a>
   </nav>
+  <nav aria-label="Modelos 3D"><a href="#modelo-luz">Luz en 3D</a><a href="#animaciones">Animaciones de Luz</a><a href="#modelo-colibri">Colibrí en 3D</a><a href="#mecanicas">Mecánicas</a><a href="#modelo-taxi">Taxi en 3D</a><a href="#revisar">Qué revisar</a><a href="#estado">Estado de los assets</a></nav>
   <section id="planta-baja"><div class="head"><div><h2>Planta baja</h2><p>Cortada a 1.20 m sobre el piso. Los puentes pasan por encima y el túnel del Metro por debajo, por eso van con línea punteada.</p></div><button type="button" aria-pressed="false">Ver a detalle</button></div>
     <div class="sheet" tabindex="0" style="--min:720px;--zoom:2600px"><img src="planta-baja.svg" width="244" height="230" alt="Planta baja del Zócalo con cotas, ejes, edificios, plaza, calles y cobertura"></div></section>
   <section id="planta-alta"><div class="head"><div><h2>Planta alta</h2><p>Segundo piso, al nivel +4.15 m. Los diez puentes numerados unen los edificios en un circuito completo.</p></div><button type="button" aria-pressed="false">Ver a detalle</button></div>
@@ -286,6 +310,125 @@ section a{color:inherit;text-underline-offset:3px}
     </div>
     <p><a href="#planta-baja">Volver a la planta baja</a></p>
   </section>
+  <div id="modelos">
+  <section id="modelo-luz">
+    <h2>Luz en 3D</h2>
+    <p>Luz, la Colibrí y el taxi son los primeros modelos, completos para revisar el estilo.</p>
+    <div class="pair">
+      <figure><video data-v="giro-luz" controls></video><figcaption><strong>Modelo 3D</strong> Versión detallada, en pose de T.</figcaption></figure>
+      <figure><img src="../../art/concept/zocalo/noche/luz-frente.png" alt="Arte conceptual de Luz de frente" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+    </div>
+    <div class="cols">
+      <div><h3>Ficha</h3><table class="num"><tbody>
+        <tr><td>Altura propuesta</td><td>1.73 m</td></tr>
+        <tr><td>Versión detallada, para videos</td><td>249,686 triángulos</td></tr>
+        <tr><td>Versión para el juego</td><td>24,252 triángulos</td></tr>
+        <tr><td>Texturas</td><td>4096 × 4096</td></tr>
+        <tr><td>Esqueleto</td><td>65 huesos, con dedos</td></tr>
+      </tbody></table></div>
+      <div><h3>Movimiento</h3><table class="num"><tbody>
+        <tr><td>Caminar, como está animado</td><td>1.2 m/s</td></tr>
+        <tr><td>Correr, como está animado</td><td>4.3 m/s</td></tr>
+        <tr><td>Caminar agachada, como está animado</td><td>1 m/s</td></tr>
+        <tr><td>Caminar en el mapa actual</td><td>5 m/s</td></tr>
+        <tr><td>Correr en el mapa actual</td><td>8.5 m/s</td></tr>
+        <tr><td>Baja al agacharse</td><td>0.35 m</td></tr>
+      </tbody></table><p>El mapa se recorre mucho más rápido que estas animaciones. Al integrarla hay que bajar la velocidad del juego o animar un trote y una carrera más rápidos. Si no, los pies resbalan.</p></div>
+    </div>
+  </section>
+  <section id="animaciones">
+    <h2>Animaciones de Luz</h2>
+    <p>Son 10, y El Patrón llevará las mismas. Todas usan la versión para el juego. Los videos se repiten solos y empiezan sin sonido. Actívalo en los marcados «con sonido».</p>
+    <div class="clips" id="clips"></div>
+  </section>
+  <section id="modelo-colibri">
+    <h2>Colibrí en 3D</h2>
+    <p>Compacta y rápida, para pelear de cerca. Dispara cargas eléctricas que guarda en un tambor de luz turquesa.</p>
+    <div class="pair">
+      <figure><video data-v="giro-colibri" controls></video><figcaption><strong>Modelo 3D</strong> 148,844 triángulos y texturas de 2048 × 2048. Falta la versión ligera para el juego. Mide 0.55 m en manos de Luz.</figcaption></figure>
+      <figure><img src="../../art/concept/zocalo/noche/arma-metralleta.png" alt="Lámina de arte conceptual de la Colibrí" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+    </div>
+    <h3>Cómo funciona</h3>
+    <div class="clips" id="arma"></div>
+    <div class="cols">
+      <div><h3>Piezas que se mueven</h3><table><tbody>
+        <tr><td>Tambor</td><td>Sale hacia abajo al recargar. Su luz baja al disparar y se enciende al conectar uno nuevo.</td></tr>
+        <tr><td>Gatillo</td><td>Gira hacia atrás mientras se dispara.</td></tr>
+        <tr><td>Boca del cañón</td><td>Retrocede y vuelve con cada disparo.</td></tr>
+        <tr><td>Cuerpo</td><td>Retrocede y levanta un poco la punta con cada disparo.</td></tr>
+      </tbody></table></div>
+      <div><h3>Recarga paso a paso</h3><ol class="steps" id="recarga"></ol><p>La carga cuenta desde que el tambor conecta, a los 1.7 s. Si te interrumpen antes, el arma sigue vacía. Después puedes cortar el final de la animación sin perderla.</p></div>
+    </div>
+  </section>
+  <section id="mecanicas">
+    <h2>Mecánicas de la Colibrí</h2>
+    <p>Valores iniciales para una vida de 100 puntos. Se ajustan cuando se pueda probar el arma. Los videos ya usan esta cadencia y este tiempo de recarga.</p>
+    <div class="cols">
+      <div><h3>Disparo y munición</h3><table class="num"><tbody>
+        <tr><td>Modo</td><td>Automático</td></tr>
+        <tr><td>Cadencia</td><td>600 disparos por minuto</td></tr>
+        <tr><td>Tambor</td><td>40 cargas</td></tr>
+        <tr><td>Vaciar el tambor</td><td>4 s</td></tr>
+        <tr><td>Reserva</td><td>4 tambores, 160 cargas</td></tr>
+        <tr><td>Recarga completa</td><td>2.8 s</td></tr>
+        <tr><td>Tiempo para apuntar</td><td>0.3 s</td></tr>
+      </tbody></table></div>
+      <div><h3>Daño</h3><table class="num"><tbody>
+        <tr><td>Cuerpo, hasta 15 m</td><td>20</td></tr>
+        <tr><td>Cabeza, hasta 15 m</td><td>30</td></tr>
+        <tr><td>Cuerpo, desde 35 m</td><td>12</td></tr>
+        <tr><td>Derribar de cerca, al cuerpo</td><td>5 disparos, 0.4 s</td></tr>
+        <tr><td>Derribar de cerca, a la cabeza</td><td>4 disparos, 0.3 s</td></tr>
+        <tr><td>Derribar desde 35 m, al cuerpo</td><td>9 disparos, 0.8 s</td></tr>
+      </tbody></table></div>
+      <div><h3>Retroceso</h3><table class="num"><tbody>
+        <tr><td>Sube por disparo</td><td>0.45°</td></tr>
+        <tr><td>Se va a los lados</td><td>hasta 1.2°</td></tr>
+        <tr><td>Vuelve al centro</td><td>0.3 s</td></tr>
+        <tr><td>Dispersión desde la cadera</td><td>3°</td></tr>
+        <tr><td>Dispersión al apuntar</td><td>0.8°</td></tr>
+        <tr><td>Dispersión al apuntar agachada</td><td>0.6°</td></tr>
+      </tbody></table></div>
+      <div><h3>Patrón de 20 disparos</h3><svg id="patron" viewBox="0 0 420 300" role="img" aria-label="La mira sube 8.6 grados en 20 disparos y se mueve hasta 1.2 grados a cada lado"></svg></div>
+    </div>
+  </section>
+  <section id="modelo-taxi">
+    <h2>Taxi en 3D</h2>
+    <p>Sirve de cobertura en las calles. No se maneja ni tiene animaciones por ahora.</p>
+    <div class="pair">
+      <figure><video data-v="giro-taxi" controls></video><figcaption><strong>Modelo 3D</strong> 147,534 triángulos y texturas de 2048 × 2048. Falta la versión ligera para el juego.</figcaption></figure>
+      <figure><img src="modelos/arte-taxi.jpg" alt="Arte conceptual del taxi" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+    </div>
+    <div class="cols"><div><h3>Medidas</h3><table class="num"><tbody>
+      <tr><td>Largo propuesto</td><td>4 m</td></tr><tr><td>Ancho resultante</td><td>2.3 m</td></tr><tr><td>Alto resultante</td><td>1.9 m</td></tr>
+    </tbody></table></div></div>
+  </section>
+  <section id="revisar">
+    <h2>Qué revisar</h2>
+    <p>Lo que cambies aquí se aplica a los demás assets antes de generarlos.</p>
+    <div class="cols">
+      <div><h3>Decisiones de estilo</h3><ul>
+        <li>Proporciones y cara de Luz</li>
+        <li>Nivel de desgaste y color de la Colibrí</li>
+        <li>Intensidad de las luces turquesa</li>
+        <li>Peso y velocidad de las animaciones</li>
+        <li>Cadencia, tambor y tiempo de recarga</li>
+      </ul></div>
+      <div><h3>Detalles por corregir</h3><ul>
+        <li>La placa trasera del taxi salió inventada e ilegible.</li>
+        <li>El arma gris del cambio de arma es un bloque temporal. Se reemplaza al generar la Jaguar o la Garza.</li>
+        <li>Al morir, Luz queda arqueada sobre la mochila.</li>
+        <li>El fogonazo es una forma sencilla. El efecto final se hace en el juego.</li>
+        <li>Faltan audios de recarga, cambio de arma y disparo sin munición. También falta animar rodar, que ya tiene audio.</li>
+      </ul></div>
+    </div>
+  </section>
+  <section id="estado">
+    <h2>Estado de los assets</h2>
+    <p>Van unos 260 créditos de Tripo, calculados con sus precios de referencia. La conexión no muestra el cobro real.</p>
+    <table><thead><tr><th>Asset</th><th>Se hace en</th><th>Estado</th></tr></thead><tbody id="lista"></tbody></table>
+  </section>
+  </div>
   <section id="sonido">
     <div class="head"><div>
       <h2>Sonido del Zócalo</h2>
@@ -444,6 +587,39 @@ const bridges=[['Monte de Piedad y Portales norte',8],['Portales norte y Portale
 document.getElementById('bridges').innerHTML=bridges.map(([n,l],i)=>`<tr><td>${i+1}. ${n}</td><td>${l} m</td></tr>`).join('');
 for(const b of document.querySelectorAll('.head button'))b.onclick=()=>{const s=b.closest('section').querySelector('.sheet'),z=s.classList.toggle('zoom');b.setAttribute('aria-pressed',z);b.textContent=z?'Ver completo':'Ver a detalle';if(z)s.scrollTo((s.scrollWidth-s.clientWidth)/2,(s.scrollHeight-s.clientHeight)/2)};
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelector('video').play().catch(()=>{});
+}</script>
+<script>{
+const $=i=>document.getElementById(i),rows=(id,a,f)=>$(id).innerHTML=a.map(f).join('');
+const fig=([v,t,d])=>`<figure><video data-v="${v}" controls aria-label="${t}"></video><figcaption><strong>${t}</strong> ${d}</figcaption></figure>`;
+rows('clips',[
+['luz-caminar','Caminar','Ciclo de 2.3 s con el arma baja. Con sonido.'],
+['luz-correr','Correr con arma','Ciclo de 1.25 s con el arma cruzada al pecho. Con sonido.'],
+['luz-apuntar','Apuntar','Sube el arma en 0.3 s y la vuelve a bajar.'],
+['luz-disparar','Disparar','Ráfaga de 9 disparos. La luz del tambor baja. Con sonido.'],
+['luz-recargar','Recargar','2.8 s. Saca el tambor, toma otro de la cintura y lo conecta.'],
+['luz-agacharse','Agacharse','Baja en 0.5 s sin dejar de apuntar y se levanta.'],
+['luz-sigilo','Caminar agachada','Ciclo de 2.9 s, sin dejar de apuntar. Con sonido, y con los pasos más suaves.'],
+['luz-cambiar','Cambiar de arma','2.6 s. Guarda la Colibrí en la cadera y saca la otra de la espalda.'],
+['luz-dano','Recibir daño','1.7 s. El golpe le dobla el torso y recupera la postura. Con sonido.'],
+['luz-morir','Morir','4.2 s. Suelta el arma y cae de espaldas. Con sonido.']],fig);
+rows('arma',[
+['colibri-piezas','Piezas separadas','Tambor, gatillo y boca se mueven por su cuenta.'],
+['colibri-disparo','Disparo','2 s a 600 disparos por minuto. Gasta 20 cargas. Con sonido.'],
+['colibri-recarga','Recarga','2.8 s, con los mismos tiempos que la animación de Luz.']],fig);
+rows('recarga',[['Inclina el arma',.1,.55],['Saca el tambor vacío',.6,.85],['Lo guarda y toma otro',.85,1.2],['Sube el tambor nuevo',1.2,1.52],['Lo conecta',1.52,1.72],['Vuelve a apuntar',1.9,2.6]],
+([n,a,b])=>`<li><span>${n}</span><i style="background-size:${(b-a)/2.8*100}% 100%;background-position:${a/(2.8-b+a)*100}% 0"></i><b>${a.toFixed(1)} a ${b.toFixed(1)} s</b></li>`);
+const pts=[...Array(20)].map((_,i)=>[1.2*Math.sin(i*.55)*Math.min(1,i/5),i*.45]),X=x=>210+x*30,Y=y=>272-y*28;
+$('patron').innerHTML=[0,3,6,9].map(y=>`<path d="M70 ${Y(y)}H350" stroke="light-dark(#d8d8d4,#3b3b39)"/><text x="62" y="${Y(y)+4}" text-anchor="end">${y}°</text>`).join('')+`<path d="M${pts.map(([x,y])=>X(x)+' '+Y(y)).join('L')}" fill="none" stroke="var(--soft)"/>`+pts.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="4.5" fill="var(--ink)"/>`).join('')+`<text x="${X(0)+12}" y="${Y(0)+18}">Primer disparo</text>`;
+rows('lista',[
+['Luz','Tripo y Blender','Lista para revisar',1],['Colibrí','Tripo y Blender','Lista para revisar; falta versión ligera',1],['Taxi','Tripo y Blender','Listo para revisar; falta versión ligera',1],
+['Banco de sonido, 18 audios','Sound','En main; faltan recargas y cambio de arma',1],
+['El Patrón','Tripo y Blender','Pendiente; llevará las mismas 10 animaciones que Luz'],['Garza, rifle','Tripo y Blender','Pendiente'],['Jaguar, escopeta','Tripo y Blender','Pendiente'],
+['Camión de caja, camión de lona y auto','Tripo y Blender','Pendiente'],['Batería con la X, generador y carrete','Tripo','Pendiente'],['Calavera y calavera cúbica','Tripo','Pendiente'],['Portada y retablo de la Catedral','Tripo','Pendiente'],['Báscula','Tripo','Pendiente'],
+['Puestos, comercio, carpa y escenario','Blender','Pendiente'],['Bandera, ofrenda y objetos de calle','Blender','Pendiente'],['Muros, puentes, Metro y fachadas','Blender','Pendiente'],['Catedral, Palacio y ruinas','Blender','Pendiente'],['Caja eléctrica, lámpara y neones','Blender','Pendiente']],
+([a,b,c,d])=>`<tr><td>${a}</td><td>${b}</td><td${d?' class="done"':''}>${c}</td></tr>`);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const seen=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){if(!v.src)v.src='modelos/'+v.dataset.v+'.mp4';if(!still)v.play().catch(()=>{})}else v.pause()}},{rootMargin:'120px'});
+for(const v of document.querySelectorAll('#modelos video')){v.muted=v.loop=v.playsInline=true;v.preload='none';v.poster='modelos/'+v.dataset.v+'.jpg';if(still)v.controls=true;seen.observe(v)}
 }</script>
 </body>
 </html>

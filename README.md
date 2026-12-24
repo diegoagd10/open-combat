@@ -28,12 +28,13 @@ Abre la dirección que aparece en la terminal, normalmente http://localhost:5173
 
 Para compilar la versión final: `npm run build`.
 
-## Planos
+## Planos y arte conceptual
 
 En [docs/planos](docs/planos) están las plantas, el corte, el alzado del Palacio y un video del modelo 3D girando.
-Para ver todo junto, abre `docs/planos/index.html` en el navegador.
+Abre [el documento completo](docs/planos/index.html) en el navegador para ver también las escenas nocturnas, las poses en T, las armas y los objetos del mapa.
+Los [PNG originales](art/concept/zocalo/noche) sirven de referencia para modelado 3D.
 
-Se generan con las mismas medidas del mapa. Si el mapa cambia, vuelve a generarlos:
+Los planos y el video se generan con las medidas del mapa. Si el mapa cambia, vuelve a generarlos con estos comandos.
 
 ```sh
 npm run planos

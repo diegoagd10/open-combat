@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="data:," /><title>Catedral · Zócalo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      background: #081323;
+      color: #f6f9ff;
+      font: 16px system-ui;
+    }
+    body {
+      margin: 0;
+      height: 100dvh;
+    }
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 100dvh;
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+    }
+    header,
+    nav {
+      position: fixed;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      width: 100%;
+      padding: 18px max(3vw, 12px);
+      pointer-events: none;
+    }
+    header {
+      top: 0;
+      background: linear-gradient(#081323f2, transparent);
+      justify-content: space-between;
+    }
+    nav {
+      bottom: 0;
+      justify-content: center;
+      background: linear-gradient(transparent, #081323f2);
+    }
+    a,
+    button {
+      color: inherit;
+      pointer-events: auto;
+      text-decoration: none;
+      font: inherit;
+    }
+    button {
+      background: #0d1c2ce8;
+      border: 1px solid #adb9c957;
+      border-radius: 6px;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+    button:hover,
+    button[aria-pressed='true'] {
+      color: #071229;
+      background: #5ef9de;
+    }
+    strong {
+      font-size: clamp(18px, 2vw, 27px);
+    }
+    small {
+      color: #abc2e2;
+    }
+    p {
+      margin: 0;
+      text-align: center;
+      width: 100%;
+      font-size: 13px;
+      text-shadow: 0 1px 5px black;
+    }
+    @media (max-width: 660px) {
+      button {
+        font-size: 13px;
+        padding: 8px;
+      }
+      nav {
+        gap: 6px;
+      }
+      small {
+        display: none;
+      }
+    }
+  </style>
+  <header>
+    <a href="index.html#catedral">← Planos</a><strong>Catedral del Zócalo</strong
+    ><small id="stats">Cargando…</small>
+  </header>
+  <nav>
+    <p id="hint">Arrastra para girar · Usa la rueda o dos dedos para acercarte</p>
+    <button>Fachada</button><button>Portada</button><button>Campanario</button><button>Cúpula</button
+    ><button>Nave</button><button>Retablo</button>
+  </nav>
+  <script type="importmap">
+    {
+      "imports": {
+        "three/addons/": "../../node_modules/three/examples/jsm/",
+        "three": "../../node_modules/three/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as T from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    try {
+      const scene = new T.Scene(),
+        cam = new T.PerspectiveCamera(43, 1, 0.04, 320);
+      const r = new T.WebGLRenderer({ antialias: true, alpha: true });
+      document.body.append(r.domElement);
+      r.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+      r.toneMapping = T.ACESFilmicToneMapping;
+      r.toneMappingExposure = 1.11;
+      document.documentElement.style.background =
+        'radial-gradient(ellipse at 45% 38%,#395475,#081323 80%) fixed';
+      const controls = new OrbitControls(cam, r.domElement);
+      controls.minDistance = 1.6;
+      controls.maxDistance = 145;
+      const hemi = new T.HemisphereLight(0xc2d6ff, 0xffc0a8, 1.18);
+      scene.add(hemi);
+      function sun(x, y, z, c, k) {
+        const l = new T.DirectionalLight(c, k);
+        l.position.set(x, y, z);
+        scene.add(l);
+        return l;
+      }
+      const front = sun(-5, 15, 30, 0xffd1a8, 2.05);
+      sun(-25, 13, -6, 0x5dbfff, 1.6);
+      sun(26, 12, -10, 0xff5386, 1.6);
+
+      for (const [x, y, z, c, p] of [
+        [89, 6, 6.3, 0xffac57, 55],
+        [89, 3, 6.8, 0xff9f47, 21],
+        [82, 6, 12, 0x0adeff, 75],
+        [96, 6, 12, 0xff2879, 75],
+        [83, 5, 20, 0x00e9ff, 56],
+        [95, 6, 20, 0xfe1787, 53],
+        [89, 9, 17, 0x889bff, 62],
+        [89, 8, 42, 0xffb24c, 40],
+        [69, 18.5, 36, 0xffb541, 36],
+        [109, 18.5, 36, 0xffb541, 36],
+      ]) {
+        const l = new T.PointLight(c, p, 15);
+        l.position.set(x, y, z);
+        scene.add(l);
+      }
+      const views = [
+        [[105, 18, 92], [89, 11.7, 24], 43],
+        [[80, 6, 55], [81, 7.9, 38], 49],
+        [[65, 18, 54], [69, 19.6, 35.75], 43],
+        [[106, 30, 32], [89, 19, 15], 43],
+        [[89, 1.75, 22], [89, 5, 3], 64],
+        [[90, 3.4, 14.2], [89, 6.9, 2], 65],
+      ];
+      let active = 0;
+      const buttons = [...document.querySelectorAll('button')];
+      function draw() {
+        r.render(scene, cam);
+      }
+      function select(i) {
+        active = i;
+        buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+        const [pos, look, fov] = views[i];
+        cam.position.fromArray(pos);
+        controls.target.fromArray(look);
+        cam.fov =
+          cam.aspect >= 1.23
+            ? fov
+            : Math.min(
+                102,
+                (2 * Math.atan((Math.tan((fov * Math.PI) / 360) * 1.23) / cam.aspect) * 180) / Math.PI,
+              );
+        cam.updateProjectionMatrix();
+        front.intensity = i > 3 ? 0.42 : 2.05;
+        hemi.intensity = i > 3 ? 0.82 : 1.18;
+        controls.update();
+        draw();
+      }
+      function resize() {
+        cam.aspect = innerWidth / innerHeight;
+        r.setSize(innerWidth, innerHeight);
+        select(active);
+      }
+      addEventListener('resize', resize);
+      resize();
+      controls.addEventListener('change', draw);
+      buttons.forEach((b, i) => (b.onclick = () => select(i)));
+      const model = await new GLTFLoader().loadAsync('../../art/models/catedral/catedral.glb');
+      scene.add(model.scene);
+      draw();
+      document.getElementById('stats').textContent =
+        r.info.render.triangles.toLocaleString('es-MX') + ' triángulos';
+    } catch (e) {
+      document.getElementById('hint').textContent =
+        'No se pudo mostrar el modelo. Comprueba WebGL y abre la página desde Vite.';
+      console.error(e);
+    }
+  </script>
+</html>

@@ -42,4 +42,4 @@ Los puentes pertenecen al mapa y se mantienen sus huecos. Las cúpulas y los rem
 
 ## Verificación
 
-Se cargaron ambos modelos con `GLTFLoader` en Chromium. Se comprobó el GLB completo mediante rayos a intervalos de 10 cm en los accesos desde 5 cm sobre el piso, incluidos los dos puentes, la entrada de la torre, las dos ventanas del mirador y la ventana central. Se comprobó también la cota central de las tres plataformas y los peldaños. Falta probar el recorrido integrado cuando se apruebe el estilo.
+Se cargaron ambos modelos con `GLTFLoader` en Chromium. Se comprobó el GLB completo mediante rayos a intervalos de 10 cm en los accesos desde 5 cm sobre el piso, incluidos los dos puentes, la entrada de la torre, las dos ventanas del mirador y la ventana central. Se comprobó también la cota central de las tres plataformas y los peldaños. Falta probar el recorrido cuando el modelo se integre en el mapa.

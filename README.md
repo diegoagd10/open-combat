@@ -54,4 +54,6 @@ El código usa la licencia [MIT](LICENSE).
 
 Los modelos 3D y sus videos tienen [todos los derechos reservados](art/modelos/LICENSE.md). Puedes verlos y usarlos para jugar y desarrollar open-combat. No puedes usarlos en otros proyectos ni para entrenar inteligencia artificial.
 
+La música y los efectos se generaron con ChatGPT. Su [origen y permisos](art/audio/README.md#origen-y-permisos) están documentados.
+
 Los modelos, sonidos y mapas que aportes deben ser originales o de licencia libre.

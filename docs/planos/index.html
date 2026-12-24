@@ -329,7 +329,7 @@ section a{color:inherit;text-underline-offset:3px}
       </tbody></table></div>
       <div><h3>Movimiento</h3><table class="num"><tbody>
         <tr><td>Sigilo</td><td>1 m/s</td></tr>
-        <tr><td>Caminar</td><td>1.5 m/s</td></tr>
+        <tr><td>Caminar</td><td>1.7 m/s</td></tr>
         <tr><td>Trotar</td><td>4.3 m/s</td></tr>
         <tr><td>Esprintar</td><td>7.5 m/s</td></tr>
         <tr><td>Baja al agacharse</td><td>0.35 m</td></tr>
@@ -339,6 +339,7 @@ section a{color:inherit;text-underline-offset:3px}
   <section id="animaciones">
     <h2>Animaciones de Luz</h2>
     <p>Son 11, y El Patrón llevará las mismas. Cada video muestra dos ángulos a la vez. Los de movimiento se repiten solos. Los demás se detienen al terminar y se repiten con el botón de reproducir. Empiezan sin sonido. Actívalo en los marcados «con sonido».</p>
+    <p>Caminar, sigilo y trotar parten del movimiento capturado de personas reales. La postura de apuntar, disparar, recargar, agacharse y cambiar de arma también. Los brazos, las manos y el arma se animaron aparte. Capturas: <a href="https://zenodo.org/records/8127870">100STYLE</a>, de Ian Mason, Sebastian Starke y Taku Komura (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), y <a href="https://accad.osu.edu/research/motion-lab/mocap-system-and-data">Open Motion Project</a>, de ACCAD, The Ohio State University (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), <a href="../../art/modelos/README.md#capturas-usadas">adaptadas a Luz</a>.</p>
     <div class="clips" id="clips"></div>
   </section>
   <section id="modelo-colibri">
@@ -593,7 +594,7 @@ const $=i=>document.getElementById(i),rows=(id,a,f)=>$(id).innerHTML=a.map(f).jo
 const fig=([v,t,d])=>`<figure><video data-v="${v}" controls aria-label="${t}"></video><figcaption><strong>${t}</strong> ${d}</figcaption></figure>`;
 rows('clips',[
 ['luz-sigilo','Sigilo','1 m/s. Agachada y encorvada, sin dejar de apuntar. Con sonido, y con los pasos más suaves.'],
-['luz-caminar','Caminar','1.5 m/s. Encorvada, con el arma lista. Con sonido.'],
+['luz-caminar','Caminar','1.7 m/s. Encorvada, con el arma lista. Con sonido.'],
 ['luz-trotar','Trotar','4.3 m/s, con el arma cruzada. Con sonido.'],
 ['luz-esprintar','Esprintar','7.5 m/s, con zancada más larga y el torso inclinado. Con sonido.'],
 ['luz-apuntar','Apuntar','Sube el arma en 0.35 s, con la mira a la altura del ojo, y la vuelve a bajar.'],
@@ -612,9 +613,9 @@ rows('recarga',[['Inclina el arma',.1,.4],['Saca el tambor vacío y lo suelta',.
 const pts=[...Array(20)].map((_,i)=>[1.2*Math.sin(i*.55)*Math.min(1,i/5),i*.45]),X=x=>210+x*30,Y=y=>272-y*28;
 $('patron').innerHTML=[0,3,6,9].map(y=>`<path d="M70 ${Y(y)}H350" stroke="light-dark(#d8d8d4,#3b3b39)"/><text x="62" y="${Y(y)+4}" text-anchor="end">${y}°</text>`).join('')+`<path d="M${pts.map(([x,y])=>X(x)+' '+Y(y)).join('L')}" fill="none" stroke="var(--soft)"/>`+pts.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="4.5" fill="var(--ink)"/>`).join('')+`<text x="${X(0)+12}" y="${Y(0)+18}">Primer disparo</text>`;
 rows('lista',[
-['Luz','Tripo y Blender','Corregida, lista para revisar',1],['Colibrí','Tripo y Blender','Lista para revisar; falta versión ligera',1],['Taxi','Tripo y Blender','Listo para revisar; falta versión ligera',1],
+['Luz','Tripo, Blender y capturas','Con movimiento capturado, lista para revisar',1],['Colibrí','Tripo y Blender','Lista para revisar; falta versión ligera',1],['Taxi','Tripo y Blender','Listo para revisar; falta versión ligera',1],
 ['Banco de sonido, 18 audios','Sound','En main; recarga y cambio de arma provisionales',1],
-['El Patrón','Tripo y Blender','Pendiente; llevará las mismas 11 animaciones que Luz'],['Garza, rifle','Tripo y Blender','Pendiente'],['Jaguar, escopeta','Tripo y Blender','Pendiente'],
+['El Patrón','Tripo y Blender','Pendiente; llevará las mismas 11 animaciones que Luz, con el mismo método y las mismas capturas'],['Garza, rifle','Tripo y Blender','Pendiente'],['Jaguar, escopeta','Tripo y Blender','Pendiente'],
 ['Camión de caja, camión de lona y auto','Tripo y Blender','Pendiente'],['Batería con la X, generador y carrete','Tripo','Pendiente'],['Calavera y calavera cúbica','Tripo','Pendiente'],['Portada y retablo de la Catedral','Tripo','Pendiente'],['Báscula','Tripo','Pendiente'],
 ['Puestos, comercio, carpa y escenario','Blender','Pendiente'],['Bandera, ofrenda y objetos de calle','Blender','Pendiente'],['Muros, puentes, Metro y fachadas','Blender','Pendiente'],['Catedral, Palacio y ruinas','Blender','Pendiente'],['Caja eléctrica, lámpara y neones','Blender','Pendiente']],
 ([a,b,c,d])=>`<tr><td>${a}</td><td>${b}</td><td${d?' class="done"':''}>${c}</td></tr>`);

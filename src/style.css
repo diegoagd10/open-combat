@@ -1,8 +1,68 @@
 body {
   margin: 0;
   overflow: hidden;
+  background: #e4e4e4;
+  color: #111;
+  font: 16px/1.5 system-ui, sans-serif;
 }
 
 canvas {
   display: block;
+}
+
+.drag-to-look canvas {
+  cursor: grab;
+}
+
+#zone,
+#keys {
+  position: fixed;
+  left: 16px;
+  padding: 4px 10px;
+  background: rgb(255 255 255 / 85%);
+  pointer-events: none;
+}
+
+#zone {
+  top: 16px;
+  font-weight: 700;
+}
+
+#keys {
+  bottom: 16px;
+  font-size: 14px;
+}
+
+#intro {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  background: rgb(255 255 255 / 70%);
+  text-align: center;
+}
+
+#intro[hidden] {
+  display: none;
+}
+
+#intro h1 {
+  margin: 0;
+  font-size: 40px;
+}
+
+#intro p {
+  margin: 0;
+}
+
+#start {
+  padding: 12px 32px;
+  border: 0;
+  background: #111;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
 }

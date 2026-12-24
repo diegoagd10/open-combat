@@ -3,7 +3,17 @@
 Shooter en primera persona, de código abierto, que corre en el navegador.
 Hecho con TypeScript, Three.js y Vite.
 
-Por ahora solo muestra un cubo girando: el plan del juego todavía se está definiendo.
+Por ahora se puede recorrer el primer mapa, el Zócalo, hecho con cajas en blanco y negro.
+Todavía no hay disparos ni bots.
+
+| Tecla | Acción |
+| --- | --- |
+| WASD o flechas | Caminar |
+| Shift | Correr |
+| Espacio | Saltar |
+| V | Cambiar entre primera y tercera persona |
+| M | Vista aérea, sin techos |
+| R | Volver al inicio |
 
 ## Cómo correrlo
 

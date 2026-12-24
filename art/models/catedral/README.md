@@ -15,8 +15,8 @@ Propuesta para revisión de estilo. El exterior toma como referencia [la plaza](
 
 | Uso | Triángulos | Materiales | Bytes |
 | --- | ---: | ---: | ---: |
-| [Edificio completo](catedral.glb) | 140 909 | 14 | 10 059 340 |
-| [Exterior a distancia](catedral-lejos.glb) | 33 642 | 11 | 1 944 404 |
+| [Edificio completo](catedral.glb) | 140,909 | 14 | 10,059,340 |
+| [Exterior a distancia](catedral-lejos.glb) | 33,642 | 11 | 1,944,404 |
 
 El modelo de distancia conserva el contorno de los campanarios, las campanas, la cúpula, las portadas y los vitrales. Simplifica la talla, los remates y la vegetación. Para acercarse o recorrer la nave se necesita el modelo completo. Ambos comparten origen y escala.
 
@@ -31,15 +31,19 @@ El GLB usa metros, eje Y vertical y las coordenadas de la función `cathedral` d
 | Elemento | Medida en metros |
 | --- | --- |
 | Nave | X 66–112, Z 0–38 |
-| Torres | X 65,2–73,2 y 104,8–112,8, Z 32–39,5 |
-| Puertas sur | X 76–79, 86,5–91,5 y 99–102 |
+| Torres | X 65.2–73.2 y 104.8–112.8, Z 32–39.5 |
+| Puertas sur | X 76–79, 86.5–91.5 y 99–102 |
 | Accesos oeste y este | Z 11–14 y 3–6 |
-| Puentes hacia Monte de Piedad y Sagrario | Z 20–23, Y 4,15, altura libre 2,7 |
-| Escaleras de las galerías | Dos de 14 peldaños desde Y 0,15 hasta 4,15 |
-| Mirador oeste | Dos tramos de 10 peldaños hasta Y 6,15 |
+| Puentes hacia Monte de Piedad y Sagrario | Z 20–23, Y 4.15, altura libre 2.7 |
+| Escaleras de las galerías | Dos de 14 peldaños desde Y 0.15 hasta 4.15 |
+| Mirador oeste | Dos tramos de 10 peldaños hasta Y 6.15 |
 
 Los puentes pertenecen al mapa y se mantienen sus huecos. Las cúpulas y los remates sustituyen los volúmenes de referencia sobre las cubiertas. La ornamentación no se usa para colisiones.
 
 ## Verificación
 
 Se cargaron ambos modelos con `GLTFLoader` en Chromium. Se comprobó el GLB completo mediante rayos a intervalos de 10 cm en los accesos desde 5 cm sobre el piso, incluidos los dos puentes, la entrada de la torre, las dos ventanas del mirador y la ventana central. Se comprobó también la cota central de las tres plataformas y los peldaños. Falta probar el recorrido cuando el modelo se integre en el mapa.
+
+## Licencia
+
+Todos los derechos reservados, con las [mismas condiciones que los demás modelos](../../modelos/LICENSE.md): se puede usar para jugar y desarrollar open-combat, no en otros proyectos ni para entrenar IA.

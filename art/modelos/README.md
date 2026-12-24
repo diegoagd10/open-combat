@@ -1,0 +1,58 @@
+# Modelos 3D
+
+Todos los derechos reservados. Lee la [licencia](LICENSE.md) antes de usarlos. Puedes verlos en movimiento en [el documento](../../docs/planos/index.html#modelos).
+
+| Archivo | Contenido |
+|---|---|
+| `luz.blend` | Luz para el juego, con esqueleto, Colibrí en las manos y 14 animaciones. Editable en Blender 5.3. |
+| `luz.glb` | Lo mismo, listo para Three.js. |
+| `luz-detallada.glb` | Luz en alta resolución, sin esqueleto. |
+| `colibri.blend` | La Colibrí con cuerpo, tambor, gatillo y boca separados. |
+| `taxi.glb` | El taxi, sin animaciones. |
+
+## Animaciones de Luz
+
+Van a 30 cuadros por segundo. Luz mide casi 1 unidad de alto; escálala por 1.73 para obtener metros.
+
+| Nombre | Se repite | Velocidad |
+|---|---|---|
+| `Sigilo` | Sí | 1 m/s |
+| `Caminar` | Sí | 1.7 m/s |
+| `Trotar` | Sí | 4.3 m/s |
+| `Esprintar` | Sí | 7.5 m/s |
+| `Saltar` | No | Sube 1 m; 0.67 s en el aire |
+| `EsquivarIzquierda`, `EsquivarDerecha` | No | 1.8 m hacia un lado en unos 0.6 s |
+| `Apuntar`, `Disparar`, `Recargar`, `Agacharse`, `CambiarArma`, `RecibirDano`, `Morir` | No | En el lugar |
+
+Las animaciones de movimiento avanzan por el eje X en Blender, los esquives van por el eje Y y el salto sube por el eje Z. Al integrarlas, quita ese desplazamiento de la cadera y mueve al personaje desde el juego.
+
+El encendido y apagado del tambor y el fogonazo se ven en los videos, pero no van en estos archivos. `ArmaTemporal` es un bloque gris que ocupa el lugar de la segunda arma.
+
+## Origen
+
+| Parte | De dónde sale |
+|---|---|
+| Mallas, texturas y esqueleto | Tripo, plan de pago |
+| Piernas y cuerpo de `Caminar` y `Sigilo` | Captura de movimiento de [100STYLE](https://zenodo.org/records/8127870), de Ian Mason, Sebastian Starke y Taku Komura, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Postura de pie y balanceo de `Apuntar`, `Disparar`, `Recargar`, `Agacharse` y `CambiarArma` | Captura de movimiento de 100STYLE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Postura de pie y torso de `Saltar`, `EsquivarIzquierda` y `EsquivarDerecha` | Captura de movimiento de 100STYLE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Las piernas y la trayectoria se hicieron en Blender |
+| Piernas y cuerpo de `Trotar` | Captura de movimiento de [Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data), de ACCAD, The Ohio State University, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| Pies y cadera de `Esprintar` | Animación prediseñada de Tripo, aplicada a Luz y corregida en Blender |
+| Gesto base de `RecibirDano` y postura inicial de `Morir` | Animación prediseñada de Tripo, aplicada a Luz y corregida en Blender |
+| Lo demás, incluidos brazos, manos y arma | Hecho en Blender para este proyecto |
+
+No hay material de Mixamo. Los huesos usan los nombres `mixamorig` por compatibilidad.
+
+### Capturas usadas
+
+| Animación | Archivo original | Cuadros |
+|---|---|---|
+| `Caminar` | 100STYLE, `Swat_FR.bvh` | 3699 a 3755 |
+| `Sigilo` | 100STYLE, `Crouched_FR.bvh` | 3780 a 3832, más lento |
+| `Trotar` | ACCAD, `Male1_C03_Run.bvh` | 13 a 32, un poco más lento |
+| `Apuntar`, `Disparar`, `Recargar`, `Agacharse`, `CambiarArma` | 100STYLE, `Swat_ID.bvh` | Desde el 700 |
+| `Saltar` | 100STYLE, `Swat_ID.bvh` y `TwoFootJump_SR.bvh` | Desde el 700 y 325 a 343 |
+| `EsquivarIzquierda` | 100STYLE, `Swat_ID.bvh` y `TwoFootJump_SR.bvh` | Desde el 700 y 1657 a 1675 |
+| `EsquivarDerecha` | 100STYLE, `Swat_ID.bvh` y `TwoFootJump_SR.bvh` | Desde el 700 y 387 a 405 |
+
+Cambios sobre las capturas: se adaptaron a las proporciones de Luz, se cerraron los ciclos y se ajustaron el apoyo de los pies, la altura de la cadera, el torso y la mirada. Los brazos, las manos y el arma se animaron aparte.

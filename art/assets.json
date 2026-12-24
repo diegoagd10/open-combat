@@ -64,8 +64,8 @@
       "seconds": 3.09,
       "loop": true
     },
-    "player.roll": {
-      "title": "Rodar",
+    "player.dodge": {
+      "title": "Esquivar",
       "wav": "art/audio/zocalo/rodar.wav",
       "mp3": "art/audio/zocalo/rodar.mp3",
       "seconds": 1.05,

@@ -1,6 +1,6 @@
 # open-combat
 
-Shooter en primera persona, de código abierto, que corre en el navegador.
+Shooter en tercera persona, de código abierto, que corre en el navegador.
 Hecho con TypeScript, Three.js y Vite.
 
 Por ahora se puede recorrer el primer mapa, el Zócalo, hecho con cajas en blanco y negro.
@@ -35,7 +35,7 @@ Para compilar la versión final: `npm run build`.
 En [docs/planos](docs/planos) están las plantas, el corte, el alzado del Palacio y un video del modelo 3D girando.
 Abre [el documento completo](docs/planos/index.html) en el navegador para ver también las escenas nocturnas, las poses en T, las armas y los objetos del mapa.
 Los [PNG originales](art/concept/zocalo/noche) sirven de referencia para modelado 3D.
-Los [primeros modelos 3D](docs/planos/index.html#modelos) son Luz, la Colibrí y el taxi. Incluyen videos de sus animaciones y las mecánicas propuestas del arma.
+Los [primeros modelos 3D](docs/planos/index.html#modelos) son Luz, la Colibrí y el taxi. Incluyen videos de sus animaciones y las mecánicas propuestas del arma. Los archivos editables están en [art/modelos](art/modelos).
 En el mismo documento puedes [probar el audio y el menú](docs/planos/index.html#sonido).
 El [inventario de assets](art/assets.json) reúne las rutas de las imágenes y los sonidos. La [guía de audio](art/audio/README.md) describe cuándo reproducir cada clip.
 
@@ -52,4 +52,10 @@ Los nombres de los planos, la tabla de superficies y la de puentes se cambian a 
 
 ## Licencia
 
-[MIT](LICENSE). Los modelos, sonidos y mapas deben ser originales o de licencia libre.
+El código usa la licencia [MIT](LICENSE).
+
+Los modelos 3D, incluida la Catedral, y sus videos, incluido el de Luz en el menú, tienen [todos los derechos reservados](art/modelos/LICENSE.md). Puedes verlos y usarlos para jugar y desarrollar open-combat. No puedes usarlos en otros proyectos ni para entrenar inteligencia artificial. Las capturas de movimiento de 100STYLE y ACCAD que usan algunas animaciones conservan su [licencia CC BY](art/modelos/LICENSE.md#capturas-de-movimiento-de-terceros).
+
+La música y los efectos, incluido Guardia, el tema del menú, se generaron con ChatGPT. Su [origen y permisos](art/audio/README.md#origen-y-permisos) están documentados.
+
+Los modelos, sonidos y mapas que aportes deben ser originales o de licencia libre.

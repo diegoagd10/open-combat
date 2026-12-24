@@ -18,9 +18,9 @@ Van a 30 cuadros por segundo. Luz mide casi 1 unidad de alto; escálala por 1.73
 |---|---|---|
 | `Sigilo` | Sí | 1 m/s |
 | `Caminar` | Sí | 1.7 m/s |
-| `Retroceder` | Sí | 0.8 m/s, hacia atrás |
-| `CaminarIzquierda` | Sí | 0.7 m/s, hacia la izquierda |
-| `CaminarDerecha` | Sí | 0.9 m/s, hacia la derecha |
+| `Retroceder` | Sí | 1.2 m/s, hacia atrás |
+| `CaminarIzquierda` | Sí | 1.2 m/s, hacia la izquierda |
+| `CaminarDerecha` | Sí | 1.2 m/s, hacia la derecha |
 | `Trotar` | Sí | 4.3 m/s |
 | `Esprintar` | Sí | 7.5 m/s |
 | `Saltar` | No | Despega en 0.12 s y sube 1 m; 0.67 s en el aire |
@@ -29,7 +29,7 @@ Van a 30 cuadros por segundo. Luz mide casi 1 unidad de alto; escálala por 1.73
 
 Las animaciones de movimiento avanzan por el eje X en Blender, los esquives y los pasos de lado van por el eje Y y el salto sube por el eje Z. Al integrarlas, quita ese desplazamiento de la cadera y mueve al personaje desde el juego.
 
-El encendido y apagado del tambor y el fogonazo se ven en los videos, pero no van en estos archivos. `ArmaTemporal` es un bloque gris que ocupa el lugar de la segunda arma.
+El encendido y apagado del tambor y el fogonazo se ven en los videos, pero no van en estos archivos. `ArmaTemporal` es un bloque gris que ocupa el lugar de la segunda arma. Solo se ve en `CambiarArma`; el arma final irá guardada con correa o funda en todas.
 
 ## Origen
 
@@ -40,7 +40,7 @@ El encendido y apagado del tambor y el fogonazo se ven en los videos, pero no va
 | Postura de pie y balanceo de `Apuntar`, `Disparar`, `Recargar`, `Agacharse` y `CambiarArma`, y postura inicial de `Morir` | Captura de movimiento de 100STYLE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Postura de pie y torso de `Saltar`, `EsquivarIzquierda` y `EsquivarDerecha` | Captura de movimiento de 100STYLE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Las piernas y la trayectoria se hicieron en Blender |
 | Piernas y cuerpo de `Trotar` | Captura de movimiento de [Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data), de ACCAD, The Ohio State University, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
-| Brazo derecho y torso de `CambiarArma` | Captura de movimiento de [CMU Graphics Lab](http://mocap.cs.cmu.edu/), Carnegie Mellon University, de uso libre. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. |
+| Brazo derecho y torso de `CambiarArma` | Captura de movimiento de [CMU Graphics Lab](http://mocap.cs.cmu.edu/), Carnegie Mellon University. Se permite en juegos, también comerciales. No se permite revender los datos, ni convertidos. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. |
 | Cuerpo completo de `Morir`, con brazos y manos | Animación `Death01` de [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html), de Quaternius, [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Pies y cadera de `Esprintar` | Animación prediseñada de Tripo, aplicada a Luz y corregida en Blender |
 | Gesto base de `RecibirDano` | Animación prediseñada de Tripo, aplicada a Luz y corregida en Blender |
@@ -55,9 +55,9 @@ No hay material de Mixamo. Los huesos usan los nombres `mixamorig` por compatibi
 | `Caminar` | 100STYLE, `Swat_FR.bvh` | 3699 a 3755 |
 | `Sigilo` | 100STYLE, `Crouched_FR.bvh` | 3780 a 3832, más lento |
 | `Trotar` | ACCAD, `Male1_C03_Run.bvh` | 13 a 32, un poco más lento |
-| `Retroceder` | 100STYLE, `Swat_BW.bvh` | 1058 a 1122 |
-| `CaminarIzquierda` | 100STYLE, `Swat_SW.bvh` | 3706 a 3768 |
-| `CaminarDerecha` | 100STYLE, `Swat_SW.bvh` | 3420 a 3480 |
+| `Retroceder` | 100STYLE, `Swat_BW.bvh` | 1058 a 1122, más rápido y con zancada más larga |
+| `CaminarIzquierda` | 100STYLE, `Swat_SW.bvh` | 3706 a 3768, más rápido y con zancada más larga |
+| `CaminarDerecha` | 100STYLE, `Swat_SW.bvh` | 3420 a 3480, más rápido y con zancada más larga |
 | `Apuntar`, `Disparar`, `Recargar`, `Agacharse`, `CambiarArma`, `Morir` | 100STYLE, `Swat_ID.bvh` | Desde el 700; en `Morir`, solo el inicio |
 | `CambiarArma` | CMU, `139_05`, *Pulling a Gun* | 84 a 200, un poco más lento |
 | `Morir` | Quaternius, `Death01` | Completa, con una patada más baja |

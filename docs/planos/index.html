@@ -393,6 +393,7 @@ section a{color:inherit;text-underline-offset:3px}
       <div><h3>Movimiento</h3><table class="num"><tbody>
         <tr><td>Sigilo</td><td>1 m/s</td></tr>
         <tr><td>Caminar</td><td>1.7 m/s</td></tr>
+        <tr><td>Caminar de lado o hacia atrás, apuntando</td><td>1.2 m/s</td></tr>
         <tr><td>Trotar</td><td>4.3 m/s</td></tr>
         <tr><td>Esprintar</td><td>7.5 m/s</td></tr>
         <tr><td>Baja al agacharse</td><td>0.35 m</td></tr>
@@ -402,7 +403,7 @@ section a{color:inherit;text-underline-offset:3px}
   <section id="animaciones">
     <h2>Animaciones de Luz</h2>
     <p>Son 17, y todos los personajes llevarán las mismas. Cada video muestra dos ángulos a la vez. Los de movimiento se repiten solos. Los demás se detienen al terminar y se repiten con el botón de reproducir. Empiezan sin sonido. Actívalo en los marcados «con sonido».</p>
-    <p>Caminar en todas las direcciones, sigilo y trotar parten del movimiento capturado de personas reales. La postura de apuntar, disparar, recargar, agacharse y cambiar de arma también. En cambiar de arma, el brazo derecho y el torso siguen a una persona que saca un arma. Morir usa una animación completa hecha para juegos, con brazos y manos incluidos. En saltar y esquivar, la captura mueve el torso, y las piernas se animaron para el alto y la distancia del juego. En las demás, los brazos, las manos y el arma se animaron aparte. Fuentes: <a href="https://zenodo.org/records/8127870">100STYLE</a>, de Ian Mason, Sebastian Starke y Taku Komura (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); <a href="https://accad.osu.edu/research/motion-lab/mocap-system-and-data">Open Motion Project</a>, de ACCAD, The Ohio State University (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>); <a href="http://mocap.cs.cmu.edu/">mocap.cs.cmu.edu</a>, de Carnegie Mellon University, creada con fondos de NSF EIA-0196217 (uso libre), y <a href="https://quaternius.com/packs/universalanimationlibrary.html">Universal Animation Library</a>, de Quaternius (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). Todas están <a href="../../art/modelos/README.md#capturas-usadas">adaptadas a Luz</a>.</p>
+    <p>Caminar en todas las direcciones, sigilo y trotar parten del movimiento capturado de personas reales. La postura de apuntar, disparar, recargar, agacharse y cambiar de arma también. En cambiar de arma, el brazo derecho y el torso siguen a una persona que saca un arma. Morir usa una animación completa hecha para juegos, con brazos y manos incluidos. En saltar y esquivar, la captura mueve el torso, y las piernas se animaron para el alto y la distancia del juego. En las demás, los brazos, las manos y el arma se animaron aparte. Fuentes: <a href="https://zenodo.org/records/8127870">100STYLE</a>, de Ian Mason, Sebastian Starke y Taku Komura (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); <a href="https://accad.osu.edu/research/motion-lab/mocap-system-and-data">Open Motion Project</a>, de ACCAD, The Ohio State University (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>); <a href="http://mocap.cs.cmu.edu/">mocap.cs.cmu.edu</a>, de Carnegie Mellon University, creada con fondos de NSF EIA-0196217 (se permite en juegos; no se permite revender los datos), y <a href="https://quaternius.com/packs/universalanimationlibrary.html">Universal Animation Library</a>, de Quaternius (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). Todas están <a href="../../art/modelos/README.md#capturas-usadas">adaptadas a Luz</a>.</p>
     <div class="clips" id="clips"></div>
   </section>
   <section id="modelo-colibri">
@@ -484,7 +485,7 @@ section a{color:inherit;text-underline-offset:3px}
       </ul></div>
       <div><h3>Detalles por corregir</h3><ul>
         <li>La placa trasera del taxi salió inventada e ilegible.</li>
-        <li>El arma gris del cambio de arma es un bloque temporal. Se reemplaza al generar la Jaguar o la Garza.</li>
+        <li>El arma gris del cambio de arma es un bloque temporal. Aparece de la nada y flota junto a la cadera. Al generar la Jaguar o la Garza llevará correa o funda, y se verá guardada en todas las animaciones.</li>
         <li>Caer según el terreno y el golpe se resuelve en el juego. Este video muestra una sola caída.</li>
         <li>El fogonazo es una forma sencilla. El efecto final se hace en el juego.</li>
         <li>Los sonidos de recarga y cambio de arma son provisionales y no están en el banco. Falta el de disparo sin munición.</li>
@@ -668,9 +669,9 @@ const fig=([v,t,d])=>`<figure><video data-v="${v}" controls aria-label="${t}"></
 rows('clips',[
 ['luz-sigilo','Sigilo','1 m/s. Agachada y encorvada, sin dejar de apuntar. Con sonido, y con los pasos más suaves.'],
 ['luz-caminar','Caminar','1.7 m/s. Encorvada, con el arma lista. Con sonido.'],
-['luz-retroceder','Caminar hacia atrás','0.8 m/s, sin dejar de apuntar. Con sonido.'],
-['luz-ladoizq','Caminar a la izquierda','0.7 m/s, sin dejar de apuntar. Con sonido.'],
-['luz-ladoder','Caminar a la derecha','0.9 m/s, sin dejar de apuntar. Con sonido.'],
+['luz-retroceder','Caminar hacia atrás','1.2 m/s, sin dejar de apuntar. Con sonido.'],
+['luz-ladoizq','Caminar a la izquierda','1.2 m/s, sin dejar de apuntar. Con sonido.'],
+['luz-ladoder','Caminar a la derecha','1.2 m/s, sin dejar de apuntar. Con sonido.'],
 ['luz-trotar','Trotar','4.3 m/s, con el arma cruzada. Con sonido.'],
 ['luz-esprintar','Esprintar','7.5 m/s, con zancada más larga y el torso inclinado. Con sonido.'],
 ['luz-saltar','Saltar','Despega en 0.12 s, sube 1 m y dura 0.67 s en el aire, igual que en el mapa. Con sonido.'],

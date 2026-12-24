@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import './style.css';
 import { Character } from './character';
 import { buildGraybox } from './graybox';
-import { jump, move, rayDistance, type Body } from './physics';
+import { jump, move, nearby, rayDistance, type Body } from './physics';
 import { MAP_SIZE, SPAWN, ZONES, buildZocalo } from './zocalo';
 
 type View = 'third' | 'first' | 'aerial';
@@ -13,9 +13,11 @@ const EYE_HEIGHT = 1.65;
 const CAMERA_DISTANCE = 3.6;
 const SHOULDER = 0.6;
 const WALKING_LENS = { fov: 70, near: 0.05, far: 600 };
-const AERIAL_LENS = { fov: 12, near: 100, far: 1500 };
+const AERIAL_LENS = { fov: 12, near: 100, far: 2500 };
 const LOOK_SPEED = 0.0023;
 const FALL_LIMIT = -20;
+const INTERACTION_RANGE = 8;
+const UPPER_FLOOR = 3.5;
 
 const boxes = buildZocalo();
 const solids = boxes.filter((box) => box.solid);
@@ -30,12 +32,12 @@ scene.add(structure, roof);
 const centerX = MAP_SIZE.width / 2;
 const centerZ = MAP_SIZE.depth / 2;
 const sun = new THREE.DirectionalLight(0xffffff, 2.4);
-sun.position.set(centerX - 55, 95, centerZ + 40);
+sun.position.set(centerX - 85, 145, centerZ + 60);
 sun.target.position.set(centerX, 0, centerZ);
 sun.castShadow = true;
 sun.shadow.mapSize.set(4096, 4096);
-sun.shadow.normalBias = 0.06;
-Object.assign(sun.shadow.camera, { left: -95, right: 95, top: 85, bottom: -85, near: 1, far: 230 });
+sun.shadow.normalBias = 0.08;
+Object.assign(sun.shadow.camera, { left: -135, right: 135, top: 115, bottom: -115, near: 1, far: 360 });
 scene.add(sun, sun.target, new THREE.HemisphereLight(0xffffff, 0x8a8a8a, 1.7));
 
 const character = new Character();
@@ -58,6 +60,7 @@ let walkingView: View = 'third';
 let yaw = 0;
 let pitch = -0.08;
 let smoothY = body.y;
+let surroundings = solids;
 
 const intro = document.querySelector<HTMLElement>('#intro')!;
 const zoneLabel = document.querySelector<HTMLElement>('#zone')!;
@@ -124,7 +127,8 @@ function step(seconds: number): void {
   const velocityX = ((right * Math.cos(heading) - forward * Math.sin(heading)) / length) * speed;
   const velocityZ = ((-right * Math.sin(heading) - forward * Math.cos(heading)) / length) * speed;
   const { x, z } = body;
-  move(body, velocityX, velocityZ, seconds, solids);
+  surroundings = nearby(solids, x, z, INTERACTION_RANGE);
+  move(body, velocityX, velocityZ, seconds, surroundings);
   if (body.y < FALL_LIMIT) respawn();
 
   if (view === 'aerial' && (forward || right)) yaw = Math.atan2(-velocityX, -velocityZ);
@@ -145,7 +149,7 @@ function clearDistance(from: THREE.Vector3, direction: THREE.Vector3, limit: num
     [from.x, from.y, from.z],
     [direction.x, direction.y, direction.z],
     limit + 0.25,
-    solids,
+    surroundings,
   );
   return Math.max(0, distance - 0.25);
 }
@@ -180,7 +184,8 @@ function showZone(): void {
     ({ area: [x0, z0, x1, z1], underground: below = false }) =>
       below === underground && body.x >= x0 && body.x <= x1 && body.z >= z0 && body.z <= z1,
   );
-  const name = zone?.name ?? 'Calle';
+  const place = zone?.name ?? 'Calle';
+  const name = body.y > UPPER_FLOOR ? `${place}, arriba` : place;
   if (zoneLabel.textContent !== name) zoneLabel.textContent = name;
 }
 

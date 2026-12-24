@@ -1,478 +1,534 @@
-import { subtract, type Box, type Rect } from './geometry';
+import {
+  BLACK, DARK, DECK, EAVES, GROUND, LIGHT, MIDDLE, UPPER, WHITE, createBuilder, type Opening, type Span,
+} from './builder';
+import type { Box, Rect } from './geometry';
 
-type Side = 'N' | 'S' | 'W' | 'E';
-type Opening = readonly [side: Side, from: number, to: number, bottom: number, top: number];
-type Style = Partial<Pick<Box, 'solid' | 'roof' | 'outlined'>>;
-
-const WHITE = 0.95;
-const LIGHT = 0.8;
-const MIDDLE = 0.64;
-const DARK = 0.42;
-const BLACK = 0.2;
-
-const WIDTH = 140;
-const DEPTH = 120;
-const GROUND = 0.15;
-const UPPER_FLOOR = 4.15;
-const SLAB = 0.3;
-const RISE = 0.3;
+const WIDTH = 200;
+const DEPTH = 170;
 const PIT_FLOOR = -1.35;
 const TUNNEL_FLOOR = -3.75;
 const TUNNEL_CEILING = -0.4;
 
+const RUINS_ORIGIN = [50, -4] as const;
 const PIT: Rect = [109.5, 7.5, 136.5, 36.5];
-const WEST_METRO: Rect = [43, 85, 48, 88];
-const EAST_METRO: Rect = [90, 46.6, 95, 49.6];
-const GROUND_HOLES = [PIT, WEST_METRO, EAST_METRO];
+const WEST_METRO: Rect = [54, 126, 59, 129];
+const EAST_METRO: Rect = [122, 58, 127, 61];
+const GROUND_HOLES: readonly Rect[] = [
+  [PIT[0] + RUINS_ORIGIN[0], PIT[1] + RUINS_ORIGIN[1], PIT[2] + RUINS_ORIGIN[0], PIT[3] + RUINS_ORIGIN[1]],
+  WEST_METRO,
+  EAST_METRO,
+];
+const PALACE: Rect = [150, 40, 200, 160];
+const PLAZA: Rect = [52, 56, 134, 130];
 
-export const SPAWN = { x: 70, y: GROUND, z: 113 };
+export const SPAWN = { x: 96, y: GROUND, z: 163 };
 export const MAP_SIZE = { width: WIDTH, depth: DEPTH };
 
 export const ZONES: readonly { name: string; area: Rect; underground?: boolean }[] = [
-  { name: 'Túnel del Metro', area: [43, 45, 95, 90], underground: true },
-  { name: 'Catedral', area: [47, 9, 85, 38] },
-  { name: 'Atrio de la Catedral', area: [40, 4, 104, 41] },
-  { name: 'Ruinas del Templo', area: [108, 6, 138, 38] },
-  { name: 'Tiendas de los Portales', area: [17, 46, 27, 64] },
-  { name: 'Tiendas de los Portales', area: [17, 72, 27, 94] },
-  { name: 'Pasillo de los Portales', area: [27, 46, 32, 64] },
-  { name: 'Pasillo de los Portales', area: [27, 72, 32, 94] },
-  { name: 'Carpa', area: [46, 71.5, 61, 82.5] },
-  { name: 'Tianguis', area: [44, 48, 64.5, 63] },
-  { name: 'Escenario', area: [80, 51, 97, 63] },
-  { name: 'Asta bandera', area: [64, 61, 77, 74] },
-  { name: 'Ofrenda', area: [81, 74, 95, 86] },
-  { name: 'Plaza', area: [41, 45, 100, 90] },
-  { name: 'Patio del Palacio', area: [119, 66, 133, 86] },
-  { name: 'Palacio', area: [108.6, 60, 135, 92] },
-  { name: 'Ayuntamiento', area: [40, 100, 64, 120] },
-  { name: 'Avenida sur', area: [64, 90, 76, 120] },
-  { name: 'Calle norte', area: [0, 38, 140, 46] },
+  { name: 'Túnel del Metro', area: [52, 55, 130, 133], underground: true },
+  { name: 'Monte de Piedad', area: [0, 0, 36, 38] },
+  { name: 'Tiendas de los Portales', area: [0, 46, 30, 84] },
+  { name: 'Tiendas de los Portales', area: [0, 92, 30, 130] },
+  { name: 'Pasillo de los Portales', area: [30, 46, 36, 84] },
+  { name: 'Pasillo de los Portales', area: [30, 92, 36, 130] },
+  { name: 'Hotel', area: [0, 138, 36, 170] },
+  { name: 'Ayuntamiento', area: [52, 146, 88, 170] },
+  { name: 'Edificio gemelo', area: [104, 146, 132, 170] },
+  { name: 'Catedral', area: [65, 0, 113, 40] },
+  { name: 'Sagrario', area: [114, 8, 130, 38] },
+  { name: 'Atrio de la Catedral', area: [50, 0, 136, 47] },
+  { name: 'Ruinas del Templo', area: [158, 2, 188, 34] },
+  { name: 'Patio Mariano', area: [166, 54, 186, 72] },
+  { name: 'Patio central del Palacio', area: [164, 84, 190, 116] },
+  { name: 'Patio de Honor', area: [166, 128, 186, 146] },
+  { name: 'Palacio Nacional', area: [148.6, 40, 200, 160] },
+  { name: 'Carpa', area: [57, 113.5, 72, 124.5] },
+  { name: 'Tianguis', area: [54, 59, 82, 84] },
+  { name: 'Escenario', area: [113, 61, 130, 73] },
+  { name: 'Asta bandera', area: [86, 86, 100, 100] },
+  { name: 'Ofrenda', area: [114, 111, 128, 123] },
+  { name: 'Plaza', area: PLAZA },
+  { name: 'Avenida sur', area: [88, 142, 104, 170] },
 ];
 
 export function buildZocalo(): Box[] {
-  const boxes: Box[] = [];
-
-  function block([x0, z0, x1, z1]: Rect, y0: number, y1: number, shade: number, style: Style = {}) {
-    boxes.push({
-      x: (x0 + x1) / 2,
-      y: (y0 + y1) / 2,
-      z: (z0 + z1) / 2,
-      width: x1 - x0,
-      height: y1 - y0,
-      depth: z1 - z0,
-      yaw: 0,
-      shade,
-      solid: true,
-      roof: false,
-      outlined: true,
-      ...style,
-    });
-  }
-
-  function slab(area: Rect, holes: readonly Rect[], y0: number, y1: number, shade: number, style?: Style) {
-    for (const piece of subtract(area, holes)) block(piece, y0, y1, shade, style);
-  }
-
-  function walls(
-    [x0, z0, x1, z1]: Rect,
-    thickness: number,
-    y0: number,
-    y1: number,
-    shade: number,
-    openings: readonly Opening[],
-  ) {
-    for (const side of ['N', 'S', 'W', 'E'] as const) {
-      const horizontal = side === 'N' || side === 'S';
-      const face: Rect = horizontal ? [x0, y0, x1, y1] : [z0 + thickness, y0, z1 - thickness, y1];
-      const holes = openings
-        .filter(([openingSide]) => openingSide === side)
-        .map(([, from, to, low, high]): Rect => [from, low, to, high]);
-      for (const [from, low, to, high] of subtract(face, holes)) {
-        const footprint: Record<Side, Rect> = {
-          N: [from, z0, to, z0 + thickness],
-          S: [from, z1 - thickness, to, z1],
-          W: [x0, from, x0 + thickness, to],
-          E: [x1 - thickness, from, x1, to],
-        };
-        block(footprint[side], low, high, shade);
-      }
-    }
-  }
-
-  function stairs(
-    axis: 'x' | 'z',
-    start: number,
-    end: number,
-    across: readonly [number, number],
-    base: number,
-    height: number,
-    count: number,
-    shade = MIDDLE,
-  ) {
-    const run = (end - start) / count;
-    for (let i = 0; i < count; i++) {
-      const from = Math.min(start + run * i, start + run * (i + 1));
-      const to = Math.max(start + run * i, start + run * (i + 1));
-      const top = base + (height / count) * (i + 1);
-      const footprint: Rect =
-        axis === 'x' ? [from, across[0], to, across[1]] : [across[0], from, across[1], to];
-      block(footprint, base - 0.05, top, shade);
-    }
-  }
-
-  function facadeWindows([x0, z0, x1, z1]: Rect, firstRow: number, height: number, sides: string, roof = false) {
-    const size = 1.3;
-    const relief = 0.06;
-    for (const side of sides) {
-      const horizontal = side === 'N' || side === 'S';
-      const [from, to] = horizontal ? [x0, x1] : [z0, z1];
-      const count = Math.floor((to - from) / 3.6);
-      const spacing = (to - from) / count;
-      for (let y = firstRow; y + 2.4 < height; y += 3) {
-        for (let i = 0; i < count; i++) {
-          const a = from + spacing * (i + 0.5) - size / 2;
-          const b = a + size;
-          const footprint: Rect =
-            side === 'N' ? [a, z0 - relief, b, z0]
-            : side === 'S' ? [a, z1, b, z1 + relief]
-            : side === 'W' ? [x0 - relief, a, x0, b]
-            : [x1, a, x1 + relief, b];
-          block(footprint, y, y + 1.8, DARK, { solid: false, roof });
-        }
-      }
-    }
-  }
-
-  function closedBuilding(area: Rect, height: number, shade: number, sides: string, courtyard?: Rect) {
-    slab(area, courtyard ? [courtyard] : [], 0, height, shade);
-    if (courtyard) block(courtyard, 0, height / 2, DARK);
-    facadeWindows(area, 1.6, height, sides);
-  }
-
-  function tree(x: number, z: number, base = GROUND) {
-    block([x - 0.2, z - 0.2, x + 0.2, z + 0.2], base, base + 2.2, DARK);
-    block([x - 1.1, z - 1.1, x + 1.1, z + 1.1], base + 2.2, base + 4, MIDDLE);
-    block([x - 0.7, z - 0.7, x + 0.7, z + 0.7], base + 4, base + 4.8, MIDDLE);
-  }
-
-  function crate(x: number, z: number) {
-    block([x, z, x + 1.4, z + 1.4], GROUND, GROUND + 1.4, DARK);
-  }
-
-  function planter([x0, z0, x1, z1]: Rect, hedge: boolean) {
-    block([x0, z0, x1, z1], GROUND, GROUND + 0.8, LIGHT);
-    block([x0 + 0.25, z0 + 0.25, x1 - 0.25, z1 - 0.25], GROUND + 0.8, GROUND + (hedge ? 2.5 : 1.1), MIDDLE);
-  }
-
-  function vehicle(x: number, z: number, width: number, depth: number, base = 0) {
-    const long = width > depth;
-    const length = Math.max(width, depth);
-    const along = (from: number, to: number, inset: number): Rect =>
-      long
-        ? [x + length * from, z + inset, x + length * to, z + depth - inset]
-        : [x + inset, z + length * from, x + width - inset, z + length * to];
-    for (const [from, to] of [[0.12, 0.26], [0.74, 0.88]]) {
-      block(along(from, to, -0.05), base, base + 0.7, BLACK);
-    }
-    if (length > 6) {
-      block(along(0, 0.22, 0.1), base + 0.35, base + 2.2, DARK);
-      block(along(0.24, 1, 0), base + 0.35, base + 3, LIGHT);
-      return;
-    }
-    block(along(0, 1, 0), base + 0.3, base + 0.95, LIGHT);
-    block(along(0.24, 0.82, 0.15), base + 0.95, base + 1.5, DARK);
-  }
-
-  function barricade(area: Rect) {
-    block(area, 0, 1.1, WHITE);
-    block(area, 1.1, 1.3, BLACK);
-  }
+  const {
+    boxes, at, block, turnedBlock, slab, walls, partition, steps, facadeWindows, building, bridge,
+    tree, crates, furniture, planter, vehicle, kiosk, stall,
+  } = createBuilder();
 
   function ground() {
-    slab([0, 0, WIDTH, DEPTH], GROUND_HOLES, TUNNEL_CEILING, 0, 0.5, { outlined: false });
+    const flat = { outlined: false };
+    slab([0, 0, WIDTH, DEPTH], GROUND_HOLES, TUNNEL_CEILING, 0, 0.5, flat);
     const sidewalks: Rect[] = [
-      [4, 6, 36, 38], [4, 44, 34, 66], [4, 70, 34, 96], [4, 100, 34, 120], [38, 98, 66, 120],
-      [74, 98, 102, 120], [106, 46, 140, 106], [106, 109, 140, 120], [104, 4, 140, 40], [40, 4, 104, 41],
+      [0, 0, 38, 39], [0, 45, 38, 85], [0, 91, 38, 131], [0, 137, 38, 170], [50, 0, 136, 47],
+      [50, 144, 90, 170], [102, 144, 134, 170], [148, 0, 200, 35], [146, 39, 200, 170],
     ];
-    for (const area of sidewalks) slab(area, GROUND_HOLES, 0, GROUND, 0.7, { outlined: false });
-    slab([41, 45, 100, 90], GROUND_HOLES, 0, GROUND, 0.82, { outlined: false });
+    for (const area of sidewalks) slab(area, GROUND_HOLES, 0, GROUND, 0.7, flat);
+    slab(PLAZA, GROUND_HOLES, 0, GROUND, 0.82, flat);
     const limits: Rect[] = [
       [-1, -1, WIDTH + 1, 0], [-1, DEPTH, WIDTH + 1, DEPTH + 1], [-1, 0, 0, DEPTH], [WIDTH, 0, WIDTH + 1, DEPTH],
     ];
-    for (const area of limits) block(area, -0.4, 5, MIDDLE);
-    const closures: Rect[] = [
-      [34.6, 2, 41.6, 3.2], [1, 38.5, 2.2, 43.5], [1, 66.3, 2.2, 69.7], [1, 96.3, 2.2, 99.7],
-      [34.5, 117.5, 37.5, 118.7], [66.5, 117.5, 73.5, 118.7], [102.5, 117.5, 105.5, 118.7],
-      [138, 40.5, 139.2, 45.5], [138, 106.3, 139.2, 108.8],
-    ];
-    closures.forEach(barricade);
+    for (const area of limits) block(area, -0.4, EAVES, MIDDLE);
   }
 
-  function closedBlocks() {
-    closedBuilding([6, 8, 34, 36], 11, MIDDLE, 'NSWE', [15, 16, 25, 27]);
-    closedBuilding([6, 102, 32, 120], 10, MIDDLE, 'NWE');
-    closedBuilding([76, 100, 100, 120], 11, MIDDLE, 'NWE', [82, 107, 94, 117]);
-    closedBuilding([110, 111, 140, 120], 9, MIDDLE, 'NW');
+  function monteDePiedad() {
+    building({
+      area: [0, 0, 36, 38],
+      shade: MIDDLE,
+      doors: [['S', 8, 11], ['S', 27, 30], ['E', 15, 19]],
+      gates: [['E', 20, 23], ['S', 22, 25]],
+      windows: 'SE',
+      patios: [[12, 12, 25, 26]],
+      stairs: [{ axis: 'x', start: 12, end: 6, across: [1.2, 3.4] }],
+    });
+    partition([1, 28.6, 20, 29], 'lower', [[4, 6.5], [14, 16.5]]);
+    partition([25.4, 1, 25.8, 11], 'lower', [[4, 7]]);
+    partition([28, 26, 28.4, 37], 'upper', [[29, 31.5]]);
+    partition([1, 26.6, 12, 27], 'upper', [[4, 6.5]]);
+    crates('lower', [[30, 8], [31, 24], [6, 32], [20, 33], [4, 18], [17, 18]]);
+    crates('upper', [[31, 12], [18, 30], [5, 20], [28, 4], [17, 5]]);
   }
 
-  function portales(z0: number, z1: number, openings: readonly Opening[]) {
-    const height = 9.6;
-    const ceiling = GROUND + 4;
-    closedBuilding([6, z0, 17, z1], height, MIDDLE, 'NSW');
-    walls([17, z0, 27, z1], 1, 0, ceiling, LIGHT, openings);
-    block([17, z0, 32, z1], ceiling, height, MIDDLE, { roof: true });
-    block([17, z0 - 0.15, 32.2, z1 + 0.15], ceiling, ceiling + 0.35, WHITE, { roof: true });
-    block([6, z0 - 0.2, 32.3, z1 + 0.2], height, height + 0.4, WHITE, { roof: true });
-    facadeWindows([17, z0, 32, z1], 4.9, height + 0.8, 'E', true);
+  function portales(z0: number, gates: readonly Span[]) {
+    const z1 = z0 + 38;
+    building({
+      area: [0, z0, 30, z1],
+      upperArea: [0, z0, 36, z1],
+      shade: LIGHT,
+      doors: [
+        ['E', z0 + 4, z0 + 6.5], ['E', z0 + 17, z0 + 20], ['E', z0 + 30, z0 + 32.5],
+        ['N', 5, 8], ['N', 20, 23], ['S', 5, 8], ['S', 20, 23],
+      ],
+      gates,
+      windows: 'E',
+      stairs: [{ axis: 'z', start: z0 + 22, end: z0 + 16, across: [1.2, 3.4] }],
+    });
+    partition([11.6, z0 + 1, 12, z1 - 1], 'lower', [[z0 + 6, z0 + 8.5], [z0 + 19, z0 + 21.5], [z0 + 30, z0 + 32.5]]);
+    partition([12, z0 + 12.3, 29, z0 + 12.7], 'lower', [[24, 26.5]]);
+    partition([12, z0 + 25.3, 29, z0 + 25.7], 'lower', [[15, 17.5]]);
+    partition([1, z0 + 12.3, 35, z0 + 12.7], 'upper', [[7, 9.5], [29, 32]]);
+    partition([1, z0 + 25.3, 35, z0 + 25.7], 'upper', [[4, 6.5], [18, 20.5]]);
+    furniture('lower', 1.1, [[17, z0 + 6, 22, z0 + 7.1], [18, z0 + 18, 19.1, z0 + 23], [20, z0 + 30, 25, z0 + 31.1]]);
+    crates('lower', [[26, z0 + 9], [8, z0 + 10], [25, z0 + 22], [7, z0 + 27], [14, z0 + 34]]);
+    furniture('upper', 1.1, [[12, z0 + 5, 17, z0 + 6.1], [24, z0 + 18, 25.1, z0 + 22], [26, z0 + 31, 31, z0 + 32.1]]);
+    crates('upper', [[31, z0 + 5], [12, z0 + 18], [32, z0 + 21], [10, z0 + 31]]);
 
-    const columns: number[] = [];
-    for (let z = z0 + 0.4; z < z1 - 0.8; z += 3.05) columns.push(z);
-    for (const [i, z] of columns.entries()) {
-      block([31, z, 32, z + 1], 0, ceiling, WHITE);
-      block([30.9, z - 0.1, 32.1, z + 1.1], 0, GROUND + 0.3, LIGHT);
-      if (i === columns.length - 1) continue;
-      const next = z + 3.05;
-      block([31, z + 1, 32, next], ceiling - 0.45, ceiling, WHITE);
-      for (const [reach, low, high] of [[0.55, 0.8, 0.45], [0.25, 1.2, 0.8]]) {
-        block([31, z + 1, 32, z + 1 + reach], ceiling - low, ceiling - high, WHITE);
-        block([31, next - reach, 32, next], ceiling - low, ceiling - high, WHITE);
+    block([30, z0 - 0.15, 36.2, z1 + 0.15], DECK, DECK + 0.35, WHITE, { roof: true });
+    block([0, z0 - 0.15, 36.25, z1 + 0.15], EAVES + 0.4, EAVES + 0.8, WHITE, { roof: true });
+    const spacing = (38 - 1) / 12;
+    for (let i = 0; i <= 12; i++) {
+      const z = z0 + spacing * i;
+      block([35, z, 36, z + 1], 0, DECK, WHITE);
+      block([34.9, Math.max(z0, z - 0.1), 36.1, Math.min(z1, z + 1.1)], 0, GROUND + 0.3, LIGHT);
+      if (i === 12) continue;
+      const next = z + spacing;
+      block([35, z + 1, 36, next], DECK - 0.4, DECK, WHITE);
+      for (const [reach, low, high] of [[0.55, 0.75, 0.4], [0.25, 1.1, 0.75]]) {
+        block([35, z + 1, 36, z + 1 + reach], DECK - low, DECK - high, WHITE);
+        block([35, next - reach, 36, next], DECK - low, DECK - high, WHITE);
       }
     }
   }
 
-  function west() {
-    const door = GROUND + 2.8;
-    portales(46, 64, [
-      ['E', 49, 51.5, 0, door], ['E', 58.5, 61, 0, door], ['S', 20, 23, 0, door],
-      ['E', 53, 57, GROUND + 1, door],
-    ]);
-    portales(72, 94, [
-      ['E', 75, 77.5, 0, door], ['E', 87, 89.5, 0, door], ['N', 20, 23, 0, door], ['S', 20, 23, 0, door],
-      ['E', 79, 82, GROUND + 1, door], ['E', 83.5, 86, GROUND + 1, door],
-    ]);
-    for (const z of [53.5, 81]) block([20, z, 24, z + 1.1], GROUND, GROUND + 1.1, DARK);
-    block([17.8, 82.6, 22, 83.3], 0, GROUND + 4, LIGHT);
-    for (const [x, z] of [[19, 48], [24.3, 55.6], [19, 90.5], [24.2, 83.5], [18.6, 76]]) crate(x, z);
+  function hotel() {
+    building({
+      area: [0, 138, 36, 170],
+      shade: MIDDLE,
+      doors: [['N', 6, 9], ['N', 26, 29], ['E', 149, 152]],
+      gates: [['N', 24, 27], ['E', 156, 159]],
+      windows: 'NE',
+      stairs: [{ axis: 'x', start: 13, end: 7, across: [166.4, 168.8] }],
+    });
+    partition([1, 153.8, 35, 154.2], 'lower', [[4, 6.5], [22, 25]]);
+    partition([17.8, 139, 18.2, 153.8], 'lower', [[145, 147.5]]);
+    partition([1, 149.8, 35, 150.2], 'upper', [[8, 10.5], [28, 31]]);
+    partition([17.8, 150.2, 18.2, 169], 'upper', [[160, 162.5]]);
+    furniture('lower', 1.1, [[24, 146, 29, 147.1], [8, 158, 9.1, 163]]);
+    crates('lower', [[10, 144], [30, 158], [20, 163], [14, 150]]);
+    crates('upper', [[12, 143], [30, 145], [27, 162], [6, 156], [22, 155]]);
   }
 
   function ayuntamiento() {
-    const height = 8.4;
-    const patio: Rect = [46, 108, 58, 117];
-    const stairwell: Rect = [43, 102.6, 47.5, 104.6];
-    const interior: Rect = [41, 101, 63, 119];
-    const door = GROUND + 3;
-    const sill = UPPER_FLOOR + 0.9;
-    const lintel = UPPER_FLOOR + 2.6;
-    walls([40, 100, 64, 120], 1, 0, height, LIGHT, [
-      ['N', 50, 54, 0, door], ['E', 108, 111, 0, door], ['W', 108, 111, 0, door],
-      ['N', 42, 44.5, sill, lintel], ['N', 46.5, 49, sill, lintel], ['N', 55, 57.5, sill, lintel],
-      ['N', 59.5, 62, sill, lintel], ['W', 102, 105, sill, lintel], ['E', 102, 105, sill, lintel],
-    ]);
-    slab(interior, [patio, stairwell], UPPER_FLOOR - SLAB, UPPER_FLOOR, LIGHT, { roof: true });
-    slab([40, 100, 64, 120], [patio], height, height + SLAB, MIDDLE, { roof: true });
-    stairs('x', 47, 43, [102.6, 104.6], GROUND, UPPER_FLOOR - GROUND, 14);
-    block([43, 104.6, 47.5, 104.75], UPPER_FLOOR, UPPER_FLOOR + 1, DARK, { roof: true });
-    block([43, 102.45, 47.5, 102.6], UPPER_FLOOR, UPPER_FLOOR + 1, DARK, { roof: true });
-    block([47.5, 102.45, 47.65, 104.75], UPPER_FLOOR, UPPER_FLOOR + 1, DARK, { roof: true });
-    slab([45.85, 107.85, 58.15, 117.15], [patio], UPPER_FLOOR, UPPER_FLOOR + 1, DARK, { roof: true });
-    for (const x of [46, 49, 52, 55, 58]) {
-      for (const z of [108, 117]) block([x - 0.4, z - 0.4, x + 0.4, z + 0.4], 0, height, WHITE);
-    }
-    planter([50, 111, 54, 114], false);
+    building({
+      area: [52, 146, 88, 170],
+      shade: LIGHT,
+      doors: [['N', 67.5, 72.5], ['W', 151, 154], ['E', 159, 162]],
+      gates: [['W', 156, 159], ['E', 152, 155]],
+      windows: 'NEW',
+      patios: [[64, 153, 76, 164]],
+      stairs: [{ axis: 'x', start: 72, end: 66, across: [166.6, 168.8] }],
+    });
+    partition([60, 147, 60.4, 169], 'lower', [[149, 151.5], [163, 166]]);
+    partition([80, 147, 80.4, 169], 'upper', [[148, 150.5], [164, 167]]);
+    planter([68, 156.5, 72, 160.5], true);
+    crates('lower', [[55, 157], [83, 150], [78, 165], [62, 148.5]]);
+    crates('upper', [[56, 150], [84, 162], [61, 160], [70, 149]]);
+  }
+
+  function twinBuilding() {
+    building({
+      area: [104, 146, 132, 170],
+      shade: MIDDLE,
+      doors: [['N', 115.5, 120.5], ['W', 159, 162], ['E', 159, 162]],
+      gates: [['W', 152, 155], ['E', 147.4, 149.9]],
+      windows: 'NEW',
+      patios: [[112, 154, 124, 163]],
+      stairs: [{ axis: 'x', start: 121, end: 115, across: [166.6, 168.8] }],
+    });
+    partition([126, 151, 126.4, 169], 'lower', [[153, 155.5], [164, 166.5]]);
+    partition([108.6, 147, 109, 169], 'upper', [[148, 150.5], [163, 166]]);
+    planter([116, 156.5, 120, 160.5], true);
+    crates('lower', [[106, 155], [110, 149], [128, 163], [109, 166]]);
+    crates('upper', [[127, 154], [105.5, 158], [118, 148.5], [126, 165]]);
   }
 
   function cathedral() {
-    const height = 13;
+    const height = 15;
+    const door = GROUND + 3.2;
+    const area: Rect = [66, 0, 112, 38];
     const westTower: Rect = [47.2, 30.5, 55.2, 38];
-    const eastTower: Rect = [76.8, 30.5, 84.8, 38];
-    const door = GROUND + 3.4;
-    walls([48, 9, 84, 36], 1.3, 0, height, LIGHT, [
-      ['S', 48, 55.2, 0, height], ['S', 76.8, 84, 0, height],
-      ['W', 30.5, 36, 0, height], ['E', 30.5, 36, 0, height],
-      ['S', 57, 59.5, 0, door], ['S', 64, 68, 0, GROUND + 5], ['S', 72.5, 75, 0, door],
-      ['W', 21, 24, 0, door], ['E', 26, 29, 0, door],
-      ['S', 64.5, 67.5, 7, 10.5],
+    walls(area, 1.3, 0, height, LIGHT, [
+      ['S', 66, 73.2, 0, height], ['S', 104.8, 112, 0, height],
+      ['W', 32, 36.7, 0, height], ['E', 32, 36.7, 0, height],
+      ['S', 76, 79, 0, door], ['S', 86.5, 91.5, 0, GROUND + 5.5], ['S', 99, 102, 0, door],
+      ['W', 11, 14, 0, door], ['E', 3, 6, 0, door],
+      ['W', 20, 23, UPPER, UPPER + 2.7], ['E', 20, 23, UPPER, UPPER + 2.7],
+      ['S', 87, 91, 8, 12],
       ...(['W', 'E'] as const).flatMap((side) =>
-        [12, 17, 22, 26.5].map((z): Opening => [side, z, z + 2, 7, 11]),
+        [4, 10, 16, 22, 27].map((z): Opening => [side, z, z + 2.5, 9, 13]),
       ),
     ]);
-    slab([48, 9, 84, 36], [westTower, eastTower], height, height + 0.4, MIDDLE, { roof: true });
-    block([61.6, 16.4, 70.8, 25.6], height + 0.4, height + 3, LIGHT, { roof: true });
-    block([62.8, 17.6, 69.6, 24.4], height + 3, height + 5, WHITE, { roof: true });
-    block([64.6, 19.4, 67.8, 22.6], height + 5, height + 6.6, LIGHT, { roof: true });
-    for (const x of [56.5, 61.5, 69.5, 74.5]) {
-      for (const z of [15, 20, 25, 30]) block([x, z, x + 1.4, z + 1.4], 0, height, WHITE);
+    slab(area, [[66, 32, 73.2, 38], [104.8, 32, 112, 38]], height, height + 0.4, MIDDLE, { roof: true });
+    block([83, 9, 95, 21], height + 0.4, height + 3.4, LIGHT, { roof: true });
+    block([84.5, 10.5, 93.5, 19.5], height + 3.4, height + 6, WHITE, { roof: true });
+    block([87, 13, 91, 17], height + 6, height + 8, LIGHT, { roof: true });
+    for (const x of [76.8, 82.8, 93.8, 99.8]) {
+      for (const z of [7, 13, 19, 25]) block([x, z, x + 1.4, z + 1.4], 0, height, WHITE);
     }
-    block([62, 10.8, 70, 13], GROUND, GROUND + 1.3, WHITE);
-    block([63.5, 10.4, 68.5, 10.8], GROUND, GROUND + 6, MIDDLE);
-    block([64, 13, 68, 36], GROUND, GROUND + 0.02, DARK, { solid: false });
-    for (const z of [18, 22.5, 27]) {
-      for (const x of [52, 78]) block([x, z, x + 3, z + 0.9], GROUND, GROUND + 1, DARK);
-    }
+    block([84, 2.6, 94, 4.8], 0, GROUND + 1.3, WHITE);
+    block([85, 1.3, 93, 1.7], 0, 8, MIDDLE);
+    block([87, 4.8, 91, 38], GROUND, GROUND + 0.02, DARK, { solid: false });
+    furniture('lower', 1, [10, 16, 22].flatMap((z): Rect[] => [[79, z, 86, z + 0.9], [92, z, 99, z + 0.9]]));
 
-    const towerHeight = 20;
-    const lookout = GROUND + 6;
-    const sill = lookout + 0.9;
-    const head = lookout + 2.9;
-    walls(westTower, 0.8, 0, towerHeight, WHITE, [
-      ['E', 31.5, 33, 0, GROUND + 2.6],
-      ['S', 50, 54, sill, head], ['W', 34, 37, sill, head], ['E', 36.2, 37, sill, head],
-    ]);
-    stairs('x', 52.6, 49.6, [31.3, 32.7], GROUND, 3, 10);
-    block([48, 31.3, 49.6, 32.7], 0, GROUND + 3, MIDDLE);
-    stairs('z', 32.7, 35.7, [48, 49.6], GROUND + 3, 3, 10);
-    block([48, 35.7, 49.6, 37.2], lookout - SLAB, lookout, MIDDLE);
-    block([49.6, 33.2, 54.4, 37.2], lookout - SLAB, lookout, MIDDLE);
-    block([49.6, 33.2, 54.4, 33.35], lookout, lookout + 1, DARK);
-    block([49.6, 33.35, 49.75, 35.7], lookout, lookout + 1, DARK);
-    block([47.2, 30.5, 55.2, 38], towerHeight, towerHeight + 0.4, LIGHT, { roof: true });
-    block([49, 32.05, 53.4, 36.45], towerHeight + 0.4, towerHeight + 3, WHITE, { roof: true });
-    block(eastTower, 0, towerHeight + 0.4, WHITE);
-    block([78.6, 32.05, 83, 36.45], towerHeight + 0.4, towerHeight + 3, WHITE);
-
-    closedBuilding([85, 18, 98, 36], 8, MIDDLE, 'NSE');
-    block([88.5, 24, 94.5, 30], 8, 10.5, LIGHT);
-    block([90, 25.5, 93, 28.5], 10.5, 12, WHITE);
-    for (const x of [44, 100]) for (const z of [12, 20, 28]) tree(x, z);
-    for (const [x0, x1] of [[42, 56.5], [60.5, 63], [69, 75], [79, 102]]) {
-      block([x0, 40.15, x1, 40.45], GROUND, GROUND + 1.2, DARK);
+    const upper = { roof: true };
+    for (const gallery of [[67.3, 1.3, 73, 32], [105, 1.3, 110.7, 32], [73, 27.5, 105, 32]] as Rect[]) {
+      block(gallery, DECK, UPPER, LIGHT, upper);
     }
+    const rails: Rect[] = [
+      [72.85, 3.6, 73, 27.5], [105, 3.6, 105.15, 27.5], [73, 27.5, 105, 27.65], [73.2, 31.85, 104.8, 32],
+    ];
+    for (const rail of rails) block(rail, UPPER, UPPER + 1, DARK, upper);
+    steps({ axis: 'x', start: 79, end: 73, across: [1.4, 3.6] }, GROUND, UPPER - GROUND, 14);
+    steps({ axis: 'x', start: 99, end: 105, across: [1.4, 3.6] }, GROUND, UPPER - GROUND, 14);
+    crates('upper', [[68, 9], [68, 26], [108.5, 9], [108.5, 27], [88.3, 29]]);
+
+    at(18, 1.5, () => {
+      const top = 24;
+      const lookout = GROUND + 6;
+      const sill = lookout + 0.9;
+      const head = lookout + 2.9;
+      walls(westTower, 0.8, 0, top, WHITE, [
+        ['E', 31.5, 33, 0, GROUND + 2.6],
+        ['S', 50, 54, sill, head], ['W', 34, 37, sill, head],
+      ]);
+      steps({ axis: 'x', start: 52.6, end: 49.6, across: [31.3, 32.7] }, GROUND, 3, 10);
+      block([48, 31.3, 49.6, 32.7], 0, GROUND + 3, MIDDLE);
+      steps({ axis: 'z', start: 32.7, end: 35.7, across: [48, 49.6] }, GROUND + 3, 3, 10);
+      block([48, 35.7, 49.6, 37.2], lookout - 0.3, lookout, MIDDLE);
+      block([49.6, 33.2, 54.4, 37.2], lookout - 0.3, lookout, MIDDLE);
+      block([49.6, 33.2, 54.4, 33.35], lookout, lookout + 1, DARK);
+      block([49.6, 33.35, 49.75, 35.7], lookout, lookout + 1, DARK);
+      block(westTower, top, top + 0.4, LIGHT, upper);
+      block([49, 32.05, 53.4, 36.45], top + 0.4, top + 4, WHITE, upper);
+    });
+    block([104.8, 32, 112.8, 39.5], 0, 24.4, WHITE);
+    block([106.6, 33.55, 111, 37.95], 24.4, 28, WHITE);
+  }
+
+  function sagrario() {
+    building({
+      area: [114, 8, 130, 38],
+      shade: MIDDLE,
+      doors: [['S', 120, 123], ['N', 120, 123], ['E', 28, 31]],
+      gates: [['W', 20, 23], ['E', 14.6, 17.4]],
+      windows: 'SE',
+      stairs: [{ axis: 'z', start: 36, end: 30, across: [115.2, 117.4] }],
+    });
+    block([118, 19, 126, 27], EAVES + 0.4, 12, LIGHT, { roof: true });
+    block([119.5, 20.5, 124.5, 25.5], 12, 14, WHITE, { roof: true });
+    partition([115, 24.8, 129, 25.2], 'lower', [[125, 127.5]]);
+    partition([115, 26.8, 129, 27.2], 'upper', [[119, 121.5]]);
+    crates('lower', [[118, 14], [125, 19], [126, 33]]);
+    crates('upper', [[124, 21], [118, 12], [125, 32]]);
+  }
+
+  function atrium() {
+    for (const [x0, x1] of [[52, 62], [66, 75], [80.5, 85], [93, 98], [103, 114], [124, 134]]) {
+      block([x0, 45.4, x1, 45.7], GROUND, GROUND + 1.2, DARK);
+    }
+    for (const [x, z] of [[53, 6], [62, 9], [53, 17], [55, 30], [62, 34], [133, 30], [133, 41]]) tree(x, z);
+    planter([56, 11, 61, 13], true);
+    planter([54, 25.5, 62, 27.5], true);
+    planter([117, 3, 122, 5], true);
+    planter([128, 3.5, 134, 5.5], true);
+    kiosk(57, 2);
+    planter([68, 42, 74, 43.8], true);
+    planter([106, 41.8, 112, 43.6], true);
   }
 
   function ruins() {
     walls([108, 6, 138, 38], 0.7, 0, 2.4, MIDDLE, [['W', 18, 22, 0, 2.4], ['S', 123, 128, 0, 2.4]]);
-    slab([109, 7, 137, 37], [PIT], PIT_FLOOR - SLAB, -0.3, DARK);
-    block([109, 7, 137, 37], PIT_FLOOR - SLAB, PIT_FLOOR, 0.6);
+    slab([109, 7, 137, 37], [PIT], PIT_FLOOR - 0.3, -0.3, DARK);
+    block([109, 7, 137, 37], PIT_FLOOR - 0.3, PIT_FLOOR, 0.6);
     block([109.4, 18.4, 117, 21.4], GROUND - 0.2, GROUND, DARK);
-    stairs('z', 34.5, 36.5, [123, 128], PIT_FLOOR, 1.5, 5);
+    steps({ axis: 'z', start: 34.5, end: 36.5, across: [123, 128] }, PIT_FLOOR, 1.5, 5);
     const tiers: [Rect, number, number][] = [
-      [[117, 10, 135, 30], 0.15, LIGHT],
-      [[119, 12, 133.5, 28], 1.65, 0.72],
-      [[121, 14, 132, 26], 3.15, LIGHT],
+      [[117, 10, 135, 30], GROUND, LIGHT],
+      [[119, 12, 133.5, 28], 2.15, 0.72],
+      [[121, 14, 132, 26], UPPER, LIGHT],
     ];
     for (const [area, top, shade] of tiers) block(area, PIT_FLOOR, top, shade);
-    stairs('x', 115, 121, [14.8, 18.2], PIT_FLOOR, 4.5, 15, WHITE);
-    stairs('x', 115, 121, [21.6, 25.2], PIT_FLOOR, 4.5, 15, WHITE);
+    for (const across of [[14.8, 18.2], [21.6, 25.2]] as const) {
+      steps({ axis: 'x', start: 115.5, end: 121, across }, PIT_FLOOR, UPPER - PIT_FLOOR, 18, WHITE);
+    }
     for (const area of [[124, 14.5, 131, 19], [124, 21, 131, 25.5]] as Rect[]) {
       const [x0, z0, x1, z1] = area;
-      block(area, 3.15, 6.2, MIDDLE);
-      block([x0 - 0.2, z0 - 0.2, x1 + 0.2, z1 + 0.2], 6.2, 6.7, WHITE);
+      block(area, UPPER, 7.2, MIDDLE);
+      block([x0 - 0.2, z0 - 0.2, x1 + 0.2, z1 + 0.2], 7.2, 7.7, WHITE);
     }
-    for (const area of [[111, 9, 114, 12], [111, 27, 115, 30], [119, 32, 122.8, 34.4], [128.4, 32.4, 134, 34]] as Rect[]) {
-      block(area, PIT_FLOOR, PIT_FLOOR + 1.3, MIDDLE);
+    for (const area of [[111, 9, 114, 12], [111, 27, 115, 30], [118.6, 32, 121, 34.4], [128.4, 32.4, 134, 34]] as Rect[]) {
+      block(area, PIT_FLOOR, PIT_FLOOR + 1.9, MIDDLE);
     }
   }
 
   function palace() {
-    const height = 9;
-    const patio: Rect = [119, 66, 133, 86];
-    const door = GROUND + 3;
-    closedBuilding([110, 48, 140, 60], height, MIDDLE, 'NW');
-    closedBuilding([110, 92, 140, 104], height, MIDDLE, 'SW');
-    block([135, 60, 140, 92], 0, height, MIDDLE);
-    walls([110, 60, 136.2, 92], 1.2, 0, height, LIGHT, [
-      ['N', 110, 136.2, 0, height], ['S', 110, 136.2, 0, height], ['E', 60, 92, 0, height],
-      ['W', 64, 66.5, 0, door], ['W', 74, 78, 0, door + 0.4], ['W', 85, 87.5, 0, door],
-      ['W', 74.5, 77.5, UPPER_FLOOR, UPPER_FLOOR + 2.7],
-      ['W', 68, 70.5, UPPER_FLOOR + 0.9, UPPER_FLOOR + 2.7],
-      ['W', 81, 83.5, UPPER_FLOOR + 0.9, UPPER_FLOOR + 2.7],
+    const [x0, z0, x1, z1] = PALACE;
+    const top = 14;
+    const doors: Span[] = [['W', 65, 69], ['W', 97, 103], ['W', 131, 135], ['N', 185, 188]];
+    building({
+      area: PALACE,
+      shade: LIGHT,
+      doors,
+      gates: [['N', 171.3, 173.8], ['W', 147.4, 149.9], ['W', 98.5, 101.5], ['W', 66, 68], ['W', 132, 134]],
+      windows: 'W',
+      patios: [[166, 54, 186, 72], [164, 84, 190, 116], [166, 128, 186, 146]],
+      stairs: [
+        { axis: 'x', start: 184, end: 178, across: [42, 44.4] },
+        { axis: 'x', start: 184, end: 178, across: [79.4, 81.8] },
+        { axis: 'x', start: 184, end: 178, across: [155.6, 158] },
+      ],
+      top,
+    });
+
+    const skyline = { roof: true };
+    const flat = { solid: false };
+    facadeWindows(PALACE, 'W', 1.2, [...doors, ['W', 40, 50], ['W', 150, 160]], flat);
+    facadeWindows(PALACE, 'W', 10.2, [['W', 40, 50], ['W', 150, 160]], { ...flat, ...skyline });
+    for (const [from, to] of [[4.0, 4.3], [9.0, 9.3], [13.6, 14.3]]) {
+      block([x0 - 0.25, z0 + 10, x0, z1 - 10], from, to, WHITE, { ...flat, ...skyline });
+    }
+    for (const [from, to] of [[z0, z0 + 10], [z1 - 10, z1]]) {
+      block([x0 - 0.7, from, x0, to], 0, 17, MIDDLE);
+      block([x0, from, x0 + 9.3, to], top, 17, MIDDLE, skyline);
+      block([x0 - 1, from, x0 + 9.6, to], 17, 17.6, WHITE, skyline);
+      facadeWindows([x0 - 0.7, from, x1, to], 'W', 5, [], flat);
+      facadeWindows([x0 - 0.7, from, x1, to], 'W', 10.2, [], flat);
+    }
+    for (const [, from, to] of doors.slice(0, 3)) {
+      for (const jamb of [[from - 1.2, from], [to, to + 1.2]]) {
+        block([x0 - 0.5, jamb[0], x0, jamb[1]], 0, EAVES, WHITE);
+      }
+      block([x0 - 0.5, from, x0, to], GROUND + 3.5, UPPER, WHITE);
+      block([x0 - 1.4, from - 1.2, x0, to + 1.2], DECK, UPPER, WHITE);
+      slab([x0 - 1.4, from - 1.2, x0, to + 1.2], [[x0 - 1.25, from - 1.05, x0, to + 1.05]], UPPER, UPPER + 1, DARK);
+      block([x0 - 0.5, from - 1.2, x0, to + 1.2], EAVES, EAVES + 0.6, WHITE, skyline);
+    }
+    for (const side of [[97, 98.6], [101.4, 103]]) block([x0 - 0.3, side[0], x0 + 1.5, side[1]], top, 17.5, WHITE, skyline);
+    block([x0 - 0.3, 97, x0 + 1.5, 103], 17.5, 18.3, WHITE, skyline);
+    block([x0 + 0.1, 99.4, x0 + 1.1, 100.6], 15.8, 17.2, BLACK, skyline);
+    block([x0 + 0.5, 99.9, x0 + 0.7, 100.1], 18.3, 23, WHITE, skyline);
+
+    partition([151, 77.8, 199, 78.2], 'lower', [[154, 157], [192, 195]]);
+    partition([151, 121.8, 199, 122.2], 'lower', [[158, 161], [192, 195]]);
+    partition([151, 77.8, 199, 78.2], 'upper', [[158, 161], [194, 197]]);
+    partition([151, 121.8, 199, 122.2], 'upper', [[154, 157], [192, 195]]);
+    for (const [wall, gap] of [[62, 160], [74, 153], [90, 160], [110, 153], [127, 160], [139, 153]]) {
+      partition([151, wall, 163.5, wall + 0.4], 'lower', [[gap, gap + 2.5]]);
+    }
+    for (const [wall, gap] of [[58, 153], [72, 160], [92, 153], [108, 160], [128, 153], [140, 160]]) {
+      partition([151, wall, 163.5, wall + 0.4], 'upper', [[gap, gap + 2.5]]);
+    }
+    for (const [wall, gap] of [[62, 194], [100, 195], [137, 194]]) {
+      partition([190.6, wall, 199, wall + 0.4], 'lower', [[gap, gap + 2.5]]);
+      partition([190.6, wall + 4, 199, wall + 4.4], 'upper', [[gap - 1, gap + 1.5]]);
+    }
+
+    block([173, 96, 181, 104], 0, GROUND + 0.8, WHITE);
+    block([176, 99, 178, 101], GROUND + 0.8, GROUND + 3, LIGHT);
+    for (const z of [89, 111]) for (const x of [168.5, 185.5]) tree(x, z);
+    planter([168, 98.5, 169.8, 101.5], true);
+    planter([174, 108, 180, 110], true);
+    planter([174, 90, 180, 92], true);
+    planter([173, 60, 179, 66], true);
+    planter([173, 134, 179, 140], true);
+    crates('lower', [
+      [153, 45], [162, 48], [174, 47], [192, 50], [196, 68], [155, 83], [160, 96], [156, 105], [194, 88], [194, 110],
+      [155, 118], [162, 125], [194, 128], [195, 150], [168, 150], [154, 153], [170, 57], [181, 69], [170, 142], [182, 131],
     ]);
-    for (const z of [60, 90.8]) block([110, z, 111.2, z + 1.2], 0, height, LIGHT);
-    slab([110, 60, 135, 92], [patio], height, height + SLAB, MIDDLE, { roof: true });
-    block([111.2, 60, 119, 92], UPPER_FLOOR - SLAB, UPPER_FLOOR, LIGHT, { roof: true });
-    block([118.85, 62, 119, 92], UPPER_FLOOR, UPPER_FLOOR + 1, DARK, { roof: true });
-    stairs('x', 125, 119, [60, 62], GROUND, UPPER_FLOOR - GROUND, 14);
-
-    block([108.6, 72.5, 110, 79.5], UPPER_FLOOR - SLAB, UPPER_FLOOR, WHITE);
-    slab([108.6, 72.5, 110, 79.5], [[108.75, 72.65, 110, 79.35]], UPPER_FLOOR, UPPER_FLOOR + 1, DARK);
-
-    for (const x of [119, 122.5, 126, 129.5, 133]) {
-      for (const z of [66, 86]) block([x - 0.4, z - 0.4, x + 0.4, z + 0.4], 0, height, WHITE);
-    }
-    for (const z of [70, 74, 78, 82]) {
-      for (const x of [119, 133]) block([x - 0.4, z - 0.4, x + 0.4, z + 0.4], 0, height, WHITE);
-    }
-    block([123, 73, 129, 79], GROUND, GROUND + 0.8, WHITE);
-    block([125.2, 75.2, 126.8, 76.8], GROUND + 0.8, GROUND + 2.6, LIGHT);
-    for (const x of [121.8, 130.2]) for (const z of [69.4, 82.6]) tree(x, z);
-    for (const z of [61.5, 89]) block([113.5, z, 117.5, z + 1.5], GROUND, GROUND + 1, DARK);
-    crate(115, 69);
-    crate(115, 82);
-    for (const z of [48, 55, 62, 81, 88]) tree(107.6, z);
+    crates('upper', [
+      [160, 45], [168, 49], [190, 47], [196, 60], [155, 80], [158, 98], [161, 113], [172, 118.5], [184, 118.5],
+      [194, 90], [196, 112], [160, 132], [170, 149], [188, 152], [196, 140], [155, 144], [190, 80],
+    ]);
   }
 
-  function stall(x: number, z: number) {
-    const x1 = x + 3.7;
-    const z1 = z + 2.8;
-    block([x + 0.3, z + 0.7, x1 - 0.3, z1 - 0.3], GROUND, GROUND + 1.1, MIDDLE);
-    block([x + 0.1, z + 0.1, x1 - 0.1, z + 0.2], GROUND, GROUND + 2.4, LIGHT);
-    for (const px of [x + 0.1, x1 - 0.2]) block([px, z1 - 0.2, px + 0.1, z1 - 0.1], GROUND, GROUND + 2.4, BLACK);
-    block([x, z, x1, z1], GROUND + 2.4, GROUND + 2.6, WHITE);
-    block([x + 0.7, z + 0.6, x1 - 0.7, z1 - 0.6], GROUND + 2.6, GROUND + 3, WHITE);
+  function closedBlocks() {
+    block([188, 0, 200, 35], 0, 10, MIDDLE);
+    facadeWindows([188, 0, 200, 35], 'S', 1.6);
+    facadeWindows([188, 0, 200, 35], 'S', 5.4);
+    block([150, 160, 200, 170], 0, 9, MIDDLE);
+    facadeWindows([150, 160, 200, 170], 'W', 1.6);
+    facadeWindows([150, 160, 200, 170], 'W', 5.4);
   }
 
-  function plaza() {
-    for (const x of [45, 48.9, 55.4, 59.3]) stall(x, 49);
-    for (const x of [45, 51.2, 55.1, 59]) stall(x, 54.3);
-    for (const x of [47, 50.9, 54.8, 60.4]) stall(x, 59.6);
+  function bridges() {
+    bridge('z', 38, 46, [22, 25]);
+    bridge('z', 84, 92, [16, 19]);
+    bridge('z', 130, 138, [24, 27]);
+    bridge('x', 36, 52, [156, 159], [44]);
+    bridge('x', 88, 104, [152, 155], [96]);
+    bridge('x', 132, 149.3, [147.4, 149.9], [141]);
+    block([149.3, 147.25, 150, 150.05], DECK, UPPER, WHITE);
+    bridge('z', 22, 40, [171.3, 173.8], [33.6]);
+    bridge('x', 130, 171, [14.6, 17.4], [136.5, 147, 157.5]);
+    bridge('x', 112, 114, [20, 23]);
+    bridge('x', 36, 66, [20, 23], [44, 55]);
+  }
 
-    const stage = GROUND + 1.2;
-    block([81, 52, 96, 60.5], 0, stage, MIDDLE);
-    block([81, 52, 96, 53.2], stage, 5.4, BLACK);
-    block([81, 53.2, 82.6, 55.4], stage, 5.4, BLACK);
-    block([94.4, 53.2, 96, 55.4], stage, 5.4, BLACK);
+  function stage() {
+    const floor = GROUND + 1.2;
+    block([81, 52, 96, 60.5], 0, floor, MIDDLE);
+    block([81, 52, 96, 53.2], floor, 5.4, BLACK);
+    block([81, 53.2, 82.6, 55.4], floor, 5.4, BLACK);
+    block([94.4, 53.2, 96, 55.4], floor, 5.4, BLACK);
     block([81, 52, 96, 58.5], 5.4, 5.8, DARK, { roof: true });
-    for (const x of [81.2, 95.4]) block([x, 58, x + 0.4, 58.4], stage, 5.4, BLACK);
-    stairs('z', 62.1, 60.5, [86, 91], GROUND, 1.2, 4, LIGHT);
+    for (const x of [81.2, 95.4]) block([x, 58, x + 0.4, 58.4], floor, 5.4, BLACK);
+    steps({ axis: 'z', start: 62.1, end: 60.5, across: [86, 91] }, GROUND, 1.2, 4, LIGHT);
     for (const x of [80.6, 94.2]) block([x, 60.8, x + 2.2, 62.8], GROUND, GROUND + 3.2, BLACK);
+  }
 
+  function tent() {
     const flap = GROUND + 2.4;
     walls([46, 71.5, 61, 82.5], 0.8, 0, GROUND + 3, WHITE, [
       ['N', 51.5, 55, 0, flap], ['S', 55.5, 58.5, 0, flap], ['E', 75.5, 78.5, 0, flap], ['W', 75.5, 78.5, 0, flap],
     ]);
     block([45.8, 71.3, 61.2, 82.7], GROUND + 3, GROUND + 3.3, LIGHT, { roof: true });
     block([48.5, 73.5, 58.5, 80.5], GROUND + 3.3, GROUND + 4.1, WHITE, { roof: true });
-    for (const area of [[48.2, 74, 51, 75.2], [55.4, 74, 59, 75.2], [50.2, 78.8, 54.4, 80]] as Rect[]) {
-      block(area, GROUND, GROUND + 1.2, DARK);
-    }
-    block([56.4, 77.2, 57.6, 79.6], GROUND, GROUND + 1.9, DARK);
+    furniture('lower', 1.2, [[48.2, 74, 51, 75.2], [55.4, 74, 59, 75.2], [50.2, 78.8, 54.4, 80]]);
+    furniture('lower', 1.9, [[56.4, 77.2, 57.6, 79.6]]);
+  }
 
+  function offering() {
     block([82, 75, 94, 85], GROUND, GROUND + 1.6, MIDDLE);
     block([83.6, 76.3, 92.4, 83.7], GROUND + 1.6, GROUND + 2.9, LIGHT);
     block([85.1, 77.5, 90.9, 82.5], GROUND + 2.9, GROUND + 4.1, MIDDLE);
     block([86.8, 78.8, 89.2, 81.2], GROUND + 4.1, GROUND + 6.2, WHITE);
     for (const x of [87.1, 88.3]) block([x, 81.2, x + 0.6, 81.26], GROUND + 5, GROUND + 5.6, BLACK, { solid: false });
     block([87.5, 81.2, 88.5, 81.26], GROUND + 4.4, GROUND + 4.6, BLACK, { solid: false });
+  }
 
+  function flagpole() {
     block([64.5, 61.5, 76.5, 73.5], 0, GROUND + 0.6, MIDDLE);
     block([66, 63, 75, 72], 0, GROUND + 1.8, LIGHT);
-    block([64.1, 65.8, 64.5, 69.2], 0, GROUND + RISE, WHITE);
-    block([76.5, 65.8, 76.9, 69.2], 0, GROUND + RISE, WHITE);
-    stairs('x', 64.8, 66, [65.8, 69.2], GROUND + 0.6, 0.9, 3, WHITE);
-    stairs('x', 76.2, 75, [65.8, 69.2], GROUND + 0.6, 0.9, 3, WHITE);
-    block([70.25, 67.25, 70.75, 67.75], GROUND + 1.8, 24, WHITE);
-    for (const [i, shade] of [DARK, WHITE, BLACK].entries()) {
-      const x = 70.75 + i * 2.8;
-      const wave = [0, 0.25, 0.05][i];
-      block([x, 67.4 + wave, x + 2.8, 67.55 + wave], 18.6 - i * 0.2, 23.6 - i * 0.2, shade, { solid: false });
+    for (const x of [64.1, 76.5]) block([x, 65.8, x + 0.4, 69.2], 0, GROUND + 0.3, WHITE);
+    for (const [start, end] of [[64.8, 66], [76.2, 75]]) {
+      steps({ axis: 'x', start, end, across: [65.8, 69.2] }, GROUND + 0.6, 0.9, 3, WHITE);
     }
+    block([70.25, 67.25, 70.75, 67.75], GROUND + 1.8, 30, WHITE);
+    for (const [i, shade] of [DARK, WHITE, BLACK].entries()) {
+      const x = 70.75 + i * 3.6;
+      const wave = [0, 0.25, 0.05][i];
+      block([x, 67.4 + wave, x + 3.6, 67.55 + wave], 23 - i * 0.2, 29.4 - i * 0.2, shade, { solid: false });
+    }
+  }
 
-    vehicle(70, 50, 8, 2.7, GROUND);
-    vehicle(62.3, 79.6, 8, 2.7, GROUND);
-    planter([52, 65.4, 59, 67.8], true);
-    planter([82.5, 67.4, 89.5, 69.8], true);
-    for (const area of [[44, 65.5, 45.6, 70.5], [95.5, 68, 97.1, 73], [71, 85.6, 76, 87.2]] as Rect[]) planter(area, false);
-    for (const [x, z] of [[63.2, 57], [79, 64.5], [78.2, 83], [63.4, 75.6], [94.5, 64.8], [66, 86]]) crate(x, z);
+  function plaza() {
+    const rows: [number, number[]][] = [
+      [60, [55, 58.9, 65.4, 69.3, 76]],
+      [65.3, [55, 61.2, 65.1, 72, 75.9]],
+      [70.6, [57, 60.9, 67.4, 71.3, 78]],
+      [75.9, [55, 61.5, 65.4, 72, 75.9]],
+      [81.2, [57, 60.9, 67.4, 74]],
+    ];
+    for (const [z, columns] of rows) for (const x of columns) stall(x, z);
+    for (const [z, columns] of [[78, [112, 115.9, 122.4]], [83.3, [109, 115.5, 119.4, 126]], [88.6, [112, 118.5, 122.4]]] as [number, number[]][]) {
+      for (const x of columns) stall(x, z);
+    }
+    at(33, 10, stage);
+    at(11, 42, tent);
+    at(33, 37, offering);
+    at(22.5, 25.5, flagpole);
+
+    const trucks: Rect[] = [[86, 60, 8, 2.7], [99, 66, 2.7, 8], [77, 108, 8, 2.7], [97, 117, 2.7, 8], [55, 95, 2.7, 8], [104, 105, 8, 2.7]];
+    for (const [x, z, width, depth] of trucks) vehicle(x, z, width, depth, GROUND);
+    const hedges: Rect[] = [
+      [62, 90, 70, 92.4], [76, 90, 78.4, 97], [66, 99, 74, 101.4], [104, 92, 106.4, 99], [110, 98, 118, 100.4],
+      [124, 97, 126.4, 104], [88, 76, 95, 78.4], [104, 76, 106.4, 82], [88, 106, 95, 108.4], [82, 118, 90, 120.4],
+      [58, 107, 65, 109.4], [106, 122, 112, 124.4],
+    ];
+    for (const area of hedges) planter(area, true);
+    for (const area of [[84, 70, 89, 71.6], [94, 84, 99, 85.6], [70, 105, 71.6, 110], [101, 101, 106, 102.6], [130, 76, 131.6, 82]] as Rect[]) {
+      planter(area, false);
+    }
+    crates('lower', [
+      [83, 82], [102, 88], [81, 101], [100, 112], [91, 113], [76, 122], [90, 125], [103, 60], [108, 72], [130, 92],
+      [129, 108], [131, 118], [120, 126], [54, 88], [74, 116], [96, 71],
+    ]);
   }
 
   function streets() {
-    const vehicles = [
-      [36, 50, 2.4, 8], [38.5, 76, 2, 4.4], [34.8, 85, 2, 4.4], [101, 58, 2.4, 8], [101, 74, 2, 4.4],
-      [101, 85, 2, 4.4], [56, 92, 4.4, 2], [80, 91, 8, 2.4], [51, 91, 4.4, 2], [66.6, 106, 2, 4.4],
-      [72, 105.5, 2, 4.4], [9, 40, 4.4, 2], [109.5, 43.7, 4.4, 2], [22.6, 65.6, 4.4, 2],
+    const vehicles: Rect[] = [
+      [38, 1.5, 11, 2.6], [45.5, 26, 2.6, 9], [40, 50, 2.6, 10], [47, 74, 2, 4.4], [40, 86.7, 8, 2.6], [46.5, 103, 2.4, 8],
+      [40, 120, 2, 4.4], [42, 136, 8, 2.6], [39, 145, 2.6, 9], [39, 166.5, 11, 2.6],
+      [137, 1.5, 11, 2.6], [138, 21, 2.6, 9], [142, 41, 2, 4.4], [136, 56, 2.6, 10], [142.5, 74, 2.4, 8], [136, 88, 2, 4.4],
+      [137, 106, 8, 2.6], [142.5, 122, 2.6, 9], [136, 136, 2.6, 8], [138, 166.5, 11, 2.6],
+      [60, 134, 9, 2.6], [78, 138, 4.4, 2], [106, 137.5, 9, 2.6], [122, 133.5, 4.4, 2],
+      [57, 49, 9, 2.6], [80, 52, 4.4, 2], [104, 49, 9, 2.6], [124, 52, 4.4, 2],
+      [90.5, 158, 2, 4.4], [100, 157, 2, 4.4], [89.5, 166.8, 13, 2.6],
+      [28, 41, 4.4, 2], [2, 40, 2.6, 5], [10, 88.6, 8, 2.4], [26, 133, 8, 2.4], [8, 132, 4.4, 2],
+      [160, 36.2, 8, 2.4], [190, 36.2, 2.4, 3],
     ];
     for (const [x, z, width, depth] of vehicles) vehicle(x, z, width, depth);
+    for (const [x, z] of [
+      [39, 12], [46.5, 40], [46.5, 63], [39, 77], [39, 98], [46.5, 113], [39, 129], [47, 160], [145, 8], [136.5, 33],
+      [143, 52], [136, 72], [143, 90], [136.5, 98], [143.4, 114], [136, 128], [143, 140], [135, 155], [145, 160],
+      [72, 138], [92, 132.5], [98, 139], [117, 139], [130, 139.5], [72, 51], [94, 48.5], [116, 51.5], [130, 48.5],
+      [18, 39.5], [4, 86], [27, 85.5], [18, 132], [2, 133.5], [92.5, 147], [100.5, 145], [152, 36.6], [177, 36.2],
+    ]) {
+      kiosk(x, z);
+    }
+    for (const area of [
+      [38.5, 21, 42.5, 21.6], [40, 34, 45, 34.6], [42, 67, 45, 67.6], [42, 83, 47, 83.6], [40, 111, 44, 111.6], [44, 125, 49, 125.6],
+      [45, 142, 50, 142.6], [38.5, 161, 43, 161.6], [142, 28, 147, 28.6], [138, 48, 142, 48.6], [138, 70, 142, 70.6],
+      [138, 84, 143, 84.6], [138, 95, 143, 95.6], [136, 118, 141, 118.6], [138, 133, 143, 133.6], [139, 145, 143, 145.6],
+      [140, 156, 144, 156.6], [56, 138.5, 56.6, 142], [86, 133, 86.6, 137], [104, 133, 104.6, 136.5], [114, 133, 114.6, 137],
+      [54, 52, 54.6, 55.5], [69, 47.5, 69.6, 50.5], [89, 52, 89.6, 55.5], [101, 52, 101.6, 55.5],
+    ] as Rect[]) {
+      block(area, 0, 1.15, WHITE);
+    }
+    for (const area of [
+      [49.5, 9, 53.5, 10.6], [49.8, 37, 53.5, 38.6], [50, 58, 53.4, 59.6], [49.6, 78, 53.4, 79.6], [50, 100, 53.4, 101.6], [49.4, 117, 53.4, 118.6],
+      [132.6, 14, 137, 15.6], [132.6, 46, 136.6, 47.6], [132.8, 64, 136.4, 65.6], [132.8, 84, 136, 85.6], [132.8, 103, 136.6, 104.6],
+      [132.8, 121, 136.4, 122.6], [36.4, 43, 38, 47], [63, 42.6, 64.6, 48], [84, 42.6, 85.6, 48], [101, 42.6, 102.6, 48], [121.5, 42.6, 123.1, 48],
+      [144.6, 26, 149, 27.6], [145.4, 72, 148.4, 73.6], [145.4, 95, 148.4, 96.6], [145.4, 138, 148.4, 139.6], [145.4, 152, 149, 153.6],
+      [138.4, 62, 142, 63.6], [139.4, 100, 142.6, 101.6], [139, 128, 142.4, 129.6], [52.4, 88, 56.4, 89.6], [52.8, 111, 56.4, 112.6],
+      [52.6, 23, 56, 24.6], [38.4, 59.6, 42, 61.2], [38.4, 107, 42, 108.6], [38.4, 137, 41, 138.6], [36.6, 90, 39.6, 91.6],
+      [53, 129, 54.6, 133], [74.5, 128.6, 76.1, 133], [103, 128.6, 104.6, 132.4], [125, 128.6, 126.6, 133], [84, 141, 85.6, 145],
+      [108, 141, 109.6, 145], [84, 53.4, 85.6, 57], [111, 53.4, 112.6, 57], [71, 53.8, 72.6, 57.4],
+    ] as Rect[]) {
+      planter(area, true);
+    }
+    for (const [x, z] of [[146.8, 58], [146.8, 84], [146.8, 110], [146.8, 126]]) planter([x - 0.8, z, x + 1.6, z + 4], true);
   }
 
   function metroEntrance([x0, z0, x1, z1]: Rect, entrance: 'W' | 'E') {
@@ -482,55 +538,58 @@ export function buildZocalo(): Box[] {
     const [bottom, top] = entrance === 'W' ? [x1, x0] : [x0, x1];
     const far: Rect = entrance === 'W' ? [x1 - 0.05, z0 - 0.35, x1 + 0.3, z1 + 0.35] : [x0 - 0.3, z0 - 0.35, x0 + 0.05, z1 + 0.35];
     block(far, TUNNEL_CEILING, parapet, LIGHT);
-    stairs('x', bottom, top, [z0 + 0.05, z1 - 0.05], TUNNEL_FLOOR, GROUND - TUNNEL_FLOOR, 13);
+    steps({ axis: 'x', start: bottom, end: top, across: [z0 + 0.05, z1 - 0.05] }, TUNNEL_FLOOR, GROUND - TUNNEL_FLOOR, 13);
   }
 
   function tunnel() {
     const low = TUNNEL_FLOOR;
     const high = TUNNEL_CEILING;
-    const southDoor = 61.9;
-    const northDoor = 80.1;
-    const southCut = 83.1;
-    const northCut = 51.5;
-    const angle = Math.atan2(southCut - northCut, northDoor - southDoor);
-    const doorHalf = 1.5 / Math.sin(angle);
-    const wallOffset = 1.7 / Math.sin(angle);
+    const south = [72.9, 124.1] as const;
+    const north = [112.1, 62.9] as const;
+    const halfWidth = 2.25;
+    const angle = Math.atan2(south[1] - north[1], north[0] - south[0]);
+    const length = Math.hypot(north[0] - south[0], south[1] - north[1]);
+    const doorHalf = halfWidth / Math.sin(angle);
+    const wallOffset = (halfWidth + 0.2) / Math.sin(angle);
+    const center = [(south[0] + north[0]) / 2, (south[1] + north[1]) / 2] as const;
 
-    block([42, 45, 96, 90], low - SLAB, low, 0.6);
+    block([52, 55, 130, 133], low - 0.3, low, 0.6);
     metroEntrance(WEST_METRO, 'W');
     metroEntrance(EAST_METRO, 'E');
-    walls([55.2, 82.7, 65.8, 89.8], 0.8, low, high, LIGHT, [
-      ['W', 85, 88, low, high], ['N', southDoor - doorHalf, southDoor + doorHalf, low, high],
+    walls([66.2, 123.7, 76.8, 130.8], 0.8, low, high, LIGHT, [
+      ['W', 126, 129, low, high], ['N', south[0] - doorHalf, south[0] + doorHalf, low, high],
     ]);
-    walls([76.2, 45.3, 84.8, 51.9], 0.8, low, high, LIGHT, [
-      ['E', 46.6, 49.6, low, high], ['S', northDoor - doorHalf, northDoor + doorHalf, low, high],
+    walls([108.2, 56.7, 116.8, 63.3], 0.8, low, high, LIGHT, [
+      ['E', 58, 61, low, high], ['S', north[0] - doorHalf, north[0] + doorHalf, low, high],
     ]);
-    for (const z of [84.6, 88]) block([48, z, 55.2, z + 0.4], low, high, LIGHT);
-    for (const z of [46.2, 49.6]) block([84.8, z, 90, z + 0.4], low, high, LIGHT);
+    for (const z of [125.6, 129]) block([59, z, 66.2, z + 0.4], low, high, LIGHT);
+    for (const z of [57.6, 61]) block([116.8, z, 122, z + 0.4], low, high, LIGHT);
     for (const offset of [-wallOffset, wallOffset]) {
-      boxes.push({
-        x: (southDoor + northDoor) / 2 + offset,
-        y: (low + high) / 2,
-        z: (southCut + northCut) / 2,
-        width: Math.hypot(northDoor - southDoor, southCut - northCut),
-        height: high - low,
-        depth: 0.4,
-        yaw: angle,
-        shade: LIGHT,
-        solid: true,
-        roof: false,
-        outlined: true,
-      });
+      turnedBlock([center[0] + offset, center[1]], [length, 0.4], angle, low, high, LIGHT);
+    }
+    for (let i = 0; i < 7; i++) {
+      const along = -27 + i * 9;
+      const side = (i % 2 === 0 ? 1 : -1) * (halfWidth - 1.25);
+      const x = center[0] + Math.cos(angle) * along + Math.sin(angle) * side;
+      const z = center[1] - Math.sin(angle) * along + Math.cos(angle) * side;
+      turnedBlock([x, z], [1, 2.5], angle, low, i % 3 === 0 ? high : low + 1.4, MIDDLE);
     }
   }
 
   ground();
-  closedBlocks();
-  west();
+  monteDePiedad();
+  portales(46, [['N', 22, 25], ['S', 16, 19]]);
+  portales(92, [['N', 16, 19], ['S', 24, 27]]);
+  hotel();
   ayuntamiento();
+  twinBuilding();
   cathedral();
-  ruins();
+  sagrario();
+  atrium();
+  at(...RUINS_ORIGIN, ruins);
   palace();
+  closedBlocks();
+  bridges();
   plaza();
   streets();
   tunnel();

@@ -16,6 +16,12 @@ export interface Body {
   grounded: boolean;
 }
 
+export function nearby(boxes: readonly Box[], x: number, z: number, range: number): Box[] {
+  return boxes.filter(
+    (box) => Math.hypot(x - box.x, z - box.z) < range + Math.hypot(box.width, box.depth) / 2,
+  );
+}
+
 const bottom = (box: Box) => box.y - box.height / 2;
 const top = (box: Box) => box.y + box.height / 2;
 

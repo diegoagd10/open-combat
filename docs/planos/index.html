@@ -107,7 +107,7 @@ section a{color:inherit;text-underline-offset:3px}
   <p class="wrap cap">El modelo da dos vueltas. En la segunda, un corte horizontal baja y deja ver los interiores. En amarillo, los puentes.</p>
 </header>
 <main class="wrap">
-  <nav aria-label="Planos"><a href="#planta-baja">Planta baja</a><a href="#planta-alta">Planta alta</a><a href="#corte">Corte A-A'</a><a href="#alzado">Alzado del Palacio</a><a href="#datos">Superficies y símbolos</a></nav>
+  <nav aria-label="Planos"><a href="#planta-baja">Planta baja</a><a href="#planta-alta">Planta alta</a><a href="#corte">Corte A-A'</a><a href="#alzado">Alzado del Palacio</a><a href="#datos">Superficies y símbolos</a><a href="#catedral">Catedral en 3D</a></nav>
   <nav aria-label="Arte conceptual">
     <a href="#arte">Escenas nocturnas</a><a href="#personajes">Personajes en T</a>
     <a href="#armas">Armas</a><a href="#objetos">Objetos y arquitectura</a>
@@ -343,6 +343,35 @@ section a{color:inherit;text-underline-offset:3px}
       </figure>
     </div>
     <p><a href="#planta-baja">Volver a la planta baja</a></p>
+  </section>
+  <section id="catedral">
+    <div class="head">
+      <div><h2>Catedral en 3D</h2><p>La nave de 46 × 38 m conecta con Monte de Piedad y el Sagrario por las galerías a 4,15 m de altura.</p></div>
+      <a href="catedral.html">Explorar en 3D</a>
+    </div>
+    <div class="gallery">
+      <figure>
+        <video controls muted loop playsinline preload="none" style="display:block;width:100%;aspect-ratio:3/2" poster="../../art/models/catedral/portada.jpg" src="../../art/models/catedral/giro.mp4" aria-label="Giro de la Catedral en Three.js"></video>
+        <figcaption><strong>Fachada y campanarios</strong>Reproduce el giro de 360° para ver el exterior en Three.js.</figcaption>
+      </figure>
+      <figure><a href="../../art/models/catedral/nave.jpg"><img loading="lazy" src="../../art/models/catedral/nave.jpg" alt="Nave central y retablo"></a>
+        <figcaption><strong>Interior</strong>Vista de Blender con iluminación de presentación.</figcaption>
+      </figure>
+    </div>
+    <p>Se comprobaron los once huecos, las plataformas y los peldaños. Falta integrar el modelo en el juego y recorrerlo.</p>
+    <table>
+      <thead><tr><th>Modelo</th><th>Triángulos</th><th>Peso</th></tr></thead>
+      <tbody>
+        <tr><td><a download href="../../art/models/catedral/catedral.glb">GLB completo</a></td><td>140 909</td><td>10,06 MB</td></tr>
+        <tr><td><a download href="../../art/models/catedral/catedral-lejos.glb">GLB de lejos</a></td><td>33 642</td><td>1,94 MB</td></tr>
+      </tbody>
+    </table>
+    <p><a download href="../../art/models/catedral/catedral.blend">Fuente de Blender</a> · <a href="../../art/models/catedral/README.md">Medidas y comprobaciones</a></p>
+    <div class="gallery three">
+        <figure><a href="../../art/models/catedral/detalle.jpg"><img loading="lazy" src="../../art/models/catedral/detalle.jpg" alt="Cantera, nichos y rosetón"></a><figcaption>Cantera, nichos y rosetón</figcaption></figure>
+        <figure><a href="../../art/models/catedral/retablo.jpg"><img loading="lazy" src="../../art/models/catedral/retablo.jpg" alt="Retablo y veladoras"></a><figcaption>Retablo y veladoras</figcaption></figure>
+        <figure><a href="../../art/models/catedral/cenital.jpg"><img loading="lazy" src="../../art/models/catedral/cenital.jpg" alt="Cubierta y cúpula de talavera"></a><figcaption>Cubierta y cúpula de talavera</figcaption></figure>
+    </div>
   </section>
   <div id="modelos">
   <section id="modelo-luz">
@@ -653,8 +682,8 @@ rows('lista',[
 ['Luz','Tripo y Blender','Lista para revisar',1],['Colibrí','Tripo y Blender','Lista para revisar; falta versión ligera',1],['Taxi','Tripo y Blender','Listo para revisar; falta versión ligera',1],
 ['Banco de sonido, 18 audios','Sound','En main; faltan recargas y cambio de arma',1],
 ['El Patrón','Tripo y Blender','Pendiente; llevará las mismas 10 animaciones que Luz'],['Garza, rifle','Tripo y Blender','Pendiente'],['Jaguar, escopeta','Tripo y Blender','Pendiente'],
-['Camión de caja, camión de lona y auto','Tripo y Blender','Pendiente'],['Batería con la X, generador y carrete','Tripo','Pendiente'],['Calavera y calavera cúbica','Tripo','Pendiente'],['Portada y retablo de la Catedral','Tripo','Pendiente'],['Báscula','Tripo','Pendiente'],
-['Puestos, comercio, carpa y escenario','Blender','Pendiente'],['Bandera, ofrenda y objetos de calle','Blender','Pendiente'],['Muros, puentes, Metro y fachadas','Blender','Pendiente'],['Catedral, Palacio y ruinas','Blender','Pendiente'],['Caja eléctrica, lámpara y neones','Blender','Pendiente']],
+['Camión de caja, camión de lona y auto','Tripo y Blender','Pendiente'],['Batería con la X, generador y carrete','Tripo','Pendiente'],['Calavera y calavera cúbica','Tripo','Pendiente'],['Catedral, portada y retablo','Blender','Dos niveles de detalle listos. Falta integrar en el mapa',1],['Báscula','Tripo','Pendiente'],
+['Puestos, comercio, carpa y escenario','Blender','Pendiente'],['Bandera, ofrenda y objetos de calle','Blender','Pendiente'],['Muros, puentes, Metro y fachadas','Blender','Pendiente'],['Palacio y ruinas','Blender','Pendiente'],['Caja eléctrica, lámpara y neones','Blender','Pendiente']],
 ([a,b,c,d])=>`<tr><td>${a}</td><td>${b}</td><td${d?' class="done"':''}>${c}</td></tr>`);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const seen=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){if(!v.src)v.src='modelos/'+v.dataset.v+'.mp4';if(!still)v.play().catch(()=>{})}else v.pause()}},{rootMargin:'120px'});

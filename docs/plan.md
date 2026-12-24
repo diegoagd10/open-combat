@@ -21,4 +21,12 @@
 - [ ] Corregir la Catedral según la revisión de Diego.
 - [ ] Probar el recorrido tras sustituir la geometría visible del mapa en una entrega posterior.
 
+## 3. Personajes · [PR #7](https://github.com/diegoagd10/open-combat/pull/7)
+
+- [x] La cámara principal es en tercera persona.
+- [x] Los personajes pueden saltar y esquivar con un brinco a la izquierda o a la derecha. No ruedan.
+- [x] Animar a Luz con las 14 animaciones.
+- [ ] Decidir si se agrega caminar de lado y hacia atrás mientras apunta.
+- [ ] Hacer a El Patrón con las mismas 14 animaciones.
+
 Quedan fuera de estas entregas las mecánicas de combate y la sustitución del graybox en el juego.

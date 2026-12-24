@@ -401,8 +401,8 @@ section a{color:inherit;text-underline-offset:3px}
   </section>
   <section id="animaciones">
     <h2>Animaciones de Luz</h2>
-    <p>Son 11, y El Patrón llevará las mismas. Cada video muestra dos ángulos a la vez. Los de movimiento se repiten solos. Los demás se detienen al terminar y se repiten con el botón de reproducir. Empiezan sin sonido. Actívalo en los marcados «con sonido».</p>
-    <p>Caminar, sigilo y trotar parten del movimiento capturado de personas reales. La postura de apuntar, disparar, recargar, agacharse y cambiar de arma también. Los brazos, las manos y el arma se animaron aparte. Capturas: <a href="https://zenodo.org/records/8127870">100STYLE</a>, de Ian Mason, Sebastian Starke y Taku Komura (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), y <a href="https://accad.osu.edu/research/motion-lab/mocap-system-and-data">Open Motion Project</a>, de ACCAD, The Ohio State University (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), <a href="../../art/modelos/README.md#capturas-usadas">adaptadas a Luz</a>.</p>
+    <p>Son 14, y todos los personajes llevarán las mismas. Cada video muestra dos ángulos a la vez. Los de movimiento se repiten solos. Los demás se detienen al terminar y se repiten con el botón de reproducir. Empiezan sin sonido. Actívalo en los marcados «con sonido».</p>
+    <p>Caminar, sigilo y trotar parten del movimiento capturado de personas reales. La postura de apuntar, disparar, recargar, agacharse y cambiar de arma también. En saltar y esquivar, la captura mueve el torso, y las piernas se animaron para el alto y la distancia del juego. Los brazos, las manos y el arma se animaron aparte. Capturas: <a href="https://zenodo.org/records/8127870">100STYLE</a>, de Ian Mason, Sebastian Starke y Taku Komura (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), y <a href="https://accad.osu.edu/research/motion-lab/mocap-system-and-data">Open Motion Project</a>, de ACCAD, The Ohio State University (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), <a href="../../art/modelos/README.md#capturas-usadas">adaptadas a Luz</a>.</p>
     <div class="clips" id="clips"></div>
   </section>
   <section id="modelo-colibri">
@@ -465,7 +465,7 @@ section a{color:inherit;text-underline-offset:3px}
     </div>
     <div class="cols"><div><h3>Medidas</h3><table class="num"><tbody>
       <tr><td>Largo propuesto</td><td>4 m</td></tr><tr><td>Ancho resultante</td><td>2.3 m</td></tr><tr><td>Alto resultante</td><td>1.9 m</td></tr><tr><td>Auto en el mapa</td><td>4.4 × 2 × 1.5 m</td></tr>
-    </tbody></table><p>El mapa no cambia. La versión ligera del taxi se ajustará a 4.4 × 2 × 1.5 m para que coincida con su colisión.</p></div></div>
+    </tbody></table><p>El mapa no cambia. El taxi conserva sus proporciones y tendrá su propia caja de colisión de 4 × 2.3 × 1.9 m.</p></div></div>
   </section>
   <section id="revisar">
     <h2>Qué revisar</h2>
@@ -477,13 +477,16 @@ section a{color:inherit;text-underline-offset:3px}
         <li>Intensidad de las luces turquesa</li>
         <li>Peso y velocidad de las animaciones</li>
         <li>Cadencia, tambor y tiempo de recarga</li>
+        <li>Distancia del esquive: 1.8 m</li>
+        <li>Propuesta: caminar de lado y hacia atrás mientras apunta. En tercera persona se nota si faltan. Aún no están hechas.</li>
       </ul></div>
       <div><h3>Detalles por corregir</h3><ul>
         <li>La placa trasera del taxi salió inventada e ilegible.</li>
         <li>El arma gris del cambio de arma es un bloque temporal. Se reemplaza al generar la Jaguar o la Garza.</li>
         <li>Caer según el terreno y el golpe se resuelve en el juego. Este video muestra una sola caída.</li>
         <li>El fogonazo es una forma sencilla. El efecto final se hace en el juego.</li>
-        <li>Los sonidos de recarga y cambio de arma son provisionales y no están en el banco. Falta el de disparo sin munición. También falta animar rodar, que ya tiene audio.</li>
+        <li>Los sonidos de recarga y cambio de arma son provisionales y no están en el banco. Falta el de disparo sin munición.</li>
+        <li>El sonido de esquivar se creó para rodar, que ya no está en el juego. Saltar usa pisadas del banco.</li>
       </ul></div>
     </div>
   </section>
@@ -561,8 +564,8 @@ section a{color:inherit;text-underline-offset:3px}
       <div><a href="../../art/audio/zocalo/correr.wav" download>WAV</a> · <a href="../../art/audio/zocalo/correr.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Rodar</strong><small>Maniobra evasiva · 1.05 s</small></div>
-      <audio id="rodar" controls preload="metadata" aria-label="Rodar" src="../../art/audio/zocalo/rodar.wav"></audio>
+      <div><strong>Esquivar</strong><small>Brinco lateral · 1.05 s</small></div>
+      <audio id="rodar" controls preload="metadata" aria-label="Esquivar" src="../../art/audio/zocalo/rodar.wav"></audio>
       <div><a href="../../art/audio/zocalo/rodar.wav" download>WAV</a> · <a href="../../art/audio/zocalo/rodar.mp3" download>MP3</a></div>
     </div>
     <div class="track">
@@ -665,6 +668,9 @@ rows('clips',[
 ['luz-caminar','Caminar','1.7 m/s. Encorvada, con el arma lista. Con sonido.'],
 ['luz-trotar','Trotar','4.3 m/s, con el arma cruzada. Con sonido.'],
 ['luz-esprintar','Esprintar','7.5 m/s, con zancada más larga y el torso inclinado. Con sonido.'],
+['luz-saltar','Saltar','Sube 1 m y dura 0.67 s en el aire, igual que en el mapa. Con sonido.'],
+['luz-esquivarizq','Esquivar a la izquierda','Brinco de 1.8 m para evitar las balas. Baja un poco el arma y vuelve a apuntar. Con sonido.'],
+['luz-esquivarder','Esquivar a la derecha','El mismo brinco hacia el otro lado. Con sonido.'],
 ['luz-apuntar','Apuntar','Sube el arma en 0.3 s, con la mira a la altura del ojo, y la vuelve a bajar.'],
 ['luz-disparar','Disparar','Ráfaga de 9 disparos con el dedo en el gatillo. La luz del tambor baja. Con sonido.'],
 ['luz-recargar','Recargar','2.8 s. Suelta el tambor vacío y toma otro del cinturón. Con sonido provisional.'],
@@ -683,7 +689,7 @@ $('patron').innerHTML=[0,3,6,9].map(y=>`<path d="M70 ${Y(y)}H350" stroke="light-
 rows('lista',[
 ['Luz','Tripo, Blender y capturas','Con movimiento capturado, lista para revisar',1],['Colibrí','Tripo y Blender','Lista para revisar; falta versión ligera',1],['Taxi','Tripo y Blender','Listo para revisar; falta versión ligera',1],
 ['Banco de sonido, 18 audios','Sound','Listo; recarga y cambio de arma provisionales, aparte',1],
-['El Patrón','Tripo y Blender','Pendiente; llevará las mismas 11 animaciones que Luz, con el mismo método y las mismas capturas'],['Garza, rifle','Tripo y Blender','Pendiente'],['Jaguar, escopeta','Tripo y Blender','Pendiente'],
+['El Patrón','Tripo y Blender','Pendiente; llevará las mismas 14 animaciones que Luz, con el mismo método y las mismas capturas'],['Garza, rifle','Tripo y Blender','Pendiente'],['Jaguar, escopeta','Tripo y Blender','Pendiente'],
 ['Camión de caja, camión de lona y auto','Tripo y Blender','Pendiente'],['Batería con la X, generador y carrete','Tripo','Pendiente'],['Calavera y calavera cúbica','Tripo','Pendiente'],['Catedral, portada y retablo','Blender','Dos niveles de detalle listos; faltan correcciones e integrarla en el mapa',1],['Báscula','Tripo','Pendiente'],
 ['Puestos, comercio, carpa y escenario','Blender','Pendiente'],['Bandera, ofrenda y objetos de calle','Blender','Pendiente'],['Muros, puentes, Metro y fachadas','Blender','Pendiente'],['Palacio y ruinas','Blender','Pendiente'],['Caja eléctrica, lámpara y neones','Blender','Pendiente']],
 ([a,b,c,d])=>`<tr><td>${a}</td><td>${b}</td><td${d?' class="done"':''}>${c}</td></tr>`);

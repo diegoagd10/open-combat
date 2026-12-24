@@ -8,8 +8,8 @@ Abre [el banco de sonido](../../docs/planos/index.html#sonido) en el navegador. 
 - Reproduce los WAV a 48 kHz. Los MP3 contienen el mismo material para escucha y revisión. La propiedad `loop` indica si se recomienda repetir el archivo completo.
 - Reproduce `music.intro` una vez. Alterna `music.explore` y `music.combat` con una transición de volumen. Mantén `ambience.plaza` en un canal independiente. Evita que la música enmascare los pasos.
 - Usa `ui.move` al cambiar de opción, `ui.confirm` al aceptar y `ui.back` al regresar. Reproduce la interfaz sin posición espacial.
-- Alterna `player.walk` y `player.run` al cambiar de velocidad. Son secuencias de ocho y doce pisadas. Detén la secuencia al perder contacto con el suelo, rodar, morir o detenerse.
-- Dispara `player.roll` y `player.death` una vez al entrar en cada estado. La muerte incluye caída y apagado y no lleva voz.
+- Alterna `player.walk` y `player.run` al cambiar de velocidad. Son secuencias de ocho y doce pisadas. Detén la secuencia al perder contacto con el suelo, esquivar, morir o detenerse.
+- Dispara `player.dodge` y `player.death` una vez al entrar en cada estado. La muerte incluye caída y apagado y no lleva voz. `player.dodge` usa `rodar.wav`, creado para una maniobra que ya no está en el juego. Su golpe cae al aterrizar si empieza al despegar.
 - Cada evento `weapon.*` contiene un solo disparo. Reproduce uno por disparo efectivo, también en ráfagas. Coloca el sonido `hit.*` en el punto de impacto, según el material o el personaje alcanzado.
 
 La música instrumental y los efectos se generaron con inteligencia artificial, con la generación de sonido de ChatGPT. Los archivos publicados tienen ajustes de nivel, recortes y fundidos. El plan permite escucharlos de forma independiente al motor del juego.

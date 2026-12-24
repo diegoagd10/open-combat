@@ -1,6 +1,6 @@
 # open-combat
 
-Shooter en primera persona, de código abierto, que corre en el navegador.
+Shooter en tercera persona, de código abierto, que corre en el navegador.
 Hecho con TypeScript, Three.js y Vite.
 
 Por ahora se puede recorrer el primer mapa, el Zócalo, hecho con cajas en blanco y negro.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Planos del Zócalo</title>
+<title>Zócalo · Planos y arte conceptual</title>
 <meta name="claude:search" content="Architectural drawing set for a town square game map: a rotating 3D model video, ground floor and upper floor plans, a section and a palace elevation, in black and white with yellow bridges. Zoom into each drawing. Also known as floor plans, blueprints or level design layout for a shooter.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
 <style>
@@ -41,16 +41,35 @@ th{font-weight:600}
 dl{display:grid;grid-template-columns:44px 1fr;gap:10px 14px;margin:0;align-items:center;font-size:15px}
 dt{display:grid;height:22px}dd{margin:0}
 dt svg{width:44px;height:22px;background:#fff}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+.gallery.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gallery.wide{grid-template-columns:1fr}
+.gallery figure{margin:0}
+.gallery a{display:block;cursor:zoom-in}
+.gallery img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#141824}
+.poses img{aspect-ratio:1;background:#818181}
+#armas img{aspect-ratio:16/9}
+.gallery figcaption{margin-top:8px;font-size:15px;color:var(--soft)}
+.gallery strong{display:block;font-size:17px;color:var(--ink)}
+.gallery+h3{margin-top:36px}
+section a{color:inherit;text-underline-offset:3px}
+#objetos{padding-bottom:48px}
+@media(max-width:760px){.gallery,.gallery.three{grid-template-columns:1fr}}
+@media print{.gallery figure{break-inside:avoid}}
 </style>
 </head>
 <body>
 <header class="hero">
-  <div class="wrap top"><h1>Zócalo, Mapa 1</h1><p>Planos arquitectónicos y modelo 3D. El terreno mide 200 × 170 m.</p></div>
+  <div class="wrap top"><h1>Zócalo, Mapa 1</h1><p>Planos, modelo 3D y arte conceptual. El terreno mide 200 × 170 m.</p></div>
   <video src="giro.mp4" poster="poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Modelo 3D del Zócalo girando"></video>
   <p class="wrap cap">El modelo da dos vueltas. En la segunda, un corte horizontal baja y deja ver los interiores. En amarillo, los puentes.</p>
 </header>
 <main class="wrap">
   <nav aria-label="Planos"><a href="#planta-baja">Planta baja</a><a href="#planta-alta">Planta alta</a><a href="#corte">Corte A-A'</a><a href="#alzado">Alzado del Palacio</a><a href="#datos">Superficies y símbolos</a></nav>
+  <nav aria-label="Arte conceptual">
+    <a href="#arte">Escenas nocturnas</a><a href="#personajes">Personajes en T</a>
+    <a href="#armas">Armas</a><a href="#objetos">Objetos y arquitectura</a>
+  </nav>
   <section id="planta-baja"><div class="head"><div><h2>Planta baja</h2><p>Cortada a 1.20 m sobre el piso. Los puentes pasan por encima y el túnel del Metro por debajo, por eso van con línea punteada.</p></div><button type="button" aria-pressed="false">Ver a detalle</button></div>
     <div class="sheet" tabindex="0" style="--min:720px;--zoom:2600px"><img src="planta-baja.svg" width="244" height="230" alt="Planta baja del Zócalo con cotas, ejes, edificios, plaza, calles y cobertura"></div></section>
   <section id="planta-alta"><div class="head"><div><h2>Planta alta</h2><p>Segundo piso, al nivel +4.15 m. Los diez puentes numerados unen los edificios en un circuito completo.</p></div><button type="button" aria-pressed="false">Ver a detalle</button></div>
@@ -70,6 +89,188 @@ dt svg{width:44px;height:22px;background:#fff}
       <dt><svg viewBox="0 0 44 22"><path d="M4 11h36" stroke="#111" stroke-width="2" stroke-dasharray="6 4"/></svg></dt><dd>Elemento por encima o por debajo del corte</dd>
       <dt><svg viewBox="0 0 44 22"><path d="M4 11h32m-7 -5l7 5l-7 5" fill="none" stroke="#111" stroke-width="2"/></svg></dt><dd>Escalera: S sube, B baja</dd>
     </dl></div>
+  </section>
+  <section id="arte">
+    <div class="head"><div>
+      <h2>Después del apagón</h2>
+      <p>El Patrón cobra por cada hora de electricidad. Luz y sus vecinos tienen hasta el amanecer para conectar el último transformador del Centro a los refugios del Metro.</p>
+    </div></div>
+    <div class="gallery wide">
+      <figure>
+        <a href="../../art/concept/zocalo/noche/07-plaza.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/07-plaza.png" alt="El Zócalo de noche"></a>
+        <figcaption><strong>El Zócalo de noche</strong> El cian marca las conexiones vecinales y el magenta los puntos de control. Las veladoras y el cempasúchil señalan lugares de reunión.</figcaption>
+      </figure>
+    </div>
+    <p>Selecciona cualquier imagen para abrir el PNG original. Las escenas muestran dos recorridos posibles por el mapa.</p>
+    <div class="gallery three">
+      <figure>
+        <a href="../../art/concept/zocalo/noche/01-tianguis.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/01-tianguis.png" alt="Tianguis"></a>
+        <figcaption><strong>Tianguis</strong> Luz busca cable entre los puestos.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../art/concept/zocalo/noche/02-catedral.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/02-catedral.png" alt="Catedral"></a>
+        <figcaption><strong>Catedral</strong> La nave central sirve de refugio.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../art/concept/zocalo/noche/03-calle-alta.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/03-calle-alta.png" alt="Calle alta"></a>
+        <figcaption><strong>Calle alta</strong> El Patrón vigila los toldos desde la pasarela.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../art/concept/zocalo/noche/04-monte-de-piedad.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/04-monte-de-piedad.png" alt="Monte de Piedad"></a>
+        <figcaption><strong>Monte de Piedad</strong> Luz reactiva el enlace de la planta alta.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../art/concept/zocalo/noche/05-asta-bandera.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/05-asta-bandera.png" alt="Asta bandera"></a>
+        <figcaption><strong>Asta bandera</strong> El Patrón llega al centro de la plaza.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../art/concept/zocalo/noche/06-palacio-nacional.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/06-palacio-nacional.png" alt="Palacio Nacional"></a>
+        <figcaption><strong>Palacio Nacional</strong> Desde el balcón se distinguen los sectores que aún controla.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="personajes">
+    <div class="head"><div>
+      <h2>Personajes en pose de T</h2>
+      <p>Para modelar, alinea las plantas de los pies y la coronilla en las tres vistas. Comprueba la altura de hombros, codos y muñecas. En el perfil, el brazo se proyecta hacia la cámara.</p>
+    </div></div>
+    <div class="gallery wide">
+      <figure>
+        <a href="../../art/concept/zocalo/noche/08-personajes.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/08-personajes.png" alt="Luz y El Patrón"></a>
+        <figcaption><strong>Luz y El Patrón</strong> Comparación de siluetas, vestuario e iluminación durante la partida.</figcaption>
+      </figure>
+    </div>
+    <h3>Luz · La Red</h3>
+    <p>La electricista trabaja con comerciantes y repartidores. Su mochila de baterías lleva la misma X que las cajas de conexión del barrio.</p>
+    <div class="gallery three poses">
+      <figure>
+        <a href="../../art/concept/zocalo/noche/luz-frente.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/luz-frente.png" alt="Luz · Frente"></a>
+        <figcaption><strong>Luz · Frente</strong></figcaption>
+      </figure>
+      <figure>
+        <a href="../../art/concept/zocalo/noche/luz-espalda.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/luz-espalda.png" alt="Luz · Espalda"></a>
+        <figcaption><strong>Luz · Espalda</strong></figcaption>
+      </figure>
+      <figure>
+        <a href="../../art/concept/zocalo/noche/luz-perfil.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/luz-perfil.png" alt="Luz · Perfil"></a>
+        <figcaption><strong>Luz · Perfil</strong></figcaption>
+      </figure>
+    </div>
+    <h3>El Patrón · La Serpiente</h3>
+    <p>El narcotraficante controla el suministro de combustible. Una serpiente bordada en oro recorre la espalda de su chamarra granate.</p>
+    <div class="gallery three poses">
+      <figure>
+        <a href="../../art/concept/zocalo/noche/patron-frente.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/patron-frente.png" alt="El Patrón · Frente"></a>
+        <figcaption><strong>El Patrón · Frente</strong></figcaption>
+      </figure>
+      <figure>
+        <a href="../../art/concept/zocalo/noche/patron-espalda.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/patron-espalda.png" alt="El Patrón · Espalda"></a>
+        <figcaption><strong>El Patrón · Espalda</strong></figcaption>
+      </figure>
+      <figure>
+        <a href="../../art/concept/zocalo/noche/patron-perfil.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/patron-perfil.png" alt="El Patrón · Perfil"></a>
+        <figcaption><strong>El Patrón · Perfil</strong></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="armas">
+    <div class="head"><div>
+      <h2>Armas · Art déco industrial</h2>
+      <p>Cada lámina muestra ambos perfiles y, debajo, el frente a la izquierda y la parte trasera a la derecha. El cobre, el latón envejecido y la madera unen los tres diseños. El grabado y el color de la luz distinguen cada pieza.</p>
+    </div></div>
+    <div class="gallery wide">
+      <figure>
+        <a href="../../art/concept/zocalo/noche/arma-metralleta.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/arma-metralleta.png" alt="Metralleta · Colibrí"></a>
+        <figcaption><strong>Metralleta · Colibrí</strong> Silueta compacta y tambor de luz turquesa.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../art/concept/zocalo/noche/arma-rifle.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/arma-rifle.png" alt="Rifle · Garza"></a>
+        <figcaption><strong>Rifle · Garza</strong> Perfil largo, mira telescópica y acentos ámbar.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../art/concept/zocalo/noche/arma-escopeta.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/arma-escopeta.png" alt="Escopeta · Jaguar"></a>
+        <figcaption><strong>Escopeta · Jaguar</strong> Doble cañón, madera rojiza y reflejos magenta.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="objetos">
+    <div class="head"><div>
+      <h2>Objetos y arquitectura</h2>
+      <p>Referencias 2D de GPT Image para modelado. Las medidas corresponden al prototipo. Para ajustar los volúmenes y las colisiones, consulta <a href="../../src/zocalo.ts">el mapa</a> y <a href="../../src/builder.ts">las piezas reutilizables</a>. Los detalles de las ilustraciones pueden variar entre vistas.</p>
+    </div></div>
+    <h3>Plaza y comercio</h3>
+    <div class="gallery ">
+      <figure>
+        <a href="../../art/concept/zocalo/noche/kit-puestos.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-puestos.png" alt="Tianguis y quioscos"></a>
+        <figcaption><strong>Tianguis y quioscos</strong> 34 puestos de 3.7 × 2.8 m y 3 m de alto. Quiosco de 2.6 × 2.6 m con techo de 3.2 m.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../art/concept/zocalo/noche/kit-comercio.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-comercio.png" alt="Tiendas y mobiliario"></a>
+        <figcaption><strong>Tiendas y mobiliario</strong> Locales de los Portales, hotel y Monte de Piedad. Mostradores de 1.1 m de alto y cajas cúbicas de 1.4 m por lado.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../art/concept/zocalo/noche/kit-vehiculos.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-vehiculos.png" alt="Camiones y autos"></a>
+        <figcaption><strong>Camiones y autos</strong> Seis camiones de 8 × 2.7 m en la plaza. En las calles hay autos de 3 a 5 m y camiones de 8 a 13 m de largo.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../art/concept/zocalo/noche/kit-bandera.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-bandera.png" alt="Bandera y asta"></a>
+        <figcaption><strong>Bandera y asta</strong> Basamento de 12 × 12 m, plataforma de 9 × 9 m y dos escalinatas. El asta llega a la cota de 30 m.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../art/concept/zocalo/noche/kit-carpa.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-carpa.png" alt="Carpa y escenario"></a>
+        <figcaption><strong>Carpa y escenario</strong> Carpa de 15 × 11 m con cuatro accesos. Escenario de 15 × 8.5 m con plataforma de 1.2 m y cuatro escalones.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../art/concept/zocalo/noche/kit-ofrenda.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-ofrenda.png" alt="Ofrenda"></a>
+        <figcaption><strong>Ofrenda</strong> Tres plataformas escalonadas sobre una base de 12 × 10 m. La calavera corona el conjunto a 6.2 m.</figcaption>
+      </figure>
+    </div>
+    <h3>Construcción y calles</h3>
+    <div class="gallery ">
+      <figure>
+        <a href="../../art/concept/zocalo/noche/kit-muros.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-muros.png" alt="Paredes, vanos y suelos"></a>
+        <figcaption><strong>Paredes, vanos y suelos</strong> Paños ciegos, esquinas, divisiones interiores y tramos de fachada. Mantener libres los huecos de las plantas.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../art/concept/zocalo/noche/kit-puentes.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-puentes.png" alt="Puentes y escaleras"></a>
+        <figcaption><strong>Puentes y escaleras</strong> Diez conexiones en planta alta. Tablero a +4.15 m, paso de 2.5 a 3 m, barandal de 1 m y pantallas alternadas de 2.5 m de largo.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../art/concept/zocalo/noche/kit-calle.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-calle.png" alt="Barreras y vegetación"></a>
+        <figcaption><strong>Barreras y vegetación</strong> Barrera vial de 0.6 m de fondo y 1.15 m de alto. Jardineras bajas de 1.1 m y setos de 2.5 m. Árbol de 4.8 m.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../art/concept/zocalo/noche/kit-metro.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-metro.png" alt="Metro"></a>
+        <figcaption><strong>Metro</strong> Dos bocas de 5 × 3 m con 13 escalones cada una. Vestíbulos y túnel de 4.5 m de ancho con siete obstáculos alternados a −3.75 m.</figcaption>
+      </figure>
+    </div>
+    <h3>Edificios y monumentos</h3>
+    <div class="gallery ">
+      <figure>
+        <a href="../../art/concept/zocalo/noche/kit-catedral.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-catedral.png" alt="Catedral y Sagrario"></a>
+        <figcaption><strong>Catedral y Sagrario</strong> Torres, cúpulas, mirador y galería. Pilares de 1.4 × 1.4 m, bancas de 7 × 0.9 m y pasillo central de 4 m.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../art/concept/zocalo/noche/kit-palacio.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-palacio.png" alt="Palacio Nacional"></a>
+        <figcaption><strong>Palacio Nacional</strong> Tres portadas en la fachada de 120 m. Patios Mariano, central y de Honor. Base central de 8 × 8 m con pedestal.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../art/concept/zocalo/noche/kit-ruinas.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-ruinas.png" alt="Ruinas del Templo"></a>
+        <figcaption><strong>Ruinas del Templo</strong> Excavación a −1.35 m. Dos escalinatas de 18 peldaños suben entre plataformas hasta la planta alta.</figcaption>
+      </figure>
+      <figure>
+        <a href="../../art/concept/zocalo/noche/kit-fachadas.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-fachadas.png" alt="Edificios del perímetro"></a>
+        <figcaption><strong>Edificios del perímetro</strong> Monte de Piedad y hotel al poniente. Ayuntamiento y edificio gemelo al sur. Los bloques cerrados delimitan el mapa.</figcaption>
+      </figure>
+    </div>
+    <h3>Ambientación adicional</h3>
+    <div class="gallery ">
+      <figure>
+        <a href="../../art/concept/zocalo/noche/kit-energia.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-energia.png" alt="Energía y señalización"></a>
+        <figcaption><strong>Energía y señalización</strong> Propuesta de ambientación para las dos facciones. Usar piezas de pared y cables fuera de las rutas de paso.</figcaption>
+      </figure>
+    </div>
+    <p><a href="#planta-baja">Volver a la planta baja</a></p>
   </section>
 </main>
 <script>{

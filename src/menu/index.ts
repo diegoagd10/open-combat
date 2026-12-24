@@ -3,10 +3,36 @@ import { readSettings, saveSettings } from './settings';
 import move from '../../art/audio/zocalo/menu-mover.wav';
 import accept from '../../art/audio/zocalo/menu-aceptar.wav';
 import back from '../../art/audio/zocalo/menu-volver.wav';
-import intro from '../../art/audio/zocalo/intro.mp3';
 
 const settings = readSettings();
-const music = new Audio(intro);
+const music = document.querySelector<HTMLAudioElement>('#theme')!;
+const scene = document.querySelector<HTMLVideoElement>('#scene')!;
+const motion = document.querySelector<HTMLButtonElement>('#motion')!;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+function updateMotionLabel() {
+  motion.textContent = scene.paused ? 'Animar fondo' : 'Pausar fondo';
+}
+
+function setMotion(enabled: boolean) {
+  if (enabled) void scene.play().catch(updateMotionLabel);
+  else scene.pause();
+  updateMotionLabel();
+}
+
+motion.onclick = () => setMotion(scene.paused);
+scene.onplay = scene.onpause = updateMotionLabel;
+scene.querySelector('source')!.onerror = () => { motion.hidden = true; };
+reduced.onchange = () => setMotion(!reduced.matches);
+setMotion(!reduced.matches);
+
+// El navegador permite iniciar el audio tras la primera interacción.
+function startMusic() {
+  if (music.paused) void music.play().catch(() => {});
+}
+document.addEventListener('click', startMusic, { capture: true });
+document.addEventListener('keydown', startMusic);
+
 const sounds = [music, new Audio(move), new Audio(accept), new Audio(back)];
 const [, tick, confirm, cancel] = sounds;
 
@@ -48,10 +74,9 @@ function show(id: string) {
     ? current.querySelector<HTMLElement>('[data-to=' + previous + ']')! : items()[0];
   target.focus();
   play(returning ? cancel : confirm);
-  if (previous === 'inicio' && music.paused && !music.ended) play(music);
 }
 
-for (const button of document.querySelectorAll<HTMLButtonElement>('button')) {
+for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-to]')) {
   button.onclick = () => show(button.dataset.to!);
   button.onpointerenter = () => {
     if (document.activeElement !== button) {

@@ -10,14 +10,22 @@ body {
   font: 16px system-ui, sans-serif;
   background: #050913;
 }
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 32%;
+  z-index: -2;
+}
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg,#030914fa, #030914cc 26%, transparent 68%),
-    linear-gradient(0deg,#030914ed,transparent 28%),
-    url('../../art/concept/zocalo/noche/07-plaza.png') 52% center / cover;
+  background: linear-gradient(90deg,#030914f7,#030914bb 27%,transparent 64%),
+    linear-gradient(0deg,#030914f5,transparent 28%,transparent 80%,#030914bf);
 }
 header,footer,small {
   display: flex;
@@ -27,6 +35,19 @@ header,footer,small {
   letter-spacing: .09em;
 }
 header { border-bottom: 1px solid #ffffff38; padding-bottom: 18px }
+header span { margin: 0 24px 0 auto }
+#motion {
+  width: auto;
+  font: inherit;
+  padding: 10px;
+  margin: 0;
+  background: #05152780;
+  color: white;
+  border: 1px solid #ffffff59;
+  text-transform: none;
+}
+#motion[hidden] { display: none }
+#motion:hover { color: var(--cyan); border-color: currentColor }
 header b { font-size: 18px; letter-spacing: .18em }
 i { color: var(--cyan); font: bold 26px system-ui; vertical-align: middle }
 footer { color: #c7d3e4; letter-spacing: .02em }
@@ -72,5 +93,14 @@ p { line-height: 1.45; padding: 12px 16px; background: #050b19dc }
   header span,footer b { display: none }
   small,footer { font-size: 11px }
   h1 { font-size: 16vw }
-  body::before { background-position: 64% center; opacity: .64 }
+  #scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 32%;
+  z-index: -2;
+}
+body::before { background-position: 64% center; opacity: .64 }
 }

@@ -6,7 +6,15 @@
   <title>Open Combat · Zócalo</title>
 </head>
 <body>
-  <header><b><i>✕</i> LA RED</b><span>CDMX &nbsp; / &nbsp; 19°26′ N &nbsp; 99°08′ O</span></header>
+  <audio id="theme" loop preload="none" src="/art/menu/guardia.mp3"></audio>
+  <video id="scene" muted loop playsinline preload="none" aria-hidden="true" poster="/art/menu/guardia.webp">
+    <source src="/art/menu/guardia.mp4" type="video/mp4">
+  </video>
+  <header>
+    <b><i>✕</i> LA RED</b>
+    <span>CDMX &nbsp; / &nbsp; 19°26′ N &nbsp; 99°08′ O</span>
+    <button id="motion" type="button" aria-controls="scene">Pausar fondo</button>
+  </header>
   <main>
     <section id="inicio">
       <small>01 &nbsp; / &nbsp; DESPUÉS DEL APAGÓN</small>

@@ -1,17 +1,32 @@
 # Catedral del Zócalo
 
-Propuesta de estilo para revisión de Diego. Modelado original en Blender 5.3 a partir de la [nave](../../concept/zocalo/noche/02-catedral.png), el [kit](../../concept/zocalo/noche/kit-catedral.png) y la función cathedral de [zocalo.ts](../../../src/zocalo.ts).
+Propuesta para revisión de estilo. El exterior toma como referencia [la plaza](../../concept/zocalo/noche/07-plaza.png) y [el kit de la catedral](../../concept/zocalo/noche/kit-catedral.png). La iluminación de las columnas, el tapiz y el retablo siguen la [escena de la nave](../../concept/zocalo/noche/02-catedral.png).
 
-![Portada](portada.jpg)
-![Nave](nave.jpg)
+![Fachada sur con campanarios abiertos y cúpula de talavera](portada.jpg)
+![Nave central vista desde el pasillo](nave.jpg)
 
-- [Fuente modular](catedral.blend) con pilares, bancas y campanarios enlazados. La arquería, el retablo y las cubiertas son objetos independientes.
-- [Modelo de navegador](catedral.glb) con 27 248 triángulos, 13 materiales y 1 385 732 bytes. Agrupado por material, sin imágenes externas ni texturas. Three.js dibuja el edificio en 13 llamadas sin sombras.
-- [Giro de 360°](giro.mp4) renderizado con Three.js. La plataforma y las luces son de presentación. El suelo real pertenece al mapa.
+| Cantera, nichos y rosetón | Retablo y veladoras |
+| --- | --- |
+| ![Detalle de la portada oeste](detalle.jpg) | ![Vista del altar](retablo.jpg) |
+
+[Ver el giro de 360° en Three.js](giro.mp4) · [Ver la cubierta desde arriba](cenital.jpg) · [Abrir el original de Blender 5.3](catedral.blend)
+
+## Modelos para navegador
+
+| Uso | Triángulos | Materiales | Bytes |
+| --- | ---: | ---: | ---: |
+| [Edificio completo](catedral.glb) | 140 909 | 14 | 10 059 340 |
+| [Exterior a distancia](catedral-lejos.glb) | 33 642 | 11 | 1 944 404 |
+
+El modelo de distancia conserva el contorno de los campanarios, las campanas, la cúpula, las portadas y los vitrales. Simplifica la talla, los remates y la vegetación. Para acercarse o recorrer la nave se necesita el modelo completo. Ambos comparten origen y escala.
+
+La fuente incluye módulos enlazados de bancas, pilares y campanarios. Las texturas originales están empaquetadas en Blender y en los GLB. La cantera y el pavimento del modelo completo tienen mapas de normales. Las imágenes llegan a 1024 px por lado en la versión completa y 256 px en la lejana. Ambas usan colores de vértice y `KHR_mesh_quantization`, compatible con `GLTFLoader`.
+
+Las imágenes fijas se renderizaron en Cycles. La colección de presentación guarda la peana, las luces y las cámaras. Los GLB incluyen materiales emisivos en vitrales, tubos, faroles y llamas. Las luces que iluminan el entorno y la peana se añaden solo en las vistas de revisión. El vídeo muestra el GLB completo en Three.js a 24 fotogramas por segundo.
 
 ## Encaje con el mapa
 
-El GLB usa metros, eje Y vertical y coordenadas del mapa. Añadir la escena completa con transformación identidad. La fachada mira hacia +Z. Conservar las colisiones del graybox. Este piloto no modifica el motor ni sustituye la geometría visible.
+El GLB usa metros, eje Y vertical y las coordenadas de la función `cathedral` de [zocalo.ts](../../../src/zocalo.ts). Añadir la escena completa con transformación identidad. La fachada mira hacia +Z. Conservar las colisiones del graybox. Este piloto no modifica el motor ni sustituye la geometría visible.
 
 | Elemento | Medida en metros |
 | --- | --- |
@@ -25,4 +40,6 @@ El GLB usa metros, eje Y vertical y coordenadas del mapa. Añadir la escena comp
 
 Los puentes pertenecen al mapa y se mantienen sus huecos. Las cúpulas y los remates sustituyen los volúmenes de referencia sobre las cubiertas. La ornamentación no se usa para colisiones.
 
-Se comprobó el GLB cargado con GLTFLoader mediante rayos a intervalos de 10 cm en los accesos desde 5 cm sobre el piso, incluidos los dos puentes, la torre y la ventana central. Se comprobó también la cota central de las tres plataformas y los peldaños. Falta probar el recorrido integrado cuando se apruebe el estilo.
+## Verificación
+
+Se cargaron ambos modelos con `GLTFLoader` en Chromium. Se comprobó el GLB completo mediante rayos a intervalos de 10 cm en los accesos desde 5 cm sobre el piso, incluidos los dos puentes, la entrada de la torre, las dos ventanas del mirador y la ventana central. Se comprobó también la cota central de las tres plataformas y los peldaños. Falta probar el recorrido integrado cuando se apruebe el estilo.

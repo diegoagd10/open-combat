@@ -28,6 +28,22 @@ Abre la dirección que aparece en la terminal, normalmente http://localhost:5173
 
 Para compilar la versión final: `npm run build`.
 
+## Planos
+
+En [docs/planos](docs/planos) están las plantas, el corte, el alzado del Palacio y un video del modelo 3D girando.
+Para ver todo junto, abre `docs/planos/index.html` en el navegador.
+
+Se generan con las mismas medidas del mapa. Si el mapa cambia, vuelve a generarlos:
+
+```sh
+npm run planos
+npm run video
+```
+
+El video necesita `ffmpeg` y Chromium. Si Chromium no está en `/usr/bin/chromium`, indica su ruta en la variable `CHROMIUM`.
+
+Los nombres de los planos, la tabla de superficies y la de puentes se cambian a mano.
+
 ## Licencia
 
 [MIT](LICENSE). Los modelos, sonidos y mapas deben ser originales o de licencia libre.

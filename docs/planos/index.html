@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planos del Zócalo</title>
+<meta name="claude:search" content="Architectural drawing set for a town square game map: a rotating 3D model video, ground floor and upper floor plans, a section and a palace elevation, in black and white with yellow bridges. Zoom into each drawing. Also known as floor plans, blueprints or level design layout for a shooter.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f1f1ee);--soft:light-dark(#5a5a57,#b4b4ae);--line:light-dark(#111,#6d6d69)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+.hero{background:#d8d8d4;color:#111}
+.hero video{display:block;width:100%;max-height:78vh;object-fit:contain;background:#d8d8d4}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+.top{display:flex;flex-wrap:wrap;gap:4px 40px;align-items:end;justify-content:space-between;padding-block:28px 20px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:500;margin:0}
+.top p{margin:0;max-width:34em}
+.cap{padding-block:12px 24px;margin-block:0;font-size:15px}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;padding-block:12px;border-bottom:1px solid var(--line)}
+nav a{color:inherit;padding:10px 0;text-underline-offset:4px}
+section{padding-block:clamp(32px,5vw,64px) 0}
+.head{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:end;justify-content:space-between;margin-bottom:16px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:500;margin:0 0 4px}
+.head p{margin:0;color:var(--soft);max-width:44em}
+button{font:inherit;font-weight:500;min-height:44px;padding:0 18px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid #ffe600;outline-offset:2px}
+.sheet{background:#fff;border:1px solid var(--line);overflow:auto}
+.sheet.zoom{max-height:92vh}
+.sheet img{display:block;width:100%;height:auto;min-width:var(--min,0);margin:auto}
+.sheet.zoom img{width:var(--zoom);max-width:none}
+.data{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px 56px;padding-bottom:72px}
+h3{font-size:18px;font-weight:600;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:7px 0;border-bottom:1px solid light-dark(#d8d8d4,#3b3b39);text-align:left;font-weight:400}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+th{font-weight:600}
+dl{display:grid;grid-template-columns:44px 1fr;gap:10px 14px;margin:0;align-items:center;font-size:15px}
+dt{display:grid;height:22px}dd{margin:0}
+dt svg{width:44px;height:22px;background:#fff}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap top"><h1>Zócalo, Mapa 1</h1><p>Planos arquitectónicos y modelo 3D. El terreno mide 200 × 170 m.</p></div>
+  <video src="giro.mp4" poster="poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Modelo 3D del Zócalo girando"></video>
+  <p class="wrap cap">El modelo da dos vueltas. En la segunda, un corte horizontal baja y deja ver los interiores. En amarillo, los puentes.</p>
+</header>
+<main class="wrap">
+  <nav aria-label="Planos"><a href="#planta-baja">Planta baja</a><a href="#planta-alta">Planta alta</a><a href="#corte">Corte A-A'</a><a href="#alzado">Alzado del Palacio</a><a href="#datos">Superficies y símbolos</a></nav>
+  <section id="planta-baja"><div class="head"><div><h2>Planta baja</h2><p>Cortada a 1.20 m sobre el piso. Los puentes pasan por encima y el túnel del Metro por debajo, por eso van con línea punteada.</p></div><button type="button" aria-pressed="false">Ver a detalle</button></div>
+    <div class="sheet" tabindex="0" style="--min:720px;--zoom:2600px"><img src="planta-baja.svg" width="244" height="230" alt="Planta baja del Zócalo con cotas, ejes, edificios, plaza, calles y cobertura"></div></section>
+  <section id="planta-alta"><div class="head"><div><h2>Planta alta</h2><p>Segundo piso, al nivel +4.15 m. Los diez puentes numerados unen los edificios en un circuito completo.</p></div><button type="button" aria-pressed="false">Ver a detalle</button></div>
+    <div class="sheet" tabindex="0" style="--min:720px;--zoom:2600px"><img src="planta-alta.svg" width="244" height="230" loading="lazy" alt="Planta alta del Zócalo con los segundos pisos y los diez puentes"></div></section>
+  <section id="corte"><div class="head"><div><h2>Corte A-A'</h2><p>El mapa partido de poniente a oriente, mirando al norte. La línea A-A' está marcada en las plantas.</p></div><button type="button" aria-pressed="false">Ver a detalle</button></div>
+    <div class="sheet" tabindex="0" style="--min:900px;--zoom:3000px"><img src="corte.svg" width="232" height="45" loading="lazy" alt="Corte de los Portales, la plaza, el túnel y el Palacio, con niveles"></div></section>
+  <section id="alzado"><div class="head"><div><h2>Alzado poniente del Palacio Nacional</h2><p>La fachada que da a la plaza: 120 m de largo, tres niveles y tres puertas.</p></div><button type="button" aria-pressed="false">Ver a detalle</button></div>
+    <div class="sheet" tabindex="0" style="--min:900px;--zoom:2600px"><img src="alzado.svg" width="141" height="30.5" loading="lazy" alt="Fachada poniente del Palacio Nacional con niveles"></div></section>
+  <section id="datos" class="data">
+    <div><h3>Superficies de desplante</h3><table><thead><tr><th>Espacio</th><th>Medidas</th><th>m²</th></tr></thead><tbody id="areas"></tbody></table></div>
+    <div><h3>Puentes</h3><table><thead><tr><th>Une</th><th>Largo</th></tr></thead><tbody id="bridges"></tbody></table></div>
+    <div><h3>Símbolos</h3><dl>
+      <dt><svg viewBox="0 0 44 22"><path d="M4 8h36v6H4z"/></svg></dt><dd>Muro o columna cortada</dd>
+      <dt><svg viewBox="0 0 44 22"><path d="M6 5h32v12H6z" fill="none" stroke="#111" stroke-width="2"/></svg></dt><dd>Cobertura: autos, puestos, jardineras y cajas</dd>
+      <dt><svg viewBox="0 0 44 22"><path d="M6 3h32v16H6z" fill="none" stroke="#111" stroke-width="2"/><path d="M8 19L22 3M18 19L32 3M28 19L38 8" stroke="#111"/></svg></dt><dd>Macizo, no se puede entrar</dd>
+      <dt><svg viewBox="0 0 44 22"><path d="M4 5h36v12H4z" fill="#ffe600"/></svg></dt><dd>Puente</dd>
+      <dt><svg viewBox="0 0 44 22"><path d="M4 11h36" stroke="#111" stroke-width="2" stroke-dasharray="6 4"/></svg></dt><dd>Elemento por encima o por debajo del corte</dd>
+      <dt><svg viewBox="0 0 44 22"><path d="M4 11h32m-7 -5l7 5l-7 5" fill="none" stroke="#111" stroke-width="2"/></svg></dt><dd>Escalera: S sube, B baja</dd>
+    </dl></div>
+  </section>
+</main>
+<script>{
+const areas=[['Palacio Nacional',50,120],['Plaza',82,74],['Catedral',46,38],['Monte de Piedad',36,38],['Portales norte',36,38],['Portales sur',36,38],['Hotel',36,32],['Ruinas del Templo',30,32],['Ayuntamiento',36,24],['Edificio gemelo',28,24],['Sagrario',16,30]];
+document.getElementById('areas').innerHTML=areas.map(([n,a,b])=>`<tr><td>${n}</td><td>${a} × ${b} m</td><td>${(a*b).toLocaleString('es-MX')}</td></tr>`).join('');
+const bridges=[['Monte de Piedad y Portales norte',8],['Portales norte y Portales sur',8],['Portales sur y Hotel',8],['Hotel y Ayuntamiento',16],['Ayuntamiento y Edificio gemelo',16],['Edificio gemelo y Palacio',18],['Palacio y Ruinas',18],['Ruinas y Sagrario',41],['Sagrario y Catedral',2],['Catedral y Monte de Piedad',30]];
+document.getElementById('bridges').innerHTML=bridges.map(([n,l],i)=>`<tr><td>${i+1}. ${n}</td><td>${l} m</td></tr>`).join('');
+for(const b of document.querySelectorAll('.head button'))b.onclick=()=>{const s=b.closest('section').querySelector('.sheet'),z=s.classList.toggle('zoom');b.setAttribute('aria-pressed',z);b.textContent=z?'Ver completo':'Ver a detalle';if(z)s.scrollTo((s.scrollWidth-s.clientWidth)/2,(s.scrollHeight-s.clientHeight)/2)};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelector('video').play().catch(()=>{});
+}</script>
+</body>
+</html>

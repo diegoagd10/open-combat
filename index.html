@@ -1,18 +1,44 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>open-combat</title>
-  </head>
-  <body>
-    <div id="zone"></div>
-    <div id="keys">WASD: caminar · Shift: correr · Espacio: saltar · V: primera o tercera persona · M: vista aérea · R: volver al inicio</div>
-    <div id="intro">
-      <h1>Zócalo</h1>
-      <p>Mapa de prueba en cajas. Usa el ratón para mirar.</p>
-      <button id="start" type="button">Entrar</button>
-    </div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Combat · Zócalo</title>
+</head>
+<body>
+  <header><b><i>✕</i> LA RED</b><span>CDMX &nbsp; / &nbsp; 19°26′ N &nbsp; 99°08′ O</span></header>
+  <main>
+    <section id="inicio">
+      <small>01 &nbsp; / &nbsp; DESPUÉS DEL APAGÓN</small>
+      <h1>OPEN<br><em>COMBAT</em></h1>
+      <button data-to="principal">Iniciar <span>↵</span></button>
+    </section>
+    <section id="principal" hidden>
+      <small>OPEN COMBAT &nbsp; / &nbsp; 01</small>
+      <h2>Menú principal</h2>
+      <button data-to="partida">Nueva partida <span>→</span></button>
+      <button data-to="opciones">Opciones <span>→</span></button>
+      <button data-to="inicio">Volver al inicio</button>
+    </section>
+    <section id="partida" hidden>
+      <small>NUEVA PARTIDA &nbsp; / &nbsp; RECORRIDO LIBRE</small>
+      <h2>Zócalo</h2>
+      <p>Explora el mapa de prueba en gris. Sin enemigos ni disparos.</p>
+      <a href="./mapa.html">Jugar <span>→</span></a>
+      <button data-to="principal">Volver</button>
+    </section>
+    <section id="opciones" hidden>
+      <small>OPEN COMBAT &nbsp; / &nbsp; AJUSTES LOCALES</small>
+      <h2>Opciones</h2>
+      <label>Volumen <output for="volume"></output><input id="volume" type="range" min="0" max="100"></label>
+      <label>Sensibilidad del ratón <output for="speed"></output><input id="speed" type="range" min="10" max="200" step="5"></label>
+      <label>Calidad gráfica <select id="quality"><option>Baja</option><option>Media</option><option>Alta</option></select></label>
+      <label>Controles <select id="layout"><option>WASD</option><option>ZQSD</option></select></label>
+      <p>También puedes usar las flechas. Shift para correr, espacio para saltar, V para cambiar la cámara, M para el mapa y R para reiniciar.</p>
+      <button data-to="principal">Volver</button>
+    </section>
+  </main>
+  <footer><span>↑ ↓ &nbsp; Navegar &nbsp; · &nbsp; Enter &nbsp; Aceptar &nbsp; · &nbsp; Esc &nbsp; Volver</span><b>ZÓCALO &nbsp; // &nbsp; 01</b></footer>
+  <script type="module" src="/src/menu/index.ts"></script>
+</body>
 </html>

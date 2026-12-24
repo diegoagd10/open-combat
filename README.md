@@ -24,6 +24,8 @@ npm install
 npm run dev
 ```
 
+Consulta el [plan de entregas](docs/plan.md). Para abrir el mapa directamente usa `/mapa.html`.
+
 Abre la dirección que aparece en la terminal, normalmente http://localhost:5173.
 
 Para compilar la versión final: `npm run build`.
@@ -52,8 +54,8 @@ Los nombres de los planos, la tabla de superficies y la de puentes se cambian a 
 
 El código usa la licencia [MIT](LICENSE).
 
-Los modelos 3D y sus videos tienen [todos los derechos reservados](art/modelos/LICENSE.md). Puedes verlos y usarlos para jugar y desarrollar open-combat. No puedes usarlos en otros proyectos ni para entrenar inteligencia artificial. Las capturas de movimiento de 100STYLE y ACCAD que usan algunas animaciones conservan su [licencia CC BY](art/modelos/LICENSE.md#capturas-de-movimiento-de-terceros).
+Los modelos 3D, incluida la Catedral, y sus videos, incluido el de Luz en el menú, tienen [todos los derechos reservados](art/modelos/LICENSE.md). Puedes verlos y usarlos para jugar y desarrollar open-combat. No puedes usarlos en otros proyectos ni para entrenar inteligencia artificial. Las capturas de movimiento de 100STYLE y ACCAD que usan algunas animaciones conservan su [licencia CC BY](art/modelos/LICENSE.md#capturas-de-movimiento-de-terceros).
 
-La música y los efectos se generaron con ChatGPT. Su [origen y permisos](art/audio/README.md#origen-y-permisos) están documentados.
+La música y los efectos, incluido Guardia, el tema del menú, se generaron con ChatGPT. Su [origen y permisos](art/audio/README.md#origen-y-permisos) están documentados.
 
 Los modelos, sonidos y mapas que aportes deben ser originales o de licencia libre.

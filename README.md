@@ -33,6 +33,8 @@ Para compilar la versión final: `npm run build`.
 En [docs/planos](docs/planos) están las plantas, el corte, el alzado del Palacio y un video del modelo 3D girando.
 Abre [el documento completo](docs/planos/index.html) en el navegador para ver también las escenas nocturnas, las poses en T, las armas y los objetos del mapa.
 Los [PNG originales](art/concept/zocalo/noche) sirven de referencia para modelado 3D.
+En el mismo documento puedes [probar el audio y el menú](docs/planos/index.html#sonido).
+El [inventario de assets](art/assets.json) reúne las rutas de las imágenes y los sonidos. La [guía de audio](art/audio/README.md) describe cuándo reproducir cada clip.
 
 Los planos y el video se generan con las medidas del mapa. Si el mapa cambia, vuelve a generarlos con estos comandos.
 

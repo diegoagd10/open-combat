@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zócalo · Planos y arte conceptual</title>
+<title>Zócalo · Planos, arte y sonido</title>
 <meta name="claude:search" content="Architectural drawing set for a town square game map: a rotating 3D model video, ground floor and upper floor plans, a section and a palace elevation, in black and white with yellow bridges. Zoom into each drawing. Also known as floor plans, blueprints or level design layout for a shooter.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
 <style>
@@ -53,14 +53,27 @@ dt svg{width:44px;height:22px;background:#fff}
 .gallery strong{display:block;font-size:17px;color:var(--ink)}
 .gallery+h3{margin-top:36px}
 section a{color:inherit;text-underline-offset:3px}
-#objetos{padding-bottom:48px}
+#sonido{padding-bottom:56px}
+#sonido h3{margin:32px 0 8px}
+.track{display:grid;grid-template-columns:1fr 1.4fr auto;align-items:center;gap:12px 24px;padding:14px 0;border-top:1px solid var(--line)}
+.track small{display:block;color:var(--soft)}
+.track audio{width:100%;height:40px}
+.audition{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:18px;background:#101727;color:white}
+.audition button[aria-pressed=true]{color:#101727;background:#61eee1;border-color:#61eee1}
+.audition output{margin-left:auto}
+@media(max-width:760px){
+  .track{grid-template-columns:1fr auto}
+  .track audio{grid-area:2/1/3/3}
+  .audition button{flex:1;padding:0 8px}
+  .audition output{width:100%}
+}
 @media(max-width:760px){.gallery,.gallery.three{grid-template-columns:1fr}}
 @media print{.gallery figure{break-inside:avoid}}
 </style>
 </head>
 <body>
 <header class="hero">
-  <div class="wrap top"><h1>Zócalo, Mapa 1</h1><p>Planos, modelo 3D y arte conceptual. El terreno mide 200 × 170 m.</p></div>
+  <div class="wrap top"><h1>Zócalo, Mapa 1</h1><p>Planos, modelo 3D, arte conceptual y sonido. El terreno mide 200 × 170 m.</p></div>
   <video src="giro.mp4" poster="poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Modelo 3D del Zócalo girando"></video>
   <p class="wrap cap">El modelo da dos vueltas. En la segunda, un corte horizontal baja y deja ver los interiores. En amarillo, los puentes.</p>
 </header>
@@ -69,6 +82,7 @@ section a{color:inherit;text-underline-offset:3px}
   <nav aria-label="Arte conceptual">
     <a href="#arte">Escenas nocturnas</a><a href="#personajes">Personajes en T</a>
     <a href="#armas">Armas</a><a href="#objetos">Objetos y arquitectura</a>
+    <a href="#sonido">Música y efectos</a><a href="../../art/assets.json">Inventario JSON</a>
   </nav>
   <section id="planta-baja"><div class="head"><div><h2>Planta baja</h2><p>Cortada a 1.20 m sobre el piso. Los puentes pasan por encima y el túnel del Metro por debajo, por eso van con línea punteada.</p></div><button type="button" aria-pressed="false">Ver a detalle</button></div>
     <div class="sheet" tabindex="0" style="--min:720px;--zoom:2600px"><img src="planta-baja.svg" width="244" height="230" alt="Planta baja del Zócalo con cotas, ejes, edificios, plaza, calles y cobertura"></div></section>
@@ -272,7 +286,157 @@ section a{color:inherit;text-underline-offset:3px}
     </div>
     <p><a href="#planta-baja">Volver a la planta baja</a></p>
   </section>
+  <section id="sonido">
+    <div class="head"><div>
+      <h2>Sonido del Zócalo</h2>
+      <p>Prueba una pista de música con el ambiente y los efectos. Las pistas marcadas como bucle se repiten hasta que las pauses.</p>
+    </div></div>
+    <button type="button" id="silencio">Detener todo</button>
+    <h3>Prueba del menú</h3>
+    <p>Selecciona un botón para escuchar la confirmación. Con el foco en el menú, usa las flechas para cambiar de opción, Enter para confirmar y Esc para volver.</p>
+    <div class="audition" role="group" aria-label="Prueba de sonidos del menú">
+      <button type="button" aria-pressed="true">Jugar</button>
+      <button type="button" aria-pressed="false">Equipo</button>
+      <button type="button" aria-pressed="false">Ajustes</button>
+      <output>Jugar</output>
+    </div>
+    <h3>Música y ambiente</h3>
+    <div class="track">
+      <div><strong>Después del apagón</strong><small>Inicio del juego · 9.8 s</small></div>
+      <audio id="intro" controls preload="metadata" aria-label="Después del apagón" src="../../art/audio/zocalo/intro.wav"></audio>
+      <div><a href="../../art/audio/zocalo/intro.wav" download>WAV</a> · <a href="../../art/audio/zocalo/intro.mp3" download>MP3</a></div>
+    </div>
+    <div class="track">
+      <div><strong>La última luz</strong><small>Exploración · 32 s · Bucle</small></div>
+      <audio id="exploracion" controls preload="metadata" loop aria-label="La última luz" src="../../art/audio/zocalo/exploracion.wav"></audio>
+      <div><a href="../../art/audio/zocalo/exploracion.wav" download>WAV</a> · <a href="../../art/audio/zocalo/exploracion.mp3" download>MP3</a></div>
+    </div>
+    <div class="track">
+      <div><strong>Pulso de cobre</strong><small>Combate · 32 s · Bucle</small></div>
+      <audio id="combate" controls preload="metadata" loop aria-label="Pulso de cobre" src="../../art/audio/zocalo/combate.wav"></audio>
+      <div><a href="../../art/audio/zocalo/combate.wav" download>WAV</a> · <a href="../../art/audio/zocalo/combate.mp3" download>MP3</a></div>
+    </div>
+    <div class="track">
+      <div><strong>Zócalo de noche</strong><small>Ambiente exterior · 17 s · Bucle</small></div>
+      <audio id="zocalo" controls preload="metadata" loop aria-label="Zócalo de noche" src="../../art/audio/zocalo/zocalo.wav"></audio>
+      <div><a href="../../art/audio/zocalo/zocalo.wav" download>WAV</a> · <a href="../../art/audio/zocalo/zocalo.mp3" download>MP3</a></div>
+    </div>
+    <h3>Menú</h3>
+    <div class="track">
+      <div><strong>Cambiar de opción</strong><small>Flechas ↑ ↓ · 0.2 s</small></div>
+      <audio id="menu-mover" controls preload="metadata" aria-label="Cambiar de opción" src="../../art/audio/zocalo/menu-mover.wav"></audio>
+      <div><a href="../../art/audio/zocalo/menu-mover.wav" download>WAV</a> · <a href="../../art/audio/zocalo/menu-mover.mp3" download>MP3</a></div>
+    </div>
+    <div class="track">
+      <div><strong>Confirmar</strong><small>Enter · 1 s</small></div>
+      <audio id="menu-aceptar" controls preload="metadata" aria-label="Confirmar" src="../../art/audio/zocalo/menu-aceptar.wav"></audio>
+      <div><a href="../../art/audio/zocalo/menu-aceptar.wav" download>WAV</a> · <a href="../../art/audio/zocalo/menu-aceptar.mp3" download>MP3</a></div>
+    </div>
+    <div class="track">
+      <div><strong>Volver</strong><small>Esc · 0.65 s</small></div>
+      <audio id="menu-volver" controls preload="metadata" aria-label="Volver" src="../../art/audio/zocalo/menu-volver.wav"></audio>
+      <div><a href="../../art/audio/zocalo/menu-volver.wav" download>WAV</a> · <a href="../../art/audio/zocalo/menu-volver.mp3" download>MP3</a></div>
+    </div>
+    <h3>Movimiento y personaje</h3>
+    <div class="track">
+      <div><strong>Caminar</strong><small>Botas sobre piedra · 4.46 s · Bucle</small></div>
+      <audio id="pasos" controls preload="metadata" loop aria-label="Caminar" src="../../art/audio/zocalo/pasos.wav"></audio>
+      <div><a href="../../art/audio/zocalo/pasos.wav" download>WAV</a> · <a href="../../art/audio/zocalo/pasos.mp3" download>MP3</a></div>
+    </div>
+    <div class="track">
+      <div><strong>Correr</strong><small>Carrera en la plaza · 3.09 s · Bucle</small></div>
+      <audio id="correr" controls preload="metadata" loop aria-label="Correr" src="../../art/audio/zocalo/correr.wav"></audio>
+      <div><a href="../../art/audio/zocalo/correr.wav" download>WAV</a> · <a href="../../art/audio/zocalo/correr.mp3" download>MP3</a></div>
+    </div>
+    <div class="track">
+      <div><strong>Rodar</strong><small>Maniobra evasiva · 1.05 s</small></div>
+      <audio id="rodar" controls preload="metadata" aria-label="Rodar" src="../../art/audio/zocalo/rodar.wav"></audio>
+      <div><a href="../../art/audio/zocalo/rodar.wav" download>WAV</a> · <a href="../../art/audio/zocalo/rodar.mp3" download>MP3</a></div>
+    </div>
+    <div class="track">
+      <div><strong>Muerte</strong><small>Caída y apagado · 2.4 s</small></div>
+      <audio id="muerte" controls preload="metadata" aria-label="Muerte" src="../../art/audio/zocalo/muerte.wav"></audio>
+      <div><a href="../../art/audio/zocalo/muerte.wav" download>WAV</a> · <a href="../../art/audio/zocalo/muerte.mp3" download>MP3</a></div>
+    </div>
+    <h3>Disparos</h3>
+    <div class="track">
+      <div><strong>Colibrí</strong><small>Metralleta · 0.58 s</small></div>
+      <audio id="colibri" controls preload="metadata" aria-label="Colibrí" src="../../art/audio/zocalo/colibri.wav"></audio>
+      <div><a href="../../art/audio/zocalo/colibri.wav" download>WAV</a> · <a href="../../art/audio/zocalo/colibri.mp3" download>MP3</a></div>
+    </div>
+    <div class="track">
+      <div><strong>Garza</strong><small>Rifle · 1.66 s</small></div>
+      <audio id="garza" controls preload="metadata" aria-label="Garza" src="../../art/audio/zocalo/garza.wav"></audio>
+      <div><a href="../../art/audio/zocalo/garza.wav" download>WAV</a> · <a href="../../art/audio/zocalo/garza.mp3" download>MP3</a></div>
+    </div>
+    <div class="track">
+      <div><strong>Jaguar</strong><small>Escopeta · 0.936 s</small></div>
+      <audio id="jaguar" controls preload="metadata" aria-label="Jaguar" src="../../art/audio/zocalo/jaguar.wav"></audio>
+      <div><a href="../../art/audio/zocalo/jaguar.wav" download>WAV</a> · <a href="../../art/audio/zocalo/jaguar.mp3" download>MP3</a></div>
+    </div>
+    <h3>Impactos</h3>
+    <div class="track">
+      <div><strong>Personaje</strong><small>Golpe sobre ropa y protección · 0.51 s</small></div>
+      <audio id="impacto-personaje" controls preload="metadata" aria-label="Personaje" src="../../art/audio/zocalo/impacto-personaje.wav"></audio>
+      <div><a href="../../art/audio/zocalo/impacto-personaje.wav" download>WAV</a> · <a href="../../art/audio/zocalo/impacto-personaje.mp3" download>MP3</a></div>
+    </div>
+    <div class="track">
+      <div><strong>Muro</strong><small>Concreto y escombros · 0.85 s</small></div>
+      <audio id="impacto-muro" controls preload="metadata" aria-label="Muro" src="../../art/audio/zocalo/impacto-muro.wav"></audio>
+      <div><a href="../../art/audio/zocalo/impacto-muro.wav" download>WAV</a> · <a href="../../art/audio/zocalo/impacto-muro.mp3" download>MP3</a></div>
+    </div>
+    <div class="track">
+      <div><strong>Madera</strong><small>Caja del tianguis · 0.76 s</small></div>
+      <audio id="impacto-madera" controls preload="metadata" aria-label="Madera" src="../../art/audio/zocalo/impacto-madera.wav"></audio>
+      <div><a href="../../art/audio/zocalo/impacto-madera.wav" download>WAV</a> · <a href="../../art/audio/zocalo/impacto-madera.mp3" download>MP3</a></div>
+    </div>
+    <div class="track">
+      <div><strong>Metal</strong><small>Rebote en una cortina metálica · 1.28 s</small></div>
+      <audio id="impacto-metal" controls preload="metadata" aria-label="Metal" src="../../art/audio/zocalo/impacto-metal.wav"></audio>
+      <div><a href="../../art/audio/zocalo/impacto-metal.wav" download>WAV</a> · <a href="../../art/audio/zocalo/impacto-metal.mp3" download>MP3</a></div>
+    </div>
+    <p>Audio original generado con Sound. Los WAV de 48 kHz conservan los recortes y las uniones de los bucles. Los MP3 son copias ligeras.</p>
+    <p><a href="../../art/assets.json">Inventario de audio e imágenes</a> · <a href="../../art/audio/README.md">Guía de integración</a> · <a href="#planta-baja">Volver al plano</a></p>
+  </section>
 </main>
+<script>
+{
+  const tracks = [...document.querySelectorAll('#sonido audio')];
+  const menu = document.querySelector('.audition');
+  const options = [...menu.querySelectorAll('button')];
+  const status = menu.querySelector('output');
+  function stop(track) {
+    track.pause();
+    track.currentTime = 0;
+  }
+  for (const group of [['intro','exploracion','combate'], ['pasos','correr'], ['menu-mover','menu-aceptar','menu-volver']]) {
+    const players = group.map(id => document.getElementById(id));
+    for (const player of players) player.onplay = () => {
+      for (const other of players) if (other !== player && !other.paused) stop(other);
+    };
+  }
+  document.getElementById('silencio').onclick = () => tracks.forEach(stop);
+  function select(button, cue, message) {
+    for (const option of options) option.setAttribute('aria-pressed', String(option === button));
+    button.focus();
+    status.textContent = message + button.textContent;
+    const player = document.getElementById(cue);
+    player.currentTime = 0;
+    player.play().catch(error => {
+      if (error.name !== 'AbortError') status.textContent = 'No se pudo reproducir el audio';
+    });
+  }
+  for (const option of options) option.onclick = () => select(option, 'menu-aceptar', 'Confirmado · ');
+  menu.onkeydown = event => {
+    if (event.key === 'Escape') return select(options[0], 'menu-volver', 'Volver · ');
+    const delta = {ArrowUp:-1, ArrowLeft:-1, ArrowDown:1, ArrowRight:1}[event.key];
+    if (!delta) return;
+    event.preventDefault();
+    const next = (options.indexOf(event.target) + delta + options.length) % options.length;
+    select(options[next], 'menu-mover', '');
+  };
+}
+</script>
 <script>{
 const areas=[['Palacio Nacional',50,120],['Plaza',82,74],['Catedral',46,38],['Monte de Piedad',36,38],['Portales norte',36,38],['Portales sur',36,38],['Hotel',36,32],['Ruinas del Templo',30,32],['Ayuntamiento',36,24],['Edificio gemelo',28,24],['Sagrario',16,30]];
 document.getElementById('areas').innerHTML=areas.map(([n,a,b])=>`<tr><td>${n}</td><td>${a} × ${b} m</td><td>${(a*b).toLocaleString('es-MX')}</td></tr>`).join('');

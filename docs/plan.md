@@ -9,11 +9,11 @@
 | Hecho | Menús e intro, esquive, Luz y El Patrón con sus 28 animaciones, las tres armas y el portaarmas, vehículos, seis objetos, [demostración de los efectos](juego.md#cómo-se-hace-efectos-y-pantalla), Catedral, Palacio Nacional, Ayuntamiento y Portales |
 | Pendiente, a cargo de Astra | Monte de Piedad, Hotel, Edificio gemelo, Sagrario y Ruinas |
 | Pendiente | [Ocho animaciones](juego.md#cómo-se-hace-animaciones) para Luz y El Patrón, y los modelos sin responsable de la sección 6 |
-| Al terminar el plan | [Construir el juego](juego.md#orden-de-trabajo), empezando por [poner los modelos en el mapa](#7-poner-todo-en-el-mapa) |
+| En curso | [Construir el juego](juego.md#orden-de-trabajo). Los modelos aprobados ya están [en el mapa](#7-poner-todo-en-el-mapa) |
 
 El [diseño del juego](juego.md) dice cómo se juega y en qué orden se construye. También lista las [animaciones, efectos y pantallas que faltan](juego.md#lo-que-hay-y-lo-que-falta). Los [sonidos y la música](planos/index.html#sonido) ya están hechos.
 
-Los modelos hechos están en el repositorio, pero el mapa que se juega sigue usando las cajas del prototipo.
+El mapa que se juega ya usa los modelos aprobados, de noche. Lo que falta por modelar sigue en cajas.
 
 ## 1. Menús · [PR #5](https://github.com/diegoagd10/open-combat/pull/5), [PR #10](https://github.com/diegoagd10/open-combat/pull/10) y [PR #11](https://github.com/diegoagd10/open-combat/pull/11)
 
@@ -115,22 +115,19 @@ Faltan por modelar los puestos, el comercio, la carpa y el escenario; la bandera
 
 ## 7. Poner todo en el mapa
 
-Aquí se sustituyen las cajas del prototipo por los modelos aprobados. Lo que ya se sabe que hay que cuidar:
+Los modelos aprobados sustituyen a las cajas del prototipo en lo que se ve. Las cajas siguen dando las colisiones. El código está en `src/mundo.ts` y `src/modelos.ts`.
 
-- [ ] **Edificios**
-  - Conservar las colisiones del prototipo y cambiar solo lo que se ve.
-  - Catedral: ajustar las colisiones de las torres sobre la cubierta. El modelo es más angosto, y hoy un disparo chocaría sin tocar piedra visible.
-  - Palacio Nacional: retirar la superficie visible de la acera que coincide con la losa del modelo.
-  - Ayuntamiento: retirar también la superficie de la acera bajo su losa, como en la prueba local.
-  - Recorrer cada edificio con el personaje después de colocarlo.
-- [ ] **Vehículos**
-  - Dejar los espejos fuera de las colisiones. Si cuentan, se cierran cinco pasos.
-  - Mover o cambiar dos camiones de lona de la calle este y un auto junto al Palacio, porque los modelos no caben donde están.
-  - Dar al auto una caja para el cofre y otra para la cabina, para poder disparar por encima y subirse.
-  - Revisar los tres camiones cercanos a un segundo piso. El techo del camión de caja sube de 3 a 3.8 m y podría abrir un atajo.
-  - Usar la versión de lejos a distancia. Con la de cerca, los 44 vehículos suman unos 620,000 triángulos.
-- [ ] **Objetos**
-  - La calavera cúbica mide 1.86 m de ancho y el bloque que sustituye mide 2.4 m. El cubo queda en el aire alrededor de la mandíbula, así que necesita flores o una base debajo.
+- [x] **Edificios:** Catedral, Palacio Nacional, Ayuntamiento y Portales.
+  - Las colisiones de las torres de la Catedral se angostaron sobre la cubierta para seguir al modelo.
+  - Las aceras ya no pasan por debajo de los edificios con modelo.
+  - De lejos se usa la versión ligera de cada uno.
+- [x] **Vehículos:** los 44.
+  - Las colisiones no cuentan los espejos. El auto y los camiones tienen una caja para el cofre y otra para el resto.
+  - Se movieron cinco que no cabían con sus medidas reales.
+- [x] **Objetos:** generadores, baterías, carretes, básculas y calaveras en los puestos y la plaza. La calavera cúbica descansa sobre una base.
+- [ ] Decidir si se cierran tres atajos. Desde el techo de los camiones en `15, 90`, `31, 134` y `165, 37` se puede saltar a un segundo piso o a un puente. Los bots no los usan.
+- [ ] Medir los cuadros por segundo en una computadora con tarjeta de video.
+- [ ] Poner el Monte de Piedad, el Hotel, el Edificio gemelo, el Sagrario y las Ruinas conforme se aprueben.
 - [ ] **Personajes**
   - Cambiar las velocidades del mapa, de 5 y 8.5 m/s, a las de las animaciones, para que los pies no resbalen.
 

@@ -63,9 +63,9 @@ export function buildGraybox(boxes: readonly Box[]): THREE.Group {
   );
   const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(), gridMaterial(), boxes.length);
   const color = new THREE.Color();
-  boxes.forEach(({ shade }, i) => {
+  boxes.forEach(({ shade, color: tint }, i) => {
     mesh.setMatrixAt(i, matrices[i]);
-    mesh.setColorAt(i, color.setRGB(shade, shade, shade, THREE.SRGBColorSpace));
+    mesh.setColorAt(i, tint === undefined ? color.setRGB(shade, shade, shade, THREE.SRGBColorSpace) : color.set(tint));
   });
   mesh.castShadow = true;
   mesh.receiveShadow = true;

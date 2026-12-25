@@ -3,9 +3,9 @@ import * as THREE from 'three';
 import './style.css';
 import { Character } from './character';
 import { Dodge, type Side } from './dodge';
-import { buildGraybox } from './graybox';
 import { jump, move, nearby, rayDistance, type Body } from './physics';
-import { MAP_SIZE, SPAWN, ZONES, buildZocalo } from './zocalo';
+import { QUALITY, World, createLoader, createRenderer, type Quality } from './mundo';
+import { MAP_SIZE, SPAWN, ZONES, buildMap } from './zocalo';
 
 type View = 'third' | 'first' | 'aerial';
 
@@ -23,38 +23,24 @@ const FALL_LIMIT = -20;
 const INTERACTION_RANGE = 8;
 const UPPER_FLOOR = 3.5;
 
-const boxes = buildZocalo();
-const solids = boxes.filter((box) => box.solid);
-const roof = buildGraybox(boxes.filter((box) => box.roof));
-const structure = buildGraybox(boxes.filter((box) => !box.roof));
-
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xe4e4e4);
-const fog = new THREE.Fog(0xe4e4e4, 60, 260);
-scene.add(structure, roof);
-
+const map = buildMap();
+const solids = map.boxes.filter((box) => box.solid);
+const quality = settings.quality as Quality;
+const world = new World(map, quality);
+const { scene } = world;
 const centerX = MAP_SIZE.width / 2;
 const centerZ = MAP_SIZE.depth / 2;
-const sun = new THREE.DirectionalLight(0xffffff, 2.4);
-sun.position.set(centerX - 85, 145, centerZ + 60);
-sun.target.position.set(centerX, 0, centerZ);
-sun.castShadow = true;
-sun.shadow.mapSize.set(4096, 4096);
-sun.shadow.normalBias = 0.08;
-Object.assign(sun.shadow.camera, { left: -135, right: 135, top: 115, bottom: -115, near: 1, far: 360 });
-scene.add(sun, sun.target, new THREE.HemisphereLight(0xffffff, 0x8a8a8a, 1.7));
 
 const character = new Character();
 const marker = new THREE.Mesh(
   new THREE.ConeGeometry(2, 5.5, 4).rotateX(-Math.PI / 2),
-  new THREE.MeshBasicMaterial({ color: 0x000000, depthTest: false }),
+  new THREE.MeshBasicMaterial({ color: 0xffffff, depthTest: false }),
 );
 marker.renderOrder = 1;
 scene.add(character.root, marker);
 
 const camera = new THREE.PerspectiveCamera();
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.shadowMap.enabled = true;
+const renderer = createRenderer(quality);
 document.body.prepend(renderer.domElement);
 
 const body: Body = { ...SPAWN, verticalSpeed: 0, grounded: true };
@@ -73,9 +59,8 @@ const zoneLabel = document.querySelector<HTMLElement>('#zone')!;
 function setView(next: View): void {
   view = next;
   if (next !== 'aerial') walkingView = next;
-  roof.visible = next !== 'aerial';
   marker.visible = next === 'aerial';
-  scene.fog = next === 'aerial' ? null : fog;
+  world.setAerial(next === 'aerial');
   Object.assign(camera, next === 'aerial' ? AERIAL_LENS : WALKING_LENS);
   camera.updateProjectionMatrix();
 }
@@ -231,8 +216,7 @@ function showZone(): void {
 function resize(): void {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
-  const ratio = settings.quality === 'Baja' ? 0.75 : settings.quality === 'Media' ? 1 : 2;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, ratio));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, QUALITY[quality].ratio));
   renderer.setSize(window.innerWidth, window.innerHeight);
 }
 window.addEventListener('resize', resize);
@@ -240,11 +224,16 @@ resize();
 setView('third');
 step(0);
 
+const progress = document.querySelector<HTMLProgressElement>('#progress')!;
+progress.max = World.fileCount(map);
+void world.load(createLoader(), () => progress.value++).then(() => progress.remove());
+
 const timer = new THREE.Timer();
 renderer.setAnimationLoop((time) => {
   timer.update(time);
   if (intro.hidden) step(Math.min(timer.getDelta(), 0.05));
   placeCamera();
   showZone();
+  world.update(camera.position);
   renderer.render(scene, camera);
 });

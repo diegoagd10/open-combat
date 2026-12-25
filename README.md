@@ -3,7 +3,7 @@
 Shooter en tercera persona, de código abierto, que corre en el navegador.
 Hecho con TypeScript, Three.js y Vite.
 
-Por ahora se puede recorrer el primer mapa, el Zócalo, hecho con cajas en blanco y negro.
+Por ahora se puede recorrer el primer mapa, el Zócalo, de noche. Los edificios, vehículos y objetos terminados ya tienen su modelo, y lo demás sigue en cajas.
 Todavía no hay disparos ni bots.
 
 | Tecla | Acción |

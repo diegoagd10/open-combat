@@ -1,5 +1,9 @@
 export type Rect = readonly [x0: number, z0: number, x1: number, z1: number];
 
+export type Part = 'catedral' | 'palacio-nacional' | 'ayuntamiento' | 'portales' | 'vehiculos' | 'ofrenda';
+
+export type Surface = 'stone' | 'wood' | 'metal';
+
 export interface Box {
   x: number;
   y: number;
@@ -12,6 +16,9 @@ export interface Box {
   solid: boolean;
   roof: boolean;
   outlined: boolean;
+  part?: Part;
+  color?: number;
+  surface?: Surface;
 }
 
 export function subtract(area: Rect, holes: readonly Rect[]): Rect[] {

@@ -1,5 +1,5 @@
 import './style.css';
-import { WEAPONS, type Difficulty, type TeamName, type WeaponName } from '../partida/datos';
+import { SKILLS, WEAPONS, type Difficulty, type TeamName, type WeaponName } from '../partida/datos';
 import { VISITED, readChoice, readSettings, saveChoice, saveSettings } from './settings';
 import move from '../../art/audio/zocalo/menu-mover.wav';
 import accept from '../../art/audio/zocalo/menu-aceptar.wav';
@@ -20,7 +20,7 @@ let stage: 'gate' | 'entrance' | 'menu' = location.hash === '#principal' ? 'menu
 
 function setMotion(enabled: boolean) {
   moving = enabled;
-  motion.textContent = enabled ? 'Pausar fondo' : 'Animar fondo';
+  motion.textContent = enabled ? 'Pause background' : 'Play background';
   if (stage !== 'menu') return;
   if (enabled) void scene.play().catch(() => { if (scene.paused) setMotion(false); });
   else scene.pause();
@@ -133,6 +133,7 @@ const pick = (id: string) => document.querySelector<HTMLSelectElement>('#' + id)
 const team = pick('team');
 const difficulty = pick('difficulty');
 const guns = [pick('first'), pick('second')];
+difficulty.append(...Object.entries(SKILLS).map(([name, { label }]) => new Option(label, name)));
 for (const gun of guns) gun.append(...Object.entries(WEAPONS).map(([name, { label }]) => new Option(label, name)));
 function showChoice() {
   team.value = choice.team;

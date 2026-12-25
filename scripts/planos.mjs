@@ -113,7 +113,7 @@ const stairs = [
 const arrows = (up) =>
   stairs
     .map(([a, p, q, c]) => {
-      if (up == 'B') [p, q] = [q, p];
+      if (up == 'D') [p, q] = [q, p];
       const d = Math.sign(q - p),
         e = q - d * 0.4;
       return a == 'x'
@@ -182,9 +182,9 @@ const wrap = (vb, body, label) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" role="img" aria-label="${label}" ${F} fill="#111"><defs><pattern id="h" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.6" height="1.6" fill="#fff"/><path d="M0 0V1.6" stroke="#111" stroke-width=".3"/></pattern></defs><rect x="-60" y="-60" width="400" height="400" fill="#fff"/>${body}</svg>`;
 const secMark = `<path d="M-4 100H2M198 100H205" stroke="#111" stroke-width=".7"/><path d="M-4 100l-1.4 0l1.4 -3zM205 100l1.4 0l-1.4 -3z"/>${txt(-4.6, 104, 'A', 3.2, 'font-weight="600"')}${txt(205.6, 104, "A'", 3.2, 'font-weight="600"')}`;
 const low = [
-  [18, 20, ['Monte de Piedad', 'N.P.T. +0.15']],
-  [20, 63, ['Portales norte', 'Tiendas']],
-  [20, 121, ['Portales sur', 'Tiendas']],
+  [18, 20, ['Monte de Piedad', 'FFL +0.15']],
+  [20, 63, ['Portales norte', 'Shops']],
+  [20, 121, ['Portales sur', 'Shops']],
   [13, 148, ['Hotel']],
   [70, 150.4, ['Ayuntamiento']],
   [118, 152, ['Edificio gemelo']],
@@ -196,21 +196,21 @@ const low = [
   [176, 57.5, ['Patio Mariano']],
   [177, 106, ['Patio central']],
   [176, 131.5, ['Patio de Honor']],
-  [67, 88, ['Tianguis']],
-  [121.5, 67, ['Escenario']],
-  [64.5, 119.6, ['Carpa']],
-  [121, 117.8, ['Ofrenda']],
-  [93, 96.4, ['Asta bandera', '+1.95']],
+  [67, 88, ['Street Market']],
+  [121.5, 67, ['Stage']],
+  [64.5, 119.6, ['Tent']],
+  [121, 117.8, ['Altar']],
+  [93, 96.4, ['Flagpole', '+1.95']],
   [96, 103.6, ['Plaza']],
   [57, 133.6, ['Metro']],
   [125, 57, ['Metro']],
-  [93, 43.5, ['Atrio']],
-  [44, 72, ['Calle', 'poniente']],
-  [140, 80, ['Calle', 'oriente']],
-  [96, 166, ['Avenida sur']],
-  [96, 54.2, ['Calle norte']],
-  [96, 137.5, ['Calle sur']],
-  [178, 38.4, ['Calle Moneda']],
+  [93, 43.5, ['Forecourt']],
+  [44, 72, ['West', 'Street']],
+  [140, 80, ['East', 'Street']],
+  [96, 166, ['South Avenue']],
+  [96, 54.2, ['North Street']],
+  [96, 137.5, ['South Street']],
+  [178, 38.4, ['Moneda Street']],
 ];
 const up = [
   [18, 19, ['Monte de Piedad']],
@@ -219,18 +219,18 @@ const up = [
   [13, 146, ['Hotel']],
   [70, 151.4, ['Ayuntamiento']],
   [118, 152, ['Edificio gemelo']],
-  [89, 31, ['Coro de la Catedral']],
+  [89, 31, ['Catedral choir']],
   [122, 23, ['Sagrario']],
   [181.6, 27.6, ['Ruinas', 'del Templo'], 2.2],
   [176, 76.6, ['Palacio Nacional']],
-  [176, 63, ['Vacío', 'a patio']],
-  [177, 100, ['Vacío', 'a patio']],
-  [176, 137, ['Vacío', 'a patio']],
+  [176, 63, ['Open to', 'courtyard']],
+  [177, 100, ['Open to', 'courtyard']],
+  [176, 137, ['Open to', 'courtyard']],
   [18.5, 17 + 2.4, []],
-  [70, 158.5, ['Vacío']],
-  [118, 158.8, ['Vacío']],
-  [146.4, 96, ['Balcón']],
-  [70.5, 41.8, ['Torre +6.15']],
+  [70, 158.5, ['Open below']],
+  [118, 158.8, ['Open below']],
+  [146.4, 96, ['Balcony']],
+  [70.5, 41.8, ['Tower +6.15']],
 ].filter((l) => l[2].length);
 const bridges = [
   [23.5, 42],
@@ -255,16 +255,16 @@ fs.writeFileSync(
   output + 'planta-baja.svg',
   wrap(
     VB,
-    plan(1.35, 3.5, false) + frame() + secMark + arrows('S') + low.map((l) => tag(...l)).join('') + bt,
-    'Planta baja',
+    plan(1.35, 3.5, false) + frame() + secMark + arrows('U') + low.map((l) => tag(...l)).join('') + bt,
+    'Ground floor',
   ),
 );
 fs.writeFileSync(
   output + 'planta-alta.svg',
   wrap(
     VB,
-    plan(5.35, 6.7, true) + frame() + secMark + arrows('B') + up.map((l) => tag(...l)).join('') + bt,
-    'Planta alta',
+    plan(5.35, 6.7, true) + frame() + secMark + arrows('D') + up.map((l) => tag(...l)).join('') + bt,
+    'Upper floor',
   ),
 );
 const Y = (v) => n(-v);
@@ -326,10 +326,10 @@ function section(zc) {
 const sec = section(100);
 const secTags = [
   [18, -10.4, 'Portales'],
-  [93, -33, 'Asta bandera'],
-  [50, -20, 'Catedral, al fondo'],
+  [93, -33, 'Flagpole'],
+  [50, -20, 'Catedral, behind'],
   [177, -19.5, 'Palacio Nacional'],
-  [103, 3.2, 'Túnel del Metro'],
+  [103, 3.2, 'Metro Tunnel'],
 ]
   .map(([x, y, t]) => tag(x, y, [t], 2.3))
   .join('');
@@ -339,14 +339,14 @@ fs.writeFileSync(
     '-6 -38 232 45',
     sec +
       lev(0, 206, [
-        [0, 'N.±0.00'],
-        [4.15, 'N.+4.15'],
-        [8.8, 'N.+8.80'],
-        [14, 'N.+14.00'],
-        [-3.75, 'N.-3.75'],
+        [0, 'EL. ±0.00'],
+        [4.15, 'EL. +4.15'],
+        [8.8, 'EL. +8.80'],
+        [14, 'EL. +14.00'],
+        [-3.75, 'EL. -3.75'],
       ]) +
       secTags,
-    "Corte A-A'",
+    "Section A-A'",
   ),
 );
 let el = '';
@@ -385,9 +385,9 @@ el += [
   [27, 'Puerta Mariana'],
   [60, 'Puerta central'],
   [93, 'Puerta de Honor'],
-  [5, 'Torreón norte'],
-  [115, 'Torreón sur'],
+  [5, 'North Tower'],
+  [115, 'South Tower'],
 ]
   .map(([x, t]) => txt(x, 3.4, t, 1.9))
   .join('');
-fs.writeFileSync(output + 'alzado.svg', wrap('-4 -25 141 30.5', el, 'Alzado poniente del Palacio Nacional'));
+fs.writeFileSync(output + 'alzado.svg', wrap('-4 -25 141 30.5', el, 'Palacio Nacional, west elevation'));

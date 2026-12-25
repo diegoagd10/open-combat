@@ -1,70 +1,70 @@
 # open-combat
 
-Shooter en tercera persona, de código abierto, que corre en el navegador.
-Hecho con TypeScript, Three.js y Vite.
+An open source third-person shooter that runs in the browser.
+Built with TypeScript, Three.js and Vite.
 
-Ya se puede jugar una partida de 4 contra 4 con bots en el Zócalo, de noche, o recorrer el mapa sin rivales. Los edificios, vehículos y objetos terminados ya tienen su modelo, y lo demás sigue en cajas.
-Cada persona tiene dos vidas y gana el equipo que sobreviva.
+You can already play a 4 vs 4 match with bots in the Zócalo at night, or roam the map without rivals. The finished buildings, vehicles and objects already have their models, and everything else is still boxes.
+Everyone has two lives, and the surviving team wins.
 
-| Tecla | Acción |
+| Key | Action |
 | --- | --- |
-| WASD o flechas | Moverse |
-| Ratón | Mirar |
-| Clic izquierdo | Disparar |
-| Clic derecho | Apuntar |
-| R | Recargar |
-| Rueda, 1 o 2 | Cambiar de arma |
-| Shift | Correr |
-| C | Agacharse |
-| Espacio | Saltar |
-| Doble toque a la izquierda o a la derecha | Esquivar hacia ese lado |
-| Tab | Marcador |
-| M | Plano |
-| Esc | Pausa |
+| WASD or arrow keys | Move |
+| Mouse | Look |
+| Left click | Fire |
+| Right click | Aim |
+| R | Reload |
+| Wheel, 1 or 2 | Switch weapons |
+| Shift | Sprint |
+| C | Crouch |
+| Space | Jump |
+| Double tap left or right | Dodge to that side |
+| Tab | Scoreboard |
+| M | Map |
+| Esc | Pause |
 
-En el recorrido libre, V cambia entre primera y tercera persona, M muestra la vista aérea y R vuelve al inicio.
+In free roam, V switches between first and third person, M shows the aerial view and R goes back to the start.
 
-## Cómo correrlo
+## Running it
 
-Necesitas Node.js 22.12 o más reciente.
+You need Node.js 22.12 or later.
 
 ```sh
 npm install
 npm run dev
 ```
 
-Consulta el [plan de entregas](docs/plan.md) y el [diseño del juego](docs/juego.md). Para abrir la partida directamente usa `/partida.html`, y para el recorrido libre `/mapa.html`.
+See the [delivery plan](docs/plan.md) and the [game design](docs/juego.md). To open the match directly use `/partida.html`, and for free roam `/mapa.html`.
 
-Abre la dirección que aparece en la terminal, normalmente http://localhost:5173.
+Open the address shown in the terminal, usually http://localhost:5173.
 
-Para compilar la versión final: `npm run build`.
+To build the final version: `npm run build`.
 
-## Planos y arte conceptual
+## Plans and concept art
 
-En [docs/planos](docs/planos) están las plantas, el corte, el alzado del Palacio y un video del modelo 3D girando.
-Abre [el documento completo](docs/planos/index.html) en el navegador para ver también las escenas nocturnas, las poses en T, las armas y los objetos del mapa.
-Los [PNG originales](art/concept/zocalo/noche) sirven de referencia para modelado 3D.
-Los [primeros modelos 3D](docs/planos/index.html#modelos) son Luz, El Patrón, las armas, los vehículos y los objetos. Incluyen videos de sus animaciones y las mecánicas propuestas de las armas. Los archivos editables están en [art/modelos](art/modelos).
-En el mismo documento puedes [probar el audio y el menú](docs/planos/index.html#sonido).
-El [inventario de assets](art/assets.json) reúne las rutas de las imágenes y los sonidos. La [guía de audio](art/audio/README.md) describe cuándo reproducir cada clip.
+[docs/planos](docs/planos) has the floor plans, the section, the Palacio elevation and a video of the 3D model rotating.
+Open [the full document](docs/planos/index.html) in the browser to also see the night scenes, the T-poses, the weapons and the map objects.
+The [original PNG files](art/concept/zocalo/noche) are references for 3D modeling.
+The [first 3D models](docs/planos/index.html#modelos) are Luz, El Patrón, the weapons, the vehicles and the objects. They include videos of their animations and the proposed weapon mechanics. The editable files are in [art/modelos](art/modelos).
+In the same document you can [try the audio and the menu](docs/planos/index.html#sonido).
+The [asset inventory](art/assets.json) gathers the paths of the images and sounds. The [audio guide](art/audio/README.md) describes when to play each clip.
 
-Los planos y el video se generan con las medidas del mapa. Si el mapa cambia, vuelve a generarlos con estos comandos.
+The plans and the video are generated from the map's measurements. If the map changes, generate them again with these commands.
 
 ```sh
 npm run planos
 npm run video
 ```
 
-El video necesita `ffmpeg` y Chromium. Si Chromium no está en `/usr/bin/chromium`, indica su ruta en la variable `CHROMIUM`.
+The video needs `ffmpeg` and Chromium. If Chromium is not at `/usr/bin/chromium`, set its path in the `CHROMIUM` variable.
 
-Los nombres de los planos, la tabla de superficies y la de puentes se cambian a mano.
+The names on the plans, the table of areas and the table of bridges are changed by hand.
 
-## Licencia
+## License
 
-El código usa la licencia [MIT](LICENSE).
+The code uses the [MIT](LICENSE) license.
 
-Los modelos 3D, incluida la Catedral, y sus videos, incluidos los de Luz en el menú, tienen [todos los derechos reservados](art/modelos/LICENSE.md). Puedes verlos y usarlos para jugar y desarrollar open-combat. No puedes usarlos en otros proyectos ni para entrenar inteligencia artificial. Las animaciones y capturas de movimiento de otros autores que usa Luz (100STYLE, ACCAD, CMU y Quaternius) conservan su [propia licencia](art/modelos/LICENSE.md#capturas-de-movimiento-de-terceros).
+The 3D models, including the Catedral, and their videos, including the ones of Luz in the menu, are [all rights reserved](art/modelos/LICENSE.md). You may view them and use them to play and develop open-combat. You may not use them in other projects or to train artificial intelligence. The third-party animations and motion captures used by Luz (100STYLE, ACCAD, CMU and Quaternius) keep their [own license](art/modelos/LICENSE.md#capturas-de-movimiento-de-terceros).
 
-La música y los efectos, incluido Guardia, el tema del menú, se generaron con ChatGPT. Su [origen y permisos](art/audio/README.md#origen-y-permisos) están documentados.
+The music and effects, including On Guard, the menu theme, were generated with ChatGPT. Their [origin and permissions](art/audio/README.md#origin-and-permissions) are documented.
 
-Los modelos, sonidos y mapas que aportes deben ser originales o de licencia libre.
+The models, sounds and maps you contribute must be original or freely licensed.

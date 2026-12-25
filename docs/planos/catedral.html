@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
   <link rel="icon" href="data:," /><title>Catedral · Zócalo</title>
   <style>
@@ -90,13 +90,13 @@
     }
   </style>
   <header>
-    <a href="index.html#catedral">← Planos</a><strong>Catedral del Zócalo</strong
-    ><small id="stats">Cargando…</small>
+    <a href="index.html#catedral">← Plans</a><strong>Zócalo Catedral</strong
+    ><small id="stats">Loading…</small>
   </header>
   <nav>
-    <p id="hint">Arrastra para girar · Usa la rueda o dos dedos para acercarte</p>
-    <button>Fachada</button><button>Portada</button><button>Campanario</button><button>Cúpula</button
-    ><button>Nave</button><button>Retablo</button>
+    <p id="hint">Drag to rotate · Use the wheel or two fingers to zoom</p>
+    <button>Facade</button><button>Portal</button><button>Bell tower</button><button>Dome</button
+    ><button>Nave</button><button>Altarpiece</button>
   </nav>
   <script type="importmap">
     {
@@ -199,10 +199,10 @@
       scene.add(model.scene);
       draw();
       document.getElementById('stats').textContent =
-        r.info.render.triangles.toLocaleString('es-MX') + ' triángulos';
+        r.info.render.triangles.toLocaleString('en-US') + ' triangles';
     } catch (e) {
       document.getElementById('hint').textContent =
-        'No se pudo mostrar el modelo. Comprueba WebGL y abre la página desde Vite.';
+        'The model could not be shown. Check WebGL and open the page from Vite.';
       console.error(e);
     }
   </script>

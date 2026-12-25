@@ -458,11 +458,11 @@ new GLTFLoader().load(
     actor.muzzle.traverse((item) => item.layers.disableAll());
     scene.add(root);
     luz = actor;
-    help.textContent = 'Apunta con el ratón o con el dedo y mantén presionado para disparar. Dale a la piedra, la madera, el metal y los dos blancos. Luz sostiene la Colibrí con los tres disparos.';
+    help.textContent = 'Aim with the mouse or your finger and hold to fire. Hit the stone, the wood, the metal and the two targets. Luz holds the Colibrí for all three weapons.';
     document.body.dataset.ready = 'true';
   },
   (progress) => {
-    if (progress.total) help.textContent = `Cargando a Luz: ${Math.round((progress.loaded / progress.total) * 100)}%`;
+    if (progress.total) help.textContent = `Loading Luz: ${Math.round((progress.loaded / progress.total) * 100)}%`;
   },
-  () => (help.textContent = 'No se pudo cargar a Luz. Recarga la página para intentarlo otra vez.'),
+  () => (help.textContent = 'Luz could not be loaded. Reload the page to try again.'),
 );

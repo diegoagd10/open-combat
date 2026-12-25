@@ -63,7 +63,7 @@ type StaticMesh = THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>;
 
 // Pack repeated colour maps once per building. The border wraps each tile, so
 // small mip levels can filter across the UV seam without picking up a neighbour.
-function atlasFor(meshes: StaticMesh[]) {
+async function atlasFor(meshes: StaticMesh[], pause?: () => Promise<void>) {
   const images = [...new Set(meshes.flatMap(({ material }) => material.map ? [material.map.image as ImageBitmap] : []))];
   images.sort((a, b) => b.height - a.height);
   const border = 12;
@@ -83,22 +83,30 @@ function atlasFor(meshes: StaticMesh[]) {
     x += im.width + 2 * border;
     row = Math.max(row, im.height + 2 * border);
   }
+  // Rasterize a tile at a time. A full-size 2D canvas can pause the game
+  // even on the first paint, before any pixels have reached the GPU.
+  const height = Math.max(1, y + row);
+  const pixels = new Uint8Array(width * height * 4);
   const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = Math.max(1, y + row);
   const paint = canvas.getContext('2d', { willReadFrequently: true })!;
   for (const [image, tile] of tiles) {
+    if (pause) await pause();
     const { x, y, width: w, height: h } = tile;
-    paint.save();
-    paint.beginPath();
-    paint.rect(x - border, y - border, w + border * 2, h + border * 2);
-    paint.clip();
-    for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) paint.drawImage(image, x + dx, y + dy);
-    paint.restore();
+    canvas.width = w + 2 * border;
+    canvas.height = h + 2 * border;
+    for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) paint.drawImage(image, border + dx, border + dy);
+    const { data } = paint.getImageData(0, 0, canvas.width, canvas.height);
+    const stride = canvas.width * 4;
+    for (let i = 0; i < canvas.height; i++) {
+      pixels.set(data.subarray(i * stride, (i + 1) * stride), ((y - border + i) * width + x - border) * 4);
+    }
   }
-  const map = new THREE.CanvasTexture(canvas);
+  const map = new THREE.DataTexture(pixels, width, height);
   map.colorSpace = THREE.SRGBColorSpace;
-  map.flipY = false;
+  map.magFilter = THREE.LinearFilter;
+  map.minFilter = THREE.LinearMipmapLinearFilter;
+  map.generateMipmaps = true;
+  map.needsUpdate = true;
   return { map, tiles };
 }
 
@@ -198,10 +206,14 @@ function surfaces(model: THREE.Group): StaticMesh[] {
   return meshes;
 }
 
-export function batchBuilding(model: THREE.Group, kit?: ReturnType<typeof atlasFor>): void {
+export async function batchBuilding(
+  model: THREE.Group,
+  pause?: () => Promise<void>,
+  kit?: Awaited<ReturnType<typeof atlasFor>>,
+): Promise<void> {
   const meshes = surfaces(model);
   if (meshes.length < (kit ? 1 : 2)) return;
-  const { tiles, map } = kit ?? atlasFor(meshes);
+  const { tiles, map } = kit ?? await atlasFor(meshes, pause);
   const v = new THREE.Vector3();
   const uv = new THREE.Vector2();
   for (const [side, batch] of Map.groupBy(meshes, (m) => kit ? THREE.DoubleSide : m.material.side)) {
@@ -219,7 +231,9 @@ export function batchBuilding(model: THREE.Group, kit?: ReturnType<typeof atlasF
     const tilesUV = attribute('tile', 4);
     const surface = attribute('finish', 3);
     const glow = attribute('glow', 4);
-    const indices: number[] = [];
+    const indexCount = batch.reduce((n, m) => n + (m.geometry.index?.count ?? m.geometry.attributes.position.count), 0);
+    const indices = total > 65535 ? new Uint32Array(indexCount) : new Uint16Array(indexCount);
+    let cursor = 0;
     let offset = 0;
     for (const mesh of batch) {
       const { geometry, material: m, matrixWorld } = mesh;
@@ -229,6 +243,7 @@ export function batchBuilding(model: THREE.Group, kit?: ReturnType<typeof atlasF
       const light = m.emissive.clone().multiplyScalar(m.emissiveIntensity);
       m.map?.updateMatrix();
       for (let i = 0; i < position.count; i++) {
+        if (pause && i % 2048 === 0) await pause();
         const at = i + offset;
         v.fromBufferAttribute(position, i).applyMatrix4(matrixWorld);
         positions.setXYZ(at, v.x, v.y, v.z);
@@ -245,11 +260,11 @@ export function batchBuilding(model: THREE.Group, kit?: ReturnType<typeof atlasF
         glow.setXYZW(at, light.r, light.g, light.b, m.emissiveMap ? 1 : 0);
       }
       const count = geometry.index?.count ?? position.count;
-      for (let i = 0; i < count; i++) indices.push(offset + (geometry.index?.getX(i) ?? i));
+      for (let i = 0; i < count; i++) indices[cursor++] = offset + (geometry.index?.getX(i) ?? i);
       offset += position.count;
       mesh.removeFromParent();
     }
-    g.setIndex(indices);
+    g.setIndex(new THREE.BufferAttribute(indices, 1));
     const masked = batch.some(({ material }) => material.alphaTest > 0);
     const combined = new THREE.Mesh(g, atlasMaterial(map, side, masked));
     combined.receiveShadow = true;
@@ -260,7 +275,7 @@ export function batchBuilding(model: THREE.Group, kit?: ReturnType<typeof atlasF
 // Meshopt keeps related triangles together. Test consecutive runs against the
 // camera and pack just the visible indices into the original draw call. Keep
 // the vertex data and triangle order intact, including the material seams.
-export function buildingView(model: THREE.Group) {
+export async function buildingView(model: THREE.Group, pause?: () => Promise<void>) {
   model.updateMatrixWorld(true);
   const clips: ((frustum: THREE.Frustum) => void)[] = [];
   const point = new THREE.Vector3();
@@ -272,14 +287,24 @@ export function buildingView(model: THREE.Group) {
     if (used.has(item.geometry)) shared.add(item.geometry);
     used.add(item.geometry);
   });
-  model.traverse((item) => {
-    if (!(item instanceof THREE.Mesh) || !(item.material instanceof THREE.MeshStandardMaterial) || item.material.transparent) return;
+  for (const item of model.getObjectsByProperty('isMesh', true)) {
+    if (!(item instanceof THREE.Mesh) || !(item.material instanceof THREE.MeshStandardMaterial) || item.material.transparent) continue;
     const geometry: THREE.BufferGeometry = item.geometry;
+    // Avoid a scan of the combined mesh on its first visible frame.
+    if (!geometry.boundingBox) {
+      if (pause) await pause();
+      geometry.computeBoundingBox();
+    }
+    if (!geometry.boundingSphere) {
+      if (pause) await pause();
+      geometry.computeBoundingSphere();
+    }
     const { index, attributes: { position } } = geometry;
-    if (!index || geometry.groups.length || shared.has(geometry) || index.count < 4096 * 3) return;
+    if (!index || geometry.groups.length || shared.has(geometry) || index.count < 4096 * 3) continue;
     const source = index.array.slice();
     const runs: { faces: THREE.TypedArray; bounds: THREE.Box3; slot: number }[] = [];
     for (let start = 0; start < source.length; start += stride) {
+      if (pause && start % (stride * 16) === 0) await pause();
       const faces = source.subarray(start, start + stride);
       const bounds = new THREE.Box3();
       for (const vertex of faces) bounds.expandByPoint(point.fromBufferAttribute(position, vertex));
@@ -309,7 +334,7 @@ export function buildingView(model: THREE.Group) {
         index.needsUpdate = true;
       }
     });
-  });
+  }
   return {
     model,
     clip(frustum: THREE.Frustum) {
@@ -320,8 +345,8 @@ export function buildingView(model: THREE.Group) {
 
 // Each kit has one atlas across all its prototypes, including masked cloth
 // and leaves. Only the two LODs of a prototype can contribute a draw call.
-export function unpackKit(model: THREE.Group): Map<string, StaticMesh> {
-  const atlas = atlasFor(surfaces(model));
+export async function unpackKit(model: THREE.Group): Promise<Map<string, StaticMesh>> {
+  const atlas = await atlasFor(surfaces(model));
   const parts = new Map<string, StaticMesh>();
   for (const node of [...model.children]) {
     const [x, y, z] = node.userData.pivot;
@@ -335,7 +360,7 @@ export function unpackKit(model: THREE.Group): Map<string, StaticMesh> {
       parts.set(node.name, node as StaticMesh);
       continue;
     }
-    batchBuilding(local, atlas);
+    await batchBuilding(local, undefined, atlas);
     const mesh = local.children.at(-1);
     if (!(mesh instanceof THREE.Mesh)) throw new Error('Missing kit geometry for ' + node.name);
     parts.set(node.name, mesh as StaticMesh);

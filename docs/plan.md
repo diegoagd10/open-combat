@@ -23,14 +23,17 @@
 - [x] Diego aprobó la corrección de la Catedral.
 - [ ] Probar el recorrido tras sustituir la geometría visible del mapa en una entrega posterior. Ajustar entonces las colisiones de las torres sobre la cubierta, porque ahora son más angostas.
 
-## 3. Personajes · [PR #7](https://github.com/diegoagd10/open-combat/pull/7) y [PR #8](https://github.com/diegoagd10/open-combat/pull/8)
+## 3. Personajes · [PR #7](https://github.com/diegoagd10/open-combat/pull/7), [PR #8](https://github.com/diegoagd10/open-combat/pull/8) y [PR #12](https://github.com/diegoagd10/open-combat/pull/12)
 
 - [x] La cámara principal es en tercera persona.
 - [x] Los personajes pueden saltar y esquivar con un brinco a la izquierda o a la derecha. No ruedan.
 - [x] Animar a Luz con las 17 animaciones, incluidas caminar de lado y hacia atrás mientras apunta.
 - [x] Diego aprobó las animaciones de Luz.
 - [ ] Decidir la tecla del esquive y la espera entre esquives. La propuesta es doble toque de la tecla de lado y 1 s de espera.
-- [ ] Modelar a El Patrón y mostrarlo a Diego antes de animarlo.
-- [ ] Animar a El Patrón con las mismas 17 animaciones.
+- [x] Modelar a El Patrón y mostrarlo a Diego antes de animarlo. Diego pidió el cuello un poco más delgado y ya está corregido.
+- [x] Animar a El Patrón con las mismas 17 animaciones.
+- [x] Diego aprobó a El Patrón.
+- [x] Los dos personajes pueden usar cualquier arma. En los videos llevan la Colibrí.
+- [ ] Animar a Luz y a El Patrón apuntando, disparando y recargando con la Jaguar y la Garza, cuando esas armas estén modeladas.
 
 Quedan fuera de estas entregas las mecánicas de combate y la sustitución del graybox en el juego.

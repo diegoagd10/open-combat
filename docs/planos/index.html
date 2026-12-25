@@ -114,7 +114,7 @@ section a{color:inherit;text-underline-offset:3px}
     <a href="#armas">Armas</a><a href="#objetos">Objetos y arquitectura</a>
     <a href="#entregas">Menú y música de inicio</a><a href="#sonido">Música y efectos</a><a href="../../art/assets.json">Inventario JSON</a>
   </nav>
-  <nav aria-label="Modelos 3D"><a href="#modelo-luz">Luz en 3D</a><a href="#animaciones">Animaciones de Luz</a><a href="#modelo-colibri">Colibrí en 3D</a><a href="#mecanicas">Mecánicas</a><a href="#modelo-taxi">Taxi en 3D</a><a href="#revisar">Qué revisar</a><a href="#estado">Estado de los assets</a></nav>
+  <nav aria-label="Modelos 3D"><a href="#modelo-luz">Luz en 3D</a><a href="#animaciones">Animaciones de Luz</a><a href="#modelo-patron">El Patrón en 3D</a><a href="#animaciones-patron">Animaciones de El Patrón</a><a href="#modelo-colibri">Colibrí en 3D</a><a href="#mecanicas">Mecánicas</a><a href="#modelo-taxi">Taxi en 3D</a><a href="#revisar">Qué revisar</a><a href="#estado">Estado de los assets</a></nav>
   <section id="entregas">
     <div class="head">
       <div><h2>Menú del Zócalo</h2><p>Iniciar → Nueva partida → Jugar abre el mapa de prueba en gris.</p></div>
@@ -382,7 +382,7 @@ section a{color:inherit;text-underline-offset:3px}
   <div id="modelos">
   <section id="modelo-luz">
     <h2>Luz en 3D</h2>
-    <p>Luz, la Colibrí y el taxi son los primeros personajes y objetos, completos para revisar el estilo. Los <a href="../../art/modelos/README.md">archivos editables</a> tienen <a href="../../art/modelos/LICENSE.md">todos los derechos reservados</a>: puedes verlos y usarlos para jugar y desarrollar open-combat, no para otros proyectos ni para entrenar IA.</p>
+    <p>Luz, El Patrón, la Colibrí y el taxi son los primeros personajes y objetos, completos para revisar el estilo. Los <a href="../../art/modelos/README.md">archivos editables</a> tienen <a href="../../art/modelos/LICENSE.md">todos los derechos reservados</a>: puedes verlos y usarlos para jugar y desarrollar open-combat, no para otros proyectos ni para entrenar IA.</p>
     <div class="pair">
       <figure><video data-v="giro-luz" controls></video><figcaption><strong>Modelo 3D</strong> Versión detallada, en pose de T.</figcaption></figure>
       <figure><img src="../../art/concept/zocalo/noche/luz-frente.png" alt="Arte conceptual de Luz de frente" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
@@ -410,6 +410,26 @@ section a{color:inherit;text-underline-offset:3px}
     <p>Son 17, y todos los personajes llevarán las mismas. Cada video muestra dos ángulos a la vez. Los de movimiento se repiten solos. Los demás se detienen al terminar y se repiten con el botón de reproducir. Empiezan sin sonido. Actívalo en los marcados «con sonido».</p>
     <p>Caminar en todas las direcciones, sigilo y trotar parten del movimiento capturado de personas reales. La postura de apuntar, disparar, recargar, agacharse y cambiar de arma también. En cambiar de arma, el brazo derecho y el torso siguen a una persona que saca un arma. Morir usa una animación completa hecha para juegos, con brazos y manos incluidos. En saltar y esquivar, la captura mueve el torso, y las piernas se animaron para el alto y la distancia del juego. En las demás, los brazos, las manos y el arma se animaron aparte. Fuentes: <a href="https://zenodo.org/records/8127870">100STYLE</a>, de Ian Mason, Sebastian Starke y Taku Komura (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); <a href="https://accad.osu.edu/research/motion-lab/mocap-system-and-data">Open Motion Project</a>, de ACCAD, The Ohio State University (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>); <a href="http://mocap.cs.cmu.edu/">mocap.cs.cmu.edu</a>, de Carnegie Mellon University, creada con fondos de NSF EIA-0196217 (se permite en juegos; no se permite revender los datos), y <a href="https://quaternius.com/packs/universalanimationlibrary.html">Universal Animation Library</a>, de Quaternius (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). Todas están <a href="../../art/modelos/README.md#capturas-usadas">adaptadas a Luz</a>.</p>
     <div class="clips" id="clips"></div>
+  </section>
+  <section id="modelo-patron">
+    <h2>El Patrón en 3D</h2>
+    <p>Modelo hecho con Tripo a partir del arte conceptual y corregido en Blender: cuello más delgado, zapatos rehechos, nuca limpia y costuras cerradas.</p>
+    <div class="pair">
+      <figure><video data-v="giro-patron" controls></video><figcaption><strong>Modelo 3D</strong> Versión detallada, en pose de T.</figcaption></figure>
+      <figure><img src="../../art/concept/zocalo/noche/patron-frente.png" alt="Arte conceptual de El Patrón de frente" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+    </div>
+    <div class="cols"><div><h3>Ficha</h3><table class="num"><tbody>
+      <tr><td>Altura propuesta</td><td>1.80 m</td></tr>
+      <tr><td>Versión detallada, para videos</td><td>240,688 triángulos</td></tr>
+      <tr><td>Versión para el juego</td><td>22,485 triángulos</td></tr>
+      <tr><td>Texturas</td><td>4096 × 4096</td></tr>
+      <tr><td>Esqueleto</td><td>65 huesos, con dedos</td></tr>
+    </tbody></table></div></div>
+  </section>
+  <section id="animaciones-patron">
+    <h2>Animaciones de El Patrón</h2>
+    <p>Son las mismas 17 de Luz, con las mismas velocidades y <a href="#animaciones">las mismas fuentes</a>, adaptadas a su cuerpo. Aquí lleva la Colibrí, pero los dos personajes podrán usar cualquier arma. Apuntar, disparar y recargar con la Jaguar y la Garza se anima cuando esas armas estén modeladas.</p>
+    <div class="clips" id="clips-patron"></div>
   </section>
   <section id="modelo-colibri">
     <h2>Colibrí en 3D</h2>
@@ -495,7 +515,7 @@ section a{color:inherit;text-underline-offset:3px}
   </section>
   <section id="estado">
     <h2>Estado de los assets</h2>
-    <p>Van unos 350 créditos de Tripo, calculados con sus precios de referencia. La conexión no muestra el cobro real.</p>
+    <p>Van unos 460 créditos de Tripo, calculados con sus precios de referencia. La conexión no muestra el cobro real.</p>
     <table><thead><tr><th>Asset</th><th>Se hace en</th><th>Estado</th></tr></thead>
       <tbody>
         <tr><td><a href="#entregas">Menú y fondo de Luz</a></td><td>Vite y Blender</td><td class="done">Prototipo navegable</td></tr>
@@ -666,24 +686,26 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelector
 <script>{
 const $=i=>document.getElementById(i),rows=(id,a,f)=>$(id).innerHTML=a.map(f).join('');
 const fig=([v,t,d])=>`<figure><video data-v="${v}" controls aria-label="${t}"></video><figcaption><strong>${t}</strong> ${d}</figcaption></figure>`;
-rows('clips',[
-['luz-sigilo','Sigilo','1 m/s. Agachada y encorvada, sin dejar de apuntar. Con sonido, y con los pasos más suaves.'],
-['luz-caminar','Caminar','1.7 m/s. Encorvada, con el arma lista. Con sonido.'],
-['luz-retroceder','Caminar hacia atrás','1.2 m/s, sin dejar de apuntar. Con sonido.'],
-['luz-ladoizq','Caminar a la izquierda','1.2 m/s, sin dejar de apuntar. Con sonido.'],
-['luz-ladoder','Caminar a la derecha','1.2 m/s, sin dejar de apuntar. Con sonido.'],
-['luz-trotar','Trotar','4.3 m/s, con el arma cruzada. Con sonido.'],
-['luz-esprintar','Esprintar','7.5 m/s, con zancada más larga y el torso inclinado. Con sonido.'],
-['luz-saltar','Saltar','Despega en 0.12 s, sube 1 m y dura 0.67 s en el aire, igual que en el mapa. Con sonido.'],
-['luz-esquivarizq','Esquivar a la izquierda','Brinco de 3 m en 0.6 s para evitar las balas. Baja un poco el arma y vuelve a apuntar. Con sonido.'],
-['luz-esquivarder','Esquivar a la derecha','El mismo brinco hacia el otro lado. Con sonido.'],
-['luz-apuntar','Apuntar','Sube el arma en 0.3 s, con la mira a la altura del ojo, y la vuelve a bajar.'],
-['luz-disparar','Disparar','Ráfaga de 9 disparos con el dedo en el gatillo. La luz del tambor baja. Con sonido.'],
-['luz-recargar','Recargar','2.8 s. Suelta el tambor vacío y toma otro del cinturón. Con sonido provisional.'],
-['luz-agacharse','Agacharse','Baja en 0.55 s con un pie atrás, sin dejar de apuntar, y se levanta.'],
-['luz-cambiar','Cambiar de arma','2.1 s. La mano izquierda baja la Colibrí a su costado y la derecha saca la otra de la cadera. Con sonido provisional.'],
-['luz-dano','Recibir daño','1.7 s. El golpe le mueve hombros, torso y cadera, sin soltar el arma. Con sonido.'],
-['luz-morir','Morir','2.9 s. Recula, suelta el arma, cae de espaldas y queda tendida con los brazos sueltos. Con sonido.']],fig);
+const clips=(p,sigilo,morir)=>[
+[p+'-sigilo','Sigilo',sigilo],
+[p+'-caminar','Caminar','1.7 m/s. Con la espalda encorvada y el arma lista. Con sonido.'],
+[p+'-retroceder','Caminar hacia atrás','1.2 m/s, sin dejar de apuntar. Con sonido.'],
+[p+'-ladoizq','Caminar a la izquierda','1.2 m/s, sin dejar de apuntar. Con sonido.'],
+[p+'-ladoder','Caminar a la derecha','1.2 m/s, sin dejar de apuntar. Con sonido.'],
+[p+'-trotar','Trotar','4.3 m/s, con el arma cruzada. Con sonido.'],
+[p+'-esprintar','Esprintar','7.5 m/s, con zancada más larga y el torso inclinado. Con sonido.'],
+[p+'-saltar','Saltar','Despega en 0.12 s, sube 1 m y dura 0.67 s en el aire, igual que en el mapa. Con sonido.'],
+[p+'-esquivarizq','Esquivar a la izquierda','Brinco de 3 m en 0.6 s para evitar las balas. Baja un poco el arma y vuelve a apuntar. Con sonido.'],
+[p+'-esquivarder','Esquivar a la derecha','El mismo brinco hacia el otro lado. Con sonido.'],
+[p+'-apuntar','Apuntar','Sube el arma en 0.3 s, con la mira a la altura del ojo, y la vuelve a bajar.'],
+[p+'-disparar','Disparar','Ráfaga de 9 disparos con el dedo en el gatillo. La luz del tambor baja. Con sonido.'],
+[p+'-recargar','Recargar','2.8 s. Suelta el tambor vacío y toma otro del cinturón. Con sonido provisional.'],
+[p+'-agacharse','Agacharse','Baja en 0.55 s con un pie atrás, sin dejar de apuntar, y se levanta.'],
+[p+'-cambiar','Cambiar de arma','2.1 s. La mano izquierda baja la Colibrí a su costado y la derecha saca la otra de la cadera. Con sonido provisional.'],
+[p+'-dano','Recibir daño','1.7 s. El golpe le mueve hombros, torso y cadera, sin soltar el arma. Con sonido.'],
+[p+'-morir','Morir',morir]];
+rows('clips',clips('luz','1 m/s. Agachada y encorvada, sin dejar de apuntar. Con sonido, y con los pasos más suaves.','2.9 s. Recula, suelta el arma, cae de espaldas y queda tendida con los brazos sueltos. Con sonido.'),fig);
+rows('clips-patron',clips('patron','1 m/s. Agachado y encorvado, sin dejar de apuntar. Con sonido, y con los pasos más suaves.','2.9 s. Recula, suelta el arma, cae de espaldas y queda tendido con los brazos sueltos. Con sonido.'),fig);
 rows('arma',[
 ['colibri-piezas','Piezas separadas','Tambor, gatillo y boca se mueven por su cuenta.'],
 ['colibri-disparo','Disparo','2 s a 600 disparos por minuto. Gasta 20 cargas. Con sonido.'],
@@ -695,7 +717,7 @@ $('patron').innerHTML=[0,3,6,9].map(y=>`<path d="M70 ${Y(y)}H350" stroke="light-
 rows('lista',[
 ['Luz','Tripo, Blender y capturas','Aprobada, con 17 animaciones',1],['Colibrí','Tripo y Blender','Lista para revisar; falta versión ligera',1],['Taxi','Tripo y Blender','Listo para revisar; falta versión ligera',1],
 ['Banco de sonido, 18 audios','Sound','Listo; recarga y cambio de arma provisionales, aparte',1],
-['El Patrón','Tripo y Blender','En proceso; primero el modelo y después las mismas 17 animaciones que Luz'],['Garza, rifle','Tripo y Blender','Pendiente'],['Jaguar, escopeta','Tripo y Blender','Pendiente'],
+['El Patrón','Tripo, Blender y capturas','Aprobado, con las mismas 17 animaciones que Luz',1],['Garza, rifle','Tripo y Blender','Pendiente'],['Jaguar, escopeta','Tripo y Blender','Pendiente'],
 ['Camión de caja, camión de lona y auto','Tripo y Blender','Pendiente'],['Batería con la X, generador y carrete','Tripo','Pendiente'],['Calavera y calavera cúbica','Tripo','Pendiente'],['Catedral, portada y retablo','Tripo y Blender','Corregida y aprobada, con dos niveles de detalle; falta integrarla en el mapa',1],['Báscula','Tripo','Pendiente'],
 ['Puestos, comercio, carpa y escenario','Blender','Pendiente'],['Bandera, ofrenda y objetos de calle','Blender','Pendiente'],['Muros, puentes, Metro y fachadas','Blender','Pendiente'],['Palacio y ruinas','Blender','Pendiente'],['Caja eléctrica, lámpara y neones','Blender','Pendiente']],
 ([a,b,c,d])=>`<tr><td>${a}</td><td>${b}</td><td${d?' class="done"':''}>${c}</td></tr>`);

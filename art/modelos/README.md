@@ -4,12 +4,13 @@ Todos los derechos reservados. Lee la [licencia](LICENSE.md) antes de usarlos. P
 
 | Archivo | Contenido |
 |---|---|
-| `luz.blend` | Luz para el juego, con esqueleto, portaarmas, Colibrí en las manos y 28 animaciones. Editable en Blender 5.3. |
+| `luz.blend` | Luz para el juego, con esqueleto, portaarmas, Colibrí en las manos y 36 animaciones. Editable en Blender 5.3. |
 | `luz.glb` | Lo mismo, listo para Three.js. |
 | `luz-detallada.glb` | Luz en alta resolución, sin esqueleto. |
-| `patron.blend` | El Patrón para el juego, con esqueleto, portaarmas, Colibrí en las manos y las mismas 28 animaciones. |
+| `patron.blend` | El Patrón para el juego, con esqueleto, portaarmas, Colibrí en las manos y las mismas 36 animaciones. |
 | `patron.glb` | Lo mismo, listo para Three.js. |
 | `patron-detallado.glb` | El Patrón en alta resolución, sin esqueleto. |
+| `fuentes/` | Los scripts de Blender con los que se hicieron las ocho animaciones de la partida. Son de referencia: para ejecutarlos hacen falta las capturas originales y ajustar las rutas. |
 | `colibri.blend` | La Colibrí en alta resolución, con cuerpo, tambor, gatillo y boca separados. |
 | `colibri.glb` | Lo mismo en versión ligera, de unos 21,000 triángulos, en metros y con los puntos de agarre, para Three.js. |
 | `jaguar.blend`, `garza.blend` | La escopeta y el rifle en alta resolución, con las piezas móviles separadas y los puntos de agarre. |
@@ -45,10 +46,15 @@ Los dos tienen las mismas, a 30 cuadros por segundo. Cada modelo mide casi 1 uni
 | `DispararJaguar`, `DispararGarza` | Sí | Un disparo por vuelta, a los 0.03 s: 1 s con la Jaguar y 1.9 s con la Garza |
 | `RecargarJaguar`, `RecargarGarza` | No | 3 s y 3.4 s. La carga conecta a los 2 s y a los 2.4 s |
 | `CambiarColibriPorJaguar`, `CambiarColibriPorGarza`, `CambiarJaguarPorColibri`, `CambiarJaguarPorGarza`, `CambiarGarzaPorColibri`, `CambiarGarzaPorJaguar` | No | 2.1 s. La izquierda suelta un arma a los 0.53 s y la derecha saca la otra desde los 0.6 s |
+| `Reposo` | Sí | En el lugar, 4 s |
+| `GolpeEspalda`, `GolpeIzquierda`, `GolpeDerecha` | No | 0.4 s, desde y hacia la postura de `Apuntar`. El nombre dice de dónde viene el disparo |
+| `Aparecer` | No | 2 s. Empieza con una rodilla abajo y termina en el primer cuadro de `Reposo` |
+| `CaerAdelante` | No | 2.4 s, desde la postura de `Apuntar`. Suelta la Colibrí a los 0.33 s |
+| `Victoria`, `Derrota` | No | 3.2 s, desde el primer cuadro de `Reposo`. Quédate en el último cuadro. Cada personaje tiene su gesto |
 
 Las animaciones de movimiento avanzan por el eje X en Blender, los esquives y los pasos de lado van por el eje Y y el salto sube por el eje Z. Al integrarlas, quita ese desplazamiento de la cadera y mueve al personaje desde el juego.
 
-El encendido y apagado del tambor y el fogonazo se ven en los videos, pero no van en estos archivos.
+El encendido y apagado del tambor, el fogonazo y el destello de `Aparecer` se ven en los videos, pero no van en estos archivos.
 
 ## Armas y portaarmas
 
@@ -100,6 +106,8 @@ Los archivos de Luz y El Patrón traen el portaarmas en la cintura, unido al hue
 | Cuerpo completo de `Morir`, con brazos y manos | Animación `Death01` de [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html), de Quaternius, [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Pies y cadera de `Esprintar` | Animación prediseñada de Tripo, aplicada a Luz, corregida en Blender y adaptada a El Patrón |
 | Gesto base de `RecibirDano` | Animación prediseñada de Tripo, aplicada a Luz, corregida en Blender y adaptada a El Patrón |
+| Balanceo de `Reposo`, `Victoria` y `Derrota` | Captura de movimiento de 100STYLE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Los gestos de `Victoria` y `Derrota` se hicieron en Blender |
+| Piernas y torso de `Aparecer` y `CaerAdelante` | Captura de movimiento de CMU Graphics Lab, con las mismas condiciones que la anterior |
 | Lo demás, incluidos los otros brazos, las manos y el arma | Hecho en Blender para este proyecto |
 
 No hay material de Mixamo. Los huesos usan los nombres `mixamorig` por compatibilidad.
@@ -120,5 +128,8 @@ No hay material de Mixamo. Los huesos usan los nombres `mixamorig` por compatibi
 | `Saltar` | 100STYLE, `Swat_ID.bvh` y `TwoFootJump_SR.bvh` | Desde el 700 y 325 a 343 |
 | `EsquivarIzquierda` | 100STYLE, `Swat_ID.bvh` y `TwoFootJump_SR.bvh` | Desde el 700 y 1657 a 1675 |
 | `EsquivarDerecha` | 100STYLE, `Swat_ID.bvh` y `TwoFootJump_SR.bvh` | Desde el 700 y 387 a 405 |
+| `Reposo`, `Victoria`, `Derrota` | 100STYLE, `Swat_ID.bvh` | 820 a 1060 |
+| `Aparecer` | CMU, `140_01` | 425 a 560 |
+| `CaerAdelante` | CMU, `139_16` | 452 a 110, al revés |
 
 Cambios sobre las capturas: se adaptaron a las proporciones de Luz y de El Patrón, se cerraron los ciclos y se ajustaron el apoyo de los pies, la altura de la cadera, el torso y la mirada. Salvo en `Morir`, los brazos, las manos y el arma se animaron aparte.

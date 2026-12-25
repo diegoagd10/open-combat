@@ -9,10 +9,10 @@
 | Hecho | Menús e intro, esquive, Luz y El Patrón con sus 17 animaciones, Colibrí, Jaguar, Garza y portaarmas, vehículos, seis objetos, Catedral, Palacio Nacional y Ayuntamiento |
 | En proceso | Luz y El Patrón con la Jaguar y la Garza, y con el portaarmas en sus archivos. Portales, a cargo de Astra |
 | Pendiente, a cargo de Astra | Monte de Piedad, Hotel, Edificio gemelo, Sagrario y Ruinas. También los [sonidos y la música que faltan](juego.md#cómo-se-hace-sonido-y-música) |
-| Pendiente | [Ocho animaciones](juego.md#cómo-se-hace-animaciones-y-ropa) para Luz y El Patrón, una [demostración de los efectos](juego.md#cómo-se-hace-efectos-y-pantalla) y los modelos sin responsable de la sección 6 |
+| Pendiente | [Ocho animaciones](juego.md#cómo-se-hace-animaciones) para Luz y El Patrón, una [demostración de los efectos](juego.md#cómo-se-hace-efectos-y-pantalla) y los modelos sin responsable de la sección 6 |
 | Al terminar el plan | [Construir el juego](juego.md#orden-de-trabajo), empezando por [poner los modelos en el mapa](#7-poner-todo-en-el-mapa) |
 
-El [diseño del juego](juego.md) dice cómo se juega, qué falta decidir y en qué orden se construye. También lista las [animaciones, efectos y sonidos que faltan](juego.md#lo-que-hay-y-lo-que-falta).
+El [diseño del juego](juego.md) dice cómo se juega y en qué orden se construye. También lista las [animaciones, efectos y sonidos que faltan](juego.md#lo-que-hay-y-lo-que-falta).
 
 Los modelos hechos están en el repositorio, pero el mapa que se juega sigue usando las cajas del prototipo.
 
@@ -78,7 +78,7 @@ Los modelos hechos están en el repositorio, pero el mapa que se juega sigue usa
 - [x] Diego aprobó a El Patrón.
 - [x] Los dos personajes pueden usar cualquier arma. En los videos llevan la Colibrí.
 - [ ] En proceso: animar a Luz y a El Patrón apuntando, disparando y recargando con la Jaguar y la Garza.
-- [ ] Hacer las [ocho animaciones que pide la partida](juego.md#cómo-se-hace-animaciones-y-ropa): reposo, aparecer al revivir, golpe por la espalda, por la izquierda y por la derecha, caída hacia adelante, victoria y derrota.
+- [ ] Hacer las [ocho animaciones que pide la partida](juego.md#cómo-se-hace-animaciones): reposo, aparecer al revivir, golpe por la espalda, por la izquierda y por la derecha, caída hacia adelante, victoria y derrota.
 - [ ] Aligerar los archivos de los dos y hacer su versión de lejos.
 
 ## 4. Armas · [PR #15](https://github.com/diegoagd10/open-combat/pull/15) y [PR #19](https://github.com/diegoagd10/open-combat/pull/19)

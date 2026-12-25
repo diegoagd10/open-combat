@@ -122,18 +122,15 @@ section a{color:inherit;text-underline-offset:3px}
   <nav aria-label="Modelos 3D"><a href="#modelo-luz">Luz en 3D</a><a href="#animaciones">Animaciones de Luz</a><a href="#modelo-patron">El Patrón en 3D</a><a href="#animaciones-patron">Animaciones de El Patrón</a><a href="#modelo-colibri">Colibrí en 3D</a><a href="#mecanicas">Mecánicas de la Colibrí</a><a href="#modelo-jaguar">Jaguar en 3D</a><a href="#modelo-garza">Garza en 3D</a><a href="#portaarmas">Portaarmas</a><a href="#modelo-taxi">Taxi en 3D</a><a href="#modelo-vehiculos">Camiones y auto en 3D</a><a href="#modelo-objetos">Objetos en 3D</a><a href="#revisar">Qué revisar</a><a href="#estado">Estado de los assets</a></nav>
   <section id="juego">
     <div class="head"><div><h2>Cómo se juega</h2><p>Narcos contra buenos: La Serpiente de El Patrón contra La Red de Luz. Cada quien tiene dos vidas y gana el equipo que sobreviva. El <a href="../juego.md">diseño completo</a> tiene los valores, los controles y los bots.</p></div></div>
-    <h3>Lo que falta que decidas</h3>
-    <table><thead><tr><th>Pregunta</th><th>Recomendación</th></tr></thead><tbody>
-        <tr><td>¿La vida se recupera sola?</td><td>Sí, después de 5 s sin recibir daño, porque no hay botiquines</td></tr>
-        <tr><td>¿Qué pasa si se acaba el tiempo?</td><td>A los 8 min gana el equipo con más vidas. Si tienen las mismas, es empate</td></tr>
-        <tr><td>¿Tus compañeros te pueden herir?</td><td>No. Las balas de tu equipo no hacen daño</td></tr>
-        <tr><td>¿Cómo se distinguen los que usan el mismo modelo?</td><td>Ropa de otro color y un accesorio para cada uno, con su nombre encima y la luz de su bando. No gasta créditos</td></tr>
-      </tbody></table>
     <div class="cols">
       <div><h3>Lo decidido</h3><ul>
         <li>4 contra 4. En la primera versión, tú y tres bots contra cuatro bots. El multijugador va después.</li>
         <li>Dos vidas por persona. Gana el equipo que sobreviva.</li>
         <li>Al morir ves a tus compañeros durante 30 s, y luego revives.</li>
+        <li>Sin límite de tiempo. Termina cuando un equipo queda eliminado.</li>
+        <li>La vida se recupera sola después de 30 s sin recibir daño.</li>
+        <li>Las balas de tus compañeros no te hacen daño.</li>
+        <li>Los narcos son El Patrón y los buenos son Luz.</li>
         <li>Sin objetos que recoger ni botiquines por ahora.</li>
         <li>Un aro rojo en el borde de la pantalla cuando te disparan.</li>
         <li>Tercera persona, con salto y esquive. Los dos personajes usan cualquier arma.</li>
@@ -143,7 +140,9 @@ section a{color:inherit;text-underline-offset:3px}
         <li>Eliges bando, dos de las tres armas y dificultad.</li>
         <li>Cada vida empieza con la munición completa.</li>
         <li>El aro rojo brilla más del lado de donde vino el disparo. Con poca vida se queda tenue.</li>
-        <li>Los bots siguen tus mismas reglas y no ven a través de los muros.</li>
+        <li>Los bots siguen tus mismas reglas, no ven a través de los muros y siempre salen a buscar al otro equipo.</li>
+        <li>Tus compañeros llevan su nombre encima.</li>
+        <li>Empate solo si caen a la vez los dos últimos.</li>
         <li>Para computadora, con teclado y ratón.</li>
       </ul></div>
     </div>
@@ -167,7 +166,6 @@ section a{color:inherit;text-underline-offset:3px}
         <tr><td>Efectos</td><td>Código, con Three.js</td><td>Fogonazo, trazo del disparo, chispas, polvo, marcas en los muros, destello al revivir y arma que se suelta</td></tr>
         <tr><td>Pantalla</td><td>Código, con el estilo del menú</td><td>Aro rojo, marca de acierto, vidas, marcador, cámara de compañero, cuenta para revivir, avisos y resultados</td></tr>
         <tr><td>Animación, 8 para cada personaje</td><td>Blender, con capturas de licencia libre</td><td>Reposo, aparecer al revivir, golpe por la espalda y por cada lado, caída hacia adelante, victoria y derrota</td></tr>
-        <tr><td>Ropa, 3 variantes para cada personaje. Es una propuesta</td><td>Blender, sin modelos nuevos</td><td>Otro color y un accesorio para distinguir a los cuatro de cada equipo</td></tr>
       </tbody></table>
     <p>Nada de esto gasta créditos de Tripo. La <a href="../juego.md#cómo-se-hace-sonido-y-música">lista de audios</a> dice cómo debe ser cada uno.</p>
     <h3>Orden para construirlo</h3>
@@ -994,7 +992,6 @@ rows('lista',[
 ['Reposo, revivir, golpes, caída hacia adelante, victoria y derrota','Capturas y Blender','Pendiente, para Luz y El Patrón'],
 ['Sonidos y música que faltan para la partida','Sound','Pendiente, a cargo de Astra'],
 ['Efectos y pantallas de la partida','Three.js, HTML y CSS','Pendiente'],
-['Ropa para distinguir a los cuatro de cada equipo','Blender','Propuesta'],
 ['Poner todo en el mapa que se juega','Three.js','Pendiente']],
 ([a,b,c,d])=>`<tr><td>${a}</td><td>${b}</td><td${d?' class="done"':''}>${c}</td></tr>`);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;

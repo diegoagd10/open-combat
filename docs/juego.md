@@ -7,21 +7,16 @@ Este documento dice cómo se juega la primera versión y en qué orden se constr
 
 Todo lo que no diga «decidido» es propuesta.
 
-## Lo que decide Diego
-
-| # | Pregunta | Recomendación |
-|---|---|---|
-| 1 | ¿La vida se recupera sola? | Sí, después de 5 s sin recibir daño, porque no hay botiquines |
-| 2 | ¿Qué pasa si se acaba el tiempo? | A los 8 min gana el equipo con más vidas. Si tienen las mismas, es empate |
-| 3 | ¿Tus compañeros te pueden herir? | No. Las balas de tu equipo no hacen daño |
-| 4 | ¿Cómo se distinguen los que usan el mismo modelo? | Ropa de otro color y un accesorio para cada uno, con su nombre encima y la luz de su bando. No gasta créditos |
-
 ## Lo decidido
 
 - Combate de equipo contra equipo en el Zócalo, con bots: los narcos de El Patrón contra los buenos de Luz. El multijugador queda para después.
 - 4 contra 4. En la primera versión son tú y tres bots contra cuatro bots.
 - Cada uno tiene dos vidas. Gana el equipo que sobreviva.
 - Al morir ves a tus compañeros durante 30 s, y luego revives.
+- La vida se recupera sola después de 30 s sin recibir daño.
+- No hay límite de tiempo. La partida termina cuando un equipo queda eliminado.
+- Las balas de tus compañeros no te hacen daño.
+- Los bandos se distinguen por el personaje: los narcos son El Patrón y los buenos son Luz.
 - Por ahora no hay objetos que recoger, ni botiquines.
 - Cuando te disparan, aparece un aro rojo en el borde de la pantalla.
 - Tercera persona.
@@ -39,17 +34,33 @@ La historia ya está en el documento: tras el apagón, La Red de Luz y La Serpie
 | Jugadores | 4 contra 4: tú y tres bots contra cuatro bots. **Decidido** |
 | Vidas | 2 por persona. **Decidido** |
 | Victoria | Gana el equipo que sobreviva: el otro ya no tiene a nadie en pie ni vidas por usar. **Decidido** |
-| Espera para revivir | 30 s, contando la caída. **Decidido** |
+| Espera para revivir | 30 s. **Decidido.** Se propone contarlos desde que caes |
 | Si todo un equipo cae mientras alguien espera | La partida sigue. Quien tenga otra vida revive al terminar su cuenta. El equipo pierde solo cuando nadie está en pie ni puede revivir |
 | Protección al revivir | 1.5 s, o hasta tu primer disparo |
-| Límite de tiempo | 8 min. Gana el equipo con más vidas, contando la de quien sigue en pie. Si son iguales, empate |
-| Fuego amigo | No hace daño |
+| Límite de tiempo | No hay. **Decidido** |
+| Caen los dos últimos a la vez | Empate |
+| Fuego amigo | No hace daño. **Decidido** |
 
 - **Cómo se inicia:** en «Nueva partida» eliges bando, dos de las tres armas y dificultad. El recorrido libre se conserva como opción aparte.
-- **Salidas:** un equipo empieza en el atrio de la Catedral y el otro en la avenida sur, a unos 130 m.
-- **Revivir:** se usa un punto a más de 30 m de cualquier rival y fuera de su vista, de preferencia cerca de un compañero. Si ninguno cumple, el más lejano a los rivales. El mapa tiene al menos 12.
-- **Para que nadie se esconda:** cuando a un equipo solo le queda una persona y ninguna vida por usar, la pantalla dice en qué zona está cada 15 s.
+- **Salidas:** hoy el mapa tiene un solo punto de inicio, en la avenida sur. Hay que crear los de cada equipo, a unos 120 m uno del otro, con estas [coordenadas](#puntos-de-salida-y-regreso).
+- **Revivir:** se usa un punto a más de 30 m de cualquier rival y fuera de su vista, de preferencia cerca de un compañero. Si ninguno cumple, el más lejano a los rivales. Todavía no existen: hay que crear los 16 de la [lista](#puntos-de-salida-y-regreso).
+- **Para que la partida no se detenga:** los bots siempre [salen a buscar](#bots) al otro equipo. Además, cuando a un equipo solo le queda una persona y ninguna vida por usar, la pantalla dice en qué zona está cada 15 s.
 - **Al terminar:** quién ganó, derribos y vidas de cada uno, con «Jugar otra vez» y «Volver al menú».
+
+### Puntos de salida y regreso
+
+Son coordenadas del mapa en metros, `x, z`. Se comprobó que cada punto tiene espacio alrededor y que se llega a pie desde el inicio actual.
+
+| Uso | Puntos |
+|---|---|
+| Salida de La Red, en el atrio | 92, 44 · 96, 44 · 99, 44 · 104, 44 |
+| Salida de La Serpiente, en la avenida sur | 92, 164 · 95, 163 · 98, 163 · 101, 163 |
+| Regreso, al norte | 44, 18 · 60, 42 · 128, 42 · 144, 20 · 167, 16 |
+| Regreso, al oeste | 42, 65 · 33, 88 · 44, 108 · 44, 154 |
+| Regreso, al sur | 71, 135 · 120, 135 · 139, 150 |
+| Regreso, al este | 142, 65 · 142, 110 · 171, 63 · 171, 137 |
+
+Los bandos cambian de lado en cada partida. Los puntos se revisan otra vez al poner los modelos en el mapa.
 
 ### Mientras esperas
 
@@ -75,12 +86,24 @@ Un resplandor rojo rodea el borde de la pantalla, sin tapar el centro.
 | Regla | Valor |
 |---|---|
 | Vida | 100 |
-| Recuperación | 25 por segundo, después de 5 s sin daño |
-| Cabeza | Usa el valor de cada arma. Brazos y piernas cuentan como cuerpo |
+| Recuperación | Empieza después de 30 s sin daño. **Decidido.** Se propone que suba 25 por segundo |
+| Cabeza | Usa el valor de cada arma |
+| Cuerpo | Todo lo demás, con brazos y piernas |
 | Entre dos distancias de la tabla | El daño baja de forma pareja |
 | Caídas | No hacen daño |
 
 `RecibirDano` dura 1.7 s y no puede repetirse con cada bala. En el juego se usa solo su inicio, en el torso, una vez por segundo como máximo, y nunca quita el control. En `Morir` el arma se suelta, y el cuerpo se queda hasta que esa persona revive o pasan 10 s.
+
+### Zonas de impacto
+
+Hoy el personaje es un solo cilindro de 0.35 m de radio y 1.8 m de alto. Ese se queda para chocar con los muros. Para los disparos se agregan dos zonas que siguen a los huesos, así que también bajan al agacharse y se inclinan al esquivar.
+
+| Zona | De pie | Agachado |
+|---|---|---|
+| Cabeza | Esfera de 0.14 m de radio, unida al hueso de la cabeza | La misma |
+| Cuerpo | Cápsula de 0.28 m de radio, de los pies al cuello | La misma, más corta: sigue la cadera y el cuello |
+
+Las medidas se ajustan a Luz y a El Patrón. Las dos deben dar casi el mismo blanco, para que elegir bando no dé ventaja.
 
 ### Movimiento
 
@@ -93,16 +116,25 @@ Las velocidades son las de las animaciones. El mapa de prueba usa hoy 5 y 8.5 m/
 | Apuntar y avanzar | 1.7 m/s |
 | Apuntar y moverse de lado o hacia atrás | 1.2 m/s |
 | Agacharse y avanzar | 1 m/s |
+| Recargar o cambiar de arma | 1.7 m/s, o 1 m/s agachado |
 
 - Sin apuntar, el cuerpo gira hacia donde camina. Al apuntar o disparar, voltea hacia donde ve la cámara.
 - Al disparar sin apuntar se usan las velocidades de apuntar, porque no hay animaciones para trotar de lado ni hacia atrás. Si se siente lento, hay que hacerlas.
 - No se dispara al esprintar, esquivar ni cambiar de arma. Esprintar cancela la recarga si el cargador todavía no conecta.
 - Agachado, la cabeza baja 0.35 m. No se puede levantar si hay un techo encima.
 
+### Torso y piernas
+
+- **Se mezclan por partes.** Las piernas y la cadera usan la animación de caminar, trotar o agacharse. Del torso hacia arriba se usa apuntar, disparar, recargar o cambiar de arma. El cambio tarda 0.15 s.
+- **Agachado** se puede apuntar, disparar y recargar con la misma mezcla. Hay que revisar que las manos no se separen del arma.
+- **Al saltar** se puede disparar. Al esquivar, esprintar o caer, todo el cuerpo usa su propia animación.
+- **Apuntar arriba y abajo:** el torso se inclina en código hasta 50° hacia arriba y 40° hacia abajo, repartidos entre los tres huesos de la columna. El arma y las manos siguen el mismo giro. Hace falta porque se pelea entre la plaza y los segundos pisos.
+- Si el rival está más arriba o más abajo de ese límite, la bala va a donde apunta la cámara y el torso se queda en su tope.
+
 ### Disparo
 
 - La bala llega al instante. Primero se busca el punto al que apunta el centro de la pantalla. Después se traza el tiro desde `SalidaDisparo` hasta ese punto. Si algo estorba, pega ahí y la mira lo avisa.
-- Esquivar sirve porque los bots apuntan a donde estabas 0.2 s antes. En ese tiempo el esquive te mueve cerca de 1 m.
+- Esquivar sirve porque los bots calculan hacia dónde vas, pero notan tarde los cambios de dirección. Si trotas en línea recta te pueden dar. Si esquivas, siguen apuntando a donde ibas hasta que reaccionan.
 - Las balas no atraviesan muros, vehículos ni puestos.
 - Al cambiar de arma, la nueva dispara a los 1.5 s.
 - Cada vida empieza con la munición completa de su tabla. No hay dónde rellenar, porque no hay objetos que recoger. Si en las pruebas se acaba, se sube la reserva.
@@ -147,8 +179,11 @@ Los bots siguen las mismas reglas que tú: vida, velocidad, daño, munición y t
 | Patrullar | Va a una zona del mapa. Cada bot del equipo toma una distinta | Ve u oye a un rival |
 | Buscar | Va al último lugar donde lo vio u oyó | Lo ve, o pasan 8 s |
 | Atacar | Apunta, dispara y se mueve de lado o esquiva | Lo pierde de vista, baja de 40 de vida o se queda sin cargador |
-| Cubrirse | Va a la cobertura más cercana, recarga y se recupera | Vuelve a tener 80 de vida y el cargador lleno |
+| Cubrirse | Va a la cobertura más cercana y recarga | Tiene el cargador lleno, o pasan 6 s. Luego vuelve a buscar, aunque le falte vida |
 
+- **Nunca se quedan escondidos.** La vida tarda 30 s en empezar a recuperarse, así que un bot herido no espera a sanar. Solo se cubre una vez cada 20 s.
+- **Siempre buscan pelea.** Si un equipo pasa 30 s sin ver ni oír a un rival, sus bots van hacia la zona donde hay uno. Con eso la partida no se detiene aunque no haya límite de tiempo.
+- **Apuntar:** siguen tu velocidad y se adelantan. Un cambio de dirección lo notan después de su tiempo de reacción.
 - **Ver:** hasta 60 m, en un ángulo de 120°, si no hay nada en medio.
 - **Oír:** disparos hasta 40 m y carreras hasta 15 m. Agachado no te oyen.
 - **Armas:** cada equipo lleva al menos una Colibrí, una Jaguar y una Garza. Cada bot busca la distancia de su arma: hasta 8 m con la Jaguar, de 10 a 25 m con la Colibrí y más de 30 m con la Garza.
@@ -167,9 +202,9 @@ Los bots siguen las mismas reglas que tú: vida, velocidad, daño, munición y t
 - **Borde:** el [aro rojo](#aro-rojo) al recibir disparos.
 - **Abajo a la izquierda:** vida y vidas que te quedan.
 - **Abajo a la derecha:** arma, cargador y reserva, y el arma guardada. Aviso para recargar con menos de una cuarta parte.
-- **Arriba al centro:** los cuatro de cada equipo con sus vidas, y el tiempo.
+- **Arriba al centro:** los cuatro de cada equipo con sus vidas.
 - **Arriba a la derecha:** últimos cuatro derribos.
-- **Equipos:** La Red en cian y La Serpiente en magenta, como en el arte. Los compañeros llevan además su nombre y un símbolo encima, para no depender del color.
+- **Equipos:** los rivales se reconocen por el personaje. Tus compañeros llevan su nombre encima. La Red usa el cian y La Serpiente el magenta, como en el arte.
 
 Usa el estilo de los [menús](menus). Pausar detiene la partida.
 
@@ -200,7 +235,7 @@ Este es el recorrido completo de una partida. Después de la tabla se explica c�
 | Pierdes | Nada | **Animación:** derrota, una para cada uno. **Pantalla:** derrota y resultados. **Sonido:** cierre musical |
 | Empate | Nada | **Pantalla:** empate y resultados. Se usa el reposo |
 
-El empate usa la música de derrota.
+El empate solo pasa si caen a la vez los dos últimos. Usa la música de derrota.
 
 ### Cómo se hace: sonido y música
 
@@ -242,7 +277,7 @@ Todo se hace en código, con Three.js para lo que está en el mapa y HTML y CSS 
 | Destello y brillo al revivir | El material del personaje se enciende con el color del bando |
 | El arma se suelta al caer | El modelo del arma, con la gravedad del mapa |
 
-### Cómo se hace: animaciones y ropa
+### Cómo se hace: animaciones
 
 Las animaciones se hacen en Blender, con capturas de movimiento de licencia libre cuando ayuden, como las 17 actuales. No gastan créditos.
 
@@ -255,8 +290,6 @@ Las animaciones se hacen en Blender, con capturas de movimiento de licencia libr
 | Victoria y derrota | Captura, con un gesto propio para cada uno |
 
 **Son ocho animaciones nuevas para cada personaje.** Se empiezan cuando estén en main las de la Jaguar y la Garza, porque usan los mismos archivos. Trotar de lado y hacia atrás se hace solo si disparar sin apuntar se siente lento.
-
-**Ropa, propuesta:** los cuatro de cada equipo usan el mismo modelo con otro color de ropa y un accesorio distinto, hechos en Blender. Son tres variantes para Luz y tres para El Patrón.
 
 ## Rendimiento
 
@@ -278,7 +311,8 @@ Meta: 60 cuadros por segundo a 1080p en calidad Media, en una computadora con ta
 La escala ya funciona así en el mapa de prueba. Ya se sabe que hace falta:
 
 - **Aligerar a los personajes.** `luz.glb` y `patron.glb` pesan unos 16 y 14 MB. La meta es bajar a unos 5 MB cada uno, con texturas de 2048.
-- **Hacer versiones de lejos** de los personajes, de unos 6,000 triángulos, y de las armas, de unos 3,000. Ocho personajes con dos armas cada uno suman hoy unos 520,000 triángulos.
+- **Hacer versiones de lejos** de los personajes, de unos 6,000 triángulos, y de las armas, de unos 3,000. Con las armas ligeras, ocho personajes con dos armas cada uno suman unos 520,000 triángulos.
+- **Quitar el arma integrada.** `luz.glb` y `patron.glb` traen la Colibrí detallada y sus tambores de repuesto, unos 220,000 de los 245,000 triángulos de cada archivo. Con ocho personajes serían unos 2 millones. Hay que sustituirla por `colibri.glb`.
 - **Repetir modelos con instancias**, sobre todo los 44 vehículos.
 - **Cuidar las luces.** Una luz de luna con sombra y pocas luces cercanas sin sombra. Los faroles y neones brillan con su propio material.
 - **Cargar por partes** los edificios y los sonidos, con una barra de avance.
@@ -298,15 +332,19 @@ Se empieza cuando el plan esté completo. Cada paso es un PR que se puede jugar,
 | Paso | Qué se construye | Está listo cuando |
 |---|---|---|
 | 1 | Poner en el mapa los modelos aprobados, con los [cuidados del plan](plan.md#7-poner-todo-en-el-mapa) | Se recorre todo sin atorarse y se cumplen los límites de rendimiento |
-| 2 | Luz y El Patrón en lugar del personaje de cubos, con sus animaciones, el reposo, velocidades, agacharse y cámara al apuntar | Los pies no resbalan y se puede ir a cualquier parte del mapa |
+| 2 | Luz y El Patrón en lugar del personaje de cubos, con sus animaciones mezcladas por partes, el reposo, velocidades, agacharse y cámara al apuntar | Los pies no resbalan y se puede ir a cualquier parte del mapa |
 | 3 | Colibrí: disparar, recargar, daño y blancos de prueba | Los tiempos y el daño coinciden con su tabla |
 | 4 | Jaguar, Garza y cambio de arma | Las tres cumplen sus tablas, en la mano y guardadas |
-| 5 | Un bot que camina, busca, ataca y se cubre | Llega a todas las zonas y pelea sin ver a través de muros |
+| 5 | Puntos de salida y regreso, y un bot que camina, busca, ataca y se cubre | Llega a todas las zonas y pelea sin ver a través de muros |
 | 6 | Partida de equipos: dos vidas, aro rojo, ver a tus compañeros, revivir, ganar o perder, pantalla y menú | Se juega una partida completa, de inicio a resultado |
 | 7 | Animaciones, sonidos y efectos que faltan, y luz de noche | Cada acción se ve y se oye |
 | 8 | Ajuste de dificultad, armas y rendimiento | Diego la juega y la aprueba |
 
 Los edificios que faltan entran al mapa conforme se aprueben. Mientras tanto se usan sus cajas, y eso no detiene los demás pasos. El paso 4 necesita terminadas las animaciones con la Jaguar y la Garza.
+
+## Ideas para después
+
+- Ropa de otro color y un accesorio para cada compañero, hechos en Blender y sin modelos nuevos.
 
 ## Fuera de la primera versión
 

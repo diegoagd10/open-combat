@@ -608,7 +608,7 @@ export function buildMap(): ZocaloMap {
     portales(46, [['N', 22, 25], ['S', 16, 19]]);
     portales(92, [['N', 16, 19], ['S', 24, 27]]);
   });
-  hotel();
+  part('hotel', hotel);
   part('ayuntamiento', ayuntamiento);
   twinBuilding();
   part('catedral', cathedral);

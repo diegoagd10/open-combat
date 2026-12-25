@@ -590,7 +590,7 @@ section a{color:inherit;text-underline-offset:3px}
       <div><h3>Reglas para el juego</h3><ul>
         <li>La mano derecha siempre saca de la espalda baja. La izquierda suelta la otra arma a su costado, y el cinturón la lleva pegada al cuerpo hasta el soporte vacío. Así queda lista para el siguiente cambio.</li>
         <li>La Jaguar y la Garza descansan inclinadas, con la punta hacia abajo y a la derecha. La Colibrí va acostada, con la empuñadura a la derecha.</li>
-        <li>El arma guardada se mueve con la cadera y conserva siempre la misma inclinación.</li>
+        <li>El cinturón sigue la inclinación de la cintura y el arma guardada se inclina con la espalda.</li>
         <li>En <code>Morir</code> el arma guardada se suelta y cae aparte.</li>
       </ul></div>
     </div>
@@ -859,7 +859,7 @@ const steps=(id,T,a)=>rows(id,a,([n,a,b])=>`<li><span>${n}</span><i style="backg
 steps('recarga-jaguar',3,[['Inclina el arma',.1,.5],['Suelta el cartucho vacío',.6,1.1],['Sube el nuevo',1.4,1.8],['Lo conecta',1.8,2],['Bombea la corredera',2.2,2.5],['Vuelve a apuntar',2.4,2.9]]);
 steps('recarga-garza',3.4,[['Inclina el arma',.1,.5],['Suelta la batería vacía',.6,1.1],['Sube la nueva',1.8,2.2],['La conecta',2.2,2.4],['Giran las perillas y sube la luz',2.4,3],['Vuelve a apuntar',2.8,3.3]]);
 steps('pasos-porta',2.5,[['Baja el arma con la izquierda',.2,.5],['Toma la otra con la derecha',.1,.5],['La suelta en el cinturón',.5,.6],['Sube la nueva y apunta',.6,1.5],['El cinturón lleva la guardada a la espalda',.6,1.4]]);
-rows('porta',[['portaarmas-luz','Luz: Colibrí y Jaguar','Vista desde atrás y desde la izquierda. Cambia a la Jaguar y luego vuelve a la Colibrí.'],['portaarmas-patron','El Patrón: Colibrí y Garza','Vista desde atrás y desde la izquierda. Cambia a la Garza y luego vuelve a la Colibrí.']],fig);
+rows('porta',[['portaarmas-luz','Luz: Colibrí y Jaguar','Vista desde atrás y desde la izquierda. Cambia a la Jaguar y luego vuelve a la Colibrí.'],['portaarmas-patron','El Patrón: Colibrí y Garza','Vista desde atrás y desde la izquierda. Cambia a la Garza y luego vuelve a la Colibrí.'],['portaarmas-luz-lado','Luz con la Jaguar guardada','Vista de lado, caminando y esprintando.'],['portaarmas-patron-lado','El Patrón con la Garza guardada','Vista de lado, caminando y esprintando.']],fig);
 rows('lista',[
 ['Luz','Tripo, Blender y capturas','Aprobada, con 17 animaciones',1],['Colibrí','Tripo y Blender','Lista para revisar; falta versión ligera',1],['Taxi','Tripo y Blender','Listo para revisar; falta versión ligera',1],
 ['Banco de sonido, 18 audios','Sound','Listo; recarga y cambio de arma provisionales, aparte',1],

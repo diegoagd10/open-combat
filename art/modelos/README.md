@@ -57,7 +57,11 @@ Están en metros, con la punta hacia +X y la parte de arriba hacia +Z en Blender
 
 La luz de `Cartucho` y `Bateria` tiene su propio material, para bajarla sin apagar el resto del arma. El movimiento de las armas solo está en los videos.
 
-El origen de cada portaarmas es el hueso `Hips`, con el frente del personaje hacia +X. En el juego sigue la posición y el giro horizontal de la cadera, sin inclinarse. Cada uno lleva tres puntos vacíos, `GuardarJaguar`, `GuardarGarza` y `GuardarColibri`, con su animación: el arma se coloca haciendo coincidir su `Enganche` con ese punto. El recorrido dura lo mismo que `CambiarArma`; la mano izquierda suelta el arma a los 0.53 s y el último cuadro es la posición guardada.
+En `portaarmas.glb`, agrega `PortaarmasLuz` o `PortaarmasPatron` como hijo del hueso `mixamorig:Spine` y conserva su posición, giro y escala. Así el cinturón sigue la inclinación de la cintura, y el arma guardada se inclina con la espalda.
+
+Cada uno trae tres puntos vacíos, `GuardarJaguar`, `GuardarGarza` y `GuardarColibri`, con `Luz` o `Patron` al final del nombre. El arma se coloca haciendo coincidir su `Enganche` con ese punto. Su animación es el recorrido al guardarse y dura lo mismo que `CambiarArma`: la mano izquierda suelta el arma a los 0.53 s y el último cuadro es la posición guardada.
+
+En los videos, los brazos de `CambiarArma` se ajustan para alcanzar cada arma. Esos ajustes no están en los archivos. Con la animación original, el brazo izquierdo de El Patrón entra unos 7 cm en la Jaguar y en la Garza al soltarlas.
 
 ## Origen
 

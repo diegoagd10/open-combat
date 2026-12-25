@@ -53,6 +53,7 @@
 - [ ] Diego revisa los modelos, los videos y el [portaarmas](planos/index.html#portaarmas).
 - [ ] Diego revisa las mecánicas propuestas de la [Jaguar](planos/index.html#modelo-jaguar) y la [Garza](planos/index.html#modelo-garza).
 - [ ] Poner el portaarmas en los archivos de Luz y El Patrón, en lugar de `ArmaTemporal`.
+- [ ] Pasar a `CambiarArma` los ajustes de manos que hoy solo están en los videos. Con la animación original, el brazo izquierdo de El Patrón entra unos 7 cm en la Jaguar y en la Garza al soltarlas.
 
 ## 5. Vehículos
 

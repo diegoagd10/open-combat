@@ -7,7 +7,7 @@
 | Estado | Qué |
 |---|---|
 | Hecho | Menús e intro, esquive, Luz y El Patrón con sus 36 animaciones, las tres armas y el portaarmas, vehículos, seis objetos, [demostración de los efectos](juego.md#cómo-se-hace-efectos-y-pantalla), Catedral, Palacio Nacional, Ayuntamiento, Portales, Monte de Piedad, Hotel, Edificio gemelo y Sagrario |
-| Ready for review | [Temple ruins and west bridge](../art/models/ruinas) · [Festival plaza](../art/models/plaza) |
+| Ready for review | [Temple ruins and west bridge](../art/models/ruinas) · [Festival plaza](../art/models/plaza) · [Streets, bridges and subway](../art/models/calle) |
 | Pendiente | Los modelos sin responsable de la sección 6 |
 | En curso | [Construir el juego](juego.md#orden-de-trabajo). La [partida de 4 contra 4](juego.md#cómo-quedó) ya se puede jugar. Falta que Diego la pruebe y ajustarla |
 
@@ -150,7 +150,13 @@ El mapa que se juega ya usa los modelos aprobados, de noche. Lo que falta por mo
 - [x] Export [near and far versions](../art/models/plaza/distancias.jpg) with 39,656 and 6,636 triangles. The files weigh 1.49 MB and 0.37 MB. Tripo usage was 0 credits.
 - [ ] Get Diego’s approval for the plaza.
 
-Street objects, walls, bridges, the subway, the electrical box, lamps and neon signs are pending.
+### Streets, bridges and subway
+
+- [x] Model the [streets, walls and nine remaining bridges](../art/models/calle/comparacion.jpg) and the [two stairways, concourses and tunnel](../art/models/calle/metro.jpg).
+- [x] Export [near and far versions](../art/models/calle/distancias.jpg) with 49,566 and 11,228 triangles. The files weigh 2.08 MB and 0.52 MB. Tripo usage was 0 credits.
+- [ ] Get Diego’s approval for the streets, bridges and subway.
+
+The electrical box, lamps and neon signs are pending.
 
 ## 7. Poner todo en el mapa
 
@@ -168,6 +174,7 @@ Los modelos aprobados sustituyen a las cajas del prototipo en lo que se ve. Las 
 - [ ] Medir los cuadros por segundo en una computadora con tarjeta de video.
 - [x] Add the [temple ruins at night](../art/models/ruinas/noche.jpg), including the west bridge. With eight characters and shadows, the [scene check](../art/models/ruinas/README.md#scene-check) peaked at 1,150,580 triangles on Medium.
 - [x] Add the [plaza at night](../art/models/plaza/noche.jpg) and [walk the six routes](../art/models/plaza/recorrido.jpg). With eight characters and shadows, the [scene check](../art/models/plaza/README.md#scene-check) peaked at 1,181,130 triangles on Medium.
+- [x] Add the [street set](../art/models/calle/noche.jpg) and [walk both subway directions and the nine bridges](../art/models/calle/recorrido.jpg). The [scene check](../art/models/calle/README.md#scene-check) peaked at 1,219,382 triangles on Medium with eight characters and shadows.
 - [x] **Personajes:** el recorrido libre usa a Luz o a El Patrón, con las velocidades de sus animaciones.
 
 ## 8. Ultra quality

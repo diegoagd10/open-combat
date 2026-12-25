@@ -77,6 +77,8 @@ The temple ruins and their 41 m western bridge were modeled in Blender. The ston
 
 The market stalls, newsstands, crates, service tent, stage, flag, offering and plaza paving were modeled in Blender. They use original Open Combat artwork and materials.
 
+The street furniture, trees, planters, roads, walls, nine additional bridges and subway were modeled in Blender with original Open Combat textures and parts.
+
 Some animations in `luz.blend`, `luz.glb`, `patron.blend` and `patron.glb`, and the menu videos, are adapted from third-party motion capture and animation that keeps its own license, and the restrictions above do not apply to that material: [100STYLE](https://zenodo.org/records/8127870) by Ian Mason, Sebastian Starke and Taku Komura ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), the [Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data) by ACCAD, The Ohio State University ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)), the [CMU Graphics Lab Motion Capture Database](http://mocap.cs.cmu.edu/) by Carnegie Mellon University (may be included in products, including commercial ones, but the data may not be resold directly, even in converted form; only an adapted excerpt is included here, free of charge; the data used in this project was obtained from mocap.cs.cmu.edu; the database was created with funding from NSF EIA-0196217) and the [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html) by Quaternius ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). The [README](README.md#capturas-usadas) lists each use and the changes made. The authors do not endorse this project.
 
 If the two versions differ, the Spanish one prevails.

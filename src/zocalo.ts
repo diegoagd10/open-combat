@@ -57,6 +57,7 @@ export interface ZocaloMap {
   vehicles: Placement[];
   props: Placement[];
   kits: Record<KitName, Fixture[]>;
+  openings: readonly Rect[];
 }
 
 export const buildZocalo = (): Box[] => buildMap().boxes;
@@ -67,7 +68,7 @@ export function buildMap(): ZocaloMap {
     tree, crates, furniture, planter, vehicle, kiosk: kioskBoxes, stall: stallBoxes,
   } = createBuilder();
 
-  const kits: ZocaloMap['kits'] = { plaza: [] };
+  const kits: ZocaloMap['kits'] = { plaza: [], calle: [] };
   let stallIndex = 0;
 
   function kiosk(x: number, z: number) {
@@ -81,7 +82,22 @@ export function buildMap(): ZocaloMap {
     kits.plaza.push({ name: 'puesto' + (stallIndex++ % 3), x: x + 1.85, z: z + 1.4, detail: 16 });
   }
 
+  // The stone rim and the planting have separate footprints. Resizing the
+  // foliage independently keeps a 25 cm ledge on every side.
+  function streetPlanter(area: Rect, hedge: boolean) {
+    planter(area, hedge);
+    const [x0, z0, x1, z1] = area;
+    const w = Math.max(x1 - x0, z1 - z0);
+    const d = Math.min(x1 - x0, z1 - z0);
+    const place = { x: (x0 + x1) / 2, z: (z0 + z1) / 2, yaw: z1 - z0 > x1 - x0 ? Math.PI / 2 : 0 };
+    kits.calle.push(
+      { ...place, name: 'jardinera', scale: [w / 4, 1, d / 1.6], detail: 19 },
+      { ...place, name: hedge ? 'seto' : 'flores', y: GROUND + 0.8, scale: [(w - 0.5) / 3.5, 1, (d - 0.5) / 1.1], detail: 17 },
+    );
+  }
+
   function ground() {
+    for (const name of ['asfalto', 'aceras', 'bordillos', 'muros']) kits.calle.push({ name, x: WIDTH / 2, z: DEPTH / 2 });
     const flat = { outlined: false };
     slab([0, 0, WIDTH, DEPTH], GROUND_HOLES, TUNNEL_CEILING, 0, 0.5, flat);
     const sidewalks: Rect[] = [
@@ -301,15 +317,23 @@ export function buildMap(): ZocaloMap {
   function atrium() {
     for (const [x0, x1] of [[52, 62], [66, 75], [80.5, 85], [93, 98], [103, 114], [124, 134]]) {
       block([x0, 45.4, x1, 45.7], GROUND, GROUND + 1.2, DARK);
+      const count = Math.round((x1 - x0) / 2.5);
+      const width = (x1 - x0) / count;
+      for (let i = 0; i < count; i++) {
+        kits.calle.push({ name: 'reja', x: x0 + width * (i + 0.5), y: GROUND, z: 45.55, scale: [width / 2.5, 1, 1], detail: 18 });
+      }
     }
-    for (const [x, z] of [[53, 6], [62, 9], [53, 17], [55, 30], [62, 34], [133, 25], [133, 41]]) tree(x, z);
-    planter([56, 11, 61, 13], true);
-    planter([54, 25.5, 62, 27.5], true);
-    planter([117, 3, 122, 5], true);
-    planter([128, 3.5, 134, 5.5], true);
+    for (const [x, z] of [[53, 6], [62, 9], [53, 17], [55, 30], [62, 34], [133, 25], [133, 41]]) {
+      tree(x, z);
+      kits.calle.push({ name: 'arbol', x, y: GROUND, z, yaw: (x + z) * Math.PI / 2, detail: 22 });
+    }
+    streetPlanter([56, 11, 61, 13], true);
+    streetPlanter([54, 25.5, 62, 27.5], true);
+    streetPlanter([117, 3, 122, 5], true);
+    streetPlanter([128, 3.5, 134, 5.5], true);
     kiosk(57, 2);
-    planter([68, 42, 74, 43.8], true);
-    planter([106, 41.8, 112, 43.6], true);
+    streetPlanter([68, 42, 74, 43.8], true);
+    streetPlanter([106, 41.8, 112, 43.6], true);
   }
 
   function ruins() {
@@ -418,6 +442,7 @@ export function buildMap(): ZocaloMap {
   }
 
   function closedBlocks() {
+    kits.calle.push({ name: 'fachadas', x: 175, z: 85 });
     block([188, 0, 200, 35], 0, 10, MIDDLE);
     facadeWindows([188, 0, 200, 35], 'S', 1.6);
     facadeWindows([188, 0, 200, 35], 'S', 5.4);
@@ -427,6 +452,14 @@ export function buildMap(): ZocaloMap {
   }
 
   function bridges() {
+    // The first three crossings share a span, as do the two 16 m runs.
+    // The short eastern threshold belongs to the same mesh as its deck.
+    kits.calle.push(
+      { name: 'pasarela', x: 23.5, z: 42 }, { name: 'pasarela', x: 17.5, z: 88 }, { name: 'pasarela', x: 25.5, z: 134 },
+      { name: 'viaducto', x: 44, z: 157.5 }, { name: 'viaducto', x: 96, z: 153.5 },
+      { name: 'oriente', x: 140.65, z: 148.65 }, { name: 'sur', x: 172.55, z: 31 },
+      { name: 'corto', x: 113, z: 21.5 }, { name: 'largo', x: 51, z: 21.5 },
+    );
     bridge('z', 38, 46, [22, 25]);
     bridge('z', 84, 92, [16, 19]);
     bridge('z', 130, 138, [24, 27]);
@@ -526,9 +559,9 @@ export function buildMap(): ZocaloMap {
       [124, 97, 126.4, 104], [88, 76, 95, 78.4], [104, 76, 106.4, 82], [88, 106, 95, 108.4], [82, 118, 90, 120.4],
       [58, 107, 65, 109.4], [106, 122, 112, 124.4],
     ];
-    for (const area of hedges) planter(area, true);
+    for (const area of hedges) streetPlanter(area, true);
     for (const area of [[84, 70, 89, 71.6], [94, 84, 99, 85.6], [70, 105, 71.6, 110], [101, 101, 106, 102.6], [130, 76, 131.6, 82]] as Rect[]) {
-      planter(area, false);
+      streetPlanter(area, false);
     }
     const freight: [number, number][] = [
       [83, 82], [102, 88], [81, 101], [100, 112], [91, 113], [76, 122], [90, 125], [103, 60], [108, 72], [130, 92],
@@ -567,6 +600,13 @@ export function buildMap(): ZocaloMap {
       [54, 52, 54.6, 55.5], [69, 47.5, 69.6, 50.5], [89, 52, 89.6, 55.5], [101, 52, 101.6, 55.5],
     ] as Rect[]) {
       block(area, 0, 1.15, WHITE);
+      const [x0, z0, x1, z1] = area;
+      const w = x1 - x0;
+      const d = z1 - z0;
+      kits.calle.push({
+        name: 'barrera', x: (x0 + x1) / 2, z: (z0 + z1) / 2,
+        yaw: w < d ? Math.PI / 2 : 0, scale: [Math.max(w, d) / 4, 1, 1], detail: 18,
+      });
     }
     for (const area of [
       [49.5, 9, 53.5, 10.6], [49.8, 37, 53.5, 38.6], [50, 58, 53.4, 59.6], [49.6, 78, 53.4, 79.6], [50, 100, 53.4, 101.6], [49.4, 117, 53.4, 118.6],
@@ -578,12 +618,13 @@ export function buildMap(): ZocaloMap {
       [53, 129, 54.6, 133], [74.5, 128.6, 76.1, 133], [103, 128.6, 104.6, 132.4], [125, 128.6, 126.6, 133], [84, 141, 85.6, 145],
       [108, 141, 109.6, 145], [84, 53.4, 85.6, 57], [111, 53.4, 112.6, 57], [71, 53.8, 72.6, 57.4],
     ] as Rect[]) {
-      planter(area, true);
+      streetPlanter(area, true);
     }
-    for (const [x, z] of [[146.8, 58], [146.8, 84], [146.8, 110], [146.8, 126]]) planter([x - 0.8, z, x + 1.6, z + 4], true);
+    for (const [x, z] of [[146.8, 58], [146.8, 84], [146.8, 110], [146.8, 126]]) streetPlanter([x - 0.8, z, x + 1.6, z + 4], true);
   }
 
   function metroEntrance([x0, z0, x1, z1]: Rect, entrance: 'W' | 'E') {
+    kits.calle.push({ name: 'boca', x: (x0 + x1) / 2, z: (z0 + z1) / 2, yaw: entrance === 'W' ? 0 : Math.PI });
     const parapet = GROUND + 1.1;
     block([x0, z0 - 0.35, x1, z0 + 0.05], TUNNEL_FLOOR, parapet, LIGHT);
     block([x0, z1 - 0.05, x1, z1 + 0.35], TUNNEL_FLOOR, parapet, LIGHT);
@@ -605,6 +646,7 @@ export function buildMap(): ZocaloMap {
     const wallOffset = (halfWidth + 0.2) / Math.sin(angle);
     const center = [(south[0] + north[0]) / 2, (south[1] + north[1]) / 2] as const;
 
+    for (const name of ['vestibulos', 'tunel']) kits.calle.push({ name, x: center[0], z: center[1] });
     block([52, 55, 130, 133], low - 0.3, low, 0.6);
     metroEntrance(WEST_METRO, 'W');
     metroEntrance(EAST_METRO, 'E');
@@ -624,11 +666,13 @@ export function buildMap(): ZocaloMap {
       const side = (i % 2 === 0 ? 1 : -1) * (halfWidth - 1.25);
       const x = center[0] + Math.cos(angle) * along + Math.sin(angle) * side;
       const z = center[1] - Math.sin(angle) * along + Math.cos(angle) * side;
-      turnedBlock([x, z], [1, 2.5], angle, low, i % 3 === 0 ? high : low + 1.4, MIDDLE);
+      const column = i % 3 === 0;
+      turnedBlock([x, z], [1, 2.5], angle, low, column ? high : low + 1.4, MIDDLE);
+      kits.calle.push({ name: column ? 'pilar' : 'gabinete', x, y: low, z, yaw: angle });
     }
   }
 
-  ground();
+  part('calle', ground);
   part('monte-de-piedad', monteDePiedad);
   part('portales', () => {
     portales(46, [['N', 22, 25], ['S', 16, 19]]);
@@ -639,13 +683,13 @@ export function buildMap(): ZocaloMap {
   part('edificio-gemelo', twinBuilding);
   part('catedral', cathedral);
   part('sagrario', sagrario);
-  atrium();
+  part('calle', atrium);
   part('ruinas', () => at(...RUINS_ORIGIN, ruins));
   part('palacio-nacional', palace);
-  closedBlocks();
-  bridges();
-  plaza();
-  streets();
-  tunnel();
-  return { boxes, vehicles, props, kits };
+  part('calle', closedBlocks);
+  part('calle', bridges);
+  part('calle', plaza);
+  part('calle', streets);
+  part('calle', tunnel);
+  return { boxes, vehicles, props, kits, openings: GROUND_HOLES };
 }

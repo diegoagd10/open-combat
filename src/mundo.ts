@@ -7,7 +7,7 @@ import { FOOTPRINTS, batchBuilding, distantGeometry, unpackKit, type Fixture, ty
 import type { ZocaloMap } from './zocalo';
 
 const FILES = {
-  ...import.meta.glob<string>('../art/models/*/{monte-de-piedad,hotel,catedral,sagrario,palacio-nacional,ayuntamiento,edificio-gemelo,portales,ruinas,plaza}{,-lejos}.glb', {
+  ...import.meta.glob<string>('../art/models/*/{monte-de-piedad,hotel,catedral,sagrario,palacio-nacional,ayuntamiento,edificio-gemelo,portales,ruinas,plaza,calle}{,-lejos}.glb', {
     query: '?url',
     import: 'default',
     eager: true,
@@ -75,6 +75,10 @@ const LAMPS: readonly Lamp[] = [
   [121.5, 3.22, 63.64, MAGENTA, 20],
   [121, 2.45, 121.8, WARM, 10], [121, 2.45, 112.2, WARM, 10], [125.1, 3.76, 117, WARM, 11], [116.9, 3.76, 117, WARM, 11],
   [121, 5, 119.12, WARM, 12], [121, 5, 114.88, WARM, 12], [92.54, 3.5, 92.65, CYAN, 9], [93.46, 3.5, 93.35, MAGENTA, 9],
+  [57.7, 0.53, 127.5, CYAN, 6], [123.3, 0.53, 59.5, MAGENTA, 6],
+  [61.4, -1.12, 127.5, WARM, 9], [119.4, -1.12, 59.5, WARM, 9],
+  [69.13, -0.97, 127.5, CYAN, 12], [73.71, -1.02, 126.4, MAGENTA, 10],
+  [111.3, -1.03, 60.9, CYAN, 11], [114.4, -0.97, 59.5, MAGENTA, 10],
   [96, 4, 48], [96, 4, 134], [46, 4, 90], [140, 4, 90], [140, 4, 130], [44, 4, 140], [98, 4, 158], [166.66, -0.12, 10.5], [166.66, -0.12, 21.5],
   [168.66, 1.88, 10.5], [168.66, 1.88, 21.5], [170.66, 3.88, 10.5], [170.66, 3.88, 21.5],
   [158.35, 2.74, 13.51, CYAN], [158.35, 2.74, 18.48, MAGENTA], [172.51, 2.74, 33.64, CYAN], [178.48, 2.74, 33.64, MAGENTA],
@@ -195,7 +199,12 @@ export class World {
         this.sources.push([x + 1.54 * Math.sin(yaw), 2.13, z + 1.54 * Math.cos(yaw), WARM, 5]);
       }
     }
-    this.occlusion = new Occlusion(map.boxes.filter((b) => b.part && b.part in LANDMARKS));
+    for (const { name, x, z, yaw = 0 } of map.kits.calle) {
+      if (name !== 'pilar' && name !== 'gabinete') continue;
+      const side = name === 'pilar' ? 1 : -1;
+      this.sources.push([x + Math.sin(yaw) * side, -1.02, z + Math.cos(yaw) * side, name === 'pilar' ? CYAN : MAGENTA, 10]);
+    }
+    this.occlusion = new Occlusion(map.boxes.filter((b) => b.part && b.part in LANDMARKS), map.openings);
     this.scene.onBeforeRender = (_renderer, _scene, camera) => this.prepare(camera);
     const names = new Set(map.boxes.map(({ part }) => part));
     for (const name of names) {

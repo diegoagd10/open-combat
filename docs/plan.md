@@ -7,7 +7,7 @@
 | Estado | Qué |
 |---|---|
 | Hecho | Menús e intro, esquive, Luz y El Patrón con sus 28 animaciones, las tres armas y el portaarmas, vehículos, seis objetos, [demostración de los efectos](juego.md#cómo-se-hace-efectos-y-pantalla), Catedral, Palacio Nacional, Ayuntamiento y Portales |
-| Pendiente, a cargo de Astra | Monte de Piedad, Hotel, Edificio gemelo, Sagrario y Ruinas |
+| Pendiente, a cargo de Astra | Hotel, Edificio gemelo, Sagrario y Ruinas |
 | Pendiente | [Ocho animaciones](juego.md#cómo-se-hace-animaciones) para Luz y El Patrón, y los modelos sin responsable de la sección 6 |
 | Al terminar el plan | [Construir el juego](juego.md#orden-de-trabajo), empezando por [poner los modelos en el mapa](#7-poner-todo-en-el-mapa) |
 
@@ -62,9 +62,16 @@ Los modelos hechos están en el repositorio, pero el mapa que se juega sigue usa
 - [x] [Recorrer los 24 arcos, las tiendas, ambas escaleras y los tres puentes](../art/models/portales/recorrido.jpg) con el personaje y las colisiones del mapa en Chromium.
 - [x] Obtener la aprobación de Diego antes de integrar los Portales y continuar con el Monte de Piedad.
 
+### Monte de Piedad · [PR #29](https://github.com/diegoagd10/open-combat/pull/29)
+
+- [x] Modelar en Blender las dos plantas de 36 × 38 m y el patio de 13 × 14 m con 28 arcos. Se usaron 0 créditos de Tripo.
+- [x] Entregar la [comparativa, el giro, el archivo de Blender y ambos GLB](../art/models/monte-de-piedad). El completo tiene 59,953 triángulos y pesa 2.87 MB. El lejano tiene 19,751 y pesa 0.67 MB.
+- [x] Revisar [el relieve, los arcos, los marcos, el estuco y las vigas](../art/models/monte-de-piedad/README.md#revisión-de-cerca). Comprobar los pasos, los 14 peldaños y las 11 coberturas en ambos GLB.
+- [x] [Recorrer los 14 arcos de la planta baja, la escalera y los dos puentes](../art/models/monte-de-piedad/recorrido.jpg) con el personaje y las colisiones del mapa en Chromium.
+- [ ] Obtener la aprobación de Diego antes de integrar el Monte de Piedad y continuar con el Hotel.
+
 ### Los demás edificios, a cargo de Astra
 
-- [ ] Monte de Piedad.
 - [ ] Hotel.
 - [ ] Edificio gemelo.
 - [ ] Sagrario.

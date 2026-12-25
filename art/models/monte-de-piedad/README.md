@@ -4,7 +4,7 @@
 
 ![Galería alta del Monte de Piedad, con el patio a la izquierda y las vitrinas a la derecha](galeria.jpg)
 
-El edificio ocupa la esquina noroeste del mapa. La entrada de la plaza conduce al patio y la escalera del norte sube a las galerías que conectan con la Catedral y los Portales. El modelo está listo para que Diego lo revise. La integración en el mapa queda pendiente.
+El edificio ocupa la esquina noroeste del mapa. La entrada de la plaza conduce al patio y la escalera del norte sube a las galerías que conectan con la Catedral y los Portales. Diego aprobó el modelo y ya está en el mapa que se juega.
 
 | Modelo para Three.js | Triángulos | Tamaño | Materiales | Bytes |
 | --- | ---: | ---: | ---: | ---: |

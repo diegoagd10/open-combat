@@ -348,7 +348,6 @@ La partida vive en `src/partida` y se abre desde el menú, en «Nueva partida».
 
 - Medir los cuadros por segundo en una computadora con tarjeta de video.
 - Ajustar la dificultad y las armas jugando.
-- Volver a hacer las copias ligeras cuando se corrijan `Victoria` y `Aparecer`.
 
 ## Ideas para después
 

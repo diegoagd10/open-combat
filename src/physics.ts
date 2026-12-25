@@ -4,7 +4,7 @@ export const PLAYER_RADIUS = 0.35;
 export const PLAYER_HEIGHT = 1.8;
 
 const STEP_HEIGHT = 0.45;
-const GRAVITY = 18;
+export const GRAVITY = 18;
 const JUMP_SPEED = 6;
 const MAX_STRIDE = 0.1;
 

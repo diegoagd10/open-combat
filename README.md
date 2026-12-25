@@ -11,6 +11,7 @@ Todavía no hay disparos ni bots.
 | WASD o flechas | Caminar |
 | Shift | Correr |
 | Espacio | Saltar |
+| Doble toque a la izquierda o a la derecha | Esquivar hacia ese lado |
 | V | Cambiar entre primera y tercera persona |
 | M | Vista aérea, sin techos |
 | R | Volver al inicio |

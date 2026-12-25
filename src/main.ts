@@ -2,6 +2,7 @@ import { readSettings } from './menu/settings';
 import * as THREE from 'three';
 import './style.css';
 import { Character } from './character';
+import { Dodge, type Side } from './dodge';
 import { buildGraybox } from './graybox';
 import { jump, move, nearby, rayDistance, type Body } from './physics';
 import { MAP_SIZE, SPAWN, ZONES, buildZocalo } from './zocalo';
@@ -58,6 +59,7 @@ document.body.prepend(renderer.domElement);
 
 const body: Body = { ...SPAWN, verticalSpeed: 0, grounded: true };
 const keys = new Set<string>();
+const dodge = new Dodge();
 let view: View = 'third';
 let walkingView: View = 'third';
 let yaw = 0;
@@ -80,6 +82,7 @@ function setView(next: View): void {
 
 function respawn(): void {
   Object.assign(body, SPAWN, { verticalSpeed: 0, grounded: true });
+  dodge.reset();
   smoothY = body.y;
   yaw = 0;
   pitch = -0.08;
@@ -97,6 +100,7 @@ const start = document.querySelector<HTMLButtonElement>('#start')!;
 
 function pause() {
   keys.clear();
+  dodge.forgetTap();
   intro.hidden = false;
   start.textContent = 'Continuar';
   start.focus();
@@ -130,7 +134,9 @@ window.addEventListener('keydown', (event) => {
     return;
   }
   keys.add(event.code);
-  if (event.code === 'Space') jump(body);
+  const side = sideOf(event.code);
+  if (side) dodge.tap(side, event.timeStamp / 1000, heading(), body);
+  if (event.code === 'Space' && !dodge.active) jump(body);
   if (event.code === 'KeyV') setView(view === 'third' ? 'first' : 'third');
   if (event.code === 'KeyM') setView(view === 'aerial' ? walkingView : 'aerial');
   if (event.code === 'KeyR') respawn();
@@ -138,26 +144,37 @@ window.addEventListener('keydown', (event) => {
 window.addEventListener('keyup', (event) => keys.delete(event.code));
 window.addEventListener('blur', () => keys.clear());
 
+const RIGHT_KEYS = ['KeyD', 'ArrowRight'];
+const LEFT_KEYS = ['Key' + settings.layout[1], 'ArrowLeft'];
+const sideOf = (code: string): Side | 0 => (RIGHT_KEYS.includes(code) ? 1 : LEFT_KEYS.includes(code) ? -1 : 0);
+const heading = () => (view === 'aerial' ? 0 : yaw);
 const pressed = (...codes: string[]) => (codes.some((code) => keys.has(code)) ? 1 : 0);
 
 function step(seconds: number): void {
   const forward = pressed('Key' + settings.layout[0], 'ArrowUp') - pressed('KeyS', 'ArrowDown');
-  const right = pressed('KeyD', 'ArrowRight') - pressed('Key' + settings.layout[1], 'ArrowLeft');
+  const right = pressed(...RIGHT_KEYS) - pressed(...LEFT_KEYS);
   const length = Math.hypot(forward, right) || 1;
   const speed = pressed('ShiftLeft', 'ShiftRight') ? RUN_SPEED : WALK_SPEED;
-  const heading = view === 'aerial' ? 0 : yaw;
-  const velocityX = ((right * Math.cos(heading) - forward * Math.sin(heading)) / length) * speed;
-  const velocityZ = ((-right * Math.sin(heading) - forward * Math.cos(heading)) / length) * speed;
+  const angle = heading();
+  const dodging = dodge.active;
+  const velocity = dodging
+    ? dodge.advance(seconds, body)
+    : {
+        x: ((right * Math.cos(angle) - forward * Math.sin(angle)) / length) * speed,
+        z: ((-right * Math.sin(angle) - forward * Math.cos(angle)) / length) * speed,
+      };
+  if (!dodging) dodge.rest(seconds);
   const { x, z } = body;
   surroundings = nearby(solids, x, z, INTERACTION_RANGE);
-  move(body, velocityX, velocityZ, seconds, surroundings);
+  move(body, velocity.x, velocity.z, seconds, surroundings);
   if (body.y < FALL_LIMIT) respawn();
 
-  if (view === 'aerial' && (forward || right)) yaw = Math.atan2(-velocityX, -velocityZ);
+  if (view === 'aerial' && !dodging && (forward || right)) yaw = Math.atan2(-velocity.x, -velocity.z);
   smoothY = body.grounded ? THREE.MathUtils.damp(smoothY, body.y, 18, seconds) : body.y;
   character.root.position.set(body.x, smoothY, body.z);
   character.root.rotation.y = yaw;
-  character.animate(Math.hypot(body.x - x, body.z - z), forward !== 0 || right !== 0, seconds);
+  character.animate(dodging ? 0 : Math.hypot(body.x - x, body.z - z), !dodging && (forward !== 0 || right !== 0), seconds);
+  character.lean(dodge.lean, dodge.spread);
   marker.position.set(body.x, 40, body.z);
   marker.rotation.y = yaw;
 }
@@ -226,7 +243,7 @@ step(0);
 const timer = new THREE.Timer();
 renderer.setAnimationLoop((time) => {
   timer.update(time);
-  if (!intro.hidden) step(Math.min(timer.getDelta(), 0.05));
+  if (intro.hidden) step(Math.min(timer.getDelta(), 0.05));
   placeCamera();
   showZone();
   renderer.render(scene, camera);

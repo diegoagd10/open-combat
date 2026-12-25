@@ -6,8 +6,8 @@ import { preview } from 'vite';
 const server = await preview({ preview: { host: '127.0.0.1', port: 0 } });
 let browser;
 try {
-  browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium' });
-  const page = await browser.newPage({ reducedMotion: 'no-preference' });
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium', args: ['--use-gl=angle', '--enable-unsafe-swiftshader'] });
+  const page = await browser.newPage({ reducedMotion: 'no-preference', viewport: { width: 480, height: 300 } });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('response', response => {
@@ -17,6 +17,13 @@ try {
   await page.goto(new URL('mapa.html', server.resolvedUrls.local[0]).href);
   const start = page.locator('#start');
   await start.click();
+  await page.waitForTimeout(500);
+  const still = await page.screenshot();
+  await page.keyboard.down('KeyW');
+  await page.waitForTimeout(800);
+  await page.keyboard.up('KeyW');
+  await page.waitForTimeout(500);
+  assert(!still.equals(await page.screenshot()), 'El personaje no avanza');
   await press('Escape');
   await page.getByRole('button', { name: 'Continuar' }).waitFor();
   await press('Enter');

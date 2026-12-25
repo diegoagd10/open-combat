@@ -63,7 +63,7 @@ The names on the plans, the table of areas and the table of bridges are changed 
 
 The code uses the [MIT](LICENSE) license.
 
-The 3D models, including the Catedral, and their videos, including the ones of Luz in the menu, are [all rights reserved](art/modelos/LICENSE.md). You may view them and use them to play and develop open-combat. You may not use them in other projects or to train artificial intelligence. The third-party animations and motion captures used by Luz (100STYLE, ACCAD, CMU and Quaternius) keep their [own license](art/modelos/LICENSE.md#capturas-de-movimiento-de-terceros).
+The 3D models, including the Catedral, and their videos, including the ones of Luz in the menu, are [all rights reserved](art/modelos/LICENSE.md). You may view them and use them to play and develop open-combat. You may not use them in other projects or to train artificial intelligence. The third-party animations and motion captures used by Luz (100STYLE, ACCAD, CMU and Quaternius) keep their [own license](art/modelos/LICENSE.md#third-party-motion-capture).
 
 The music and effects, including On Guard, the menu theme, were generated with ChatGPT. Their [origin and permissions](art/audio/README.md#origin-and-permissions) are documented.
 

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zócalo · Planos, arte, modelos y sonido</title>
+<title>Zócalo · Plans, art, models and sound</title>
 <meta name="claude:search" content="Architectural drawing set for a town square game map: a rotating 3D model video, ground floor and upper floor plans, a section and a palace elevation, in black and white with yellow bridges. Also concept art, rotating 3D models, animation videos, weapon mechanics and a sound bank to play. Zoom into each drawing. Also known as floor plans, blueprints or level design layout for a shooter.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
@@ -108,782 +108,782 @@ section a{color:inherit;text-underline-offset:3px}
 </head>
 <body>
 <header class="hero">
-  <div class="wrap top"><h1>Zócalo, Mapa 1</h1><p>Planos, arte conceptual, modelos 3D con sus animaciones y sonido. El terreno mide 200 × 170 m.</p></div>
-  <video src="giro.mp4" poster="poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Modelo 3D del Zócalo girando"></video>
-  <p class="wrap cap">El modelo da dos vueltas. En la segunda, un corte horizontal baja y deja ver los interiores. En amarillo, los puentes.</p>
+  <div class="wrap top"><h1>Zócalo, Map 1</h1><p>Floor plans, concept art, 3D models with their animations, and sound. The site measures 200 × 170 m.</p></div>
+  <video src="giro.mp4" poster="poster.jpg" controls muted loop playsinline preload="metadata" aria-label="3D model of the Zócalo rotating"></video>
+  <p class="wrap cap">The model makes two turns. On the second, a horizontal cut moves down and shows the interiors. Bridges are in yellow.</p>
 </header>
 <main class="wrap">
-  <nav aria-label="Planos"><a href="#juego">Cómo se juega</a><a href="#planta-baja">Planta baja</a><a href="#planta-alta">Planta alta</a><a href="#corte">Corte A-A'</a><a href="#alzado">Alzado del Palacio</a><a href="#datos">Superficies y símbolos</a><a href="#catedral">Catedral en 3D</a></nav>
-  <nav aria-label="Arte conceptual">
-    <a href="#arte">Escenas nocturnas</a><a href="#personajes">Personajes en T</a>
-    <a href="#armas">Armas</a><a href="#objetos">Objetos y arquitectura</a>
-    <a href="#entregas">Menú y música de inicio</a><a href="#sonido">Música y efectos</a><a href="../../art/assets.json">Inventario JSON</a>
+  <nav aria-label="Plans"><a href="#juego">How to play</a><a href="#planta-baja">Ground floor</a><a href="#planta-alta">Upper floor</a><a href="#corte">Section A-A'</a><a href="#alzado">Palacio elevation</a><a href="#datos">Areas and symbols</a><a href="#catedral">Catedral in 3D</a></nav>
+  <nav aria-label="Concept art">
+    <a href="#arte">Night scenes</a><a href="#personajes">Characters in T-pose</a>
+    <a href="#armas">Weapons</a><a href="#objetos">Objects and architecture</a>
+    <a href="#entregas">Menu and opening music</a><a href="#sonido">Music and effects</a><a href="../../art/assets.json">JSON inventory</a>
   </nav>
-  <nav aria-label="Modelos 3D"><a href="#modelo-luz">Luz en 3D</a><a href="#animaciones">Animaciones de Luz</a><a href="#modelo-patron">El Patrón en 3D</a><a href="#animaciones-patron">Animaciones de El Patrón</a><a href="#modelo-colibri">Colibrí en 3D</a><a href="#mecanicas">Mecánicas de la Colibrí</a><a href="#modelo-jaguar">Jaguar en 3D</a><a href="#modelo-garza">Garza en 3D</a><a href="#portaarmas">Portaarmas</a><a href="#modelo-taxi">Taxi en 3D</a><a href="#modelo-vehiculos">Camiones y auto en 3D</a><a href="#modelo-objetos">Objetos en 3D</a><a href="#revisar">Qué revisar</a><a href="#estado">Estado de los assets</a></nav>
+  <nav aria-label="3D models"><a href="#modelo-luz">Luz in 3D</a><a href="#animaciones">Luz's animations</a><a href="#modelo-patron">El Patrón in 3D</a><a href="#animaciones-patron">El Patrón's animations</a><a href="#modelo-colibri">Colibrí in 3D</a><a href="#mecanicas">Colibrí mechanics</a><a href="#modelo-jaguar">Jaguar in 3D</a><a href="#modelo-garza">Garza in 3D</a><a href="#portaarmas">Weapon holster</a><a href="#modelo-taxi">Taxi in 3D</a><a href="#modelo-vehiculos">Trucks and car in 3D</a><a href="#modelo-objetos">Objects in 3D</a><a href="#revisar">What to review</a><a href="#estado">Asset status</a></nav>
   <section id="juego">
-    <div class="head"><div><h2>Cómo se juega</h2><p>Narcos contra buenos: La Serpiente de El Patrón contra La Red de Luz. Cada quien tiene dos vidas y gana el equipo que sobreviva. El <a href="../juego.md">diseño completo</a> tiene los valores, los controles y los bots.</p></div></div>
+    <div class="head"><div><h2>How to play</h2><p>Narcos against the good guys: El Patrón's faction, The Serpent, against Luz's, The Grid. Everyone has two lives and the surviving team wins. The <a href="../juego.md">full design</a> has the values, the controls and the bots.</p></div></div>
     <div class="cols">
-      <div><h3>Lo decidido</h3><ul>
-        <li>4 contra 4. En la primera versión, tú y tres bots contra cuatro bots. El multijugador va después.</li>
-        <li>Dos vidas por persona. Gana el equipo que sobreviva.</li>
-        <li>Al morir ves a tus compañeros durante 30 s, y luego revives.</li>
-        <li>Sin límite de tiempo. Termina cuando un equipo queda eliminado.</li>
-        <li>La vida se recupera sola después de 30 s sin recibir daño.</li>
-        <li>Las balas de tus compañeros no te hacen daño.</li>
-        <li>Los narcos son El Patrón y los buenos son Luz.</li>
-        <li>Sin objetos que recoger ni botiquines por ahora.</li>
-        <li>Un aro rojo en el borde de la pantalla cuando te disparan. Brilla más del lado de donde vino el disparo, y con poca vida se queda tenue.</li>
-        <li>Hay que recargar, pero la reserva de munición no se acaba.</li>
-        <li>Tercera persona, con la cámara cerca del hombro, salto y esquive. Los dos personajes usan cualquier arma.</li>
+      <div><h3>Decided</h3><ul>
+        <li>4 vs 4. In the first version, you and three bots against four bots. Multiplayer comes later.</li>
+        <li>Two lives per person. The surviving team wins.</li>
+        <li>When you die you watch your teammates for 30 s, and then respawn.</li>
+        <li>No time limit. The match ends when one team is eliminated.</li>
+        <li>Health recovers on its own after 30 s without taking damage.</li>
+        <li>Your teammates' bullets do not hurt you.</li>
+        <li>The narcos are El Patrón and the good guys are Luz.</li>
+        <li>No pickups or medkits for now.</li>
+        <li>A red ring at the edge of the screen when you are shot. It is brighter on the side the shot came from, and stays on faintly at low health.</li>
+        <li>You have to reload, but reserve ammo never runs out.</li>
+        <li>Third person, with the camera close to the shoulder, a jump and a dodge. Both characters can use any weapon.</li>
       </ul></div>
-      <div><h3>Lo que se propone</h3><ul>
-        <li>Si todo tu equipo cae mientras alguien espera, la partida sigue. Pierden cuando nadie está en pie ni puede revivir.</li>
-        <li>Eliges bando, dos de las tres armas y dificultad.</li>
-        <li>Cada vida empieza con los cargadores llenos.</li>
-        <li>Los bots siguen tus mismas reglas, no ven a través de los muros y siempre salen a buscar al otro equipo.</li>
-        <li>Tus compañeros llevan su nombre encima.</li>
-        <li>Empate solo si caen a la vez los dos últimos.</li>
-        <li>Para computadora, con teclado y ratón.</li>
+      <div><h3>Proposed</h3><ul>
+        <li>If your whole team goes down while someone is waiting, the match goes on. You lose when nobody is standing or able to respawn.</li>
+        <li>You choose a team, two of the three weapons and a difficulty.</li>
+        <li>Each life starts with full magazines.</li>
+        <li>Bots follow the same rules as you, cannot see through walls and always go looking for the other team.</li>
+        <li>Your teammates have their names above them.</li>
+        <li>A draw only if the last two go down at the same time.</li>
+        <li>For computers, with keyboard and mouse.</li>
       </ul></div>
     </div>
-    <h3>Una partida de inicio a fin</h3>
-    <table><thead><tr><th>Momento</th><th>Lo que se oye y las animaciones</th><th>En pantalla</th></tr></thead><tbody>
-        <tr><td>Inicio</td><td>Reposo con el arma, música y señal de inicio</td><td>Los dos equipos y cuenta de 3 s</td></tr>
-        <tr><td>Te disparan</td><td>El torso se sacude hacia el lado contrario al disparo. Golpe, quejidos y latido con poca vida</td><td>Chispa y aro rojo</td></tr>
-        <tr><td>Le das a un rival</td><td>Sonido de golpe, de acierto y de derribo</td><td>Marca de acierto y de derribo</td></tr>
-        <tr><td>Caes</td><td>Caída de espaldas y hacia adelante, sonido y aviso a tus compañeros</td><td>Se sueltan las armas y aparece quién te derribó</td></tr>
-        <tr><td>Esperas y ves a tu equipo</td><td>Música de espera, entorno apagado y pulso de los últimos 5 s</td><td>Cámara de compañero, su vida y cuenta de 30 s</td></tr>
-        <tr><td>Revives</td><td>Animación de aparecer y sonido de regreso</td><td>Destello del color del bando y brillo de protección</td></tr>
-        <tr><td>Última vida</td><td>Sonido de aviso</td><td>Aviso al revivir</td></tr>
-        <tr><td>Queda uno en un equipo</td><td>Sonido de última vida</td><td>Aviso y, después de 15 s, la zona del último rival</td></tr>
-        <tr><td>Ganas o pierdes</td><td>Animación y música de victoria y de derrota</td><td>Pantalla de resultados</td></tr>
-        <tr><td>Empate</td><td>Música de derrota</td><td>Pantalla de empate y resultados</td></tr>
+    <h3>A match from start to finish</h3>
+    <table><thead><tr><th>Moment</th><th>What you hear, and the animations</th><th>On screen</th></tr></thead><tbody>
+        <tr><td>Start</td><td>Idle with the weapon, music and start signal</td><td>Both teams and a 3 s countdown</td></tr>
+        <tr><td>You are shot</td><td>The torso jolts away from the shot. Impact, grunts, and a heartbeat at low health</td><td>Spark and red ring</td></tr>
+        <tr><td>You hit a rival</td><td>Impact, hit and takedown sounds</td><td>Hit and takedown markers</td></tr>
+        <tr><td>You go down</td><td>Falling backward and forward, sound, and an alert for your teammates</td><td>The weapons drop and you see who took you down</td></tr>
+        <tr><td>You wait and watch your team</td><td>Waiting music, muffled surroundings and a tick for the last 5 s</td><td>Teammate camera, their health and a 30 s countdown</td></tr>
+        <tr><td>You respawn</td><td>Respawn animation and return sound</td><td>Flash in the team color and protection glow</td></tr>
+        <tr><td>Last life</td><td>Alert sound</td><td>Notice on respawning</td></tr>
+        <tr><td>One left on a team</td><td>Last life sound</td><td>Notice and, after 15 s, the last rival's zone</td></tr>
+        <tr><td>You win or lose</td><td>Victory and defeat animations and music</td><td>Results screen</td></tr>
+        <tr><td>Draw</td><td>Defeat music</td><td>Draw and results screen</td></tr>
       </tbody></table>
-    <p>Todo esto ya está en el juego, con los <a href="#sonido">sonidos</a>.</p>
-    <h3>Cómo están hechos los efectos y la pantalla</h3>
-    <table><thead><tr><th>Qué</th><th>Cómo</th><th>Piezas</th></tr></thead><tbody>
-        <tr><td>Efectos</td><td>Código, con Three.js</td><td>Fogonazo, trazo del disparo, chispas, polvo, marcas en los muros, destello al revivir y arma que se suelta</td></tr>
-        <tr><td>Pantalla</td><td>Código, con el estilo del menú</td><td>Aro rojo, marca de acierto, vidas, marcador, cámara de compañero, cuenta para revivir, avisos y resultados</td></tr>
+    <p>All of this is already in the game, with the <a href="#sonido">sounds</a>.</p>
+    <h3>How the effects and the screen are made</h3>
+    <table><thead><tr><th>What</th><th>How</th><th>Pieces</th></tr></thead><tbody>
+        <tr><td>Effects</td><td>Code, with Three.js</td><td>Muzzle flash, shot trail, sparks, dust, marks on walls, respawn flash and dropped weapon</td></tr>
+        <tr><td>Screen</td><td>Code, in the menu's style</td><td>Red ring, hit marker, lives, scoreboard, teammate camera, respawn countdown, notices and results</td></tr>
       </tbody></table>
-    <p>Nada de esto gastó créditos de Tripo.</p>
-    <h3>Orden en que se construye</h3>
-    <p>Los pasos 1 a 7 ya están en el juego. Falta el 8, que depende de que lo pruebes, y medir si corre bien en una computadora con tarjeta de video.</p>
+    <p>None of this used Tripo credits.</p>
+    <h3>Build order</h3>
+    <p>Steps 1 to 7 are already in the game. Step 8 remains: tuning the difficulty and the weapons as you play, and checking that it runs well on a laptop with integrated graphics.</p>
     <ol>
-      <li>Poner en el mapa los modelos aprobados.</li>
-      <li>Luz y El Patrón con sus animaciones y velocidades.</li>
-      <li>Disparar, recargar y hacer daño con la Colibrí.</li>
-      <li>Jaguar, Garza y cambio de arma.</li>
-      <li>Un bot que camina, busca, ataca y se cubre.</li>
-      <li>Partida de equipos, de inicio a resultado.</li>
-      <li>Las demás animaciones, efectos y pantallas, todos los sonidos y luz de noche.</li>
-      <li>Ajuste de dificultad, armas y rendimiento.</li>
+      <li>Place the approved models in the map.</li>
+      <li>Luz and El Patrón with their animations and speeds.</li>
+      <li>Firing, reloading and dealing damage with the Colibrí.</li>
+      <li>Jaguar, Garza and weapon switching.</li>
+      <li>A bot that walks, searches, attacks and takes cover.</li>
+      <li>Team match, from start to result.</li>
+      <li>The remaining animations, effects and screens, all the sounds, and night lighting.</li>
+      <li>Tuning difficulty, weapons and performance.</li>
     </ol>
   </section>
   <section id="entregas">
     <div class="head">
-      <div><h2>Menú del Zócalo</h2><p>Iniciar → Nueva partida → Jugar abre la partida de 4 contra 4. Recorrido libre abre el mapa para caminar sin rivales.</p></div>
-      <a class="launch" href="../../index.html">Probar el menú</a>
+      <div><h2>Zócalo menu</h2><p>Start → New match → Play opens the 4 vs 4 match. Free roam opens the map to walk around without rivals.</p></div>
+      <a class="launch" href="../../index.html">Try the menu</a>
     </div>
     <div class="gallery">
       <figure>
-        <video controls muted loop playsinline preload="none" poster="../../art/menu/guardia.webp" src="../../art/menu/guardia.mp4" aria-label="Luz de guardia"></video>
-        <figcaption><strong>Guardia</strong>Fondo del menú, 12 segundos en bucle. Luz vigila la plaza, respira y mira a los lados.</figcaption>
+        <video controls muted loop playsinline preload="none" poster="../../art/menu/guardia.webp" src="../../art/menu/guardia.mp4" aria-label="Luz on guard"></video>
+        <figcaption><strong>On Guard</strong>Menu background, a 12-second loop. Luz watches the plaza, breathes and looks around.</figcaption>
       </figure>
       <figure>
-        <video controls muted playsinline preload="none" poster="../../art/menu/entrada.webp" src="../../art/menu/entrada.mp4" aria-label="Entrada del menú"></video>
-        <figcaption><strong>Entrada</strong>Empieza con su música al presionar cualquier tecla, dura 8 segundos y se puede saltar. Vuelve la luz al Zócalo y Luz toma guardia frente a la Catedral.</figcaption>
+        <video controls muted playsinline preload="none" poster="../../art/menu/entrada.webp" src="../../art/menu/entrada.mp4" aria-label="Menu intro"></video>
+        <figcaption><strong>Intro</strong>It starts with its music when you press any key, lasts 8 seconds and can be skipped. The lights come back on in the Zócalo and Luz takes up guard in front of the Catedral.</figcaption>
       </figure>
       <div>
-        <h3>Guardia · Tema del menú</h3>
-        <audio aria-label="Guardia" controls loop preload="none" src="../../art/menu/guardia.mp3"></audio>
-        <p>El tema instrumental dura 1 min 36 s. Empieza junto con la entrada y se repite mientras navegas por el menú.</p>
-        <p>Prueba el ratón o usa las flechas, Tab, Enter y Esc. El navegador guarda el volumen, la sensibilidad, la calidad gráfica y los controles.</p>
-        <p><a href="../../art/menu/README.md">Origen y licencia</a> · <a href="#estado">Estado de los assets</a></p>
+        <h3>On Guard · Menu theme</h3>
+        <audio aria-label="On Guard" controls loop preload="none" src="../../art/menu/guardia.mp3"></audio>
+        <p>The instrumental theme lasts 1 min 36 s. It starts with the intro and repeats while you browse the menu.</p>
+        <p>Try the mouse, or use the arrow keys, Tab, Enter and Esc. The browser saves the volume, sensitivity, graphics quality and controls.</p>
+        <p><a href="../../art/menu/README.md">Origin and license</a> · <a href="#estado">Asset status</a></p>
       </div>
     </div>
-    <details><summary>Ver las cinco capturas del menú</summary>
+    <details><summary>See the five menu screenshots</summary>
       <div class="gallery">
-        <figure><a href="../menus/inicio.jpg"><img loading="lazy" src="../menus/inicio.jpg" alt="Inicio"></a><figcaption>Inicio</figcaption></figure>
-        <figure><a href="../menus/principal.jpg"><img loading="lazy" src="../menus/principal.jpg" alt="Menú principal"></a><figcaption>Menú principal</figcaption></figure>
-        <figure><a href="../menus/opciones.jpg"><img loading="lazy" src="../menus/opciones.jpg" alt="Opciones"></a><figcaption>Opciones</figcaption></figure>
-        <figure><a href="../menus/partida.jpg"><img loading="lazy" src="../menus/partida.jpg" alt="Nueva partida"></a><figcaption>Nueva partida</figcaption></figure>
-        <figure><a href="../menus/movil.jpg"><img loading="lazy" src="../menus/movil.jpg" alt="Inicio en móvil"></a><figcaption>Inicio en móvil</figcaption></figure>
+        <figure><a href="../menus/inicio.jpg"><img loading="lazy" src="../menus/inicio.jpg" alt="Start"></a><figcaption>Start</figcaption></figure>
+        <figure><a href="../menus/principal.jpg"><img loading="lazy" src="../menus/principal.jpg" alt="Main menu"></a><figcaption>Main menu</figcaption></figure>
+        <figure><a href="../menus/opciones.jpg"><img loading="lazy" src="../menus/opciones.jpg" alt="Options"></a><figcaption>Options</figcaption></figure>
+        <figure><a href="../menus/partida.jpg"><img loading="lazy" src="../menus/partida.jpg" alt="New match"></a><figcaption>New match</figcaption></figure>
+        <figure><a href="../menus/movil.jpg"><img loading="lazy" src="../menus/movil.jpg" alt="Start screen on mobile"></a><figcaption>Start screen on mobile</figcaption></figure>
       </div>
     </details>
   </section>
-  <section id="planta-baja"><div class="head"><div><h2>Planta baja</h2><p>Cortada a 1.20 m sobre el piso. Los puentes pasan por encima y el túnel del Metro por debajo, por eso van con línea punteada.</p></div><button type="button" aria-pressed="false">Ver a detalle</button></div>
-    <div class="sheet" tabindex="0" style="--min:720px;--zoom:2600px"><img src="planta-baja.svg" width="244" height="230" alt="Planta baja del Zócalo con cotas, ejes, edificios, plaza, calles y cobertura"></div></section>
-  <section id="planta-alta"><div class="head"><div><h2>Planta alta</h2><p>Segundo piso, al nivel +4.15 m. Los diez puentes numerados unen los edificios en un circuito completo.</p></div><button type="button" aria-pressed="false">Ver a detalle</button></div>
-    <div class="sheet" tabindex="0" style="--min:720px;--zoom:2600px"><img src="planta-alta.svg" width="244" height="230" loading="lazy" alt="Planta alta del Zócalo con los segundos pisos y los diez puentes"></div></section>
-  <section id="corte"><div class="head"><div><h2>Corte A-A'</h2><p>El mapa partido de poniente a oriente, mirando al norte. La línea A-A' está marcada en las plantas.</p></div><button type="button" aria-pressed="false">Ver a detalle</button></div>
-    <div class="sheet" tabindex="0" style="--min:900px;--zoom:3000px"><img src="corte.svg" width="232" height="45" loading="lazy" alt="Corte de los Portales, la plaza, el túnel y el Palacio, con niveles"></div></section>
-  <section id="alzado"><div class="head"><div><h2>Alzado poniente del Palacio Nacional</h2><p>La fachada que da a la plaza: 120 m de largo, tres niveles y tres puertas.</p></div><button type="button" aria-pressed="false">Ver a detalle</button></div>
-    <div class="sheet" tabindex="0" style="--min:900px;--zoom:2600px"><img src="alzado.svg" width="141" height="30.5" loading="lazy" alt="Fachada poniente del Palacio Nacional con niveles"></div></section>
+  <section id="planta-baja"><div class="head"><div><h2>Ground floor</h2><p>Cut 1.20 m above the floor. The bridges pass overhead and the Metro tunnel runs below, so they are drawn with dashed lines.</p></div><button type="button" aria-pressed="false">View in detail</button></div>
+    <div class="sheet" tabindex="0" style="--min:720px;--zoom:2600px"><img src="planta-baja.svg" width="244" height="230" alt="Ground floor plan of the Zócalo with dimensions, grid lines, buildings, plaza, streets and cover"></div></section>
+  <section id="planta-alta"><div class="head"><div><h2>Upper floor</h2><p>Second floor, at level +4.15 m. The ten numbered bridges join the buildings in a full circuit.</p></div><button type="button" aria-pressed="false">View in detail</button></div>
+    <div class="sheet" tabindex="0" style="--min:720px;--zoom:2600px"><img src="planta-alta.svg" width="244" height="230" loading="lazy" alt="Upper floor plan of the Zócalo with the second floors and the ten bridges"></div></section>
+  <section id="corte"><div class="head"><div><h2>Section A-A'</h2><p>The map cut from west to east, looking north. Line A-A' is marked on the floor plans.</p></div><button type="button" aria-pressed="false">View in detail</button></div>
+    <div class="sheet" tabindex="0" style="--min:900px;--zoom:3000px"><img src="corte.svg" width="232" height="45" loading="lazy" alt="Section through the Portales, the plaza, the tunnel and the Palacio, with levels"></div></section>
+  <section id="alzado"><div class="head"><div><h2>Palacio Nacional, west elevation</h2><p>The facade facing the plaza: 120 m long, three levels and three gates.</p></div><button type="button" aria-pressed="false">View in detail</button></div>
+    <div class="sheet" tabindex="0" style="--min:900px;--zoom:2600px"><img src="alzado.svg" width="141" height="30.5" loading="lazy" alt="West facade of the Palacio Nacional with levels"></div></section>
   <section id="datos" class="data">
-    <div><h3>Superficies de desplante</h3><table><thead><tr><th>Espacio</th><th>Medidas</th><th>m²</th></tr></thead><tbody id="areas"></tbody></table></div>
-    <div><h3>Puentes</h3><table><thead><tr><th>Une</th><th>Largo</th></tr></thead><tbody id="bridges"></tbody></table></div>
-    <div><h3>Símbolos</h3><dl>
-      <dt><svg viewBox="0 0 44 22"><path d="M4 8h36v6H4z"/></svg></dt><dd>Muro o columna cortada</dd>
-      <dt><svg viewBox="0 0 44 22"><path d="M6 5h32v12H6z" fill="none" stroke="#111" stroke-width="2"/></svg></dt><dd>Cobertura: autos, puestos, jardineras y cajas</dd>
-      <dt><svg viewBox="0 0 44 22"><path d="M6 3h32v16H6z" fill="none" stroke="#111" stroke-width="2"/><path d="M8 19L22 3M18 19L32 3M28 19L38 8" stroke="#111"/></svg></dt><dd>Macizo, no se puede entrar</dd>
-      <dt><svg viewBox="0 0 44 22"><path d="M4 5h36v12H4z" fill="#ffe600"/></svg></dt><dd>Puente</dd>
-      <dt><svg viewBox="0 0 44 22"><path d="M4 11h36" stroke="#111" stroke-width="2" stroke-dasharray="6 4"/></svg></dt><dd>Elemento por encima o por debajo del corte</dd>
-      <dt><svg viewBox="0 0 44 22"><path d="M4 11h32m-7 -5l7 5l-7 5" fill="none" stroke="#111" stroke-width="2"/></svg></dt><dd>Escalera: S sube, B baja</dd>
+    <div><h3>Footprint areas</h3><table><thead><tr><th>Space</th><th>Dimensions</th><th>m²</th></tr></thead><tbody id="areas"></tbody></table></div>
+    <div><h3>Bridges</h3><table><thead><tr><th>Connects</th><th>Length</th></tr></thead><tbody id="bridges"></tbody></table></div>
+    <div><h3>Symbols</h3><dl>
+      <dt><svg viewBox="0 0 44 22"><path d="M4 8h36v6H4z"/></svg></dt><dd>Cut wall or column</dd>
+      <dt><svg viewBox="0 0 44 22"><path d="M6 5h32v12H6z" fill="none" stroke="#111" stroke-width="2"/></svg></dt><dd>Cover: cars, stalls, planters and crates</dd>
+      <dt><svg viewBox="0 0 44 22"><path d="M6 3h32v16H6z" fill="none" stroke="#111" stroke-width="2"/><path d="M8 19L22 3M18 19L32 3M28 19L38 8" stroke="#111"/></svg></dt><dd>Solid, cannot be entered</dd>
+      <dt><svg viewBox="0 0 44 22"><path d="M4 5h36v12H4z" fill="#ffe600"/></svg></dt><dd>Bridge</dd>
+      <dt><svg viewBox="0 0 44 22"><path d="M4 11h36" stroke="#111" stroke-width="2" stroke-dasharray="6 4"/></svg></dt><dd>Element above or below the cut</dd>
+      <dt><svg viewBox="0 0 44 22"><path d="M4 11h32m-7 -5l7 5l-7 5" fill="none" stroke="#111" stroke-width="2"/></svg></dt><dd>Stairs: U up, D down</dd>
     </dl></div>
   </section>
   <section id="arte">
     <div class="head"><div>
-      <h2>Después del apagón</h2>
-      <p>El Patrón cobra por cada hora de electricidad. Luz y sus vecinos tienen hasta el amanecer para conectar el último transformador del Centro a los refugios del Metro.</p>
+      <h2>After the Blackout</h2>
+      <p>El Patrón charges for every hour of electricity. Luz and her neighbors have until dawn to connect the last transformer in the city center to the Metro shelters.</p>
     </div></div>
     <div class="gallery wide">
       <figure>
-        <a href="../../art/concept/zocalo/noche/07-plaza.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/07-plaza.png" alt="El Zócalo de noche"></a>
-        <figcaption><strong>El Zócalo de noche</strong> El cian marca las conexiones vecinales y el magenta los puntos de control. Las veladoras y el cempasúchil señalan lugares de reunión.</figcaption>
+        <a href="../../art/concept/zocalo/noche/07-plaza.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/07-plaza.png" alt="The Zócalo at night"></a>
+        <figcaption><strong>The Zócalo at night</strong> Cyan marks the neighbors' connections and magenta the control points. Candles and marigolds mark gathering places.</figcaption>
       </figure>
     </div>
-    <p>Selecciona cualquier imagen para abrir el PNG original. Las escenas muestran dos recorridos posibles por el mapa.</p>
+    <p>Select any image to open the original. The scenes show two possible routes through the map.</p>
     <div class="gallery three">
       <figure>
         <a href="../../art/concept/zocalo/noche/01-tianguis.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/01-tianguis.png" alt="Tianguis"></a>
-        <figcaption><strong>Tianguis</strong> Luz busca cable entre los puestos.</figcaption>
+        <figcaption><strong>Tianguis</strong> Luz looks for cable among the stalls.</figcaption>
       </figure>
       <figure>
         <a href="../../art/concept/zocalo/noche/02-catedral.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/02-catedral.png" alt="Catedral"></a>
-        <figcaption><strong>Catedral</strong> La nave central sirve de refugio.</figcaption>
+        <figcaption><strong>Catedral</strong> The central nave serves as a shelter.</figcaption>
       </figure>
       <figure>
-        <a href="../../art/concept/zocalo/noche/03-calle-alta.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/03-calle-alta.png" alt="Calle alta"></a>
-        <figcaption><strong>Calle alta</strong> El Patrón vigila los toldos desde la pasarela.</figcaption>
+        <a href="../../art/concept/zocalo/noche/03-calle-alta.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/03-calle-alta.png" alt="High Street"></a>
+        <figcaption><strong>High Street</strong> El Patrón watches over the awnings from the walkway.</figcaption>
       </figure>
       <figure>
         <a href="../../art/concept/zocalo/noche/04-monte-de-piedad.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/04-monte-de-piedad.png" alt="Monte de Piedad"></a>
-        <figcaption><strong>Monte de Piedad</strong> Luz reactiva el enlace de la planta alta.</figcaption>
+        <figcaption><strong>Monte de Piedad</strong> Luz reactivates the link on the upper floor.</figcaption>
       </figure>
       <figure>
-        <a href="../../art/concept/zocalo/noche/05-asta-bandera.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/05-asta-bandera.png" alt="Asta bandera"></a>
-        <figcaption><strong>Asta bandera</strong> El Patrón llega al centro de la plaza.</figcaption>
+        <a href="../../art/concept/zocalo/noche/05-asta-bandera.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/05-asta-bandera.png" alt="Flagpole"></a>
+        <figcaption><strong>Flagpole</strong> El Patrón reaches the center of the plaza.</figcaption>
       </figure>
       <figure>
         <a href="../../art/concept/zocalo/noche/06-palacio-nacional.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/06-palacio-nacional.png" alt="Palacio Nacional"></a>
-        <figcaption><strong>Palacio Nacional</strong> Desde el balcón se distinguen los sectores que aún controla.</figcaption>
+        <figcaption><strong>Palacio Nacional</strong> The balcony overlooks the sectors he still controls.</figcaption>
       </figure>
     </div>
   </section>
   <section id="personajes">
     <div class="head"><div>
-      <h2>Personajes en pose de T</h2>
-      <p>Para modelar, alinea las plantas de los pies y la coronilla en las tres vistas. Comprueba la altura de hombros, codos y muñecas. En el perfil, el brazo se proyecta hacia la cámara.</p>
+      <h2>Characters in T-pose</h2>
+      <p>For modeling, align the soles of the feet and the top of the head across the three views. Check the height of the shoulders, elbows and wrists. In the side view, the arm points toward the camera.</p>
     </div></div>
     <div class="gallery wide">
       <figure>
-        <a href="../../art/concept/zocalo/noche/08-personajes.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/08-personajes.png" alt="Luz y El Patrón"></a>
-        <figcaption><strong>Luz y El Patrón</strong> Comparación de siluetas, vestuario e iluminación durante la partida.</figcaption>
+        <a href="../../art/concept/zocalo/noche/08-personajes.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/08-personajes.png" alt="Luz and El Patrón"></a>
+        <figcaption><strong>Luz and El Patrón</strong> Comparison of silhouettes, outfits and lighting during the match.</figcaption>
       </figure>
     </div>
-    <h3>Luz · La Red</h3>
-    <p>La electricista trabaja con comerciantes y repartidores. Su mochila de baterías lleva la misma X que las cajas de conexión del barrio.</p>
+    <h3>Luz · The Grid</h3>
+    <p>The electrician works with tianguis vendors and couriers. Her battery backpack bears the same X as the neighborhood's connection boxes.</p>
     <div class="gallery three poses">
       <figure>
-        <a href="../../art/concept/zocalo/noche/luz-frente.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/luz-frente.png" alt="Luz · Frente"></a>
-        <figcaption><strong>Luz · Frente</strong></figcaption>
+        <a href="../../art/concept/zocalo/noche/luz-frente.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/luz-frente.png" alt="Luz · Front"></a>
+        <figcaption><strong>Luz · Front</strong></figcaption>
       </figure>
       <figure>
-        <a href="../../art/concept/zocalo/noche/luz-espalda.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/luz-espalda.png" alt="Luz · Espalda"></a>
-        <figcaption><strong>Luz · Espalda</strong></figcaption>
+        <a href="../../art/concept/zocalo/noche/luz-espalda.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/luz-espalda.png" alt="Luz · Back"></a>
+        <figcaption><strong>Luz · Back</strong></figcaption>
       </figure>
       <figure>
-        <a href="../../art/concept/zocalo/noche/luz-perfil.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/luz-perfil.png" alt="Luz · Perfil"></a>
-        <figcaption><strong>Luz · Perfil</strong></figcaption>
+        <a href="../../art/concept/zocalo/noche/luz-perfil.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/luz-perfil.png" alt="Luz · Side"></a>
+        <figcaption><strong>Luz · Side</strong></figcaption>
       </figure>
     </div>
-    <h3>El Patrón · La Serpiente</h3>
-    <p>El narcotraficante controla el suministro de combustible. Una serpiente bordada en oro recorre la espalda de su chamarra granate.</p>
+    <h3>El Patrón · The Serpent</h3>
+    <p>The drug lord controls the fuel supply. A serpent embroidered in gold runs across the back of his maroon jacket.</p>
     <div class="gallery three poses">
       <figure>
-        <a href="../../art/concept/zocalo/noche/patron-frente.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/patron-frente.png" alt="El Patrón · Frente"></a>
-        <figcaption><strong>El Patrón · Frente</strong></figcaption>
+        <a href="../../art/concept/zocalo/noche/patron-frente.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/patron-frente.png" alt="El Patrón · Front"></a>
+        <figcaption><strong>El Patrón · Front</strong></figcaption>
       </figure>
       <figure>
-        <a href="../../art/concept/zocalo/noche/patron-espalda.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/patron-espalda.png" alt="El Patrón · Espalda"></a>
-        <figcaption><strong>El Patrón · Espalda</strong></figcaption>
+        <a href="../../art/concept/zocalo/noche/patron-espalda.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/patron-espalda.png" alt="El Patrón · Back"></a>
+        <figcaption><strong>El Patrón · Back</strong></figcaption>
       </figure>
       <figure>
-        <a href="../../art/concept/zocalo/noche/patron-perfil.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/patron-perfil.png" alt="El Patrón · Perfil"></a>
-        <figcaption><strong>El Patrón · Perfil</strong></figcaption>
+        <a href="../../art/concept/zocalo/noche/patron-perfil.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/patron-perfil.png" alt="El Patrón · Side"></a>
+        <figcaption><strong>El Patrón · Side</strong></figcaption>
       </figure>
     </div>
   </section>
   <section id="armas">
     <div class="head"><div>
-      <h2>Armas · Art déco industrial</h2>
-      <p>Cada lámina muestra ambos perfiles y, debajo, el frente a la izquierda y la parte trasera a la derecha. El cobre, el latón envejecido y la madera unen los tres diseños. El grabado y el color de la luz distinguen cada pieza.</p>
+      <h2>Weapons · Industrial Art Deco</h2>
+      <p>Each sheet shows both sides and, below, the front on the left and the rear on the right. Copper, aged brass and wood tie the three designs together. The engraving and the color of the light set each piece apart.</p>
     </div></div>
     <div class="gallery wide">
       <figure>
-        <a href="../../art/concept/zocalo/noche/arma-metralleta.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/arma-metralleta.png" alt="Metralleta · Colibrí"></a>
-        <figcaption><strong>Metralleta · Colibrí</strong> Silueta compacta y tambor de luz turquesa.</figcaption>
+        <a href="../../art/concept/zocalo/noche/arma-metralleta.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/arma-metralleta.png" alt="Submachine gun · Colibrí"></a>
+        <figcaption><strong>Submachine gun · Colibrí</strong> Compact silhouette and a drum of turquoise light.</figcaption>
       </figure>
       <figure>
         <a href="../../art/concept/zocalo/noche/arma-rifle.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/arma-rifle.png" alt="Rifle · Garza"></a>
-        <figcaption><strong>Rifle · Garza</strong> Perfil largo, mira telescópica y acentos ámbar.</figcaption>
+        <figcaption><strong>Rifle · Garza</strong> Long profile, telescopic sight and amber accents.</figcaption>
       </figure>
       <figure>
-        <a href="../../art/concept/zocalo/noche/arma-escopeta.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/arma-escopeta.png" alt="Escopeta · Jaguar"></a>
-        <figcaption><strong>Escopeta · Jaguar</strong> Doble cañón, madera rojiza y reflejos magenta.</figcaption>
+        <a href="../../art/concept/zocalo/noche/arma-escopeta.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/arma-escopeta.png" alt="Shotgun · Jaguar"></a>
+        <figcaption><strong>Shotgun · Jaguar</strong> Double barrel, reddish wood and magenta highlights.</figcaption>
       </figure>
     </div>
   </section>
   <section id="objetos">
     <div class="head"><div>
-      <h2>Objetos y arquitectura</h2>
-      <p>Referencias 2D de GPT Image para modelado. Las medidas corresponden al prototipo. Para ajustar los volúmenes y las colisiones, consulta <a href="../../src/zocalo.ts">el mapa</a> y <a href="../../src/builder.ts">las piezas reutilizables</a>. Los detalles de las ilustraciones pueden variar entre vistas.</p>
+      <h2>Objects and architecture</h2>
+      <p>2D references from GPT Image for modeling. The dimensions match the prototype. To adjust volumes and collisions, see <a href="../../src/zocalo.ts">the map</a> and <a href="../../src/builder.ts">the reusable pieces</a>. Details in the illustrations may vary between views.</p>
     </div></div>
-    <h3>Plaza y comercio</h3>
+    <h3>Plaza and shops</h3>
     <div class="gallery ">
       <figure>
-        <a href="../../art/concept/zocalo/noche/kit-puestos.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-puestos.png" alt="Tianguis y quioscos"></a>
-        <figcaption><strong>Tianguis y quioscos</strong> 34 puestos de 3.7 × 2.8 m y 3 m de alto. Quiosco de 2.6 × 2.6 m con techo de 3.2 m.</figcaption>
+        <a href="../../art/concept/zocalo/noche/kit-puestos.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-puestos.png" alt="Tianguis and kiosks"></a>
+        <figcaption><strong>Tianguis and kiosks</strong> 34 stalls of 3.7 × 2.8 m, 3 m tall. A 2.6 × 2.6 m kiosk with a 3.2 m roof.</figcaption>
       </figure>
       <figure>
-        <a href="../../art/concept/zocalo/noche/kit-comercio.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-comercio.png" alt="Tiendas y mobiliario"></a>
-        <figcaption><strong>Tiendas y mobiliario</strong> Locales de los Portales, hotel y Monte de Piedad. Mostradores de 1.1 m de alto y cajas cúbicas de 1.4 m por lado.</figcaption>
+        <a href="../../art/concept/zocalo/noche/kit-comercio.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-comercio.png" alt="Shops and furniture"></a>
+        <figcaption><strong>Shops and furniture</strong> Shops in the Portales, the hotel and Monte de Piedad. Counters 1.1 m tall and cubic crates 1.4 m on each side.</figcaption>
       </figure>
       <figure>
-        <a href="../../art/concept/zocalo/noche/kit-vehiculos.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-vehiculos.png" alt="Camiones y autos"></a>
-        <figcaption><strong>Camiones y autos</strong> Seis camiones de 8 × 2.7 m en la plaza. En las calles hay autos de 3 a 5 m y camiones de 8 a 13 m de largo.</figcaption>
+        <a href="../../art/concept/zocalo/noche/kit-vehiculos.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-vehiculos.png" alt="Trucks and cars"></a>
+        <figcaption><strong>Trucks and cars</strong> Six 8 × 2.7 m trucks in the plaza. On the streets there are cars 3 to 5 m long and trucks 8 to 13 m long.</figcaption>
       </figure>
       <figure>
-        <a href="../../art/concept/zocalo/noche/kit-bandera.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-bandera.png" alt="Bandera y asta"></a>
-        <figcaption><strong>Bandera y asta</strong> Basamento de 12 × 12 m, plataforma de 9 × 9 m y dos escalinatas. El asta llega a la cota de 30 m.</figcaption>
+        <a href="../../art/concept/zocalo/noche/kit-bandera.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-bandera.png" alt="Flag and flagpole"></a>
+        <figcaption><strong>Flag and flagpole</strong> A 12 × 12 m base, a 9 × 9 m platform and two flights of steps. The pole reaches the 30 m level.</figcaption>
       </figure>
       <figure>
-        <a href="../../art/concept/zocalo/noche/kit-carpa.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-carpa.png" alt="Carpa y escenario"></a>
-        <figcaption><strong>Carpa y escenario</strong> Carpa de 15 × 11 m con cuatro accesos. Escenario de 15 × 8.5 m con plataforma de 1.2 m y cuatro escalones.</figcaption>
+        <a href="../../art/concept/zocalo/noche/kit-carpa.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-carpa.png" alt="Tent and stage"></a>
+        <figcaption><strong>Tent and stage</strong> A 15 × 11 m tent with four entrances. A 15 × 8.5 m stage with a 1.2 m platform and four steps.</figcaption>
       </figure>
       <figure>
         <a href="../../art/concept/zocalo/noche/kit-ofrenda.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-ofrenda.png" alt="Ofrenda"></a>
-        <figcaption><strong>Ofrenda</strong> Tres plataformas escalonadas sobre una base de 12 × 10 m. La calavera corona el conjunto a 6.2 m.</figcaption>
+        <figcaption><strong>Ofrenda</strong> Three stepped platforms on a 12 × 10 m base. The skull crowns the ofrenda at 6.2 m.</figcaption>
       </figure>
     </div>
-    <h3>Construcción y calles</h3>
+    <h3>Construction and streets</h3>
     <div class="gallery ">
       <figure>
-        <a href="../../art/concept/zocalo/noche/kit-muros.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-muros.png" alt="Paredes, vanos y suelos"></a>
-        <figcaption><strong>Paredes, vanos y suelos</strong> Paños ciegos, esquinas, divisiones interiores y tramos de fachada. Mantener libres los huecos de las plantas.</figcaption>
+        <a href="../../art/concept/zocalo/noche/kit-muros.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-muros.png" alt="Walls, openings and floors"></a>
+        <figcaption><strong>Walls, openings and floors</strong> Blank walls, corners, interior partitions and facade sections. Keep the openings in the floor plans clear.</figcaption>
       </figure>
       <figure>
-        <a href="../../art/concept/zocalo/noche/kit-puentes.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-puentes.png" alt="Puentes y escaleras"></a>
-        <figcaption><strong>Puentes y escaleras</strong> Diez conexiones en planta alta. Tablero a +4.15 m, paso de 2.5 a 3 m, barandal de 1 m y pantallas alternadas de 2.5 m de largo.</figcaption>
+        <a href="../../art/concept/zocalo/noche/kit-puentes.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-puentes.png" alt="Bridges and stairs"></a>
+        <figcaption><strong>Bridges and stairs</strong> Ten connections on the upper floor. Deck at +4.15 m, 2.5 to 3 m wide, with a 1 m railing and alternating screens 2.5 m long.</figcaption>
       </figure>
       <figure>
-        <a href="../../art/concept/zocalo/noche/kit-calle.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-calle.png" alt="Barreras y vegetación"></a>
-        <figcaption><strong>Barreras y vegetación</strong> Barrera vial de 0.6 m de fondo y 1.15 m de alto. Jardineras bajas de 1.1 m y setos de 2.5 m. Árbol de 4.8 m.</figcaption>
+        <a href="../../art/concept/zocalo/noche/kit-calle.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-calle.png" alt="Barriers and plants"></a>
+        <figcaption><strong>Barriers and plants</strong> Road barrier 0.6 m deep and 1.15 m tall. Low planters of 1.1 m and hedges of 2.5 m. A 4.8 m tree.</figcaption>
       </figure>
       <figure>
         <a href="../../art/concept/zocalo/noche/kit-metro.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-metro.png" alt="Metro"></a>
-        <figcaption><strong>Metro</strong> Dos bocas de 5 × 3 m con 13 escalones cada una. Vestíbulos y túnel de 4.5 m de ancho con siete obstáculos alternados a −3.75 m.</figcaption>
+        <figcaption><strong>Metro</strong> Two 5 × 3 m entrances with 13 steps each. Lobbies and a 4.5 m wide tunnel with seven staggered obstacles at −3.75 m.</figcaption>
       </figure>
     </div>
-    <h3>Edificios y monumentos</h3>
+    <h3>Buildings and monuments</h3>
     <div class="gallery ">
       <figure>
-        <a href="../../art/concept/zocalo/noche/kit-catedral.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-catedral.png" alt="Catedral y Sagrario"></a>
-        <figcaption><strong>Catedral y Sagrario</strong> Torres, cúpulas, mirador y galería. Pilares de 1.4 × 1.4 m, bancas de 7 × 0.9 m y pasillo central de 4 m.</figcaption>
+        <a href="../../art/concept/zocalo/noche/kit-catedral.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-catedral.png" alt="Catedral and Sagrario"></a>
+        <figcaption><strong>Catedral and Sagrario</strong> Towers, domes, lookout and gallery. Pillars of 1.4 × 1.4 m, pews of 7 × 0.9 m and a 4 m central aisle.</figcaption>
       </figure>
       <figure>
         <a href="../../art/concept/zocalo/noche/kit-palacio.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-palacio.png" alt="Palacio Nacional"></a>
-        <figcaption><strong>Palacio Nacional</strong> Tres portadas en la fachada de 120 m. Patios Mariano, central y de Honor. Base central de 8 × 8 m con pedestal.</figcaption>
+        <figcaption><strong>Palacio Nacional</strong> Three gateways on the 120 m facade. The Patio Mariano, Patio central and Patio de Honor. An 8 × 8 m central base with a pedestal.</figcaption>
       </figure>
       <figure>
         <a href="../../art/concept/zocalo/noche/kit-ruinas.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-ruinas.png" alt="Ruinas del Templo"></a>
-        <figcaption><strong>Ruinas del Templo</strong> Excavación a −1.35 m. Dos escalinatas de 18 peldaños suben entre plataformas hasta la planta alta.</figcaption>
+        <figcaption><strong>Ruinas del Templo</strong> Excavation at −1.35 m. Two flights of 18 steps climb between platforms to the upper floor.</figcaption>
       </figure>
       <figure>
-        <a href="../../art/concept/zocalo/noche/kit-fachadas.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-fachadas.png" alt="Edificios del perímetro"></a>
-        <figcaption><strong>Edificios del perímetro</strong> Monte de Piedad y hotel al poniente. Ayuntamiento y edificio gemelo al sur. Los bloques cerrados delimitan el mapa.</figcaption>
+        <a href="../../art/concept/zocalo/noche/kit-fachadas.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-fachadas.png" alt="Perimeter buildings"></a>
+        <figcaption><strong>Perimeter buildings</strong> Monte de Piedad and the hotel to the west. Ayuntamiento and the Edificio gemelo to the south. The closed blocks mark the edges of the map.</figcaption>
       </figure>
     </div>
-    <h3>Ambientación adicional</h3>
+    <h3>Additional set dressing</h3>
     <div class="gallery ">
       <figure>
-        <a href="../../art/concept/zocalo/noche/kit-energia.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-energia.png" alt="Energía y señalización"></a>
-        <figcaption><strong>Energía y señalización</strong> Propuesta de ambientación para las dos facciones. Usar piezas de pared y cables fuera de las rutas de paso.</figcaption>
+        <a href="../../art/concept/zocalo/noche/kit-energia.png"><img loading="lazy" decoding="async" src="../../art/concept/zocalo/noche/kit-energia.png" alt="Power and signage"></a>
+        <figcaption><strong>Power and signage</strong> Set dressing proposal for the two factions. Use wall pieces, and keep cables out of the walking routes.</figcaption>
       </figure>
     </div>
-    <p><a href="#planta-baja">Volver a la planta baja</a></p>
+    <p><a href="#planta-baja">Back to the ground floor</a></p>
   </section>
   <section id="catedral">
     <div class="head">
-      <div><h2>Catedral en 3D</h2><p>La nave de 46 × 38 m conecta con Monte de Piedad y el Sagrario por las galerías a 4.15 m de altura.</p></div>
-      <a href="catedral.html">Explorar en 3D</a>
+      <div><h2>Catedral in 3D</h2><p>The 46 × 38 m nave connects to Monte de Piedad and the Sagrario through the galleries at 4.15 m.</p></div>
+      <a href="catedral.html">Explore in 3D</a>
     </div>
     <div class="gallery">
       <figure>
-        <video controls muted loop playsinline preload="none" style="display:block;width:100%;aspect-ratio:3/2" poster="../../art/models/catedral/portada.jpg" src="../../art/models/catedral/giro.mp4" aria-label="Giro de la Catedral en Three.js"></video>
-        <figcaption><strong>Fachada y campanarios</strong>Reproduce el giro de 360° para ver el exterior en Three.js.</figcaption>
+        <video controls muted loop playsinline preload="none" style="display:block;width:100%;aspect-ratio:3/2" poster="../../art/models/catedral/portada.jpg" src="../../art/models/catedral/giro.mp4" aria-label="The Catedral rotating in Three.js"></video>
+        <figcaption><strong>Facade and bell towers</strong>Play the 360° turn to see the exterior in Three.js.</figcaption>
       </figure>
-      <figure><a href="../../art/models/catedral/nave.jpg"><img loading="lazy" src="../../art/models/catedral/nave.jpg" alt="Nave central y retablo"></a>
-        <figcaption><strong>Interior</strong>Vista de Blender con iluminación de presentación.</figcaption>
+      <figure><a href="../../art/models/catedral/nave.jpg"><img loading="lazy" src="../../art/models/catedral/nave.jpg" alt="Central nave and altarpiece"></a>
+        <figcaption><strong>Interior</strong>Blender view with presentation lighting.</figcaption>
       </figure>
     </div>
-    <p>La versión corregida tiene bóvedas de arista, torres más esbeltas, y portada y retablo de Tripo, por unos 90 créditos según sus precios de referencia. Se comprobó que los pasos siguen libres. <a href="../../art/models/catedral/antes-y-despues.jpg">Comparar con el concepto y la versión anterior</a>. El modelo ya está en el mapa del juego.</p>
-    <p>Esta cantidad de triángulos vale solo para la Catedral, por ser el edificio principal. Para los demás edificios con interior se proponen de 40 a 60 mil triángulos y de 2 a 3 MB.</p>
+    <p>The corrected version has groin vaults, slimmer towers, and a portal and altarpiece from Tripo, for about 90 credits at its reference prices. The passages were checked and remain clear. <a href="../../art/models/catedral/antes-y-despues.jpg">Compare with the concept and the previous version</a>. The model is already in the game map.</p>
+    <p>This triangle count applies only to the Catedral, as the main building. For the other buildings with interiors, 40 to 60 thousand triangles and 2 to 3 MB are proposed.</p>
     <table>
-      <thead><tr><th>Modelo</th><th>Triángulos</th><th>Peso</th></tr></thead>
+      <thead><tr><th>Model</th><th>Triangles</th><th>Size</th></tr></thead>
       <tbody>
-        <tr><td><a download href="../../art/models/catedral/catedral.glb">GLB completo</a></td><td>168,266</td><td>5.94 MB</td></tr>
-        <tr><td><a download href="../../art/models/catedral/catedral-lejos.glb">GLB de lejos</a></td><td>37,727</td><td>1.16 MB</td></tr>
+        <tr><td><a download href="../../art/models/catedral/catedral.glb">Full GLB</a></td><td>168,266</td><td>5.94 MB</td></tr>
+        <tr><td><a download href="../../art/models/catedral/catedral-lejos.glb">Distant GLB</a></td><td>37,727</td><td>1.16 MB</td></tr>
       </tbody>
     </table>
-    <p><a download href="../../art/models/catedral/catedral.blend">Fuente de Blender</a> · <a href="../../art/models/catedral/README.md">Medidas y comprobaciones</a> · <a href="../../art/modelos/LICENSE.md">Todos los derechos reservados</a></p>
+    <p><a download href="../../art/models/catedral/catedral.blend">Blender source</a> · <a href="../../art/models/catedral/README.md">Measurements and checks</a> · <a href="../../art/modelos/LICENSE.md">All rights reserved</a></p>
     <div class="gallery three">
-        <figure><a href="../../art/models/catedral/detalle.jpg"><img loading="lazy" src="../../art/models/catedral/detalle.jpg" alt="Cantera, nichos y rosetón"></a><figcaption>Cantera, nichos y rosetón</figcaption></figure>
-        <figure><a href="../../art/models/catedral/retablo.jpg"><img loading="lazy" src="../../art/models/catedral/retablo.jpg" alt="Retablo y veladoras"></a><figcaption>Retablo y veladoras</figcaption></figure>
-        <figure><a href="../../art/models/catedral/cenital.jpg"><img loading="lazy" src="../../art/models/catedral/cenital.jpg" alt="Cubierta y cúpula de talavera"></a><figcaption>Cubierta y cúpula de talavera</figcaption></figure>
+        <figure><a href="../../art/models/catedral/detalle.jpg"><img loading="lazy" src="../../art/models/catedral/detalle.jpg" alt="Stonework, niches and rose window"></a><figcaption>Stonework, niches and rose window</figcaption></figure>
+        <figure><a href="../../art/models/catedral/retablo.jpg"><img loading="lazy" src="../../art/models/catedral/retablo.jpg" alt="Altarpiece and candles"></a><figcaption>Altarpiece and candles</figcaption></figure>
+        <figure><a href="../../art/models/catedral/cenital.jpg"><img loading="lazy" src="../../art/models/catedral/cenital.jpg" alt="Roof and Talavera-tiled dome"></a><figcaption>Roof and Talavera-tiled dome</figcaption></figure>
     </div>
   </section>
   <div id="modelos">
   <section id="modelo-luz">
-    <h2>Luz en 3D</h2>
-    <p>Aquí están los personajes, las armas, los vehículos y los objetos. Los <a href="../../art/modelos/README.md">archivos editables</a> tienen <a href="../../art/modelos/LICENSE.md">todos los derechos reservados</a>: puedes verlos y usarlos para jugar y desarrollar open-combat, no para otros proyectos ni para entrenar IA.</p>
+    <h2>Luz in 3D</h2>
+    <p>Here are the characters, weapons, vehicles and objects. The <a href="../../art/modelos/README.md">editable files</a> have <a href="../../art/modelos/LICENSE.md">all rights reserved</a>: you may view them and use them to play and develop open-combat, but not for other projects or to train AI.</p>
     <div class="pair">
-      <figure><video data-v="giro-luz" controls></video><figcaption><strong>Modelo 3D</strong> Versión detallada, en pose de T.</figcaption></figure>
-      <figure><img src="../../art/concept/zocalo/noche/luz-frente.png" alt="Arte conceptual de Luz de frente" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+      <figure><video data-v="giro-luz" controls></video><figcaption><strong>3D model</strong> Detailed version, in T-pose.</figcaption></figure>
+      <figure><img src="../../art/concept/zocalo/noche/luz-frente.png" alt="Concept art of Luz from the front" loading="lazy"><figcaption><strong>Original art</strong></figcaption></figure>
     </div>
     <div class="cols">
-      <div><h3>Ficha</h3><table class="num"><tbody>
-        <tr><td>Altura propuesta</td><td>1.73 m</td></tr>
-        <tr><td>Versión detallada, para videos</td><td>249,686 triángulos</td></tr>
-        <tr><td>Versión para el juego</td><td>24,264 triángulos</td></tr>
-        <tr><td>Texturas</td><td>4096 × 4096</td></tr>
-        <tr><td>Esqueleto</td><td>65 huesos, con dedos</td></tr>
+      <div><h3>Specs</h3><table class="num"><tbody>
+        <tr><td>Proposed height</td><td>1.73 m</td></tr>
+        <tr><td>Detailed version, for videos</td><td>249,686 triangles</td></tr>
+        <tr><td>Game version</td><td>24,264 triangles</td></tr>
+        <tr><td>Textures</td><td>4096 × 4096</td></tr>
+        <tr><td>Skeleton</td><td>65 bones, including fingers</td></tr>
       </tbody></table></div>
-      <div><h3>Movimiento</h3><table class="num"><tbody>
-        <tr><td>Sigilo</td><td>1 m/s</td></tr>
-        <tr><td>Caminar</td><td>1.7 m/s</td></tr>
-        <tr><td>Caminar de lado o hacia atrás, apuntando</td><td>1.2 m/s</td></tr>
-        <tr><td>Trotar</td><td>4.3 m/s</td></tr>
-        <tr><td>Esprintar</td><td>7.5 m/s</td></tr>
-        <tr><td>Baja al agacharse</td><td>0.35 m</td></tr>
-      </tbody></table><p>Son las velocidades del juego y las que llevan las animaciones, para que los pies no resbalen.</p></div>
+      <div><h3>Movement</h3><table class="num"><tbody>
+        <tr><td>Crouch-walk</td><td>1 m/s</td></tr>
+        <tr><td>Walk</td><td>1.7 m/s</td></tr>
+        <tr><td>Walk sideways or backward while aiming</td><td>1.2 m/s</td></tr>
+        <tr><td>Jog</td><td>4.3 m/s</td></tr>
+        <tr><td>Sprint</td><td>7.5 m/s</td></tr>
+        <tr><td>Lowered when crouching</td><td>0.35 m</td></tr>
+      </tbody></table><p>These are the speeds used in the game and in the animations, so the feet do not slide.</p></div>
     </div>
   </section>
   <section id="animaciones">
-    <h2>Animaciones de Luz</h2>
-    <p>Son 36, y todos los personajes llevarán las mismas: 24 con la Colibrí, seis con la Jaguar y la Garza, y seis cambios de arma. Aquí están las de la Colibrí y un cambio. Las demás están en la <a href="#arma-jaguar">Jaguar</a>, la <a href="#arma-garza">Garza</a> y el <a href="#portaarmas">portaarmas</a>. Cada video muestra dos ángulos a la vez. Los de movimiento y el reposo se repiten solos. Los demás se detienen al terminar y se repiten con el botón de reproducir. Empiezan sin sonido. Actívalo en los marcados «con sonido».</p>
-    <p>Caminar en todas las direcciones, sigilo y trotar parten del movimiento capturado de personas reales. La postura de apuntar, disparar, recargar, agacharse y cambiar de arma también. En los cambios de arma, el torso sigue a una persona que saca un arma. Morir usa una animación completa hecha para juegos, con brazos y manos incluidos. El reposo, la forma de levantarse al revivir y la caída hacia adelante también salen de capturas. La caída es una persona que se levanta, vista al revés. En saltar y esquivar, la captura mueve el torso, y las piernas se animaron para el alto y la distancia del juego. En las demás, los brazos, las manos y el arma se animaron aparte. Fuentes: <a href="https://zenodo.org/records/8127870">100STYLE</a>, de Ian Mason, Sebastian Starke y Taku Komura (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); <a href="https://accad.osu.edu/research/motion-lab/mocap-system-and-data">Open Motion Project</a>, de ACCAD, The Ohio State University (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>); <a href="http://mocap.cs.cmu.edu/">mocap.cs.cmu.edu</a>, de Carnegie Mellon University, creada con fondos de NSF EIA-0196217 (se permite en juegos; no se permite revender los datos), y <a href="https://quaternius.com/packs/universalanimationlibrary.html">Universal Animation Library</a>, de Quaternius (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). Todas están <a href="../../art/modelos/README.md#capturas-usadas">adaptadas a Luz</a>.</p>
+    <h2>Luz's animations</h2>
+    <p>There are 36, and every character will have the same ones: 24 with the Colibrí, six with the Jaguar and the Garza, and six weapon switches. Here are the Colibrí ones and one switch. The rest are under <a href="#arma-jaguar">Jaguar</a>, <a href="#arma-garza">Garza</a> and <a href="#portaarmas">weapon holster</a>. Each video shows two angles at once. The movement and idle ones loop. The others stop at the end and can be replayed with the play button. They start muted. Turn the sound on in the ones marked “With sound”.</p>
+    <p>Walking in every direction, crouch-walking and jogging are based on motion captured from real people. So is the stance for aiming, firing, reloading, crouching and switching weapons. In the weapon switches, the torso follows a person drawing a weapon. Dying uses a complete animation made for games, including arms and hands. The idle, getting up on respawn and the forward fall also come from captures. The fall is a person getting up, played in reverse. In the jump and the dodge, the capture drives the torso, and the legs were animated for the game's height and distance. In the others, the arms, hands and weapon were animated separately. Sources: <a href="https://zenodo.org/records/8127870">100STYLE</a>, by Ian Mason, Sebastian Starke and Taku Komura (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); <a href="https://accad.osu.edu/research/motion-lab/mocap-system-and-data">Open Motion Project</a>, by ACCAD, The Ohio State University (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>); <a href="http://mocap.cs.cmu.edu/">mocap.cs.cmu.edu</a>, by Carnegie Mellon University, created with funding from NSF EIA-0196217 (allowed in games; reselling the data is not allowed), and <a href="https://quaternius.com/packs/universalanimationlibrary.html">Universal Animation Library</a>, by Quaternius (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). All of them are <a href="../../art/modelos/README.md#captures-used">adapted to Luz</a>.</p>
     <div class="clips" id="clips"></div>
   </section>
   <section id="modelo-patron">
-    <h2>El Patrón en 3D</h2>
-    <p>Modelo hecho con Tripo a partir del arte conceptual y corregido en Blender: cuello más delgado, zapatos rehechos, nuca limpia y costuras cerradas.</p>
+    <h2>El Patrón in 3D</h2>
+    <p>Made with Tripo from the concept art and corrected in Blender: slimmer neck, rebuilt shoes, clean nape and closed seams.</p>
     <div class="pair">
-      <figure><video data-v="giro-patron" controls></video><figcaption><strong>Modelo 3D</strong> Versión detallada, en pose de T.</figcaption></figure>
-      <figure><img src="../../art/concept/zocalo/noche/patron-frente.png" alt="Arte conceptual de El Patrón de frente" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+      <figure><video data-v="giro-patron" controls></video><figcaption><strong>3D model</strong> Detailed version, in T-pose.</figcaption></figure>
+      <figure><img src="../../art/concept/zocalo/noche/patron-frente.png" alt="Concept art of El Patrón from the front" loading="lazy"><figcaption><strong>Original art</strong></figcaption></figure>
     </div>
-    <div class="cols"><div><h3>Ficha</h3><table class="num"><tbody>
-      <tr><td>Altura propuesta</td><td>1.80 m</td></tr>
-      <tr><td>Versión detallada, para videos</td><td>240,688 triángulos</td></tr>
-      <tr><td>Versión para el juego</td><td>22,485 triángulos</td></tr>
-      <tr><td>Texturas</td><td>4096 × 4096</td></tr>
-      <tr><td>Esqueleto</td><td>65 huesos, con dedos</td></tr>
+    <div class="cols"><div><h3>Specs</h3><table class="num"><tbody>
+      <tr><td>Proposed height</td><td>1.80 m</td></tr>
+      <tr><td>Detailed version, for videos</td><td>240,688 triangles</td></tr>
+      <tr><td>Game version</td><td>22,485 triangles</td></tr>
+      <tr><td>Textures</td><td>4096 × 4096</td></tr>
+      <tr><td>Skeleton</td><td>65 bones, including fingers</td></tr>
     </tbody></table></div></div>
   </section>
   <section id="animaciones-patron">
-    <h2>Animaciones de El Patrón</h2>
-    <p>Son las mismas 36 de Luz, con las mismas velocidades y <a href="#animaciones">las mismas fuentes</a>, adaptadas a su cuerpo. La victoria y la derrota tienen gestos propios. Aquí lleva la Colibrí. También hay videos con la <a href="#arma-jaguar">Jaguar</a>, la <a href="#arma-garza">Garza</a> y el <a href="#portaarmas">portaarmas</a>.</p>
+    <h2>El Patrón's animations</h2>
+    <p>The same 36 as Luz, with the same speeds and <a href="#animaciones">the same sources</a>, adapted to his body. Victory and defeat have their own gestures. Here he carries the Colibrí. There are also videos of the <a href="#arma-jaguar">Jaguar</a>, <a href="#arma-garza">Garza</a> and <a href="#portaarmas">weapon holster</a>.</p>
     <div class="clips" id="clips-patron"></div>
   </section>
   <section id="modelo-colibri">
-    <h2>Colibrí en 3D</h2>
-    <p>Compacta y rápida, para pelear de cerca. Dispara cargas eléctricas que guarda en un tambor de luz turquesa.</p>
+    <h2>Colibrí in 3D</h2>
+    <p>Compact and fast, for close combat. It fires electric charges stored in a drum of turquoise light.</p>
     <div class="pair">
-      <figure><video data-v="giro-colibri" controls></video><figcaption><strong>Modelo 3D</strong> 148,844 triángulos en 4 piezas y texturas de 2048 × 2048. La versión ligera tiene 20,583 triángulos. Mide 0.55 m.</figcaption></figure>
-      <figure><img src="../../art/concept/zocalo/noche/arma-metralleta.png" alt="Lámina de arte conceptual de la Colibrí" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+      <figure><video data-v="giro-colibri" controls></video><figcaption><strong>3D model</strong> 148,844 triangles in 4 pieces and 2048 × 2048 textures. The light version has 20,583 triangles. It is 0.55 m long.</figcaption></figure>
+      <figure><img src="../../art/concept/zocalo/noche/arma-metralleta.png" alt="Concept art sheet of the Colibrí" loading="lazy"><figcaption><strong>Original art</strong></figcaption></figure>
     </div>
-    <h3>Cómo funciona</h3>
+    <h3>How it works</h3>
     <div class="clips" id="arma"></div>
     <div class="cols">
-      <div><h3>Piezas que se mueven</h3><table><tbody>
-        <tr><td>Tambor</td><td>Sale hacia abajo al recargar. Su luz baja al disparar y se enciende al conectar uno nuevo.</td></tr>
-        <tr><td>Gatillo</td><td>Gira hacia atrás mientras se dispara.</td></tr>
-        <tr><td>Boca del cañón</td><td>Retrocede y vuelve con cada disparo.</td></tr>
-        <tr><td>Cuerpo</td><td>Retrocede y levanta un poco la punta con cada disparo.</td></tr>
+      <div><h3>Moving parts</h3><table><tbody>
+        <tr><td>Drum</td><td>Comes out downward when reloading. Its light dims as it fires and turns on when a new one connects.</td></tr>
+        <tr><td>Trigger</td><td>Pulls back while firing.</td></tr>
+        <tr><td>Muzzle</td><td>Recoils and returns with each shot.</td></tr>
+        <tr><td>Body</td><td>Recoils and lifts the tip slightly with each shot.</td></tr>
       </tbody></table></div>
-      <div><h3>Recarga paso a paso</h3><ol class="steps" id="recarga"></ol><p>La carga cuenta desde que el tambor conecta, a los 1.7 s. Si te interrumpen antes, el arma sigue vacía. Después puedes cortar el final de la animación sin perderla.</p></div>
+      <div><h3>Reload step by step</h3><ol class="steps" id="recarga"></ol><p>The reload counts once the drum connects, at 1.7 s. If you are interrupted earlier, the weapon stays empty. After that you can cut the end of the animation short without losing it.</p></div>
     </div>
   </section>
   <section id="mecanicas">
-    <h2>Mecánicas de la Colibrí</h2>
-    <p>Valores iniciales para una vida de 100 puntos. Se ajustan cuando se pueda probar el arma. Los videos ya usan esta cadencia y este tiempo de recarga.</p>
+    <h2>Colibrí mechanics</h2>
+    <p>Initial values for a health of 100 points. They will be tuned once the weapon can be tested. The videos already use this fire rate and reload time.</p>
     <div class="cols">
-      <div><h3>Disparo y munición</h3><table class="num"><tbody>
-        <tr><td>Modo</td><td>Automático</td></tr>
-        <tr><td>Cadencia</td><td>600 disparos por minuto</td></tr>
-        <tr><td>Tambor</td><td>40 cargas</td></tr>
-        <tr><td>Vaciar el tambor</td><td>4 s</td></tr>
-        <tr><td>Reserva</td><td>No se acaba</td></tr>
-        <tr><td>Recarga completa</td><td>2.8 s</td></tr>
-        <tr><td>Tiempo para apuntar</td><td>0.3 s</td></tr>
+      <div><h3>Firing and ammo</h3><table class="num"><tbody>
+        <tr><td>Mode</td><td>Automatic</td></tr>
+        <tr><td>Fire rate</td><td>600 rounds per minute</td></tr>
+        <tr><td>Drum</td><td>40 charges</td></tr>
+        <tr><td>Emptying the drum</td><td>4 s</td></tr>
+        <tr><td>Reserve</td><td>Never runs out</td></tr>
+        <tr><td>Full reload</td><td>2.8 s</td></tr>
+        <tr><td>Time to aim</td><td>0.3 s</td></tr>
       </tbody></table></div>
-      <div><h3>Daño</h3><table class="num"><tbody>
-        <tr><td>Cuerpo, hasta 15 m</td><td>20</td></tr>
-        <tr><td>Cabeza, hasta 15 m</td><td>30</td></tr>
-        <tr><td>Cuerpo, desde 35 m</td><td>12</td></tr>
-        <tr><td>Derribar de cerca, al cuerpo</td><td>5 disparos, 0.4 s</td></tr>
-        <tr><td>Derribar de cerca, a la cabeza</td><td>4 disparos, 0.3 s</td></tr>
-        <tr><td>Derribar desde 35 m, al cuerpo</td><td>9 disparos, 0.8 s</td></tr>
+      <div><h3>Damage</h3><table class="num"><tbody>
+        <tr><td>Body, up to 15 m</td><td>20</td></tr>
+        <tr><td>Head, up to 15 m</td><td>30</td></tr>
+        <tr><td>Body, from 35 m</td><td>12</td></tr>
+        <tr><td>Takedown up close, body</td><td>5 shots, 0.4 s</td></tr>
+        <tr><td>Takedown up close, head</td><td>4 shots, 0.3 s</td></tr>
+        <tr><td>Takedown from 35 m, body</td><td>9 shots, 0.8 s</td></tr>
       </tbody></table></div>
-      <div><h3>Retroceso</h3><table class="num"><tbody>
-        <tr><td>Sube por disparo</td><td>0.45°</td></tr>
-        <tr><td>Se va a los lados</td><td>hasta 1.2°</td></tr>
-        <tr><td>Vuelve al centro</td><td>0.3 s</td></tr>
-        <tr><td>Dispersión desde la cadera</td><td>3°</td></tr>
-        <tr><td>Dispersión al apuntar</td><td>0.8°</td></tr>
-        <tr><td>Dispersión al apuntar agachada</td><td>0.6°</td></tr>
+      <div><h3>Recoil</h3><table class="num"><tbody>
+        <tr><td>Climb per shot</td><td>0.45°</td></tr>
+        <tr><td>Sideways drift</td><td>up to 1.2°</td></tr>
+        <tr><td>Return to center</td><td>0.3 s</td></tr>
+        <tr><td>Spread from the hip</td><td>3°</td></tr>
+        <tr><td>Spread while aiming</td><td>0.8°</td></tr>
+        <tr><td>Spread while aiming crouched</td><td>0.6°</td></tr>
       </tbody></table></div>
-      <div><h3>Patrón de 20 disparos</h3><svg id="patron" viewBox="0 0 420 300" role="img" aria-label="La mira sube 8.6 grados en 20 disparos y se mueve hasta 1.2 grados a cada lado"></svg></div>
+      <div><h3>Pattern of 20 shots</h3><svg id="patron" viewBox="0 0 420 300" role="img" aria-label="The sight climbs 8.6 degrees over 20 shots and drifts up to 1.2 degrees to each side"></svg></div>
     </div>
   </section>
   <section id="modelo-jaguar">
-    <h2>Jaguar en 3D</h2>
-    <p>Escopeta de bombeo para pelear pegado al rival. Suelta nueve cargas magenta a la vez y hay que bombear la corredera entre disparos.</p>
+    <h2>Jaguar in 3D</h2>
+    <p>Pump-action shotgun for fighting right next to the rival. It fires nine magenta charges at once, and the slide must be pumped between shots.</p>
     <div class="pair">
-      <figure><video data-v="giro-jaguar" controls></video><figcaption><strong>Modelo 3D</strong> 152,528 triángulos en 5 piezas y texturas de 2048 × 2048. La versión ligera tiene 21,150 triángulos. Mide 0.86 m.</figcaption></figure>
-      <figure><img src="../../art/concept/zocalo/noche/arma-escopeta.png" alt="Lámina de arte conceptual de la Jaguar" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+      <figure><video data-v="giro-jaguar" controls></video><figcaption><strong>3D model</strong> 152,528 triangles in 5 pieces and 2048 × 2048 textures. The light version has 21,150 triangles. It is 0.86 m long.</figcaption></figure>
+      <figure><img src="../../art/concept/zocalo/noche/arma-escopeta.png" alt="Concept art sheet of the Jaguar" loading="lazy"><figcaption><strong>Original art</strong></figcaption></figure>
     </div>
-    <h3>Cómo funciona</h3>
+    <h3>How it works</h3>
     <div class="clips" id="arma-jaguar"></div>
     <div class="cols">
-      <div><h3>Piezas que se mueven</h3><table><tbody>
-        <tr><td>Corredera de madera</td><td>Va hacia atrás y vuelve después de cada disparo.</td></tr>
-        <tr><td>Cartucho</td><td>Sale hacia abajo al recargar. Su luz baja con cada disparo.</td></tr>
-        <tr><td>Gatillo</td><td>Gira hacia atrás al disparar.</td></tr>
-        <tr><td>Boca doble</td><td>Es una pieza aparte, por si se cambia más adelante.</td></tr>
-        <tr><td>Cuerpo</td><td>Retrocede y levanta la punta más que las otras dos armas.</td></tr>
+      <div><h3>Moving parts</h3><table><tbody>
+        <tr><td>Wooden slide</td><td>Moves back and returns after each shot.</td></tr>
+        <tr><td>Cartridge</td><td>Comes out downward when reloading. Its light dims with each shot.</td></tr>
+        <tr><td>Trigger</td><td>Pulls back when firing.</td></tr>
+        <tr><td>Double muzzle</td><td>A separate piece, in case it is changed later.</td></tr>
+        <tr><td>Body</td><td>Recoils and lifts the tip more than the other two weapons.</td></tr>
       </tbody></table></div>
-      <div><h3>Recarga paso a paso</h3><ol class="steps" id="recarga-jaguar"></ol><p>La carga cuenta desde que el cartucho conecta, a los 2 s. Después puedes cortar el final de la animación sin perderla.</p></div>
+      <div><h3>Reload step by step</h3><ol class="steps" id="recarga-jaguar"></ol><p>The reload counts once the cartridge connects, at 2 s. After that you can cut the end of the animation short without losing it.</p></div>
     </div>
-    <h3>Mecánicas propuestas</h3>
-    <p>Valores iniciales para una vida de 100 puntos. Los videos ya usan esta cadencia y este tiempo de recarga.</p>
+    <h3>Proposed mechanics</h3>
+    <p>Initial values for a health of 100 points. The videos already use this fire rate and reload time.</p>
     <div class="cols">
-      <div><h3>Disparo y munición</h3><table class="num"><tbody>
-        <tr><td>Modo</td><td>Un disparo por clic, con bombeo</td></tr>
-        <tr><td>Cadencia</td><td>60 disparos por minuto</td></tr>
-        <tr><td>Cartucho</td><td>6 disparos</td></tr>
-        <tr><td>Reserva</td><td>No se acaba</td></tr>
-        <tr><td>Recarga completa</td><td>3 s</td></tr>
-        <tr><td>Tiempo para apuntar</td><td>0.35 s</td></tr>
+      <div><h3>Firing and ammo</h3><table class="num"><tbody>
+        <tr><td>Mode</td><td>One shot per click, with pumping</td></tr>
+        <tr><td>Fire rate</td><td>60 rounds per minute</td></tr>
+        <tr><td>Cartridge</td><td>6 shots</td></tr>
+        <tr><td>Reserve</td><td>Never runs out</td></tr>
+        <tr><td>Full reload</td><td>3 s</td></tr>
+        <tr><td>Time to aim</td><td>0.35 s</td></tr>
       </tbody></table></div>
-      <div><h3>Daño</h3><table class="num"><tbody>
-        <tr><td>Cargas por disparo</td><td>9</td></tr>
-        <tr><td>Cabeza</td><td>Igual que al cuerpo</td></tr>
-        <tr><td>Cada carga, hasta 6 m</td><td>13, máximo 117</td></tr>
-        <tr><td>Cada carga, a 10 m</td><td>10, máximo 90</td></tr>
-        <tr><td>Cada carga, desde 18 m</td><td>4, máximo 36</td></tr>
-        <tr><td>Derribar hasta 6 m</td><td>1 disparo, si dan 8 de las 9 cargas</td></tr>
-        <tr><td>Derribar a 10 m</td><td>2 disparos, 1 s</td></tr>
-        <tr><td>Derribar desde 18 m</td><td>3 disparos, 2 s, si dan todas</td></tr>
+      <div><h3>Damage</h3><table class="num"><tbody>
+        <tr><td>Charges per shot</td><td>9</td></tr>
+        <tr><td>Head</td><td>Same as the body</td></tr>
+        <tr><td>Each charge, up to 6 m</td><td>13, maximum 117</td></tr>
+        <tr><td>Each charge, at 10 m</td><td>10, maximum 90</td></tr>
+        <tr><td>Each charge, from 18 m</td><td>4, maximum 36</td></tr>
+        <tr><td>Takedown up to 6 m</td><td>1 shot, if 8 of the 9 charges hit</td></tr>
+        <tr><td>Takedown at 10 m</td><td>2 shots, 1 s</td></tr>
+        <tr><td>Takedown from 18 m</td><td>3 shots, 2 s, if all of them hit</td></tr>
       </tbody></table></div>
-      <div><h3>Retroceso</h3><table class="num"><tbody>
-        <tr><td>Sube por disparo</td><td>3°</td></tr>
-        <tr><td>Se va a los lados</td><td>hasta 0.5°</td></tr>
-        <tr><td>Vuelve al centro</td><td>0.45 s</td></tr>
-        <tr><td>Dispersión desde la cadera</td><td>5°</td></tr>
-        <tr><td>Dispersión al apuntar</td><td>3°</td></tr>
-        <tr><td>Dispersión al apuntar agachado</td><td>2.5°</td></tr>
+      <div><h3>Recoil</h3><table class="num"><tbody>
+        <tr><td>Climb per shot</td><td>3°</td></tr>
+        <tr><td>Sideways drift</td><td>up to 0.5°</td></tr>
+        <tr><td>Return to center</td><td>0.45 s</td></tr>
+        <tr><td>Spread from the hip</td><td>5°</td></tr>
+        <tr><td>Spread while aiming</td><td>3°</td></tr>
+        <tr><td>Spread while aiming crouched</td><td>2.5°</td></tr>
       </tbody></table></div>
     </div>
   </section>
   <section id="modelo-garza">
-    <h2>Garza en 3D</h2>
-    <p>Rifle de precisión para cruzar la plaza de un disparo. Entre tiros, las dos perillas giran y la luz ámbar vuelve a subir.</p>
+    <h2>Garza in 3D</h2>
+    <p>Precision rifle for crossing the plaza with one shot. Between shots, the two knobs turn and the amber light rises again.</p>
     <div class="pair">
-      <figure><video data-v="giro-garza" controls></video><figcaption><strong>Modelo 3D</strong> 152,548 triángulos en 6 piezas y texturas de 2048 × 2048. La versión ligera tiene 20,706 triángulos. Mide 1.15 m.</figcaption></figure>
-      <figure><img src="../../art/concept/zocalo/noche/arma-rifle.png" alt="Lámina de arte conceptual de la Garza" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+      <figure><video data-v="giro-garza" controls></video><figcaption><strong>3D model</strong> 152,548 triangles in 6 pieces and 2048 × 2048 textures. The light version has 20,706 triangles. It is 1.15 m long.</figcaption></figure>
+      <figure><img src="../../art/concept/zocalo/noche/arma-rifle.png" alt="Concept art sheet of the Garza" loading="lazy"><figcaption><strong>Original art</strong></figcaption></figure>
     </div>
-    <h3>Cómo funciona</h3>
+    <h3>How it works</h3>
     <div class="clips" id="arma-garza"></div>
     <div class="cols">
-      <div><h3>Piezas que se mueven</h3><table><tbody>
-        <tr><td>Boca del cañón</td><td>Se hunde con el disparo y vuelve despacio.</td></tr>
-        <tr><td>Perillas</td><td>Giran media vuelta para cargar el siguiente tiro.</td></tr>
-        <tr><td>Luz ámbar</td><td>Se apaga al disparar y avisa cuando el arma está lista.</td></tr>
-        <tr><td>Batería</td><td>Sale hacia abajo al recargar.</td></tr>
-        <tr><td>Gatillo</td><td>Gira hacia atrás al disparar.</td></tr>
+      <div><h3>Moving parts</h3><table><tbody>
+        <tr><td>Muzzle</td><td>Sinks in with the shot and returns slowly.</td></tr>
+        <tr><td>Knobs</td><td>Turn half a revolution to charge the next shot.</td></tr>
+        <tr><td>Amber light</td><td>Goes out on firing and shows when the weapon is ready.</td></tr>
+        <tr><td>Battery</td><td>Comes out downward when reloading.</td></tr>
+        <tr><td>Trigger</td><td>Pulls back when firing.</td></tr>
       </tbody></table></div>
-      <div><h3>Recarga paso a paso</h3><ol class="steps" id="recarga-garza"></ol><p>La carga cuenta desde que la batería conecta, a los 2.4 s. Después puedes cortar el final de la animación sin perderla.</p></div>
+      <div><h3>Reload step by step</h3><ol class="steps" id="recarga-garza"></ol><p>The reload counts once the battery connects, at 2.4 s. After that you can cut the end of the animation short without losing it.</p></div>
     </div>
-    <h3>Mecánicas propuestas</h3>
-    <p>Valores iniciales para una vida de 100 puntos. Los videos ya usan esta cadencia y este tiempo de recarga.</p>
+    <h3>Proposed mechanics</h3>
+    <p>Initial values for a health of 100 points. The videos already use this fire rate and reload time.</p>
     <div class="cols">
-      <div><h3>Disparo y munición</h3><table class="num"><tbody>
-        <tr><td>Modo</td><td>Un disparo por clic</td></tr>
-        <tr><td>Espera entre disparos</td><td>1.9 s</td></tr>
-        <tr><td>Batería</td><td>5 disparos</td></tr>
-        <tr><td>Reserva</td><td>No se acaba</td></tr>
-        <tr><td>Recarga completa</td><td>3.4 s</td></tr>
-        <tr><td>Tiempo para apuntar</td><td>0.45 s</td></tr>
-        <tr><td>Mira</td><td>4 aumentos</td></tr>
+      <div><h3>Firing and ammo</h3><table class="num"><tbody>
+        <tr><td>Mode</td><td>One shot per click</td></tr>
+        <tr><td>Wait between shots</td><td>1.9 s</td></tr>
+        <tr><td>Battery</td><td>5 shots</td></tr>
+        <tr><td>Reserve</td><td>Never runs out</td></tr>
+        <tr><td>Full reload</td><td>3.4 s</td></tr>
+        <tr><td>Time to aim</td><td>0.45 s</td></tr>
+        <tr><td>Sight</td><td>4× magnification</td></tr>
       </tbody></table></div>
-      <div><h3>Daño</h3><table class="num"><tbody>
-        <tr><td>Cuerpo, a cualquier distancia</td><td>85</td></tr>
-        <tr><td>Cabeza, a cualquier distancia</td><td>170</td></tr>
-        <tr><td>Derribar al cuerpo</td><td>2 disparos, 1.9 s</td></tr>
-        <tr><td>Derribar a la cabeza</td><td>1 disparo</td></tr>
+      <div><h3>Damage</h3><table class="num"><tbody>
+        <tr><td>Body, at any distance</td><td>85</td></tr>
+        <tr><td>Head, at any distance</td><td>170</td></tr>
+        <tr><td>Takedown, body</td><td>2 shots, 1.9 s</td></tr>
+        <tr><td>Takedown, head</td><td>1 shot</td></tr>
       </tbody></table></div>
-      <div><h3>Retroceso</h3><table class="num"><tbody>
-        <tr><td>Sube por disparo</td><td>2.8°</td></tr>
-        <tr><td>Se va a los lados</td><td>hasta 0.3°</td></tr>
-        <tr><td>Vuelve al centro</td><td>0.6 s</td></tr>
-        <tr><td>Dispersión desde la cadera</td><td>6°</td></tr>
-        <tr><td>Dispersión al apuntar</td><td>0°</td></tr>
-        <tr><td>Dispersión al apuntar agachado</td><td>0°</td></tr>
+      <div><h3>Recoil</h3><table class="num"><tbody>
+        <tr><td>Climb per shot</td><td>2.8°</td></tr>
+        <tr><td>Sideways drift</td><td>up to 0.3°</td></tr>
+        <tr><td>Return to center</td><td>0.6 s</td></tr>
+        <tr><td>Spread from the hip</td><td>6°</td></tr>
+        <tr><td>Spread while aiming</td><td>0°</td></tr>
+        <tr><td>Spread while aiming crouched</td><td>0°</td></tr>
       </tbody></table></div>
     </div>
   </section>
   <section id="portaarmas">
-    <h2>Portaarmas</h2>
-    <p>Es un cinturón de cuero con un riel de latón y un soporte en la espalda baja, donde descansa la segunda arma. Las tres armas tienen a los costados una pieza redonda del mismo tamaño, y esa pieza encaja en el soporte. Por eso cualquiera puede ir en la mano o guardada, con Luz y con El Patrón.</p>
+    <h2>Weapon holster</h2>
+    <p>A leather belt with a brass rail and a mount at the lower back, where the second weapon rests. All three weapons have a round piece of the same size on their sides, and that piece fits into the mount. That is why any of them can be in hand or holstered, with Luz and with El Patrón.</p>
     <div class="clips" id="porta"></div>
-    <figure style="margin-top:32px"><img style="width:100%;height:auto;object-fit:contain" src="modelos/portaarmas-combinaciones.jpg" alt="Luz y El Patrón, vistos desde atrás, con la Jaguar, la Garza y la Colibrí guardadas en la espalda baja" loading="lazy"><figcaption><strong>Las tres armas guardadas</strong> Jaguar, Garza y Colibrí, en Luz y en El Patrón.</figcaption></figure>
+    <figure style="margin-top:32px"><img style="width:100%;height:auto;object-fit:contain" src="modelos/portaarmas-combinaciones.jpg" alt="Luz and El Patrón seen from behind, with the Jaguar, the Garza and the Colibrí holstered at the lower back" loading="lazy"><figcaption><strong>The three weapons holstered</strong> Jaguar, Garza and Colibrí, on Luz and on El Patrón.</figcaption></figure>
     <div class="cols">
-      <div><h3>Cambio paso a paso</h3><ol class="steps" id="pasos-porta"></ol><p>Hay una animación para cada una de las seis combinaciones, con las manos ajustadas a cada arma. El arma nueva rodea la cadera por la derecha. En los videos anteriores cruzaba el torso; ya está corregido.</p></div>
-      <div><h3>Reglas para el juego</h3><ul>
-        <li>La mano derecha siempre saca de la espalda baja. La izquierda suelta la otra arma a su costado, y el cinturón la lleva pegada al cuerpo hasta el soporte vacío. Así queda lista para el siguiente cambio.</li>
-        <li>La Jaguar y la Garza descansan inclinadas, con la punta hacia abajo y a la derecha. La Colibrí va acostada, con la empuñadura a la derecha.</li>
-        <li>El cinturón sigue la inclinación de la cintura y el arma guardada se inclina con la espalda.</li>
-        <li>En <code>Morir</code> el arma guardada se suelta y cae aparte.</li>
+      <div><h3>Switch step by step</h3><ol class="steps" id="pasos-porta"></ol><p>There is an animation for each of the six combinations, with the hands adjusted to each weapon. The new weapon goes around the right side of the hip. In earlier videos it passed through the torso; that is now fixed.</p></div>
+      <div><h3>Rules for the game</h3><ul>
+        <li>The right hand always draws from the lower back. The left hand releases the other weapon at its side, and the belt carries it close to the body to the empty mount. That leaves it ready for the next switch.</li>
+        <li>The Jaguar and the Garza rest at an angle, with the tip down and to the right. The Colibrí lies flat, with the grip to the right.</li>
+        <li>The belt follows the tilt of the waist, and the holstered weapon tilts with the back.</li>
+        <li>In <code>Morir</code> the holstered weapon comes loose and falls separately.</li>
       </ul></div>
     </div>
   </section>
   <section id="modelo-taxi">
-    <h2>Taxi en 3D</h2>
-    <p>Sirve de cobertura en las calles. No se maneja ni tiene animaciones por ahora.</p>
+    <h2>Taxi in 3D</h2>
+    <p>Serves as cover in the streets. It cannot be driven and has no animations for now.</p>
     <div class="pair">
-      <figure><video data-v="giro-taxi" controls></video><figcaption><strong>Modelo 3D</strong> 147,534 triángulos y texturas de 2048 × 2048. La versión ligera tiene 12,000 triángulos y la de lejos, 1,200. Las dos llevan los faros y las calaveras encendidos.</figcaption></figure>
-      <figure><img src="modelos/arte-taxi.jpg" alt="Arte conceptual del taxi" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+      <figure><video data-v="giro-taxi" controls></video><figcaption><strong>3D model</strong> 147,534 triangles and 2048 × 2048 textures. The light version has 12,000 triangles and the distant one, 1,200. Both have their headlights and taillights on.</figcaption></figure>
+      <figure><img src="modelos/arte-taxi.jpg" alt="Concept art of the taxi" loading="lazy"><figcaption><strong>Original art</strong></figcaption></figure>
     </div>
-    <div class="cols"><div><h3>Medidas</h3><table class="num"><tbody>
-      <tr><td>Largo propuesto</td><td>4 m</td></tr><tr><td>Ancho resultante</td><td>2.3 m</td></tr><tr><td>Alto resultante</td><td>1.9 m</td></tr><tr><td>Auto en el mapa</td><td>4.4 × 2 × 1.5 m</td></tr>
-    </tbody></table><p>El mapa no cambia. El taxi conserva sus proporciones y sus colisiones siguen la forma del modelo, sin contar los espejos.</p></div></div>
+    <div class="cols"><div><h3>Dimensions</h3><table class="num"><tbody>
+      <tr><td>Proposed length</td><td>4 m</td></tr><tr><td>Resulting width</td><td>2.3 m</td></tr><tr><td>Resulting height</td><td>1.9 m</td></tr><tr><td>Car on the map</td><td>4.4 × 2 × 1.5 m</td></tr>
+    </tbody></table><p>The map does not change. The taxi keeps its proportions and its collisions follow the shape of the model, not counting the mirrors.</p></div></div>
   </section>
   <section id="modelo-vehiculos">
-    <h2>Camiones y auto en 3D</h2>
-    <p>Sirven de cobertura, como el taxi. No se manejan. Los videos muestran la versión ligera para el juego, con texturas de 2048 × 2048 y faros y calaveras encendidos. Los <a href="../../art/modelos/README.md">archivos</a> incluyen también una versión de lejos, de 4,000 triángulos por camión y 1,200 por auto, y otra detallada.</p>
+    <h2>Trucks and car in 3D</h2>
+    <p>They serve as cover, like the taxi. They cannot be driven. The videos show the light game version, with 2048 × 2048 textures and headlights and taillights on. The <a href="../../art/modelos/README.md">files</a> also include a distant version, with 4,000 triangles per truck and 1,200 per car, and a detailed one.</p>
     <div class="pair">
-      <figure><video data-v="giro-camion-caja" controls></video><figcaption><strong>Camión de caja</strong> 15,000 triángulos.</figcaption></figure>
-      <figure><img src="modelos/arte-camion-caja.jpg" alt="Arte conceptual del camión de caja, de frente y por detrás" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+      <figure><video data-v="giro-camion-caja" controls></video><figcaption><strong>Box truck</strong> 15,000 triangles.</figcaption></figure>
+      <figure><img src="modelos/arte-camion-caja.jpg" alt="Concept art of the box truck, from the front and from behind" loading="lazy"><figcaption><strong>Original art</strong></figcaption></figure>
     </div>
     <div class="pair">
-      <figure><video data-v="giro-camion-lona" controls></video><figcaption><strong>Camión de lona</strong> 15,000 triángulos. El arte solo lo muestra de lado, así que el frente y la parte trasera son una propuesta.</figcaption></figure>
-      <figure><img src="modelos/arte-camion-lona.jpg" alt="Arte conceptual del camión de lona, de lado" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+      <figure><video data-v="giro-camion-lona" controls></video><figcaption><strong>Canvas truck</strong> 15,000 triangles. The art only shows it from the side, so the front and the rear are a proposal.</figcaption></figure>
+      <figure><img src="modelos/arte-camion-lona.jpg" alt="Concept art of the canvas truck, from the side" loading="lazy"><figcaption><strong>Original art</strong></figcaption></figure>
     </div>
     <div class="pair">
-      <figure><video data-v="giro-auto" controls></video><figcaption><strong>Auto</strong> 12,000 triángulos. Conserva el interior y las grietas del parabrisas, pero no tiene vidrios.</figcaption></figure>
-      <figure><img src="modelos/arte-auto.jpg" alt="Arte conceptual del auto" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+      <figure><video data-v="giro-auto" controls></video><figcaption><strong>Car</strong> 12,000 triangles. It keeps the interior and the cracks in the windshield, but has no glass.</figcaption></figure>
+      <figure><img src="modelos/arte-auto.jpg" alt="Concept art of the car" loading="lazy"><figcaption><strong>Original art</strong></figcaption></figure>
     </div>
-    <h3>Medidas propuestas</h3>
-    <table><thead><tr><th>Modelo</th><th>Largo × ancho × alto</th><th>En el mapa</th></tr></thead><tbody>
-      <tr><td>Camión de caja</td><td>7 × 3.2 × 3.8 m</td><td>8 × 2.7 × 3 m</td></tr>
-      <tr><td>Camión de lona</td><td>10 × 3.1 × 3.4 m</td><td>8 a 13 × 2.6 × 3 m</td></tr>
-      <tr><td>Auto</td><td>3.5 × 2 × 1.9 m</td><td>4.4 × 2 × 1.5 m</td></tr>
+    <h3>Proposed dimensions</h3>
+    <table><thead><tr><th>Model</th><th>Length × width × height</th><th>On the map</th></tr></thead><tbody>
+      <tr><td>Box truck</td><td>7 × 3.2 × 3.8 m</td><td>8 × 2.7 × 3 m</td></tr>
+      <tr><td>Canvas truck</td><td>10 × 3.1 × 3.4 m</td><td>8 to 13 × 2.6 × 3 m</td></tr>
+      <tr><td>Car</td><td>3.5 × 2 × 1.9 m</td><td>4.4 × 2 × 1.5 m</td></tr>
     </tbody></table>
-    <p>El ancho incluye los espejos. El mapa no cambia. Cada vehículo conserva sus proporciones y tiene sus propias colisiones, como el taxi.</p>
+    <p>The width includes the mirrors. The map does not change. Each vehicle keeps its proportions and has its own collisions, like the taxi.</p>
   </section>
   <section id="modelo-objetos">
-    <h2>Objetos en 3D</h2>
-    <p>El generador y la calavera se generaron en Tripo. Los otros cuatro se modelaron en Blender. Los videos muestran la versión para el juego. El arte no enseña la parte de atrás, así que en todos es una propuesta.</p>
+    <h2>Objects in 3D</h2>
+    <p>The generator and the skull were generated in Tripo. The other four were modeled in Blender. The videos show the game version. The art does not show the back, so in all of them it is a proposal.</p>
     <div class="pair">
-      <figure><video data-v="giro-bateria" controls></video><figcaption><strong>Batería con la X</strong> 9,000 triángulos. La X, el medidor y los cables están encendidos.</figcaption></figure>
-      <figure><img src="modelos/arte-bateria.jpg" alt="Arte conceptual de la batería con la X" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+      <figure><video data-v="giro-bateria" controls></video><figcaption><strong>Battery with the X</strong> 9,000 triangles. The X, the gauge and the cables are lit.</figcaption></figure>
+      <figure><img src="modelos/arte-bateria.jpg" alt="Concept art of the battery with the X" loading="lazy"><figcaption><strong>Original art</strong></figcaption></figure>
     </div>
     <div class="pair">
-      <figure><video data-v="giro-generador" controls></video><figcaption><strong>Generador</strong> 12,000 triángulos. El foco del tablero está encendido.</figcaption></figure>
-      <figure><img src="modelos/arte-generador.jpg" alt="Arte conceptual del generador" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+      <figure><video data-v="giro-generador" controls></video><figcaption><strong>Generator</strong> 12,000 triangles. The light on the panel is on.</figcaption></figure>
+      <figure><img src="modelos/arte-generador.jpg" alt="Concept art of the generator" loading="lazy"><figcaption><strong>Original art</strong></figcaption></figure>
     </div>
     <div class="pair">
-      <figure><video data-v="giro-carrete" controls></video><figcaption><strong>Carrete</strong> 10,000 triángulos.</figcaption></figure>
-      <figure><img src="modelos/arte-carrete.jpg" alt="Arte conceptual del carrete de cable" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+      <figure><video data-v="giro-carrete" controls></video><figcaption><strong>Cable reel</strong> 10,000 triangles.</figcaption></figure>
+      <figure><img src="modelos/arte-carrete.jpg" alt="Concept art of the cable reel" loading="lazy"><figcaption><strong>Original art</strong></figcaption></figure>
     </div>
     <div class="pair">
-      <figure><video data-v="giro-bascula" controls></video><figcaption><strong>Báscula</strong> 6,660 triángulos. Los números de la carátula, ilegibles en el arte, ahora van del 0 al 11.</figcaption></figure>
-      <figure><img src="modelos/arte-bascula.jpg" alt="Arte conceptual de la báscula" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+      <figure><video data-v="giro-bascula" controls></video><figcaption><strong>Scale</strong> 6,660 triangles. The numbers on the dial, illegible in the art, now go from 0 to 11.</figcaption></figure>
+      <figure><img src="modelos/arte-bascula.jpg" alt="Concept art of the scale" loading="lazy"><figcaption><strong>Original art</strong></figcaption></figure>
     </div>
     <div class="pair">
-      <figure><video data-v="giro-calavera" controls></video><figcaption><strong>Calavera</strong> 6,000 triángulos.</figcaption></figure>
-      <figure><img src="modelos/arte-calavera.jpg" alt="Arte conceptual de la calavera pintada" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+      <figure><video data-v="giro-calavera" controls></video><figcaption><strong>Skull</strong> 6,000 triangles.</figcaption></figure>
+      <figure><img src="modelos/arte-calavera.jpg" alt="Concept art of the painted skull" loading="lazy"><figcaption><strong>Original art</strong></figcaption></figure>
     </div>
     <div class="pair">
-      <figure><video data-v="giro-calavera-cubica" controls></video><figcaption><strong>Calavera cúbica</strong> 1,560 triángulos. Corona la Ofrenda. La pintura se dibujó de nuevo.</figcaption></figure>
-      <figure><img src="modelos/arte-calavera-cubica.jpg" alt="Arte conceptual de la calavera cúbica" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+      <figure><video data-v="giro-calavera-cubica" controls></video><figcaption><strong>Cube skull</strong> 1,560 triangles. It crowns the Ofrenda. The paint was redrawn.</figcaption></figure>
+      <figure><img src="modelos/arte-calavera-cubica.jpg" alt="Concept art of the cube skull" loading="lazy"><figcaption><strong>Original art</strong></figcaption></figure>
     </div>
-    <h3>Medidas propuestas</h3>
-    <table><thead><tr><th>Modelo</th><th>Largo × ancho × alto</th></tr></thead><tbody>
-      <tr><td>Batería con la X</td><td>0.21 × 0.40 × 0.48 m</td></tr>
-      <tr><td>Generador</td><td>0.56 × 1.00 × 0.96 m</td></tr>
-      <tr><td>Carrete</td><td>0.41 × 0.44 × 0.51 m</td></tr>
-      <tr><td>Báscula</td><td>0.28 × 0.28 × 0.38 m</td></tr>
-      <tr><td>Calavera</td><td>0.40 × 0.31 × 0.35 m</td></tr>
-      <tr><td>Calavera cúbica</td><td>1.86 × 1.86 × 2.10 m</td></tr>
+    <h3>Proposed dimensions</h3>
+    <table><thead><tr><th>Model</th><th>Length × width × height</th></tr></thead><tbody>
+      <tr><td>Battery with the X</td><td>0.21 × 0.40 × 0.48 m</td></tr>
+      <tr><td>Generator</td><td>0.56 × 1.00 × 0.96 m</td></tr>
+      <tr><td>Cable reel</td><td>0.41 × 0.44 × 0.51 m</td></tr>
+      <tr><td>Scale</td><td>0.28 × 0.28 × 0.38 m</td></tr>
+      <tr><td>Skull</td><td>0.40 × 0.31 × 0.35 m</td></tr>
+      <tr><td>Cube skull</td><td>1.86 × 1.86 × 2.10 m</td></tr>
     </tbody></table>
-    <p>En el mapa, la calavera cúbica es un bloque de 2.4 × 2.4 × 2.1 m. El modelo tiene la misma altura y es más angosto, para conservar las proporciones del arte.</p>
+    <p>On the map, the cube skull is a 2.4 × 2.4 × 2.1 m block. The model has the same height and is narrower, to keep the proportions of the art.</p>
   </section>
   <section id="revisar">
-    <h2>Qué revisar</h2>
-    <p>Lo que cambies aquí se aplica a los demás assets antes de generarlos.</p>
+    <h2>What to review</h2>
+    <p>Whatever you change here is applied to the other assets before they are generated.</p>
     <div class="cols">
-      <div><h3>Decisiones de estilo</h3><ul>
-        <li>Nivel de desgaste y color de la Colibrí</li>
-        <li>Intensidad de las luces turquesa</li>
-        <li>Cadencia, tambor y tiempo de recarga</li>
-        <li>Medidas de los camiones y del auto</li>
+      <div><h3>Style decisions</h3><ul>
+        <li>Wear level and color of the Colibrí</li>
+        <li>Intensity of the turquoise lights</li>
+        <li>Fire rate, drum and reload time</li>
+        <li>Dimensions of the trucks and the car</li>
       </ul></div>
-      <div><h3>Detalles por corregir</h3><ul>
-        <li>La placa trasera del taxi salió inventada e ilegible.</li>
-        <li>El camión de lona salió un poco más corto que en el arte.</li>
-        <li>La luz turquesa de la batería se ve más pálida que en el arte.</li>
-        <li>La báscula tiene menos óxido que en el arte.</li>
-        <li>Tripo inventó un tubo de cobre a cada lado de la Jaguar. Se quitó en Blender.</li>
-        <li>Caer según el terreno y el golpe se resuelve en el juego. Este video muestra una sola caída.</li>
-        <li>En los videos el fogonazo es una forma sencilla. El efecto final ya está en el juego.</li>
-        <li>Los videos usan sonidos provisionales de recarga y cambio de arma. Los definitivos están en el <a href="#sonido">banco</a>.</li>
+      <div><h3>Details to fix</h3><ul>
+        <li>The taxi's rear plate came out made up and illegible.</li>
+        <li>The canvas truck came out slightly shorter than in the art.</li>
+        <li>The battery's turquoise light looks paler than in the art.</li>
+        <li>The scale has less rust than in the art.</li>
+        <li>Tripo made up a copper tube on each side of the Jaguar. It was removed in Blender.</li>
+        <li>Falling according to the terrain and the hit is handled in the game. This video shows a single fall.</li>
+        <li>In the videos the muzzle flash is a simple shape. The final effect is already in the game.</li>
+        <li>The videos use placeholder sounds for reloading and switching weapons. The final ones are in the <a href="#sonido">sound bank</a>.</li>
       </ul></div>
     </div>
   </section>
   <section id="estado">
-    <h2>Estado de los assets</h2>
-    <p>El mapa que se juega ya usa los modelos aprobados, de noche. Lo que falta por modelar sigue en cajas. El <a href="../plan.md">plan de entregas</a> dice qué cuidar al colocarlos.</p>
-    <p>Van unos 835 créditos de Tripo, calculados con sus precios de referencia. La conexión no muestra el cobro real.</p>
-    <table><thead><tr><th>Asset</th><th>Se hace en</th><th>Estado</th></tr></thead>
+    <h2>Asset status</h2>
+    <p>The playable map uses the models, at night. If one is missing, its boxes are shown instead. The <a href="../plan.md">delivery plan</a> explains what to watch for when placing them.</p>
+    <p>About 835 Tripo credits so far, calculated at its reference prices. The connection does not show the actual charge.</p>
+    <table><thead><tr><th>Asset</th><th>Made in</th><th>Status</th></tr></thead>
       <tbody>
-        <tr><td><a href="#entregas">Menú y fondo de Luz</a></td><td>Vite y Blender</td><td class="done">En el juego, con entrada y música</td></tr>
-        <tr><td>Guardia</td><td>Sound</td><td class="done">Música continua del menú</td></tr>
+        <tr><td><a href="#entregas">Menu and Luz background</a></td><td>Vite and Blender</td><td class="done">In the game, with intro and music</td></tr>
+        <tr><td>On Guard</td><td>Sound</td><td class="done">Continuous menu music</td></tr>
       </tbody>
       <tbody id="lista"></tbody></table>
   </section>
   </div>
   <section id="sonido">
     <div class="head"><div>
-      <h2>Sonido del Zócalo</h2>
-      <p>Son 43 audios para la partida. <a href="#entregas">Guardia</a>, el tema del menú, va aparte. Prueba una pista de música con el ambiente y los efectos. Las pistas marcadas como bucle se repiten hasta que las pauses.</p>
+      <h2>Zócalo sound</h2>
+      <p>There are 43 audio files for the match. <a href="#entregas">On Guard</a>, the menu theme, is separate. Try a music track with the ambience and the effects. Tracks marked as a loop repeat until you pause them.</p>
     </div></div>
-    <button type="button" id="silencio">Detener todo</button>
-    <h3>Prueba del menú</h3>
-    <p>Selecciona un botón para escuchar la confirmación. Con el foco en el menú, usa las flechas para cambiar de opción, Enter para confirmar y Esc para volver.</p>
-    <div class="audition" role="group" aria-label="Prueba de sonidos del menú">
-      <button type="button" aria-pressed="true">Nueva partida</button>
-      <button type="button" aria-pressed="false">Opciones</button>
-      <button type="button" aria-pressed="false">Volver al inicio</button>
-      <output>Nueva partida</output>
+    <button type="button" id="silencio">Stop everything</button>
+    <h3>Menu test</h3>
+    <p>Select a button to hear the confirmation. With the focus on the menu, use the arrow keys to change option, Enter to confirm and Esc to go back.</p>
+    <div class="audition" role="group" aria-label="Menu sound test">
+      <button type="button" aria-pressed="true">New match</button>
+      <button type="button" aria-pressed="false">Options</button>
+      <button type="button" aria-pressed="false">Back to start</button>
+      <output>New match</output>
     </div>
-    <h3>Música y ambiente</h3>
+    <h3>Music and ambience</h3>
     <div class="track">
-      <div><strong>Después del apagón</strong><small>Inicio del juego · 9.8 s</small></div>
-      <audio id="intro" controls preload="none" aria-label="Después del apagón" src="../../art/audio/zocalo/intro.wav"></audio>
+      <div><strong>After the Blackout</strong><small>Game opening · 9.8 s</small></div>
+      <audio id="intro" controls preload="none" aria-label="After the Blackout" src="../../art/audio/zocalo/intro.wav"></audio>
       <div><a href="../../art/audio/zocalo/intro.wav" download>WAV</a> · <a href="../../art/audio/zocalo/intro.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>La última luz</strong><small>Exploración · 32 s · Bucle</small></div>
-      <audio id="exploracion" controls preload="none" loop aria-label="La última luz" src="../../art/audio/zocalo/exploracion.wav"></audio>
+      <div><strong>The Last Light</strong><small>Exploration · 32 s · Loop</small></div>
+      <audio id="exploracion" controls preload="none" loop aria-label="The Last Light" src="../../art/audio/zocalo/exploracion.wav"></audio>
       <div><a href="../../art/audio/zocalo/exploracion.wav" download>WAV</a> · <a href="../../art/audio/zocalo/exploracion.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Pulso de cobre</strong><small>Combate · 32 s · Bucle</small></div>
-      <audio id="combate" controls preload="none" loop aria-label="Pulso de cobre" src="../../art/audio/zocalo/combate.wav"></audio>
+      <div><strong>Copper Pulse</strong><small>Combat · 32 s · Loop</small></div>
+      <audio id="combate" controls preload="none" loop aria-label="Copper Pulse" src="../../art/audio/zocalo/combate.wav"></audio>
       <div><a href="../../art/audio/zocalo/combate.wav" download>WAV</a> · <a href="../../art/audio/zocalo/combate.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Zócalo de noche</strong><small>Ambiente exterior · 17 s · Bucle</small></div>
-      <audio id="zocalo" controls preload="none" loop aria-label="Zócalo de noche" src="../../art/audio/zocalo/zocalo.wav"></audio>
+      <div><strong>Zócalo at Night</strong><small>Outdoor ambience · 17 s · Loop</small></div>
+      <audio id="zocalo" controls preload="none" loop aria-label="Zócalo at Night" src="../../art/audio/zocalo/zocalo.wav"></audio>
       <div><a href="../../art/audio/zocalo/zocalo.wav" download>WAV</a> · <a href="../../art/audio/zocalo/zocalo.mp3" download>MP3</a></div>
     </div>
-    <h3>Menú</h3>
+    <h3>Menu</h3>
     <div class="track">
-      <div><strong>Cambiar de opción</strong><small>Flechas ↑ ↓ · 0.2 s</small></div>
-      <audio id="menu-mover" controls preload="none" aria-label="Cambiar de opción" src="../../art/audio/zocalo/menu-mover.wav"></audio>
+      <div><strong>Change option</strong><small>Arrow keys ↑ ↓ · 0.2 s</small></div>
+      <audio id="menu-mover" controls preload="none" aria-label="Change option" src="../../art/audio/zocalo/menu-mover.wav"></audio>
       <div><a href="../../art/audio/zocalo/menu-mover.wav" download>WAV</a> · <a href="../../art/audio/zocalo/menu-mover.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Confirmar</strong><small>Enter · 1 s</small></div>
-      <audio id="menu-aceptar" controls preload="none" aria-label="Confirmar" src="../../art/audio/zocalo/menu-aceptar.wav"></audio>
+      <div><strong>Confirm</strong><small>Enter · 1 s</small></div>
+      <audio id="menu-aceptar" controls preload="none" aria-label="Confirm" src="../../art/audio/zocalo/menu-aceptar.wav"></audio>
       <div><a href="../../art/audio/zocalo/menu-aceptar.wav" download>WAV</a> · <a href="../../art/audio/zocalo/menu-aceptar.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Volver</strong><small>Esc · 0.65 s</small></div>
-      <audio id="menu-volver" controls preload="none" aria-label="Volver" src="../../art/audio/zocalo/menu-volver.wav"></audio>
+      <div><strong>Back</strong><small>Esc · 0.65 s</small></div>
+      <audio id="menu-volver" controls preload="none" aria-label="Back" src="../../art/audio/zocalo/menu-volver.wav"></audio>
       <div><a href="../../art/audio/zocalo/menu-volver.wav" download>WAV</a> · <a href="../../art/audio/zocalo/menu-volver.mp3" download>MP3</a></div>
     </div>
-    <h3>Movimiento y personaje</h3>
+    <h3>Movement and character</h3>
     <div class="track">
-      <div><strong>Caminar</strong><small>Botas sobre piedra · 4.46 s · Bucle</small></div>
-      <audio id="pasos" controls preload="none" loop aria-label="Caminar" src="../../art/audio/zocalo/pasos.wav"></audio>
+      <div><strong>Walk</strong><small>Boots on stone · 4.46 s · Loop</small></div>
+      <audio id="pasos" controls preload="none" loop aria-label="Walk" src="../../art/audio/zocalo/pasos.wav"></audio>
       <div><a href="../../art/audio/zocalo/pasos.wav" download>WAV</a> · <a href="../../art/audio/zocalo/pasos.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Correr</strong><small>Carrera en la plaza · 3.09 s · Bucle</small></div>
-      <audio id="correr" controls preload="none" loop aria-label="Correr" src="../../art/audio/zocalo/correr.wav"></audio>
+      <div><strong>Run</strong><small>Running in the plaza · 3.09 s · Loop</small></div>
+      <audio id="correr" controls preload="none" loop aria-label="Run" src="../../art/audio/zocalo/correr.wav"></audio>
       <div><a href="../../art/audio/zocalo/correr.wav" download>WAV</a> · <a href="../../art/audio/zocalo/correr.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Esquivar</strong><small>Brinco lateral · 0.6 s</small></div>
-      <audio controls preload="none" aria-label="Esquivar" src="../../art/audio/zocalo/esquive-lateral.wav"></audio>
+      <div><strong>Dodge</strong><small>Sideways hop · 0.6 s</small></div>
+      <audio controls preload="none" aria-label="Dodge" src="../../art/audio/zocalo/esquive-lateral.wav"></audio>
       <div><a href="../../art/audio/zocalo/esquive-lateral.wav" download>WAV</a> · <a href="../../art/audio/zocalo/esquive-lateral.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Salto</strong><small>Al despegar · 0.42 s</small></div>
-      <audio controls preload="none" aria-label="Salto" src="../../art/audio/zocalo/salto.wav"></audio>
+      <div><strong>Jump</strong><small>On takeoff · 0.42 s</small></div>
+      <audio controls preload="none" aria-label="Jump" src="../../art/audio/zocalo/salto.wav"></audio>
       <div><a href="../../art/audio/zocalo/salto.wav" download>WAV</a> · <a href="../../art/audio/zocalo/salto.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Aterrizaje</strong><small>Al volver a tocar el piso · 0.64 s</small></div>
-      <audio controls preload="none" aria-label="Aterrizaje" src="../../art/audio/zocalo/caida.wav"></audio>
+      <div><strong>Landing</strong><small>On touching the ground again · 0.64 s</small></div>
+      <audio controls preload="none" aria-label="Landing" src="../../art/audio/zocalo/caida.wav"></audio>
       <div><a href="../../art/audio/zocalo/caida.wav" download>WAV</a> · <a href="../../art/audio/zocalo/caida.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Muerte</strong><small>Caída y apagado · 2.4 s</small></div>
-      <audio id="muerte" controls preload="none" aria-label="Muerte" src="../../art/audio/zocalo/muerte.wav"></audio>
+      <div><strong>Death</strong><small>Fall and shutdown · 2.4 s</small></div>
+      <audio id="muerte" controls preload="none" aria-label="Death" src="../../art/audio/zocalo/muerte.wav"></audio>
       <div><a href="../../art/audio/zocalo/muerte.wav" download>WAV</a> · <a href="../../art/audio/zocalo/muerte.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Quejido de Luz 1</strong><small>Al recibir daño · 0.27 s</small></div>
-      <audio controls preload="none" aria-label="Quejido de Luz 1" src="../../art/audio/zocalo/dano-mujer-1.wav"></audio>
+      <div><strong>Luz grunt 1</strong><small>On taking damage · 0.27 s</small></div>
+      <audio controls preload="none" aria-label="Luz grunt 1" src="../../art/audio/zocalo/dano-mujer-1.wav"></audio>
       <div><a href="../../art/audio/zocalo/dano-mujer-1.wav" download>WAV</a> · <a href="../../art/audio/zocalo/dano-mujer-1.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Quejido de Luz 2</strong><small>Al recibir daño · 0.3 s</small></div>
-      <audio controls preload="none" aria-label="Quejido de Luz 2" src="../../art/audio/zocalo/dano-mujer-2.wav"></audio>
+      <div><strong>Luz grunt 2</strong><small>On taking damage · 0.3 s</small></div>
+      <audio controls preload="none" aria-label="Luz grunt 2" src="../../art/audio/zocalo/dano-mujer-2.wav"></audio>
       <div><a href="../../art/audio/zocalo/dano-mujer-2.wav" download>WAV</a> · <a href="../../art/audio/zocalo/dano-mujer-2.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Quejido de Luz 3</strong><small>Al recibir daño · 0.48 s</small></div>
-      <audio controls preload="none" aria-label="Quejido de Luz 3" src="../../art/audio/zocalo/dano-mujer-3.wav"></audio>
+      <div><strong>Luz grunt 3</strong><small>On taking damage · 0.48 s</small></div>
+      <audio controls preload="none" aria-label="Luz grunt 3" src="../../art/audio/zocalo/dano-mujer-3.wav"></audio>
       <div><a href="../../art/audio/zocalo/dano-mujer-3.wav" download>WAV</a> · <a href="../../art/audio/zocalo/dano-mujer-3.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Quejido de El Patrón 1</strong><small>Al recibir daño · 0.3 s</small></div>
-      <audio controls preload="none" aria-label="Quejido de El Patrón 1" src="../../art/audio/zocalo/dano-hombre-1.wav"></audio>
+      <div><strong>El Patrón grunt 1</strong><small>On taking damage · 0.3 s</small></div>
+      <audio controls preload="none" aria-label="El Patrón grunt 1" src="../../art/audio/zocalo/dano-hombre-1.wav"></audio>
       <div><a href="../../art/audio/zocalo/dano-hombre-1.wav" download>WAV</a> · <a href="../../art/audio/zocalo/dano-hombre-1.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Quejido de El Patrón 2</strong><small>Al recibir daño · 0.28 s</small></div>
-      <audio controls preload="none" aria-label="Quejido de El Patrón 2" src="../../art/audio/zocalo/dano-hombre-2.wav"></audio>
+      <div><strong>El Patrón grunt 2</strong><small>On taking damage · 0.28 s</small></div>
+      <audio controls preload="none" aria-label="El Patrón grunt 2" src="../../art/audio/zocalo/dano-hombre-2.wav"></audio>
       <div><a href="../../art/audio/zocalo/dano-hombre-2.wav" download>WAV</a> · <a href="../../art/audio/zocalo/dano-hombre-2.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Quejido de El Patrón 3</strong><small>Al recibir daño · 0.4 s</small></div>
-      <audio controls preload="none" aria-label="Quejido de El Patrón 3" src="../../art/audio/zocalo/dano-hombre-3.wav"></audio>
+      <div><strong>El Patrón grunt 3</strong><small>On taking damage · 0.4 s</small></div>
+      <audio controls preload="none" aria-label="El Patrón grunt 3" src="../../art/audio/zocalo/dano-hombre-3.wav"></audio>
       <div><a href="../../art/audio/zocalo/dano-hombre-3.wav" download>WAV</a> · <a href="../../art/audio/zocalo/dano-hombre-3.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Poca vida</strong><small>Latido · 3.96 s · Bucle</small></div>
-      <audio controls preload="none" loop aria-label="Poca vida" src="../../art/audio/zocalo/latido.wav"></audio>
+      <div><strong>Low health</strong><small>Heartbeat · 3.96 s · Loop</small></div>
+      <audio controls preload="none" loop aria-label="Low health" src="../../art/audio/zocalo/latido.wav"></audio>
       <div><a href="../../art/audio/zocalo/latido.wav" download>WAV</a> · <a href="../../art/audio/zocalo/latido.mp3" download>MP3</a></div>
     </div>
-    <h3>Disparos</h3>
+    <h3>Shots</h3>
     <div class="track">
-      <div><strong>Colibrí</strong><small>Metralleta · 0.58 s</small></div>
+      <div><strong>Colibrí</strong><small>Submachine gun · 0.58 s</small></div>
       <audio id="colibri" controls preload="none" aria-label="Colibrí" src="../../art/audio/zocalo/colibri.wav"></audio>
       <div><a href="../../art/audio/zocalo/colibri.wav" download>WAV</a> · <a href="../../art/audio/zocalo/colibri.mp3" download>MP3</a></div>
     </div>
@@ -893,115 +893,115 @@ section a{color:inherit;text-underline-offset:3px}
       <div><a href="../../art/audio/zocalo/garza.wav" download>WAV</a> · <a href="../../art/audio/zocalo/garza.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Jaguar</strong><small>Escopeta · 0.936 s</small></div>
+      <div><strong>Jaguar</strong><small>Shotgun · 0.936 s</small></div>
       <audio id="jaguar" controls preload="none" aria-label="Jaguar" src="../../art/audio/zocalo/jaguar.wav"></audio>
       <div><a href="../../art/audio/zocalo/jaguar.wav" download>WAV</a> · <a href="../../art/audio/zocalo/jaguar.mp3" download>MP3</a></div>
     </div>
-    <h3>Recarga y cambio de arma</h3>
+    <h3>Reloading and switching weapons</h3>
     <div class="track">
-      <div><strong>Recarga de la Colibrí</strong><small>El tambor conecta a los 1.7 s · 2.8 s</small></div>
-      <audio controls preload="none" aria-label="Recarga de la Colibrí" src="../../art/audio/zocalo/recarga-colibri.wav"></audio>
+      <div><strong>Colibrí reload</strong><small>The drum connects at 1.7 s · 2.8 s</small></div>
+      <audio controls preload="none" aria-label="Colibrí reload" src="../../art/audio/zocalo/recarga-colibri.wav"></audio>
       <div><a href="../../art/audio/zocalo/recarga-colibri.wav" download>WAV</a> · <a href="../../art/audio/zocalo/recarga-colibri.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Recarga de la Jaguar</strong><small>El cartucho conecta a los 2 s, y luego el bombeo · 3 s</small></div>
-      <audio controls preload="none" aria-label="Recarga de la Jaguar" src="../../art/audio/zocalo/recarga-jaguar.wav"></audio>
+      <div><strong>Jaguar reload</strong><small>The cartridge connects at 2 s, followed by the pump · 3 s</small></div>
+      <audio controls preload="none" aria-label="Jaguar reload" src="../../art/audio/zocalo/recarga-jaguar.wav"></audio>
       <div><a href="../../art/audio/zocalo/recarga-jaguar.wav" download>WAV</a> · <a href="../../art/audio/zocalo/recarga-jaguar.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Recarga de la Garza</strong><small>La batería conecta a los 2.4 s, y luego sube la carga · 3.4 s</small></div>
-      <audio controls preload="none" aria-label="Recarga de la Garza" src="../../art/audio/zocalo/recarga-garza.wav"></audio>
+      <div><strong>Garza reload</strong><small>The battery connects at 2.4 s, and then the charge rises · 3.4 s</small></div>
+      <audio controls preload="none" aria-label="Garza reload" src="../../art/audio/zocalo/recarga-garza.wav"></audio>
       <div><a href="../../art/audio/zocalo/recarga-garza.wav" download>WAV</a> · <a href="../../art/audio/zocalo/recarga-garza.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Guardar el arma</strong><small>Al soltar el arma en la espalda · 0.53 s</small></div>
-      <audio controls preload="none" aria-label="Guardar el arma" src="../../art/audio/zocalo/guardar.wav"></audio>
+      <div><strong>Holster the weapon</strong><small>On releasing the weapon at the back · 0.53 s</small></div>
+      <audio controls preload="none" aria-label="Holster the weapon" src="../../art/audio/zocalo/guardar.wav"></audio>
       <div><a href="../../art/audio/zocalo/guardar.wav" download>WAV</a> · <a href="../../art/audio/zocalo/guardar.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Sacar el arma</strong><small>Al tomar la otra · 0.42 s</small></div>
-      <audio controls preload="none" aria-label="Sacar el arma" src="../../art/audio/zocalo/sacar.wav"></audio>
+      <div><strong>Draw the weapon</strong><small>On grabbing the other one · 0.42 s</small></div>
+      <audio controls preload="none" aria-label="Draw the weapon" src="../../art/audio/zocalo/sacar.wav"></audio>
       <div><a href="../../art/audio/zocalo/sacar.wav" download>WAV</a> · <a href="../../art/audio/zocalo/sacar.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Gatillo sin munición</strong><small>Al disparar sin balas en el cargador · 0.18 s</small></div>
-      <audio controls preload="none" aria-label="Gatillo sin munición" src="../../art/audio/zocalo/gatillo.wav"></audio>
+      <div><strong>Trigger with no ammo</strong><small>On firing with an empty magazine · 0.18 s</small></div>
+      <audio controls preload="none" aria-label="Trigger with no ammo" src="../../art/audio/zocalo/gatillo.wav"></audio>
       <div><a href="../../art/audio/zocalo/gatillo.wav" download>WAV</a> · <a href="../../art/audio/zocalo/gatillo.mp3" download>MP3</a></div>
     </div>
-    <h3>Impactos</h3>
+    <h3>Impacts</h3>
     <div class="track">
-      <div><strong>Personaje</strong><small>Golpe sobre ropa y protección · 0.51 s</small></div>
-      <audio id="impacto-personaje" controls preload="none" aria-label="Personaje" src="../../art/audio/zocalo/impacto-personaje.wav"></audio>
+      <div><strong>Character</strong><small>Hit on clothing and protection · 0.51 s</small></div>
+      <audio id="impacto-personaje" controls preload="none" aria-label="Character" src="../../art/audio/zocalo/impacto-personaje.wav"></audio>
       <div><a href="../../art/audio/zocalo/impacto-personaje.wav" download>WAV</a> · <a href="../../art/audio/zocalo/impacto-personaje.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Muro</strong><small>Concreto y escombros · 0.85 s</small></div>
-      <audio id="impacto-muro" controls preload="none" aria-label="Muro" src="../../art/audio/zocalo/impacto-muro.wav"></audio>
+      <div><strong>Wall</strong><small>Concrete and rubble · 0.85 s</small></div>
+      <audio id="impacto-muro" controls preload="none" aria-label="Wall" src="../../art/audio/zocalo/impacto-muro.wav"></audio>
       <div><a href="../../art/audio/zocalo/impacto-muro.wav" download>WAV</a> · <a href="../../art/audio/zocalo/impacto-muro.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Madera</strong><small>Caja del tianguis · 0.76 s</small></div>
-      <audio id="impacto-madera" controls preload="none" aria-label="Madera" src="../../art/audio/zocalo/impacto-madera.wav"></audio>
+      <div><strong>Wood</strong><small>Tianguis crate · 0.76 s</small></div>
+      <audio id="impacto-madera" controls preload="none" aria-label="Wood" src="../../art/audio/zocalo/impacto-madera.wav"></audio>
       <div><a href="../../art/audio/zocalo/impacto-madera.wav" download>WAV</a> · <a href="../../art/audio/zocalo/impacto-madera.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Metal</strong><small>Rebote en una cortina metálica · 1.28 s</small></div>
+      <div><strong>Metal</strong><small>Ricochet off a metal shutter · 1.28 s</small></div>
       <audio id="impacto-metal" controls preload="none" aria-label="Metal" src="../../art/audio/zocalo/impacto-metal.wav"></audio>
       <div><a href="../../art/audio/zocalo/impacto-metal.wav" download>WAV</a> · <a href="../../art/audio/zocalo/impacto-metal.mp3" download>MP3</a></div>
     </div>
-    <h3>Partida</h3>
+    <h3>Match</h3>
     <div class="track">
-      <div><strong>Inicio de partida</strong><small>Al empezar · 0.68 s</small></div>
-      <audio controls preload="none" aria-label="Inicio de partida" src="../../art/audio/zocalo/inicio.wav"></audio>
+      <div><strong>Match start</strong><small>At the start · 0.68 s</small></div>
+      <audio controls preload="none" aria-label="Match start" src="../../art/audio/zocalo/inicio.wav"></audio>
       <div><a href="../../art/audio/zocalo/inicio.wav" download>WAV</a> · <a href="../../art/audio/zocalo/inicio.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Acierto</strong><small>Le diste a un rival · 0.14 s</small></div>
-      <audio controls preload="none" aria-label="Acierto" src="../../art/audio/zocalo/acierto.wav"></audio>
+      <div><strong>Hit</strong><small>You hit a rival · 0.14 s</small></div>
+      <audio controls preload="none" aria-label="Hit" src="../../art/audio/zocalo/acierto.wav"></audio>
       <div><a href="../../art/audio/zocalo/acierto.wav" download>WAV</a> · <a href="../../art/audio/zocalo/acierto.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Derribo</strong><small>Derribaste a un rival · 0.46 s</small></div>
-      <audio controls preload="none" aria-label="Derribo" src="../../art/audio/zocalo/baja.wav"></audio>
+      <div><strong>Takedown</strong><small>You took down a rival · 0.46 s</small></div>
+      <audio controls preload="none" aria-label="Takedown" src="../../art/audio/zocalo/baja.wav"></audio>
       <div><a href="../../art/audio/zocalo/baja.wav" download>WAV</a> · <a href="../../art/audio/zocalo/baja.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Compañero caído</strong><small>Cayó alguien de tu equipo · 0.78 s</small></div>
-      <audio controls preload="none" aria-label="Compañero caído" src="../../art/audio/zocalo/aliado.wav"></audio>
+      <div><strong>Teammate down</strong><small>Someone on your team went down · 0.78 s</small></div>
+      <audio controls preload="none" aria-label="Teammate down" src="../../art/audio/zocalo/aliado.wav"></audio>
       <div><a href="../../art/audio/zocalo/aliado.wav" download>WAV</a> · <a href="../../art/audio/zocalo/aliado.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Treinta segundos en la plaza</strong><small>Música mientras ves a tus compañeros · 30 s</small></div>
-      <audio id="musica-espera" controls preload="none" aria-label="Treinta segundos en la plaza" src="../../art/audio/zocalo/espera.wav"></audio>
+      <div><strong>Thirty Seconds in the Plaza</strong><small>Music while you watch your teammates · 30 s</small></div>
+      <audio id="musica-espera" controls preload="none" aria-label="Thirty Seconds in the Plaza" src="../../art/audio/zocalo/espera.wav"></audio>
       <div><a href="../../art/audio/zocalo/espera.wav" download>WAV</a> · <a href="../../art/audio/zocalo/espera.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Pulso para revivir</strong><small>Una vez por segundo en los últimos 5 s · 0.32 s</small></div>
-      <audio controls preload="none" aria-label="Pulso para revivir" src="../../art/audio/zocalo/pulso.wav"></audio>
+      <div><strong>Respawn tick</strong><small>Once per second in the last 5 s · 0.32 s</small></div>
+      <audio controls preload="none" aria-label="Respawn tick" src="../../art/audio/zocalo/pulso.wav"></audio>
       <div><a href="../../art/audio/zocalo/pulso.wav" download>WAV</a> · <a href="../../art/audio/zocalo/pulso.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>De vuelta</strong><small>Al revivir · 0.9 s</small></div>
-      <audio controls preload="none" aria-label="De vuelta" src="../../art/audio/zocalo/regreso.wav"></audio>
+      <div><strong>Back in action</strong><small>On respawning · 0.9 s</small></div>
+      <audio controls preload="none" aria-label="Back in action" src="../../art/audio/zocalo/regreso.wav"></audio>
       <div><a href="../../art/audio/zocalo/regreso.wav" download>WAV</a> · <a href="../../art/audio/zocalo/regreso.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Última vida</strong><small>Ya no quedan vidas de reserva · 0.75 s</small></div>
-      <audio controls preload="none" aria-label="Última vida" src="../../art/audio/zocalo/ultima.wav"></audio>
+      <div><strong>Last life</strong><small>No spare lives left · 0.75 s</small></div>
+      <audio controls preload="none" aria-label="Last life" src="../../art/audio/zocalo/ultima.wav"></audio>
       <div><a href="../../art/audio/zocalo/ultima.wav" download>WAV</a> · <a href="../../art/audio/zocalo/ultima.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Victoria</strong><small>Música del final · 7.75 s</small></div>
-      <audio id="musica-victoria" controls preload="none" aria-label="Victoria" src="../../art/audio/zocalo/victoria.wav"></audio>
+      <div><strong>Victory</strong><small>Ending music · 7.75 s</small></div>
+      <audio id="musica-victoria" controls preload="none" aria-label="Victory" src="../../art/audio/zocalo/victoria.wav"></audio>
       <div><a href="../../art/audio/zocalo/victoria.wav" download>WAV</a> · <a href="../../art/audio/zocalo/victoria.mp3" download>MP3</a></div>
     </div>
     <div class="track">
-      <div><strong>Derrota</strong><small>Música del final · 7.59 s</small></div>
-      <audio id="musica-derrota" controls preload="none" aria-label="Derrota" src="../../art/audio/zocalo/derrota.wav"></audio>
+      <div><strong>Defeat</strong><small>Ending music · 7.59 s</small></div>
+      <audio id="musica-derrota" controls preload="none" aria-label="Defeat" src="../../art/audio/zocalo/derrota.wav"></audio>
       <div><a href="../../art/audio/zocalo/derrota.wav" download>WAV</a> · <a href="../../art/audio/zocalo/derrota.mp3" download>MP3</a></div>
     </div>
-    <p>Audio original generado con Sound. Los WAV de 48 kHz conservan los recortes y las uniones de los bucles. Los MP3 son copias ligeras.</p>
-    <p><a href="../../art/assets.json">Inventario de audio e imágenes</a> · <a href="../../art/audio/README.md">Guía de integración</a> · <a href="#planta-baja">Volver al plano</a></p>
+    <p>Original audio generated with Sound. The 48 kHz WAV files preserve the cuts and the loop joins. The MP3 files are light copies.</p>
+    <p><a href="../../art/assets.json">Audio and image inventory</a> · <a href="../../art/audio/README.md">Integration guide</a> · <a href="#planta-baja">Back to the plan</a></p>
   </section>
 </main>
 <script>
@@ -1028,12 +1028,12 @@ section a{color:inherit;text-underline-offset:3px}
     const player = document.getElementById(cue);
     player.currentTime = 0;
     player.play().catch(error => {
-      if (error.name !== 'AbortError') status.textContent = 'No se pudo reproducir el audio';
+      if (error.name !== 'AbortError') status.textContent = 'The audio could not be played';
     });
   }
-  for (const option of options) option.onclick = () => select(option, 'menu-aceptar', 'Confirmado · ');
+  for (const option of options) option.onclick = () => select(option, 'menu-aceptar', 'Confirmed · ');
   menu.onkeydown = event => {
-    if (event.key === 'Escape') return select(options[0], 'menu-volver', 'Volver · ');
+    if (event.key === 'Escape') return select(options[0], 'menu-volver', 'Back · ');
     const delta = {ArrowUp:-1, ArrowLeft:-1, ArrowDown:1, ArrowRight:1}[event.key];
     if (!delta) return;
     event.preventDefault();
@@ -1044,89 +1044,89 @@ section a{color:inherit;text-underline-offset:3px}
 </script>
 <script>{
 const areas=[['Palacio Nacional',50,120],['Plaza',82,74],['Catedral',46,38],['Monte de Piedad',36,38],['Portales norte',36,38],['Portales sur',36,38],['Hotel',36,32],['Ruinas del Templo',30,32],['Ayuntamiento',36,24],['Edificio gemelo',28,24],['Sagrario',16,30]];
-document.getElementById('areas').innerHTML=areas.map(([n,a,b])=>`<tr><td>${n}</td><td>${a} × ${b} m</td><td>${(a*b).toLocaleString('es-MX')}</td></tr>`).join('');
-const bridges=[['Monte de Piedad y Portales norte',8],['Portales norte y Portales sur',8],['Portales sur y Hotel',8],['Hotel y Ayuntamiento',16],['Ayuntamiento y Edificio gemelo',16],['Edificio gemelo y Palacio',18],['Palacio y Ruinas',18],['Ruinas y Sagrario',41],['Sagrario y Catedral',2],['Catedral y Monte de Piedad',30]];
+document.getElementById('areas').innerHTML=areas.map(([n,a,b])=>`<tr><td>${n}</td><td>${a} × ${b} m</td><td>${(a*b).toLocaleString('en-US')}</td></tr>`).join('');
+const bridges=[['Monte de Piedad and Portales norte',8],['Portales norte and Portales sur',8],['Portales sur and Hotel',8],['Hotel and Ayuntamiento',16],['Ayuntamiento and Edificio gemelo',16],['Edificio gemelo and Palacio',18],['Palacio and Ruinas',18],['Ruinas and Sagrario',41],['Sagrario and Catedral',2],['Catedral and Monte de Piedad',30]];
 document.getElementById('bridges').innerHTML=bridges.map(([n,l],i)=>`<tr><td>${i+1}. ${n}</td><td>${l} m</td></tr>`).join('');
-for(const b of document.querySelectorAll('.head button'))b.onclick=()=>{const s=b.closest('section').querySelector('.sheet'),z=s.classList.toggle('zoom');b.setAttribute('aria-pressed',z);b.textContent=z?'Ver completo':'Ver a detalle';if(z)s.scrollTo((s.scrollWidth-s.clientWidth)/2,(s.scrollHeight-s.clientHeight)/2)};
+for(const b of document.querySelectorAll('.head button'))b.onclick=()=>{const s=b.closest('section').querySelector('.sheet'),z=s.classList.toggle('zoom');b.setAttribute('aria-pressed',z);b.textContent=z?'View all':'View in detail';if(z)s.scrollTo((s.scrollWidth-s.clientWidth)/2,(s.scrollHeight-s.clientHeight)/2)};
 }</script>
 <script>{
 const $=i=>document.getElementById(i),rows=(id,a,f)=>$(id).innerHTML=a.map(f).join('');
 const fig=([v,t,d])=>`<figure><video data-v="${v}" controls aria-label="${t}"></video><figcaption><strong>${t}</strong> ${d}</figcaption></figure>`;
 const clips=(p,sigilo,morir,ganar,perder)=>[
-[p+'-sigilo','Sigilo',sigilo],
-[p+'-caminar','Caminar','1.7 m/s. Con la espalda encorvada y el arma lista. Con sonido.'],
-[p+'-retroceder','Caminar hacia atrás','1.2 m/s, sin dejar de apuntar. Con sonido.'],
-[p+'-ladoizq','Caminar a la izquierda','1.2 m/s, sin dejar de apuntar. Con sonido.'],
-[p+'-ladoder','Caminar a la derecha','1.2 m/s, sin dejar de apuntar. Con sonido.'],
-[p+'-trotar','Trotar','4.3 m/s, con el arma cruzada. Con sonido.'],
-[p+'-esprintar','Esprintar','7.5 m/s, con zancada más larga y el torso inclinado. Con sonido.'],
-[p+'-saltar','Saltar','Despega en 0.12 s, sube 1 m y dura 0.67 s en el aire, igual que en el mapa. Con sonido.'],
-[p+'-esquivarizq','Esquivar a la izquierda','Brinco de 3 m en 0.6 s para evitar las balas. Baja un poco el arma y vuelve a apuntar. Con sonido.'],
-[p+'-esquivarder','Esquivar a la derecha','El mismo brinco hacia el otro lado. Con sonido.'],
-[p+'-apuntar','Apuntar','Sube el arma en 0.3 s, con la mira a la altura del ojo, y la vuelve a bajar.'],
-[p+'-disparar','Disparar','Ráfaga de 9 disparos con el dedo en el gatillo. La luz del tambor baja. Con sonido.'],
-[p+'-recargar','Recargar','2.8 s. Suelta el tambor vacío y toma otro del cinturón. Con sonido provisional.'],
-[p+'-agacharse','Agacharse','Baja en 0.55 s con un pie atrás, sin dejar de apuntar, y se levanta.'],
-[p+'-cambiar','Cambiar de arma','2.1 s. La mano izquierda guarda la Jaguar en el portaarmas y la derecha saca la Garza. Luego, al revés.'],
-[p+'-dano','Recibir daño','1.7 s. El golpe le mueve hombros, torso y cadera, sin soltar el arma. Con sonido.'],
-[p+'-morir','Morir',morir],
-[p+'-reposo','Reposo','4 s. De pie con el arma en las manos, respirando.'],
-[p+'-golpes','Golpes por la espalda y los lados','0.4 s cada uno, sin dejar de apuntar. En orden: espalda, izquierda y derecha. Con sonido.'],
-[p+'-aparecer','Aparecer al revivir','2 s. De una rodilla en el piso a la guardia, con un destello del color de su bando. Con sonido.'],
-[p+'-caida','Caer hacia adelante','2.4 s. Con un disparo por la espalda suelta el arma, cae de rodillas y luego de frente. Con sonido.'],
-[p+'-victoria','Victoria',ganar],
-[p+'-derrota','Derrota',perder]];
-rows('clips',clips('luz','1 m/s. Agachada y encorvada, sin dejar de apuntar. Con sonido, y con los pasos más suaves.','2.9 s. Recula, suelta el arma, cae de espaldas y queda tendida con los brazos sueltos. Con sonido.','3.2 s. Alza el arma, festeja con el puño y lo baja a la cintura. Con sonido.','3.2 s. Baja el arma y los hombros, y niega con la cabeza. Con sonido.'),fig);
-rows('clips-patron',clips('patron','1 m/s. Agachado y encorvado, sin dejar de apuntar. Con sonido, y con los pasos más suaves.','2.9 s. Recula, suelta el arma, cae de espaldas y queda tendido con los brazos sueltos. Con sonido.','3.2 s. Se echa el arma al hombro, llama con la mano y se la lleva al pecho. Con sonido.','3.2 s. Se hinca, apoya el arma en el piso y baja la cabeza. Con sonido.'),fig);
+[p+'-sigilo','Crouch-walk',sigilo],
+[p+'-caminar','Walk','1.7 m/s. With the back hunched and the weapon ready. With sound.'],
+[p+'-retroceder','Walk backward','1.2 m/s, aiming all the time. With sound.'],
+[p+'-ladoizq','Walk left','1.2 m/s, aiming all the time. With sound.'],
+[p+'-ladoder','Walk right','1.2 m/s, aiming all the time. With sound.'],
+[p+'-trotar','Jog','4.3 m/s, with the weapon across the body. With sound.'],
+[p+'-esprintar','Sprint','7.5 m/s, with longer strides and the torso leaning. With sound.'],
+[p+'-saltar','Jump','Takes off in 0.12 s, rises 1 m and spends 0.67 s in the air, the same as on the map. With sound.'],
+[p+'-esquivarizq','Dodge left','A 3 m hop in 0.6 s to avoid bullets. Lowers the weapon slightly and aims again. With sound.'],
+[p+'-esquivarder','Dodge right','The same hop to the other side. With sound.'],
+[p+'-apuntar','Aim','Raises the weapon in 0.3 s, with the sight at eye level, and lowers it again.'],
+[p+'-disparar','Fire','A burst of 9 shots with the finger on the trigger. The drum light dims. With sound.'],
+[p+'-recargar','Reload','2.8 s. Drops the empty drum and takes another from the belt. With placeholder sound.'],
+[p+'-agacharse','Crouch','Goes down in 0.55 s with one foot back, aiming all the time, and stands up.'],
+[p+'-cambiar','Switch weapons','2.1 s. The left hand puts the Jaguar in the holster and the right hand draws the Garza. Then, the other way around.'],
+[p+'-dano','Take damage','1.7 s. The hit moves the shoulders, torso and hips, without dropping the weapon. With sound.'],
+[p+'-morir','Die',morir],
+[p+'-reposo','Idle','4 s. Standing with the weapon in hand, breathing.'],
+[p+'-golpes','Hits from behind and from the sides','0.4 s each, aiming all the time. In order: back, left and right. With sound.'],
+[p+'-aparecer','Respawn','2 s. From one knee on the ground to the guard stance, with a flash in the team color. With sound.'],
+[p+'-caida','Fall forward','2.4 s. Shot in the back, the character drops the weapon, falls to the knees and then face down. With sound.'],
+[p+'-victoria','Victory',ganar],
+[p+'-derrota','Defeat',perder]];
+rows('clips',clips('luz','1 m/s. Crouched and hunched, aiming all the time. With sound, and with softer steps.','2.9 s. She staggers back, drops the weapon, falls on her back and lies there with her arms loose. With sound.','3.2 s. She raises the weapon, celebrates with her fist and lowers it to her waist. With sound.','3.2 s. She lowers the weapon and her shoulders, and shakes her head. With sound.'),fig);
+rows('clips-patron',clips('patron','1 m/s. Crouched and hunched, aiming all the time. With sound, and with softer steps.','2.9 s. He staggers back, drops the weapon, falls on his back and lies there with his arms loose. With sound.','3.2 s. He throws the weapon over his shoulder, beckons and brings his hand to his chest. With sound.','3.2 s. He kneels, rests the weapon on the ground and lowers his head. With sound.'),fig);
 rows('arma',[
-['colibri-piezas','Piezas separadas','Tambor, gatillo y boca se mueven por su cuenta.'],
-['colibri-disparo','Disparo','2 s a 600 disparos por minuto. Gasta 20 cargas. Con sonido.'],
-['colibri-recarga','Recarga','2.8 s. El tambor conecta a los 1.7 s, igual que en la animación de Luz.']],fig);
-rows('recarga',[['Inclina el arma',.1,.4],['Saca el tambor vacío y lo suelta',.5,.75],['Toma otro del cinturón',.8,1.1],['Sube el tambor nuevo',1.1,1.5],['Lo conecta',1.5,1.7],['Vuelve a apuntar',1.8,2.7]],
-([n,a,b])=>`<li><span>${n}</span><i style="background-size:${(b-a)/2.8*100}% 100%;background-position:${a/(2.8-b+a)*100}% 0"></i><b>${a.toFixed(1)} a ${b.toFixed(1)} s</b></li>`);
+['colibri-piezas','Separate pieces','The drum, trigger and muzzle move independently.'],
+['colibri-disparo','Firing','2 s at 600 rounds per minute. Uses 20 charges. With sound.'],
+['colibri-recarga','Reload','2.8 s. The drum connects at 1.7 s, the same as in Luz’s animation.']],fig);
+rows('recarga',[['Tilts the weapon',.1,.4],['Pulls out the empty drum and drops it',.5,.75],['Takes another from the belt',.8,1.1],['Raises the new drum',1.1,1.5],['Connects it',1.5,1.7],['Aims again',1.8,2.7]],
+([n,a,b])=>`<li><span>${n}</span><i style="background-size:${(b-a)/2.8*100}% 100%;background-position:${a/(2.8-b+a)*100}% 0"></i><b>${a.toFixed(1)} to ${b.toFixed(1)} s</b></li>`);
 const pts=[...Array(20)].map((_,i)=>[1.2*Math.sin(i*.55)*Math.min(1,i/5),i*.45]),X=x=>210+x*30,Y=y=>272-y*28;
-$('patron').innerHTML=[0,3,6,9].map(y=>`<path d="M70 ${Y(y)}H350" stroke="light-dark(#d8d8d4,#3b3b39)"/><text x="62" y="${Y(y)+4}" text-anchor="end">${y}°</text>`).join('')+`<path d="M${pts.map(([x,y])=>X(x)+' '+Y(y)).join('L')}" fill="none" stroke="var(--soft)"/>`+pts.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="4.5" fill="var(--ink)"/>`).join('')+`<text x="${X(0)+12}" y="${Y(0)+18}">Primer disparo</text>`;
-for(const [i,d] of [['jaguar',[['Corredera, cartucho, gatillo y boca se mueven por su cuenta.'],['Tres disparos, uno por segundo, con bombeo. Con sonido.'],['3 s. El cartucho conecta a los 2 s.']]],['garza',[['Boca, batería, gatillo y las dos perillas se mueven por su cuenta.'],['Dos disparos con 1.9 s de espera. Con sonido.'],['3.4 s. La batería conecta a los 2.4 s.']]]])rows('arma-'+i,[...['Piezas separadas','Disparo','Recarga'].map((t,k)=>[i+'-'+['piezas','disparo','recarga'][k],t,d[k][0]]),...[['luz','Luz'],['patron','El Patrón']].map(([p,n])=>[p+'-'+i,n+' con la '+(i==='jaguar'?'Jaguar':'Garza'),'Apunta, dispara '+(i==='jaguar'?'tres':'dos')+' veces, recarga y baja el arma. Con sonido en los disparos.'])],fig);
-const steps=(id,T,a)=>rows(id,a,([n,a,b])=>`<li><span>${n}</span><i style="background-size:${(b-a)/T*100}% 100%;background-position:${a/(T-b+a)*100}% 0"></i><b>${a.toFixed(1)} a ${b.toFixed(1)} s</b></li>`);
-steps('recarga-jaguar',3,[['Inclina el arma',.1,.5],['Suelta el cartucho vacío',.6,1.1],['Sube el nuevo',1.4,1.8],['Lo conecta',1.8,2],['Bombea la corredera',2.2,2.5],['Vuelve a apuntar',2.4,2.9]]);
-steps('recarga-garza',3.4,[['Inclina el arma',.1,.5],['Suelta la batería vacía',.6,1.1],['Sube la nueva',1.8,2.2],['La conecta',2.2,2.4],['Giran las perillas y sube la luz',2.4,3],['Vuelve a apuntar',2.8,3.3]]);
-steps('pasos-porta',2.5,[['Baja el arma con la izquierda',.2,.5],['Toma la otra con la derecha',.1,.5],['La suelta en el cinturón',.5,.6],['Sube la nueva y apunta',.6,1.5],['El cinturón lleva la guardada a la espalda',.6,1.4]]);
-rows('porta',[['portaarmas-luz','Luz: Colibrí y Jaguar','Vista desde atrás y desde el frente. Cambia a la Jaguar y luego vuelve a la Colibrí.'],['portaarmas-patron','El Patrón: Colibrí y Garza','Vista desde atrás y desde el frente. Cambia a la Garza y luego vuelve a la Colibrí.'],['portaarmas-luz-lado','Luz con la Jaguar guardada','Vista de lado, caminando y esprintando.'],['portaarmas-patron-lado','El Patrón con la Garza guardada','Vista de lado, caminando y esprintando.']],fig);
+$('patron').innerHTML=[0,3,6,9].map(y=>`<path d="M70 ${Y(y)}H350" stroke="light-dark(#d8d8d4,#3b3b39)"/><text x="62" y="${Y(y)+4}" text-anchor="end">${y}°</text>`).join('')+`<path d="M${pts.map(([x,y])=>X(x)+' '+Y(y)).join('L')}" fill="none" stroke="var(--soft)"/>`+pts.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="4.5" fill="var(--ink)"/>`).join('')+`<text x="${X(0)+12}" y="${Y(0)+18}">First shot</text>`;
+for(const [i,d] of [['jaguar',[['The slide, cartridge, trigger and muzzle move independently.'],['Three shots, one per second, with pumping. With sound.'],['3 s. The cartridge connects at 2 s.']]],['garza',[['The muzzle, battery, trigger and both knobs move independently.'],['Two shots with a 1.9 s wait. With sound.'],['3.4 s. The battery connects at 2.4 s.']]]])rows('arma-'+i,[...['Separate pieces','Firing','Reload'].map((t,k)=>[i+'-'+['piezas','disparo','recarga'][k],t,d[k][0]]),...[['luz','Luz'],['patron','El Patrón']].map(([p,n])=>[p+'-'+i,n+' with the '+(i==='jaguar'?'Jaguar':'Garza'),'Aims, fires '+(i==='jaguar'?'three':'two')+' times, reloads and lowers the weapon. The shots have sound.'])],fig);
+const steps=(id,T,a)=>rows(id,a,([n,a,b])=>`<li><span>${n}</span><i style="background-size:${(b-a)/T*100}% 100%;background-position:${a/(T-b+a)*100}% 0"></i><b>${a.toFixed(1)} to ${b.toFixed(1)} s</b></li>`);
+steps('recarga-jaguar',3,[['Tilts the weapon',.1,.5],['Drops the empty cartridge',.6,1.1],['Raises the new one',1.4,1.8],['Connects it',1.8,2],['Pumps the slide',2.2,2.5],['Aims again',2.4,2.9]]);
+steps('recarga-garza',3.4,[['Tilts the weapon',.1,.5],['Drops the empty battery',.6,1.1],['Raises the new one',1.8,2.2],['Connects it',2.2,2.4],['The knobs turn and the light rises',2.4,3],['Aims again',2.8,3.3]]);
+steps('pasos-porta',2.5,[['Lowers the weapon with the left hand',.2,.5],['Grabs the other with the right hand',.1,.5],['Releases it at the belt',.5,.6],['Raises the new one and aims',.6,1.5],['The belt carries the holstered one to the back',.6,1.4]]);
+rows('porta',[['portaarmas-luz','Luz: Colibrí and Jaguar','Seen from behind and from the front. Switches to the Jaguar and then back to the Colibrí.'],['portaarmas-patron','El Patrón: Colibrí and Garza','Seen from behind and from the front. Switches to the Garza and then back to the Colibrí.'],['portaarmas-luz-lado','Luz with the Jaguar holstered','Side view, walking and sprinting.'],['portaarmas-patron-lado','El Patrón with the Garza holstered','Side view, walking and sprinting.']],fig);
 rows('lista',[
-['Luz','Tripo, Blender y capturas','Aprobada, con 36 animaciones',1],
-['El Patrón','Tripo, Blender y capturas','Aprobado, con las mismas 36 animaciones que Luz',1],
-['Esquive','Capturas y Blender','Aprobado y en el juego',1],
-['Colibrí, metralleta','Tripo y Blender','Lista, con versión ligera',1],
-['Garza, rifle','Tripo y Blender','Aprobada, con versión ligera',1],
-['Jaguar, escopeta','Tripo y Blender','Aprobada, con versión ligera',1],
-['Portaarmas','Blender','Aprobado y puesto en los archivos de Luz y El Patrón',1],
-['Taxi','Tripo y Blender','Listo, con versiones ligera y de lejos',1],
-['Camión de caja, camión de lona y auto','Tripo y Blender','Listos y aprobados, con versión de lejos',1],
-['Batería con la X, carrete, báscula y calavera cúbica','Blender','Listos y aprobados',1],
-['Generador y calavera','Tripo y Blender','Listos y aprobados',1],
-['Catedral, portada y retablo','Tripo y Blender','Corregida y aprobada, con versión de lejos',1],
-['Palacio Nacional','Blender y campana de Tripo','Aprobado, con versión de lejos',1],
-['Ayuntamiento','Blender y campana de Tripo del Palacio','Aprobado, con versión de lejos',1],
-['Banco de sonido, 43 audios','Sound','Listo',1],
-['Portales','Blender','Aprobados, con versión de lejos',1],
-['Monte de Piedad','Blender','Aprobado, con versión de lejos',1],
-['Hotel','Blender','Aprobado, con versión de lejos',1],
-['Edificio gemelo','Blender','Aprobado, con versión de lejos',1],
-['Sagrario','Blender y relieve de Tripo de la Catedral','Aprobado, con versión de lejos',1],
-['Ruinas and west bridge','Blender','In the map · Awaiting Diego’s approval'],
-['Tianguis, newsstands, service tent and stage','Blender','In the map · Awaiting Diego’s approval'],
-['Flag, Ofrenda and plaza paving','Blender','In the map · Awaiting Diego’s approval'],
-['Street furniture and vegetation','Blender','In the map · Awaiting Diego’s approval'],
-['Roads, walls, bridges and subway','Blender','In the map · Awaiting Diego’s approval'],
-['Connection boxes, lanterns and neon signs','Blender','In the map · Awaiting Diego’s approval'],
-['Reposo, revivir, golpes, caída hacia adelante, victoria y derrota','Capturas y Blender','Aprobadas, para Luz y El Patrón',1],
-['Aro rojo, marca de acierto, fogonazo, chispas y polvo','Three.js, HTML y CSS','Aprobados y en el juego',1],
-['Los demás efectos y pantallas de la partida','Three.js, HTML y CSS','En el juego',1],
-['Modelos aprobados en el mapa que se juega','Three.js','En el juego. Los demás entran conforme se aprueben',1]],
+['Luz','Tripo, Blender and captures','Approved, with 36 animations',1],
+['El Patrón','Tripo, Blender and captures','Approved, with the same 36 animations as Luz',1],
+['Dodge','Captures and Blender','Approved and in the game',1],
+['Colibrí, submachine gun','Tripo and Blender','Ready, with a light version',1],
+['Garza, rifle','Tripo and Blender','Approved, with a light version',1],
+['Jaguar, shotgun','Tripo and Blender','Approved, with a light version',1],
+['Weapon holster','Blender','Approved and added to the Luz and El Patrón files',1],
+['Taxi','Tripo and Blender','Ready, with light and distant versions',1],
+['Box truck, canvas truck and car','Tripo and Blender','Ready and approved, with a distant version',1],
+['Battery with the X, cable reel, scale and cube skull','Blender','Ready and approved',1],
+['Generator and skull','Tripo and Blender','Ready and approved',1],
+['Catedral, portal and altarpiece','Tripo and Blender','Corrected and approved, with a distant version',1],
+['Palacio Nacional','Blender, with a Tripo bell','Approved, with a distant version',1],
+['Ayuntamiento','Blender, with the Palacio’s Tripo bell','Approved, with a distant version',1],
+['Sound bank, 43 audio files','Sound','Ready',1],
+['Portales','Blender','Approved, with a distant version',1],
+['Monte de Piedad','Blender','Approved, with a distant version',1],
+['Hotel','Blender','Approved, with a distant version',1],
+['Edificio gemelo','Blender','Approved, with a distant version',1],
+['Sagrario','Blender, with the Catedral’s Tripo relief','Approved, with a distant version',1],
+['Ruinas and west bridge','Blender','In the map, with a distant version',1],
+['Tianguis, newsstands, service tent and stage','Blender','In the map, with a distant version',1],
+['Flag, Ofrenda and plaza paving','Blender','In the map, with a distant version',1],
+['Street furniture and vegetation','Blender','In the map, with a distant version',1],
+['Roads, walls, bridges and subway','Blender','In the map, with a distant version',1],
+['Connection boxes, lanterns and neon signs','Blender','In the map, with a distant version',1],
+['Idle, respawn, hits, forward fall, victory and defeat','Captures and Blender','Approved, for Luz and El Patrón',1],
+['Red ring, hit marker, muzzle flash, sparks and dust','Three.js, HTML and CSS','Approved and in the game',1],
+['The remaining match effects and screens','Three.js, HTML and CSS','In the game',1],
+['Models in the playable map','Three.js','In the game',1]],
 ([a,b,c,d])=>`<tr><td>${a}</td><td>${b}</td><td${d?' class="done"':''}>${c}</td></tr>`);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 for(const v of document.querySelectorAll('#modelos video')){v.muted=v.playsInline=true;v.loop=/giro|piezas|portaarmas|caminar|retroceder|lado|trotar|esprintar|sigilo|reposo/.test(v.dataset.v);v.preload='none';v.poster='modelos/'+v.dataset.v+'.jpg';if(still)v.controls=true}
-// Un video cargado ocupa memoria aunque esté en pausa: solo se cargan los cercanos a la pantalla y solo se reproducen los visibles.
+// A loaded video takes memory even while paused: only load the ones near the screen, and only play the visible ones.
 const videos=[...document.querySelectorAll('video')],files=new Map(videos.map(v=>[v,v.dataset.v?'modelos/'+v.dataset.v+'.mp4':v.getAttribute('src')])),times=new Map();
 const near=new IntersectionObserver(es=>{for(const {target:v,isIntersecting} of es){
 if(!isIntersecting){if(v.hasAttribute('src')){times.set(v,v.ended?0:v.currentTime);v.removeAttribute('src');v.load()}}

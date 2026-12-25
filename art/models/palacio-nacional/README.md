@@ -1,17 +1,17 @@
-# Palacio Nacional del Zócalo
+# Zócalo Palacio Nacional
 
-[PR #13](https://github.com/diegoagd10/open-combat/pull/13) · [Antes y después en Three.js](antes-y-despues.jpg) · [Acercamientos](#portada-central) · [Comparar con el arte](comparacion.jpg) · [Portada](portada.jpg) · [Patio central](patio.jpg) · [Galería](galeria.jpg) · [Giro de 360° en Three.js](giro.mp4) · [Abrir en Blender 5.3](palacio-nacional.blend)
+[PR #13](https://github.com/diegoagd10/open-combat/pull/13) · [Before and after in Three.js](antes-y-despues.jpg) · [Close-ups](#central-portal) · [Compare with the art](comparacion.jpg) · [Portal](portada.jpg) · [Central courtyard](patio.jpg) · [Gallery](galeria.jpg) · [360° turntable in Three.js](giro.mp4) · [Open in Blender 5.3](palacio-nacional.blend)
 
-![Fachada poniente del Palacio, con tres portadas y dos torreones](frente.jpg)
+![West facade of the Palacio, with three portals and two corner towers](frente.jpg)
 
-| Modelo para Three.js | Triángulos | Tamaño | Materiales | Bytes |
+| Model for Three.js | Triangles | Size | Materials | Bytes |
 | --- | ---: | ---: | ---: | ---: |
-| [Recorrido](palacio-nacional.glb) | 59,961 | 2.91 MB | 18 | 2,909,804 |
-| [A distancia](palacio-nacional-lejos.glb) | 19,936 | 0.52 MB | 13 | 518,736 |
+| [Walkable](palacio-nacional.glb) | 59,961 | 2.91 MB | 18 | 2,909,804 |
+| [Distant](palacio-nacional-lejos.glb) | 19,936 | 0.52 MB | 13 | 518,736 |
 
-El modelo completo incluye las salas, los patios, las tres escaleras y las coberturas. El lejano conserva la silueta, el relieve del águila, los arcos de entrada, los balcones y los patios. Simplifica las ventanas, las galerías y la campana y omite los tabiques interiores, las cajas y el arbolado. Cambiar al completo antes de acercarse o entrar.
+The full model includes the rooms, the courtyards, the three staircases and the cover. The distant one keeps the silhouette, the eagle relief, the entrance arches, the balconies and the courtyards. It simplifies the windows, the galleries and the bell, and leaves out the interior partitions, the crates and the trees. Switch to the full one before getting close or going in.
 
-Ambos GLB usan metros, eje Y vertical, origen del mapa y transformación identidad. La fachada mira al oeste (−X). Las imágenes WebP están incrustadas. Para leer `KHR_mesh_quantization` y `EXT_meshopt_compression`, usar el mismo cargador que para la Catedral.
+Both GLBs use meters, vertical Y axis, the map's origin and an identity transform. The facade faces west (−X). The WebP images are embedded. To read `KHR_mesh_quantization` and `EXT_meshopt_compression`, use the same loader as for the Catedral.
 
 ```ts
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -20,67 +20,67 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 ```
 
-El archivo de Blender contiene las texturas empaquetadas y módulos enlazados de ventanas, arcos, pilares, balcones y coberturas. Los materiales de cantera, losa, cedro y talla reutilizan texturas del [modelo de la Catedral](../catedral). El vídeo muestra el GLB completo a 24 fotogramas por segundo durante 15 segundos. La colección de presentación contiene las cámaras y las luces de las imágenes. Los GLB llevan los materiales emisivos. Las luces de la escena y la base del vídeo se añaden en el visor.
+The Blender file contains the packed textures and linked modules for windows, arches, pillars, balconies and cover. The stone, floor slab, cedar and carving materials reuse textures from the [Catedral model](../catedral). The video shows the full GLB at 24 frames per second for 15 seconds. The presentation collection contains the cameras and lights of the images. The GLBs carry the emissive materials. The scene lights and the base in the video are added in the viewer.
 
-## Portada central
+## Central portal
 
-El águila, la serpiente y las ramas se tallaron en Blender directamente sobre la cantera. El [detalle del escudo](escudo.jpg) muestra el volumen de las plumas y las garras. Las [dos portadas laterales](laterales.jpg) conservan sus medallones circulares. Se retiraron los seis picos de piedra de cada portada.
+The eagle, the serpent and the branches were carved in Blender directly on the stone. The [detail of the coat of arms](escudo.jpg) shows the volume of the feathers and the claws. The [two side portals](laterales.jpg) keep their circular medallions. The six stone spikes of each portal were removed.
 
-| De frente | Desde abajo |
+| From the front | From below |
 | --- | --- |
-| ![Portada central con el asta y la espadaña](portada-frente.jpg) | ![Portada central vista desde la plaza](portada-abajo.jpg) |
-| ![Escudo de la portada sobre la cantera](escudo-frente.jpg) | ![Relieve del águila bajo la campana](escudo-abajo.jpg) |
-| ![Puerta central y acceso al patio](puerta-frente.jpg) | ![Arco continuo y caras interiores de la puerta](puerta-abajo.jpg) |
-| ![Balcón central con el marco completo](balcon-frente.jpg) | ![Encuentro del dintel con las jambas del balcón](balcon-abajo.jpg) |
+| ![Central portal with the flagpole and the bell gable](portada-frente.jpg) | ![Central portal seen from the plaza](portada-abajo.jpg) |
+| ![Coat of arms of the portal on the stone](escudo-frente.jpg) | ![Eagle relief below the bell](escudo-abajo.jpg) |
+| ![Central door and access to the courtyard](puerta-frente.jpg) | ![Continuous arch and inner faces of the door](puerta-abajo.jpg) |
+| ![Central balcony with the complete frame](balcon-frente.jpg) | ![Joint of the lintel with the balcony jambs](balcon-abajo.jpg) |
 
-Cada una de las tres entradas tiene un arco continuo que va de jamba a jamba por encima del paso libre. El cedro reviste el interior del vano y se retiraron los herrajes de los muros. Cada dintel cubre las dos jambas del balcón. El marco mide 5.30 m de ancho en el centro y 4.30 m en los laterales. Se simplificaron los adornos de los barrotes para conservar su silueta dentro del límite de triángulos.
+Each of the three entrances has a continuous arch from jamb to jamb above the clear passage. The cedar lines the inside of the opening and the ironwork on the walls was removed. Each lintel covers both balcony jambs. The frame is 5.30 m wide in the center and 4.30 m on the sides. The ornaments of the bars were simplified to keep their silhouette within the triangle limit.
 
-## Decisiones de modelado
+## Modeling decisions
 
-![Kit, portada, balcón, costado y patio del modelo](comparacion.jpg)
+![Kit, portal, balcony, side and courtyard of the model](comparacion.jpg)
 
-Se usaron el [kit del Palacio](../../concept/zocalo/noche/kit-palacio.png), la [vista desde el balcón](../../concept/zocalo/noche/06-palacio-nacional.png), el [alzado poniente](../../../docs/planos/alzado.svg) y las medidas de [palace](../../../src/zocalo.ts) y [building](../../../src/builder.ts).
+The [Palacio kit](../../concept/zocalo/noche/kit-palacio.png), the [view from the balcony](../../concept/zocalo/noche/06-palacio-nacional.png), the [west elevation](../../../docs/planos/alzado.svg) and the measurements of [palace](../../../src/zocalo.ts) and [building](../../../src/builder.ts) were used.
 
-- El kit muestra un portón cerrado. Se dejaron abiertas las tres portadas y se interrumpió la cornisa a la altura de los accesos. Las ventanas de la planta alta que permite el mapa son vanos abiertos. El tercer nivel del alzado corresponde a la cubierta, sin otro piso jugable.
-- El balcón mantiene los 1.40 m de vuelo y la barandilla de 1 m. El vano enmarca la plaza cuando se coloque el Palacio en el mapa. En la comparativa se ve el edificio aislado.
-- La espadaña ocupa el eje de la puerta central. Las molduras y los remates superiores son decorativos.
-- La fuente conserva el volumen de cobertura de la base y el pedestal. El agua se representa con una superficie estática y caños de geometría. Las jardineras siguen las huellas del mapa.
+- The kit shows a closed gate. The three portals were left open and the cornice was interrupted at the height of the entrances. The upper floor windows that the map allows are open. The third level of the elevation corresponds to the roof, with no other playable floor.
+- The balcony keeps its 1.40 m overhang and the 1 m railing. The opening frames the plaza once the Palacio is placed on the map. The comparison shows the building on its own.
+- The bell gable sits on the axis of the central door. The moldings and the upper finials are decorative.
+- The fountain keeps the cover volume of the base and the pedestal. The water is represented with a static surface and geometry spouts. The planters follow the map's footprints.
 
-| Elemento | Cotas del mapa en metros |
+| Element | Map dimensions in meters |
 | --- | --- |
-| Cuerpo principal | X 150–200, Z 40–160. Planta baja a Y 0.15, alta a 4.15 y cubierta a 14 |
-| Puertas de la plaza | Z 65–69, 97–103 y 131–135. Dintel a Y 3.65 |
-| Puerta norte | X 185–188. Dintel a Y 3.05 |
-| Salidas a balcones | Z 66–68, 98.5–101.5 y 132–134 |
-| Puentes | Hacia las Ruinas por X 171.3–173.8 y hacia el Gemelo por Z 147.4–149.9. Altura libre de 2.70 |
-| Escaleras | 14 peldaños de X 184 a 178 en Z 42–44.4, 79.4–81.8 y 155.6–158 |
-| Patios Mariano, central y de Honor | 20 × 18, 26 × 32 y 20 × 18 |
-| Fuente | X 173–181, Z 96–104. Base a Y 0.95 y pedestal a Y 3.15 |
+| Main body | X 150–200, Z 40–160. Ground floor at Y 0.15, upper floor at 4.15 and roof at 14 |
+| Plaza doors | Z 65–69, 97–103 and 131–135. Lintel at Y 3.65 |
+| North door | X 185–188. Lintel at Y 3.05 |
+| Exits to balconies | Z 66–68, 98.5–101.5 and 132–134 |
+| Bridges | Toward Ruinas at X 171.3–173.8 and toward the Edificio gemelo at Z 147.4–149.9. Clear height of 2.70 |
+| Staircases | 14 steps from X 184 to 178 at Z 42–44.4, 79.4–81.8 and 155.6–158 |
+| Patio Mariano, Patio central and Patio de Honor | 20 × 18, 26 × 32 and 20 × 18 |
+| Fountain | X 173–181, Z 96–104. Base at Y 0.95 and pedestal at Y 3.15 |
 
-Los puentes y el tramo que llega hasta la fachada oeste pertenecen al mapa. La planta baja del GLB incluye la losa a Y 0.15 bajo el edificio. Al integrar, retirar la superficie visible coincidente de la acera y conservar las colisiones. Este PR deja intacto el mapa jugable.
+The bridges and the stretch that reaches the west facade belong to the map. The ground floor of the GLB includes the slab at Y 0.15 under the building. When adding it, remove the coinciding visible surface of the sidewalk and keep the collisions. PR #13 left the playable map untouched, and the model was added later.
 
-## Campana
+## Bell
 
-| Espadaña | Fuente del patio central |
+| Bell gable | Central courtyard fountain |
 | --- | --- |
-| ![Detalle de la campana en la espadaña](campana.jpg) | ![Fuente y arcos de las dos galerías](fuente.jpg) |
+| ![Detail of the bell in the gable](campana.jpg) | ![Fountain and arches of the two galleries](fuente.jpg) |
 
-La campana es la única pieza de Tripo del Palacio. Se generó una vez con Tripo HD v3.5 a partir de un recorte del kit, sin el muro. La tarifa confirmada por Diego suma 40 créditos, 30 por pasar la imagen a 3D y 10 por la textura 2K. El conector no muestra el cargo real. La corrección no gastó créditos adicionales.
+The bell is the only Tripo piece in the Palacio. It was generated once with Tripo HD v3.5 from a crop of the kit, without the wall. The rate confirmed by Diego adds up to 40 credits, 30 for turning the image into 3D and 10 for the 2K texture. The connector does not show the actual charge. The correction spent no additional credits.
 
-La malla pasó de 179,566 a 3,098 triángulos en Blender y se redujo a 308 para la vista lejana. El color y las normales se transfirieron a mapas de 1,024 y 512 px. En ambas versiones se ajustaron el color y el brillo del metal para acercarlos al bronce dorado del kit. La campana queda dentro del hueco de la espadaña, sin invadir los pilares. Los dos GLB y el archivo de Blender conservan la identificación de origen de Tripo.
+The mesh went from 179,566 to 3,098 triangles in Blender and was reduced to 308 for the distant view. The color and the normals were transferred to 1,024 and 512 px maps. In both versions, the color and the shine of the metal were adjusted to bring them closer to the golden bronze of the kit. The bell sits inside the opening of the gable, without intruding on the pillars. Both GLBs and the Blender file keep the Tripo origin identification.
 
-## Verificación
+## Verification
 
-- Se reabrió el archivo de Blender con 18 imágenes empaquetadas y sin bibliotecas externas. Las 352 instancias usan 25 mallas. Se revisaron la fachada, ambos lados del balcón, la espadaña, la cubierta, las galerías y las escaleras.
-- Se cargaron los dos GLB en Chromium con Three.js. El validador de Khronos informó de cero errores y cero advertencias. Se comprobó la descompresión con el decodificador de Three.js y se verificaron las coordenadas y los triángulos de ambas mallas.
-- Se comparó el GLB completo descomprimido con los sólidos del mapa en una cuadrícula de 5 cm. Para un cuerpo de 1.80 m de altura y 0.35 m de radio, se revisaron 3,586,566 posiciones de suelo y escalera, con una tolerancia de 3 mm. No se detectaron obstáculos adicionales ni faltas de suelo en los pasos comprobados.
-- La comparación con la versión anterior del GLB completo confirmó que los cambios de geometría se limitan a las tres portadas. En ambos GLB se comprobaron los cuatro accesos de planta baja, los tres vanos de balcón, las dos conexiones a los puentes y la altura libre de 1.80 m sobre los 42 peldaños.
-- Se usó la función de movimiento del juego sobre el mapa actual para cruzar 108 trayectos en ambos sentidos. Los 216 pasaron. En el borde oeste del patio central, junto a Z 90 y 110, hay que pasar ligeramente al norte del eje del arco por los tabiques existentes. Queda pendiente el recorrido visual una vez integrado el modelo.
+- The Blender file was reopened with 18 packed images and no external libraries. The 352 instances use 25 meshes. The facade, both sides of the balcony, the bell gable, the roof, the galleries and the staircases were reviewed.
+- Both GLBs were loaded in Chromium with Three.js. The Khronos validator reported zero errors and zero warnings. The decompression was checked with the Three.js decoder, and the coordinates and triangles of both meshes were verified.
+- The uncompressed full GLB was compared with the map's solids on a 5 cm grid. For a body 1.80 m tall with a 0.35 m radius, 3,586,566 floor and stair positions were checked, with a 3 mm tolerance. No additional obstacles or missing floor were detected in the passages checked.
+- The comparison with the previous version of the full GLB confirmed that the geometry changes are limited to the three portals. In both GLBs, the four ground floor entrances, the three balcony openings, the two connections to the bridges and the 1.80 m clear height above the 42 steps were checked.
+- The game's movement function was used on the current map to cross 108 paths in both directions. All 216 passed. On the west edge of the central courtyard, near Z 90 and 110, you have to pass slightly north of the arch's axis because of the existing partitions. The model is now on the playable map.
 
-| Escalera | Vista de la cubierta |
+| Staircase | View of the roof |
 | --- | --- |
-| ![Peldaños y hueco del piso superior](escalera.jpg) | ![Los tres patios desde arriba](planta.jpg) |
+| ![Steps and opening of the upper floor](escalera.jpg) | ![The three courtyards from above](planta.jpg) |
 
-## Licencia
+## License
 
-Copyright © 2026 diegoagd10. Todos los derechos reservados. Se aplica la [licencia de modelos de open-combat](../../modelos/LICENSE.md), también a las imágenes y al vídeo. Se permite su uso para jugar y desarrollar open-combat. Se requiere permiso escrito para otros proyectos, redistribución externa o entrenamiento de IA.
+Copyright © 2026 diegoagd10. All rights reserved. The [open-combat model license](../../modelos/LICENSE.md) applies, also to the images and the video. Use to play and develop open-combat is allowed. Written permission is required for other projects, redistribution outside the project or AI training.

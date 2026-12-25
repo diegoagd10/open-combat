@@ -48,6 +48,63 @@ try {
   await press('Escape');
   await page.getByRole('link', { name: 'Back to main menu' }).click();
   await page.locator('#principal').waitFor();
+
+  // The whole game stays at the root. The match loads only when someone plays, and leaving it frees everything.
+  const root = server.resolvedUrls.local[0];
+  const player = await browser.newPage({ viewport: { width: 480, height: 300 } });
+  player.on('pageerror', error => errors.push(error.message));
+  const models = [];
+  player.on('request', request => { if (/\.(glb|bin)$/.test(request.url())) models.push(request.url()); });
+  await player.addInitScript(() => {
+    localStorage.setItem('open-combat.settings', JSON.stringify({ quality: 'Baja' }));
+    if (window === parent) return;
+    // The menu keeps what the match creates, to see it closed.
+    const { AudioContext } = window;
+    window.AudioContext = class extends AudioContext {
+      constructor(...options) {
+        super(...options);
+        parent.sound = this;
+      }
+    };
+    const { getContext } = HTMLCanvasElement.prototype;
+    HTMLCanvasElement.prototype.getContext = function (type, ...rest) {
+      const context = getContext.call(this, type, ...rest);
+      if (type === 'webgl2') parent.graphics = context;
+      return context;
+    };
+  });
+  // With another page before the game, one step back too many leaves the site.
+  await player.goto(new URL('mapa.html', root).href);
+  await player.goto(root + '#principal');
+  models.length = 0;
+  await player.waitForTimeout(1000);
+  assert.deepEqual(models, [], 'The menu loads the models of the match');
+  const game = player.frameLocator('#game');
+  for (const leave of ['link', 'browser', 'double click']) {
+    await player.locator('#principal [data-to="partida"]').click();
+    await player.locator('[data-first]:visible').click();
+    await game.locator('body[data-ready]').waitFor({ timeout: 90000 });
+    assert(models.length > 0);
+    assert(await player.evaluate(() => document.querySelector('#theme').paused && document.querySelector('#scene').paused));
+    await game.locator('#go').click();
+    await game.locator('#hud').waitFor();
+    await player.waitForFunction(() => window.sound.state === 'running');
+    assert.equal(player.url(), root);
+    await player.keyboard.press('Escape');
+    await game.getByRole('button', { name: 'Resume' }).waitFor();
+    if (leave === 'link') await game.getByRole('link', { name: 'Back to menu' }).click();
+    else if (leave === 'browser') await player.goBack();
+    else {
+      await game.getByRole('link', { name: 'Back to menu' }).evaluate(link => { link.click(); link.click(); });
+      await player.waitForTimeout(500);
+    }
+    await player.locator('#principal').waitFor();
+    assert.equal(await player.locator('#game').count(), 0);
+    assert.equal(player.url(), root);
+    await player.waitForFunction(() => window.graphics.isContextLost() && !document.querySelector('#theme').paused);
+    assert.notEqual(await player.evaluate(() => window.sound.state), 'running');
+    assert.equal(await player.evaluate(() => document.activeElement.dataset.to), 'partida');
+  }
   assert.deepEqual(errors, []);
   console.log('Pausa, reanudación y regreso al menú correctos.');
 } finally {

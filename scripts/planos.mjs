@@ -45,6 +45,8 @@ const isBridge = (b) =>
   b.shade > 0.9 &&
   Math.min(b.width, b.depth) > 1.9 &&
   Math.max(b.width, b.depth) < 45;
+// Los vehículos y la ofrenda se dibujan en blanco. Lo negro son muros cortados.
+const object = (b) => b.part === 'vehiculos' || b.part === 'ofrenda';
 const poly = (b, a) => `<path d="M${b.pts.map((p) => n(p[0]) + ' ' + n(p[1])).join('L')}Z" ${a}/>`;
 const F = 'font-family="Hanken Grotesk,Helvetica Neue,Helvetica,Arial,sans-serif"';
 const txt = (x, z, t, z0 = 2.6, o = '') =>
@@ -150,9 +152,10 @@ function plan(cut, tall, upper) {
     } else {
       const big = Math.min(b.width, b.depth) > 4;
       o +=
-        b.y1 >= tall ||
-        (upper && b.y1 > 5.6 && b.y0 < 3.5 && b.width > 4) ||
-        (!upper && b.y1 >= 3 && b.y0 < 0.05)
+        !object(b) &&
+        (b.y1 >= tall ||
+          (upper && b.y1 > 5.6 && b.y0 < 3.5 && b.width > 4) ||
+          (!upper && b.y1 >= 3 && b.y0 < 0.05))
           ? poly(
               b,
               big
@@ -307,7 +310,9 @@ function section(zc) {
       if (w.length == 2) o += r(w[0][0], w[1][1], -4.05, -3.75, 'fill="#111"');
       continue;
     }
-    const loose = b.y1 < 3.4 && b.y0 > -0.1 && b.height > 0.5 && c - a > 0.5 && !near(c - a, 1);
+    const loose =
+      object(b) ||
+      (b.y1 < 3.4 && b.y0 > -0.1 && b.height > 0.5 && c - a > 0.5 && !near(c - a, 1));
     o += r(
       a,
       c,

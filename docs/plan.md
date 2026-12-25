@@ -2,18 +2,35 @@
 
 [Ver el menú en los planos](planos/index.html#entregas) · [Ver la Catedral](planos/index.html#catedral)
 
-## 1. Menús · [PR #5](https://github.com/diegoagd10/open-combat/pull/5) y [PR #10](https://github.com/diegoagd10/open-combat/pull/10)
+## Cómo va
+
+| Estado | Qué |
+|---|---|
+| Hecho | Menús e intro, esquive, Luz y El Patrón con sus 17 animaciones, Colibrí, Jaguar, Garza y portaarmas, vehículos, seis objetos, Catedral, Palacio Nacional y Ayuntamiento |
+| En proceso | Luz y El Patrón con la Jaguar y la Garza, y con el portaarmas en sus archivos. Portales, a cargo de Astra |
+| Pendiente, a cargo de Astra | Monte de Piedad, Hotel, Edificio gemelo, Sagrario y Ruinas. También los [sonidos y la música que faltan](juego.md#cómo-se-hace-sonido-y-música) |
+| Pendiente | [Ocho animaciones](juego.md#cómo-se-hace-animaciones) para Luz y El Patrón, una [demostración de los efectos](juego.md#cómo-se-hace-efectos-y-pantalla) y los modelos sin responsable de la sección 6 |
+| Al terminar el plan | [Construir el juego](juego.md#orden-de-trabajo), empezando por [poner los modelos en el mapa](#7-poner-todo-en-el-mapa) |
+
+El [diseño del juego](juego.md) dice cómo se juega y en qué orden se construye. También lista las [animaciones, efectos y sonidos que faltan](juego.md#lo-que-hay-y-lo-que-falta).
+
+Los modelos hechos están en el repositorio, pero el mapa que se juega sigue usando las cajas del prototipo.
+
+## 1. Menús · [PR #5](https://github.com/diegoagd10/open-combat/pull/5), [PR #10](https://github.com/diegoagd10/open-combat/pull/10) y [PR #11](https://github.com/diegoagd10/open-combat/pull/11)
 
 - [x] Inicio, menú principal, opciones y nueva partida con ratón y teclado.
 - [x] Guardar volumen, sensibilidad, calidad y controles en el navegador.
 - [x] Abrir el recorrido actual con Jugar y conservar el acceso directo en `/mapa.html`.
+- [x] Volver al menú principal desde el mapa.
 - [x] Documentar las [pantallas](menus) y comprobar el flujo en Chromium.
 - [x] Sustituir la plaza estática por una animación de Luz en reposo, con pausa y modo de movimiento reducido.
 - [x] Mantener el tema instrumental Guardia en bucle al navegar entre pantallas.
 - [x] Diego autorizó la integración del menú.
 - [x] Rehacer el intro: vuelve la luz al Zócalo y Luz toma guardia frente a la Catedral. Diego aprobó la secuencia.
 
-## 2. Edificios · [PR #6](https://github.com/diegoagd10/open-combat/pull/6) y [PR #9](https://github.com/diegoagd10/open-combat/pull/9)
+## 2. Edificios
+
+### Catedral · [PR #6](https://github.com/diegoagd10/open-combat/pull/6) y [PR #9](https://github.com/diegoagd10/open-combat/pull/9)
 
 - [x] Modelar solo la Catedral con el kit nocturno y las cotas de `src/zocalo.ts`.
 - [x] Verificar puertas, mirador, escaleras, galerías y conexiones de ambos puentes.
@@ -21,14 +38,13 @@
 - [x] Diego autorizó la integración de la Catedral en el repositorio.
 - [x] Corregir la bóveda y las torres en Blender, y rehacer la portada y el retablo con Tripo. La versión de cerca tiene ahora 168,266 triángulos y 5.94 MB, y la de distancia 37,727 y 1.16 MB.
 - [x] Diego aprobó la corrección de la Catedral.
-- [ ] Probar el recorrido tras sustituir la geometría visible del mapa en una entrega posterior. Ajustar entonces las colisiones de las torres sobre la cubierta, porque ahora son más angostas.
 
 ### Palacio Nacional · [PR #13](https://github.com/diegoagd10/open-combat/pull/13)
 
 - [x] Modelar el Palacio según las cotas del mapa y preparar la [comparativa, el giro, la fuente de Blender y los dos GLB](../art/models/palacio-nacional). El modelo completo tiene 59,961 triángulos y 2.91 MB. El lejano tiene 19,936 y 0.52 MB. La campana se generó una vez en Tripo por 40 créditos según la tarifa confirmada.
 - [x] Tallar el águila en Blender, corregir las tres portadas y los balcones y ajustar el bronce de la campana en ambos modelos. [Ver los acercamientos de frente y desde abajo](../art/models/palacio-nacional/README.md#portada-central).
 - [x] Verificar puertas, balcones, escaleras, patios, coberturas y accesos a los dos puentes.
-- [x] Aprobado; falta integrarlo en el mapa.
+- [x] Diego aprobó el modelo.
 
 ### Ayuntamiento · [PR #17](https://github.com/diegoagd10/open-combat/pull/17)
 
@@ -37,9 +53,18 @@
 - [x] Revisar [el relieve, los arcos y los marcos](../art/models/ayuntamiento/README.md#portada-y-balcones) de frente y desde abajo. Comprobar los 22 vanos y los 14 peldaños en ambos GLB.
 - [x] Enderezar la campana, unificar el estuco de la planta baja y dar apoyo a las vigas en ambos modelos. [Ver los acercamientos y la comparativa](../art/models/ayuntamiento/README.md#correcciones-del-modelo).
 - [x] [Recorrer el patio, la escalera y ambos puentes con el personaje](../art/models/ayuntamiento/recorrido.jpg) en una prueba local del modelo sobre las colisiones del mapa.
-- [x] Obtener la aprobación de Diego antes de integrar el Ayuntamiento y continuar con Portales.
+- [x] Diego aprobó el modelo.
 
-## 3. Personajes · [PR #7](https://github.com/diegoagd10/open-combat/pull/7), [PR #8](https://github.com/diegoagd10/open-combat/pull/8) y [PR #12](https://github.com/diegoagd10/open-combat/pull/12)
+### Los demás edificios, a cargo de Astra
+
+- [ ] Portales, en proceso.
+- [ ] Monte de Piedad.
+- [ ] Hotel.
+- [ ] Edificio gemelo.
+- [ ] Sagrario.
+- [ ] Ruinas.
+
+## 3. Personajes · [PR #7](https://github.com/diegoagd10/open-combat/pull/7), [PR #8](https://github.com/diegoagd10/open-combat/pull/8), [PR #12](https://github.com/diegoagd10/open-combat/pull/12) y [PR #14](https://github.com/diegoagd10/open-combat/pull/14)
 
 - [x] La cámara principal es en tercera persona.
 - [x] Los personajes pueden saltar y esquivar con un brinco a la izquierda o a la derecha. No ruedan.
@@ -52,9 +77,11 @@
 - [x] Animar a El Patrón con las mismas 17 animaciones.
 - [x] Diego aprobó a El Patrón.
 - [x] Los dos personajes pueden usar cualquier arma. En los videos llevan la Colibrí.
-- [ ] Animar a Luz y a El Patrón apuntando, disparando y recargando con la Jaguar y la Garza, que ya están modeladas.
+- [ ] En proceso: animar a Luz y a El Patrón apuntando, disparando y recargando con la Jaguar y la Garza.
+- [ ] Hacer las [ocho animaciones que pide la partida](juego.md#cómo-se-hace-animaciones): reposo, aparecer al revivir, golpe por la espalda, por la izquierda y por la derecha, caída hacia adelante, victoria y derrota.
+- [ ] Aligerar los archivos de los dos y hacer su versión de lejos.
 
-## 4. Armas
+## 4. Armas · [PR #15](https://github.com/diegoagd10/open-combat/pull/15) y [PR #19](https://github.com/diegoagd10/open-combat/pull/19)
 
 - [x] Modelar la Jaguar y la Garza, con sus piezas móviles separadas y una versión ligera.
 - [x] Hacer la versión ligera de la Colibrí, con sus piezas móviles separadas y los puntos de agarre.
@@ -62,26 +89,42 @@
 - [x] Diseñar el portaarmas y probar las tres armas, en la mano y guardadas, con Luz y con El Patrón.
 - [x] Diego aprobó los modelos, los videos y el [portaarmas](planos/index.html#portaarmas).
 - [x] Diego aprobó las mecánicas propuestas de la [Jaguar](planos/index.html#modelo-jaguar) y la [Garza](planos/index.html#modelo-garza).
-- [ ] Poner el portaarmas en los archivos de Luz y El Patrón, en lugar de `ArmaTemporal`.
-- [ ] Pasar a `CambiarArma` los ajustes de manos que hoy solo están en los videos. Con la animación original, el brazo izquierdo de El Patrón entra unos 7 cm en la Jaguar y en la Garza al soltarlas.
+- [ ] En proceso: poner el portaarmas en los archivos de Luz y El Patrón, en lugar de `ArmaTemporal`.
+- [ ] En proceso: pasar a `CambiarArma` los ajustes de manos que hoy solo están en los videos. Con la animación original, el brazo izquierdo de El Patrón entra unos 7 cm en la Jaguar y en la Garza al soltarlas.
 
-## 5. Vehículos
+## 5. Vehículos · [PR #16](https://github.com/diegoagd10/open-combat/pull/16) y [PR #19](https://github.com/diegoagd10/open-combat/pull/19)
 
 - [x] Modelar el camión de caja, el camión de lona y el auto a partir del [arte](../art/concept/zocalo/noche/kit-vehiculos.png), con una versión de cerca, otra de lejos y otra detallada. Un intento por modelo en Tripo, unos 135 créditos en total según la tarifa publicada.
 - [x] Diego aprobó los tres modelos. [Verlos junto al arte](planos/index.html#modelo-vehiculos).
 - [x] Hacer la versión ligera y la de lejos del taxi, en Blender y sin créditos.
-- [ ] Sustituir los vehículos de cajas del mapa en una entrega posterior, con estos cuidados:
-  - Dejar los espejos fuera de las colisiones. Si cuentan, se cierran cinco pasos.
-  - Mover o cambiar dos camiones de lona de la calle este y un auto junto al Palacio, porque los modelos no caben donde están.
-  - Dar al auto una caja para el cofre y otra para la cabina, para poder disparar por encima y subirse.
-  - Revisar los tres camiones cercanos a un segundo piso. El techo del camión de caja sube de 3 a 3.8 m y podría abrir un atajo.
-  - Usar la versión de lejos a distancia. Con la de cerca, los 44 vehículos suman unos 620,000 triángulos.
 
 ## 6. Objetos · [PR #18](https://github.com/diegoagd10/open-combat/pull/18)
 
 - [x] Modelar la batería con la X, el carrete, la báscula y la calavera cúbica en Blender.
 - [x] Generar el generador y la calavera en Tripo, un intento cada uno, unos 90 créditos en total según la tarifa publicada.
 - [x] Diego aprobó los seis modelos. [Verlos junto al arte](planos/index.html#modelo-objetos).
-- [ ] Ponerlos en el mapa en una entrega posterior. La calavera cúbica mide 1.86 m de ancho y el bloque que sustituye mide 2.4 m. El cubo queda en el aire alrededor de la mandíbula, así que necesita flores o una base debajo.
 
-Quedan fuera de estas entregas las mecánicas de combate y la sustitución del graybox en el juego.
+Faltan por modelar los puestos, el comercio, la carpa y el escenario; la bandera, la ofrenda y los objetos de calle; los muros, los puentes y el Metro; y la caja eléctrica, la lámpara y los neones. Todavía no tienen responsable.
+
+## 7. Poner todo en el mapa
+
+Aquí se sustituyen las cajas del prototipo por los modelos aprobados. Lo que ya se sabe que hay que cuidar:
+
+- [ ] **Edificios**
+  - Conservar las colisiones del prototipo y cambiar solo lo que se ve.
+  - Catedral: ajustar las colisiones de las torres sobre la cubierta. El modelo es más angosto, y hoy un disparo chocaría sin tocar piedra visible.
+  - Palacio Nacional: retirar la superficie visible de la acera que coincide con la losa del modelo.
+  - Ayuntamiento: retirar también la superficie de la acera bajo su losa, como en la prueba local.
+  - Recorrer cada edificio con el personaje después de colocarlo.
+- [ ] **Vehículos**
+  - Dejar los espejos fuera de las colisiones. Si cuentan, se cierran cinco pasos.
+  - Mover o cambiar dos camiones de lona de la calle este y un auto junto al Palacio, porque los modelos no caben donde están.
+  - Dar al auto una caja para el cofre y otra para la cabina, para poder disparar por encima y subirse.
+  - Revisar los tres camiones cercanos a un segundo piso. El techo del camión de caja sube de 3 a 3.8 m y podría abrir un atajo.
+  - Usar la versión de lejos a distancia. Con la de cerca, los 44 vehículos suman unos 620,000 triángulos.
+- [ ] **Objetos**
+  - La calavera cúbica mide 1.86 m de ancho y el bloque que sustituye mide 2.4 m. El cubo queda en el aire alrededor de la mandíbula, así que necesita flores o una base debajo.
+- [ ] **Personajes**
+  - Cambiar las velocidades del mapa, de 5 y 8.5 m/s, a las de las animaciones, para que los pies no resbalen.
+
+Las mecánicas de combate están en el [diseño del juego](juego.md).

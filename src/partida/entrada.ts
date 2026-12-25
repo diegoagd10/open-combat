@@ -13,7 +13,6 @@ export class Controls {
   plan = false;
   onPause: () => void = () => undefined;
   private active = false;
-  private locked = false;
   private asking = false;
   private crouch = false;
   private jump = false;
@@ -42,7 +41,7 @@ export class Controls {
     window.addEventListener('contextmenu', (event) => this.active && event.preventDefault());
     window.addEventListener('mousedown', ({ button }) => {
       if (!this.active) return;
-      if (!this.locked) this.capture();
+      if (document.pointerLockElement !== canvas) this.capture();
       this.buttons.add(button);
       if (button === 0) this.clicked = true;
       if (button !== 1) this.change = button === 0 ? 1 : -1;
@@ -60,10 +59,11 @@ export class Controls {
     });
     // Con el ratón capturado, el navegador consume Esc y libera el puntero.
     document.addEventListener('pointerlockchange', () => {
-      const locked = document.pointerLockElement === canvas;
-      if (this.locked && !locked && this.active) this.onPause();
-      this.locked = locked;
       this.asking = false;
+      // This event can arrive a frame late, when Esc has already released the mouse or paused.
+      if (document.pointerLockElement !== canvas) {
+        if (this.active) this.onPause();
+      } else if (!this.active) document.exitPointerLock();
     });
     document.addEventListener('pointerlockerror', () => (this.asking = false));
   }

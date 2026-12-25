@@ -39,7 +39,7 @@
 - [x] [Recorrer el patio, la escalera y ambos puentes con el personaje](../art/models/ayuntamiento/recorrido.jpg) en una prueba local del modelo sobre las colisiones del mapa.
 - [x] Obtener la aprobación de Diego antes de integrar el Ayuntamiento y continuar con Portales.
 
-### Portales norte y sur
+### Portales norte y sur · [PR #23](https://github.com/diegoagd10/open-combat/pull/23)
 
 - [x] Modelar en Blender los dos bloques de 36 × 38 m con sus 24 arcos, seis entradas comerciales y dos escaleras. Se usaron 0 créditos de Tripo.
 - [x] Entregar la [comparativa, el giro, el archivo de Blender y ambos GLB](../art/models/portales). Los dos bloques juntos tienen 59,738 triángulos y pesan 2.87 MB. La versión lejana tiene 19,578 y pesa 0.54 MB.

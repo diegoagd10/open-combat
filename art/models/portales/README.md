@@ -1,6 +1,6 @@
 # Portales norte y sur del Zócalo
 
-[Comparar con el arte](comparacion.jpg) · [Giro de 360°](giro.mp4) · [Caminar por los Portales](paseo.mp4) · [Trazado del recorrido](recorrido.jpg) · [Abrir en Blender 5.3](portales.blend)
+[PR #23](https://github.com/diegoagd10/open-combat/pull/23) · [Comparar con el arte](comparacion.jpg) · [Giro de 360°](giro.mp4) · [Caminar por los Portales](paseo.mp4) · [Trazado del recorrido](recorrido.jpg) · [Abrir en Blender 5.3](portales.blend)
 
 ![Galería y planta alta del bloque norte, con el bloque sur al fondo](fachada-norte.jpg)
 

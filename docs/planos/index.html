@@ -473,14 +473,9 @@ section a{color:inherit;text-underline-offset:3px}
     <p>Lo que cambies aquí se aplica a los demás assets antes de generarlos.</p>
     <div class="cols">
       <div><h3>Decisiones de estilo</h3><ul>
-        <li>Proporciones y cara de Luz</li>
         <li>Nivel de desgaste y color de la Colibrí</li>
         <li>Intensidad de las luces turquesa</li>
-        <li>Peso y velocidad de las animaciones</li>
         <li>Cadencia, tambor y tiempo de recarga</li>
-        <li>Muerte y cambio de arma nuevos</li>
-        <li>Distancia del esquive: 3 m en 0.6 s</li>
-        <li>Propuesta: caminar de lado y hacia atrás mientras apunta. Ya están hechas. En tercera persona se nota si faltan.</li>
         <li>Propuesta: esquivar con doble toque de la tecla de lado, con 1 s de espera entre esquives. Así no hace falta otra tecla.</li>
       </ul></div>
       <div><h3>Detalles por corregir</h3><ul>
@@ -693,9 +688,9 @@ rows('recarga',[['Inclina el arma',.1,.4],['Saca el tambor vacío y lo suelta',.
 const pts=[...Array(20)].map((_,i)=>[1.2*Math.sin(i*.55)*Math.min(1,i/5),i*.45]),X=x=>210+x*30,Y=y=>272-y*28;
 $('patron').innerHTML=[0,3,6,9].map(y=>`<path d="M70 ${Y(y)}H350" stroke="light-dark(#d8d8d4,#3b3b39)"/><text x="62" y="${Y(y)+4}" text-anchor="end">${y}°</text>`).join('')+`<path d="M${pts.map(([x,y])=>X(x)+' '+Y(y)).join('L')}" fill="none" stroke="var(--soft)"/>`+pts.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="4.5" fill="var(--ink)"/>`).join('')+`<text x="${X(0)+12}" y="${Y(0)+18}">Primer disparo</text>`;
 rows('lista',[
-['Luz','Tripo, Blender y capturas','Con movimiento capturado, lista para revisar',1],['Colibrí','Tripo y Blender','Lista para revisar; falta versión ligera',1],['Taxi','Tripo y Blender','Listo para revisar; falta versión ligera',1],
+['Luz','Tripo, Blender y capturas','Aprobada, con 17 animaciones',1],['Colibrí','Tripo y Blender','Lista para revisar; falta versión ligera',1],['Taxi','Tripo y Blender','Listo para revisar; falta versión ligera',1],
 ['Banco de sonido, 18 audios','Sound','Listo; recarga y cambio de arma provisionales, aparte',1],
-['El Patrón','Tripo y Blender','Pendiente; llevará las mismas 17 animaciones que Luz, con el mismo método y las mismas capturas'],['Garza, rifle','Tripo y Blender','Pendiente'],['Jaguar, escopeta','Tripo y Blender','Pendiente'],
+['El Patrón','Tripo y Blender','En proceso; primero el modelo y después las mismas 17 animaciones que Luz'],['Garza, rifle','Tripo y Blender','Pendiente'],['Jaguar, escopeta','Tripo y Blender','Pendiente'],
 ['Camión de caja, camión de lona y auto','Tripo y Blender','Pendiente'],['Batería con la X, generador y carrete','Tripo','Pendiente'],['Calavera y calavera cúbica','Tripo','Pendiente'],['Catedral, portada y retablo','Blender','Dos niveles de detalle listos; faltan correcciones e integrarla en el mapa',1],['Báscula','Tripo','Pendiente'],
 ['Puestos, comercio, carpa y escenario','Blender','Pendiente'],['Bandera, ofrenda y objetos de calle','Blender','Pendiente'],['Muros, puentes, Metro y fachadas','Blender','Pendiente'],['Palacio y ruinas','Blender','Pendiente'],['Caja eléctrica, lámpara y neones','Blender','Pendiente']],
 ([a,b,c,d])=>`<tr><td>${a}</td><td>${b}</td><td${d?' class="done"':''}>${c}</td></tr>`);

@@ -11,6 +11,7 @@
 - [x] Sustituir la plaza estática por una animación de Luz en reposo, con pausa y modo de movimiento reducido.
 - [x] Mantener el tema instrumental Guardia en bucle al navegar entre pantallas.
 - [x] Diego autorizó la integración del menú.
+- [x] Rehacer el intro: vuelve la luz al Zócalo y Luz toma guardia frente a la Catedral. Diego aprobó la secuencia.
 
 ## 2. Edificios · [PR #6](https://github.com/diegoagd10/open-combat/pull/6)
 

@@ -57,7 +57,7 @@ The [Palacio kit](../../concept/zocalo/noche/kit-palacio.png), the [view from th
 | Patio Mariano, Patio central and Patio de Honor | 20 × 18, 26 × 32 and 20 × 18 |
 | Fountain | X 173–181, Z 96–104. Base at Y 0.95 and pedestal at Y 3.15 |
 
-The bridges and the stretch that reaches the west facade belong to the map. The ground floor of the GLB includes the slab at Y 0.15 under the building. When adding it, remove the coinciding visible surface of the sidewalk and keep the collisions. This PR leaves the playable map untouched.
+The bridges and the stretch that reaches the west facade belong to the map. The ground floor of the GLB includes the slab at Y 0.15 under the building. When adding it, remove the coinciding visible surface of the sidewalk and keep the collisions. PR #13 left the playable map untouched, and the model was added later.
 
 ## Bell
 
@@ -75,7 +75,7 @@ The mesh went from 179,566 to 3,098 triangles in Blender and was reduced to 308 
 - Both GLBs were loaded in Chromium with Three.js. The Khronos validator reported zero errors and zero warnings. The decompression was checked with the Three.js decoder, and the coordinates and triangles of both meshes were verified.
 - The uncompressed full GLB was compared with the map's solids on a 5 cm grid. For a body 1.80 m tall with a 0.35 m radius, 3,586,566 floor and stair positions were checked, with a 3 mm tolerance. No additional obstacles or missing floor were detected in the passages checked.
 - The comparison with the previous version of the full GLB confirmed that the geometry changes are limited to the three portals. In both GLBs, the four ground floor entrances, the three balcony openings, the two connections to the bridges and the 1.80 m clear height above the 42 steps were checked.
-- The game's movement function was used on the current map to cross 108 paths in both directions. All 216 passed. On the west edge of the central courtyard, near Z 90 and 110, you have to pass slightly north of the arch's axis because of the existing partitions. The visual walkthrough is still pending until the model is added to the map.
+- The game's movement function was used on the current map to cross 108 paths in both directions. All 216 passed. On the west edge of the central courtyard, near Z 90 and 110, you have to pass slightly north of the arch's axis because of the existing partitions. The model is now on the playable map.
 
 | Staircase | View of the roof |
 | --- | --- |

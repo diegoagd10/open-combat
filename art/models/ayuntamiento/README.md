@@ -64,7 +64,7 @@ The visual source is the [night facades kit](../../concept/zocalo/noche/kit-fach
 
 ![The character in the plaza, the courtyard, the staircase and the bridge connections](recorrido.jpg)
 
-The full GLB was loaded in Chromium in a temporary build of the map. Only the visible boxes of the Ayuntamiento and the sidewalk surface under its slab were replaced. The solids, the camera and the character of the game were kept. The test included lights to see the interior. The map in the repository still uses the prototype's geometry.
+The full GLB was loaded in Chromium in a temporary build of the map. Only the visible boxes of the Ayuntamiento and the sidewalk surface under its slab were replaced. The solids, the camera and the character of the game were kept. The test included lights to see the interior. The model is now on the playable map.
 
 - With the forward key and the third-person camera, 232 m were walked on two routes. The displacement, the movement of the legs and the contact with the ground were checked. The first route linked the plaza, the courtyard, the 14 steps, the Hotel and the Edificio gemelo. The second crossed the ground floor from west to east.
 - The movement function in [physics.ts](../../../src/physics.ts) completed 84 paths, including both directions of each entrance and the passages around the planter.

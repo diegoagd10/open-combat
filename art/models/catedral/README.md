@@ -1,6 +1,6 @@
 # Zócalo Catedral
 
-Proposal for style review. The exterior takes [the plaza](../../concept/zocalo/noche/07-plaza.png) and [the Catedral kit](../../concept/zocalo/noche/kit-catedral.png) as references. The lighting of the columns, the tapestry and the altarpiece follow the [nave scene](../../concept/zocalo/noche/02-catedral.png).
+Diego approved the model and it is already on the playable map. The exterior takes [the plaza](../../concept/zocalo/noche/07-plaza.png) and [the Catedral kit](../../concept/zocalo/noche/kit-catedral.png) as references. The lighting of the columns, the tapestry and the altarpiece follow the [nave scene](../../concept/zocalo/noche/02-catedral.png).
 
 ![South facade with open bell towers and Talavera dome](portada.jpg)
 ![Central nave seen from the aisle](nave.jpg)
@@ -33,7 +33,7 @@ The still images were rendered in Cycles. The presentation collection holds the 
 
 ## Fit with the map
 
-The GLB uses meters, vertical Y axis and the coordinates of the `cathedral` function in [zocalo.ts](../../../src/zocalo.ts). Add the whole scene with an identity transform. The facade faces +Z. Keep the graybox collisions. This pilot does not change the engine or replace the visible geometry.
+The GLB uses meters, vertical Y axis and the coordinates of the `cathedral` function in [zocalo.ts](../../../src/zocalo.ts). Add the whole scene with an identity transform. The facade faces +Z. Keep the graybox collisions. The map does this in [mundo.ts](../../../src/mundo.ts).
 
 | Element | Measurement in meters |
 | --- | --- |
@@ -53,7 +53,7 @@ The arches of the south doors come down lower at the corners than the map's rect
 
 Both models were loaded with `GLTFLoader` in Chromium. The map's collisions were used to compute the positions where a 1.8 m player fits, every 20 cm. From them, rays were cast at the full GLB to the sides, upward and toward the floor. No geometry intrudes on the way through the three south doors, the west and east entrances, the two bridges, the tower, the nave or the galleries. The floors match those of the previous version.
 
-In the browser, the full model is drawn in 16 calls and the distant one in 13. On an RTX 4060 Ti, at 1152 × 768, each frame takes less than 4 ms. It has not been measured on modest machines. The walkthrough still has to be tested once the model is added to the map.
+In the browser, the full model is drawn in 16 calls and the distant one in 13. On an RTX 4060 Ti, at 1152 × 768, each frame takes less than 4 ms. It has not been measured on modest machines.
 
 ## License
 

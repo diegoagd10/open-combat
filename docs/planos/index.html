@@ -167,7 +167,7 @@ section a{color:inherit;text-underline-offset:3px}
       </tbody></table>
     <p>None of this used Tripo credits.</p>
     <h3>Build order</h3>
-    <p>Steps 1 to 7 are already in the game. Step 8 remains, which depends on you trying it, along with checking that it runs well on a computer with a graphics card.</p>
+    <p>Steps 1 to 7 are already in the game. Step 8 remains: tuning the difficulty and the weapons as you play, and checking that it runs well on a laptop with integrated graphics.</p>
     <ol>
       <li>Place the approved models in the map.</li>
       <li>Luz and El Patrón with their animations and speeds.</li>
@@ -754,7 +754,7 @@ section a{color:inherit;text-underline-offset:3px}
   </section>
   <section id="estado">
     <h2>Asset status</h2>
-    <p>The playable map already uses the approved models, at night. Whatever is not modeled yet is still boxes. The <a href="../plan.md">delivery plan</a> explains what to watch for when placing them.</p>
+    <p>The playable map uses the models, at night. If one is missing, its boxes are shown instead. The <a href="../plan.md">delivery plan</a> explains what to watch for when placing them.</p>
     <p>About 835 Tripo credits so far, calculated at its reference prices. The connection does not show the actual charge.</p>
     <table><thead><tr><th>Asset</th><th>Made in</th><th>Status</th></tr></thead>
       <tbody>
@@ -1122,7 +1122,7 @@ rows('lista',[
 ['Idle, respawn, hits, forward fall, victory and defeat','Captures and Blender','Approved, for Luz and El Patrón',1],
 ['Red ring, hit marker, muzzle flash, sparks and dust','Three.js, HTML and CSS','Approved and in the game',1],
 ['The remaining match effects and screens','Three.js, HTML and CSS','In the game',1],
-['Approved models in the playable map','Three.js','In the game. The rest go in as they are approved',1]],
+['Models in the playable map','Three.js','In the game',1]],
 ([a,b,c,d])=>`<tr><td>${a}</td><td>${b}</td><td${d?' class="done"':''}>${c}</td></tr>`);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 for(const v of document.querySelectorAll('#modelos video')){v.muted=v.playsInline=true;v.loop=/giro|piezas|portaarmas|caminar|retroceder|lado|trotar|esprintar|sigilo|reposo/.test(v.dataset.v);v.preload='none';v.poster='modelos/'+v.dataset.v+'.jpg';if(still)v.controls=true}

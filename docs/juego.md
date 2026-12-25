@@ -332,7 +332,7 @@ Measured at 1080p on an RTX 4060 Ti, in 44 seconds of a match between bots: abou
 
 ## Work order
 
-Steps 1 to 7 are already built. Diego still has to try them, and the tuning in step 8 remains. What was decided while building is in [How it turned out](#how-it-turned-out).
+Steps 1 to 7 are already built. The tuning in step 8 remains. What was decided while building is in [How it turned out](#how-it-turned-out).
 
 | Step | What is built | It is ready when |
 |---|---|---|

@@ -8,7 +8,7 @@
 |---|---|
 | Done | Menus and intro, dodge, Luz and El Patrón with their 36 animations, the three weapons and the weapon holster, vehicles, six objects, [effects demo](juego.md#how-it-is-made-effects-and-screen), Catedral, Palacio Nacional, Ayuntamiento, Portales, Monte de Piedad, Hotel, Edificio gemelo and Sagrario |
 | In the map | [Ruinas and west bridge](../art/models/ruinas) · [Festival plaza](../art/models/plaza) · [Streets, bridges and subway](../art/models/calle) · [Fixtures and night lighting](../art/models/luces) · [Map performance](../art/models/rendimiento). Diego approved merging them on 2026-12-25 |
-| In progress | [Building the game](juego.md#work-order). The [4 vs 4 match](juego.md#how-it-turned-out) can already be played. Diego still has to try it, and it has to be tuned |
+| In progress | [Building the game](juego.md#work-order). The [4 vs 4 match](juego.md#how-it-turned-out) can already be played. The tuning remains |
 
 The [game design](juego.md) says how the game is played and in what order it is built. It also describes [a match from start to finish](juego.md#a-match-from-start-to-finish). The effects, the screens, the [sounds and the music](planos/index.html#sonido) are already in the game.
 

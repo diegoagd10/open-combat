@@ -63,6 +63,12 @@ for (const key of ['volume', 'speed', 'quality', 'layout'] as const) {
 }
 
 let current = document.querySelector('section')!;
+if (location.hash === '#principal') {
+  current.hidden = true;
+  current = document.getElementById('principal')!;
+  current.hidden = false;
+  history.replaceState(null, '', location.pathname + location.search);
+}
 const items = () => [...current.querySelectorAll<HTMLElement>('button,a,input,select')];
 function show(id: string) {
   const previous = current.id;

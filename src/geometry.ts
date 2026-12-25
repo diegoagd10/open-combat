@@ -1,6 +1,7 @@
 export type Rect = readonly [x0: number, z0: number, x1: number, z1: number];
 
-export type Part = 'monte-de-piedad' | 'hotel' | 'catedral' | 'sagrario' | 'palacio-nacional' | 'ayuntamiento' | 'edificio-gemelo' | 'portales' | 'vehiculos' | 'ofrenda' | 'ruinas';
+export type KitName = 'plaza';
+export type Part = KitName | 'monte-de-piedad' | 'hotel' | 'catedral' | 'sagrario' | 'palacio-nacional' | 'ayuntamiento' | 'edificio-gemelo' | 'portales' | 'vehiculos' | 'ofrenda' | 'ruinas';
 
 export type Surface = 'stone' | 'wood' | 'metal';
 

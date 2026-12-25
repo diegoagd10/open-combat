@@ -212,12 +212,11 @@ Usa el estilo de los [menús](menus). Pausar detiene la partida.
 
 ## Sonido
 
-El [banco](planos/index.html#sonido) cubre la música, el ambiente, los disparos, los pasos y los impactos. La [guía de audio](../art/audio/README.md) dice cómo reproducir cada clip.
+El [banco](planos/index.html#sonido) tiene la música, el ambiente, las armas, los personajes, los impactos y los avisos de la partida. La [guía de audio](../art/audio/README.md) dice cómo reproducir cada clip.
 
 - La música pasa a combate con un disparo o un rival a la vista a menos de 30 m. Vuelve a exploración después de 8 s de calma.
 - Disparos, pasos e impactos suenan desde su lugar. Los disparos se oyen hasta 80 m y los pasos hasta 20 m.
 - Opciones separa el volumen en música y efectos.
-- Los sonidos que faltan están en la [lista siguiente](#lo-que-hay-y-lo-que-falta).
 
 ## Lo que hay y lo que falta
 
@@ -225,44 +224,26 @@ Este es el recorrido completo de una partida. Después de la tabla se explica c�
 
 | Momento | Ya existe | Falta |
 |---|---|---|
-| Inicio | Música «Después del apagón», 9.8 s | **Animación:** reposo con el arma en las manos. **Pantalla:** los dos equipos y cuenta de 3 s. **Sonido:** señal de inicio |
-| Te disparan | `RecibirDano`, 1.7 s, y el sonido de golpe | **Animación:** golpes cortos por la espalda y por los dos lados. El de frente usa el inicio de `RecibirDano`. **Efecto:** chispa en el cuerpo. **Pantalla:** aro rojo. **Sonido:** quejido, y latido con poca vida |
-| Le das a un rival | Sonido de golpe | **Pantalla:** marca de acierto y de derribo. **Sonido:** uno para cada una |
-| Caes | `Morir`, 2.9 s, cayendo de espaldas, y su sonido | **Animación:** caída hacia adelante, para disparos por la espalda. **Efecto:** el arma se suelta. **Pantalla:** quién te derribó. **Sonido:** aviso para tus compañeros |
-| Esperas y ves a tu equipo | Nada | **Pantalla:** cámara de compañero, su nombre y vida, y cuenta de 30 s. **Sonido:** música de espera, entorno apagado y pulso de los últimos 5 s |
-| Revives | Nada | **Animación:** aparecer y ponerse en guardia. **Efecto:** destello del color del bando y brillo mientras dura la protección. **Sonido:** regreso de la energía |
-| Última vida | Nada | **Pantalla:** aviso al revivir y vida marcada en rojo. **Sonido:** aviso corto |
-| Queda uno en un equipo | Nada | **Pantalla:** aviso y zona del último rival. **Sonido:** el mismo de última vida |
-| Ganas | Nada | **Animación:** una celebración para Luz y otra para El Patrón. **Pantalla:** victoria y resultados. **Sonido:** cierre musical |
-| Pierdes | Nada | **Animación:** derrota, una para cada uno. **Pantalla:** derrota y resultados. **Sonido:** cierre musical |
-| Empate | Nada | **Pantalla:** empate y resultados. Se usa el reposo |
+| Inicio | Música «Después del apagón», 9.8 s, y señal de inicio | **Animación:** reposo con el arma en las manos. **Pantalla:** los dos equipos y cuenta de 3 s |
+| Te disparan | `RecibirDano`, 1.7 s, sonido de golpe, quejidos y latido con poca vida | **Animación:** golpes cortos por la espalda y por los dos lados. El de frente usa el inicio de `RecibirDano`. **Efecto:** chispa en el cuerpo. **Pantalla:** aro rojo |
+| Le das a un rival | Sonidos de golpe, de acierto y de derribo | **Pantalla:** marca de acierto y de derribo |
+| Caes | `Morir`, 2.9 s, cayendo de espaldas, su sonido y el aviso para tus compañeros | **Animación:** caída hacia adelante, para disparos por la espalda. **Efecto:** el arma se suelta. **Pantalla:** quién te derribó |
+| Esperas y ves a tu equipo | Música de espera, 30 s, y pulso de los últimos 5 s | **Pantalla:** cámara de compañero, su nombre y vida, y cuenta de 30 s. **Sonido:** entorno apagado |
+| Revives | Sonido de regreso | **Animación:** aparecer y ponerse en guardia. **Efecto:** destello del color del bando y brillo mientras dura la protección |
+| Última vida | Sonido de aviso | **Pantalla:** aviso al revivir y vida marcada en rojo |
+| Queda uno en un equipo | Sonido de última vida | **Pantalla:** aviso y zona del último rival |
+| Ganas | Música de victoria | **Animación:** una celebración para Luz y otra para El Patrón. **Pantalla:** victoria y resultados |
+| Pierdes | Música de derrota | **Animación:** derrota, una para cada uno. **Pantalla:** derrota y resultados |
+| Empate | Música de derrota | **Pantalla:** empate y resultados. Se usa el reposo |
 
-El empate solo pasa si caen a la vez los dos últimos. Usa la música de derrota.
+El empate solo pasa si caen a la vez los dos últimos.
 
-### Cómo se hace: sonido y música
+### Sonido y música: ya están hechos
 
-A cargo de Astra, en un PR aparte que solo toca los audios, el [inventario](../art/assets.json) y su [guía](../art/audio/README.md). Se generan en ChatGPT, como los 18 de la partida, sin gastar créditos de Tripo.
+Los hizo Astra, en el [PR #21](https://github.com/diegoagd10/open-combat/pull/21). Se escuchan en el [banco de sonido](planos/index.html#sonido), y la [guía de audio](../art/audio/README.md#audio-de-partida) dice cuándo suena cada uno. Falta llevarlos al juego.
 
-| Audio | Cómo debe ser |
-|---|---|
-| Recarga de la Colibrí | 2.8 s. Conecta a los 1.7 s |
-| Recarga de la Jaguar | 3 s. Conecta a los 2 s y bombea de 2.2 a 2.5 s |
-| Recarga de la Garza | 3.4 s. Conecta a los 2.4 s y carga hasta los 3 s |
-| Guardar un arma y sacar un arma | Dos sonidos cortos |
-| Gatillo sin munición | Un clic seco |
-| Salto y caída al piso | Dos sonidos |
-| Quejidos al recibir un disparo | Tres de mujer y tres de hombre, sin palabras |
-| Latido con poca vida | En bucle, sin tapar los pasos |
-| Esquivar | 0.6 s. Sustituye al que se creó para rodar |
-| Acierto y derribo | Dos sonidos cortos y distintos |
-| Cayó un compañero | Corto |
-| Revivir | Pulso para los últimos 5 s y sonido al volver |
-| Última vida. También avisa cuando queda uno en un equipo | Corto |
-| Inicio de la partida | Corto |
-| Música de espera, mientras ves a tus compañeros | 30 s, tensa y baja |
-| Música de victoria y de derrota | De 6 a 8 s cada una |
-
-La música de inicio, exploración y combate ya está. Mientras esperas, el sonido de la partida se oye apagado con un filtro en código.
+- El aviso de última vida también sirve cuando queda uno en un equipo.
+- Mientras esperas, el sonido de la partida se oye apagado con un filtro en código.
 
 ### Cómo se hace: efectos y pantalla
 
@@ -283,7 +264,7 @@ Ya hay una demostración del aro rojo, las marcas de acierto y derribo, el fogon
 
 ### Cómo se hace: animaciones
 
-Las animaciones se hacen en Blender, con capturas de movimiento de licencia libre cuando ayuden, como las 17 actuales. No gastan créditos.
+Las animaciones se hacen en Blender, con capturas de movimiento de licencia libre cuando ayuden, como las 28 actuales. No gastan créditos.
 
 | Animación, para Luz y El Patrón | Cómo |
 |---|---|
@@ -293,7 +274,7 @@ Las animaciones se hacen en Blender, con capturas de movimiento de licencia libr
 | Caída hacia adelante | Captura de una caída, con el arma suelta |
 | Victoria y derrota | Captura, con un gesto propio para cada uno |
 
-**Son ocho animaciones nuevas para cada personaje.** Se empiezan cuando estén en main las de la Jaguar y la Garza, porque usan los mismos archivos. Trotar de lado y hacia atrás se hace solo si disparar sin apuntar se siente lento.
+**Son ocho animaciones nuevas para cada personaje.** Ya se pueden empezar: las de la Jaguar y la Garza, que usan los mismos archivos, están terminadas. Trotar de lado y hacia atrás se hace solo si disparar sin apuntar se siente lento.
 
 ## Rendimiento
 
@@ -314,9 +295,9 @@ Meta: 60 cuadros por segundo a 1080p en calidad Media, en una computadora con ta
 
 La escala ya funciona así en el mapa de prueba. Ya se sabe que hace falta:
 
-- **Aligerar a los personajes.** `luz.glb` y `patron.glb` pesan unos 16 y 14 MB. La meta es bajar a unos 5 MB cada uno, con texturas de 2048.
+- **Aligerar a los personajes.** `luz.glb` y `patron.glb` pesan unos 19 y 17 MB. La meta es bajar a unos 5 MB cada uno, con texturas de 2048.
 - **Hacer versiones de lejos** de los personajes, de unos 6,000 triángulos, y de las armas, de unos 3,000. Con las armas ligeras, ocho personajes con dos armas cada uno suman unos 520,000 triángulos.
-- **Quitar el arma integrada.** `luz.glb` y `patron.glb` traen la Colibrí detallada y sus tambores de repuesto, unos 220,000 de los 245,000 triángulos de cada archivo. Con ocho personajes serían unos 2 millones. Hay que sustituirla por `colibri.glb`.
+- **Quitar el arma integrada.** `luz.glb` y `patron.glb` traen la Colibrí detallada y sus tambores de repuesto, unos 220,000 de los 257,000 y 256,000 triángulos de cada archivo. Con ocho personajes serían unos 2 millones. Hay que sustituirla por `colibri.glb`.
 - **Repetir modelos con instancias**, sobre todo los 44 vehículos.
 - **Cuidar las luces.** Una luz de luna con sombra y pocas luces cercanas sin sombra. Los faroles y neones brillan con su propio material.
 - **Cargar por partes** los edificios y los sonidos, con una barra de avance.
@@ -341,10 +322,10 @@ Se empieza cuando el plan esté completo. Cada paso es un PR que se puede jugar,
 | 4 | Jaguar, Garza y cambio de arma | Las tres cumplen sus tablas, en la mano y guardadas |
 | 5 | Puntos de salida y regreso, y un bot que camina, busca, ataca y se cubre | Llega a todas las zonas y pelea sin ver a través de muros |
 | 6 | Partida de equipos: dos vidas, aro rojo, ver a tus compañeros, revivir, ganar o perder, pantalla y menú | Se juega una partida completa, de inicio a resultado |
-| 7 | Animaciones, sonidos y efectos que faltan, y luz de noche | Cada acción se ve y se oye |
+| 7 | Animaciones, efectos y pantallas que faltan, todos los sonidos y luz de noche | Cada acción se ve y se oye |
 | 8 | Ajuste de dificultad, armas y rendimiento | Diego la juega y la aprueba |
 
-Los edificios que faltan entran al mapa conforme se aprueben. Mientras tanto se usan sus cajas, y eso no detiene los demás pasos. El paso 4 necesita terminadas las animaciones con la Jaguar y la Garza.
+Los edificios que faltan entran al mapa conforme se aprueben. Mientras tanto se usan sus cajas, y eso no detiene los demás pasos.
 
 ## Ideas para después
 

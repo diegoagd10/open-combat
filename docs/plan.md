@@ -7,11 +7,11 @@
 | Estado | Qué |
 |---|---|
 | Hecho | Menús e intro, esquive, Luz y El Patrón con sus 28 animaciones, las tres armas y el portaarmas, vehículos, seis objetos, [demostración de los efectos](juego.md#cómo-se-hace-efectos-y-pantalla), Catedral, Palacio Nacional, Ayuntamiento y Portales |
-| Pendiente, a cargo de Astra | Monte de Piedad, Hotel, Edificio gemelo, Sagrario y Ruinas. También los [sonidos y la música que faltan](juego.md#cómo-se-hace-sonido-y-música) |
+| Pendiente, a cargo de Astra | Monte de Piedad, Hotel, Edificio gemelo, Sagrario y Ruinas |
 | Pendiente | [Ocho animaciones](juego.md#cómo-se-hace-animaciones) para Luz y El Patrón, y los modelos sin responsable de la sección 6 |
 | Al terminar el plan | [Construir el juego](juego.md#orden-de-trabajo), empezando por [poner los modelos en el mapa](#7-poner-todo-en-el-mapa) |
 
-El [diseño del juego](juego.md) dice cómo se juega y en qué orden se construye. También lista las [animaciones, efectos y sonidos que faltan](juego.md#lo-que-hay-y-lo-que-falta).
+El [diseño del juego](juego.md) dice cómo se juega y en qué orden se construye. También lista las [animaciones, efectos y pantallas que faltan](juego.md#lo-que-hay-y-lo-que-falta). Los [sonidos y la música](planos/index.html#sonido) ya están hechos.
 
 Los modelos hechos están en el repositorio, pero el mapa que se juega sigue usando las cajas del prototipo.
 

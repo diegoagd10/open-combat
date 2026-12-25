@@ -16,7 +16,7 @@ The last transformer in the Historic Center is still running. El Patrón, a drug
 
 ## Two factions
 
-**The Grid** brings together electricians, street market vendors and couriers. Luz carries a battery made of salvaged parts. The X on her backpack also appears on the connection boxes and marks the routes the neighbors have taken back.
+**The Grid** brings together electricians, tianguis vendors and couriers. Luz carries a battery made of salvaged parts. The X on her backpack also appears on the connection boxes and marks the routes the neighbors have taken back.
 
 **The Serpent** controls fuel distribution. El Patrón wears the group's emblem embroidered on his back. Its toll posts are recognized by their magenta tubes and the serpent motif.
 
@@ -28,9 +28,9 @@ The last transformer in the Historic Center is still running. El Patrón, a drug
 
 ## Luz's route
 
-| Street Market | Catedral | Monte de Piedad |
+| Tianguis | Catedral | Monte de Piedad |
 | --- | --- | --- |
-| [![Street Market](01-tianguis.png)](01-tianguis.png) | [![Catedral](02-catedral.png)](02-catedral.png) | [![Monte de Piedad](04-monte-de-piedad.png)](04-monte-de-piedad.png) |
+| [![Tianguis](01-tianguis.png)](01-tianguis.png) | [![Catedral](02-catedral.png)](02-catedral.png) | [![Monte de Piedad](04-monte-de-piedad.png)](04-monte-de-piedad.png) |
 | Recover cable among the stalls. | Power up the shelter in the central nave. | Reactivate the link from the upper gallery. |
 
 ## El Patrón's route

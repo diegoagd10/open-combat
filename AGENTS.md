@@ -13,6 +13,7 @@ These names stay in Spanish, because they represent the culture:
 - Weapons: Colibrí, Jaguar and Garza.
 - Characters: Luz, El Patrón and the teammates.
 - Buildings and the Zócalo: Catedral, Sagrario, Palacio Nacional, Ayuntamiento, Monte de Piedad, Portales, Hotel, Edificio gemelo and Ruinas del Templo.
+- Places in the plaza: Tianguis and Ofrenda.
 
 Translate the ordinary words around those names, such as “Catedral forecourt”. The teams are The Grid (Luz) and The Serpent (El Patrón).
 

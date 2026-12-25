@@ -125,17 +125,17 @@ Faltan por modelar los puestos, el comercio, la carpa y el escenario; la bandera
 
 Los modelos aprobados sustituyen a las cajas del prototipo en lo que se ve. Las cajas siguen dando las colisiones. El código está en `src/mundo.ts` y `src/modelos.ts`.
 
-- [x] **Edificios:** Catedral, Palacio Nacional, Ayuntamiento y Portales.
+- [x] **Edificios:** Catedral, Palacio Nacional, Ayuntamiento, Portales y Monte de Piedad.
   - Las colisiones de las torres de la Catedral se angostaron sobre la cubierta para seguir al modelo.
   - Las aceras ya no pasan por debajo de los edificios con modelo.
   - De lejos se usa la versión ligera de cada uno.
 - [x] **Vehículos:** los 44.
   - Las colisiones no cuentan los espejos. El auto y los camiones tienen una caja para el cofre y otra para el resto.
-  - Se movieron cinco que no cabían con sus medidas reales.
+  - Se movieron cinco que no cabían con sus medidas reales, y un auto que estorbaba en una puerta del Monte de Piedad.
 - [x] **Objetos:** generadores, baterías, carretes, básculas y calaveras en los puestos y la plaza. La calavera cúbica descansa sobre una base.
 - [ ] Decidir si se cierran tres atajos. Desde el techo de los camiones en `15, 90`, `31, 134` y `165, 37` se puede saltar a un segundo piso o a un puente. Los bots no los usan.
 - [ ] Medir los cuadros por segundo en una computadora con tarjeta de video.
-- [ ] Poner el Monte de Piedad, el Hotel, el Edificio gemelo, el Sagrario y las Ruinas conforme se aprueben.
+- [ ] Poner el Hotel, el Edificio gemelo, el Sagrario y las Ruinas conforme se aprueben.
 - [x] **Personajes:** el recorrido libre usa a Luz o a El Patrón, con las velocidades de sus animaciones.
 
 Las mecánicas de combate están en el [diseño del juego](juego.md).

@@ -7,7 +7,7 @@ import { FOOTPRINTS, type BuildingName, type Placement } from './modelos';
 import type { ZocaloMap } from './zocalo';
 
 const FILES = {
-  ...import.meta.glob<string>('../art/models/*/{catedral,palacio-nacional,ayuntamiento,portales}{,-lejos}.glb', {
+  ...import.meta.glob<string>('../art/models/*/{monte-de-piedad,catedral,palacio-nacional,ayuntamiento,portales}{,-lejos}.glb', {
     query: '?url',
     import: 'default',
     eager: true,
@@ -37,7 +37,14 @@ const LAMP_REACH = 40;
 const MOON = new THREE.Vector3(-70, 110, 60);
 
 // Faroles que ya se ven en los modelos. Solo los más cercanos alumbran.
-const LAMPS: readonly (readonly [x: number, y: number, z: number])[] = [
+const WARM = 0xffb469;
+const CYAN = 0x35dcff;
+const MAGENTA = 0xff3f9f;
+const LAMPS: readonly (readonly [x: number, y: number, z: number, color?: number])[] = [
+  ...[6.7, 32.3].flatMap((z) => [9, 21.7, 30].flatMap((x) => [[x, 3.1, z] as const, [x, 7.5, z] as const])),
+  [7.5, 3.1, 18.7], [30, 3.1, 18.7], [7.5, 7.5, 23], [30, 7.5, 23], [16.7, 3.2, 13], [21, 3.2, 25],
+  [18.7, 7.4, 11, CYAN], [18.7, 7.4, 27.4, CYAN], [10.8, 7.4, 16, CYAN], [26.4, 7.4, 16, CYAN],
+  [33.6, 7, 11, MAGENTA], [2.4, 7, 15, MAGENTA], [33.6, 2.9, 8, MAGENTA], [33.6, 2.9, 26, MAGENTA], [2.4, 2.9, 15, MAGENTA],
   ...[50, 58, 66, 74, 82, 96, 104, 112, 120, 128].map((z) => [33, 3.1, z] as const),
   ...[51, 65, 77, 97, 111, 123].flatMap((z) => [[20, 3.2, z] as const, [16, 7.4, z] as const]),
   ...[6, 16, 26].flatMap((z) => [[82, 6, z] as const, [96, 6, z] as const]),
@@ -129,7 +136,7 @@ export class World {
   private readonly buildings: Building[] = [];
   private readonly flocks: Flock[] = [];
   private readonly moon = new THREE.DirectionalLight(0xb9ccff, 2.3);
-  private readonly lamps = Array.from({ length: 5 }, () => new THREE.PointLight(0xffb469, 0, 17, 1.6));
+  private readonly lamps = Array.from({ length: 5 }, () => new THREE.PointLight(WARM, 0, 17, 1.6));
   private aerial = false;
   private readonly seen = new THREE.Vector3(Infinity, 0, 0);
 
@@ -268,7 +275,9 @@ export class World {
       .sort((a, b) => a.distance - b.distance);
     this.lamps.forEach((light, i) => {
       const { lamp, distance } = nearest[i];
-      light.position.set(...lamp);
+      const [x, y, z, color = WARM] = lamp;
+      light.position.set(x, y, z);
+      light.color.set(color);
       light.intensity = 26 * Math.max(0, 1 - distance / LAMP_REACH);
     });
   }

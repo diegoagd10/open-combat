@@ -1,7 +1,7 @@
 export type Rect = readonly [x0: number, z0: number, x1: number, z1: number];
 
 export type KitName = 'plaza' | 'calle' | 'luces';
-export type Part = KitName | 'monte-de-piedad' | 'hotel' | 'catedral' | 'sagrario' | 'palacio-nacional' | 'ayuntamiento' | 'edificio-gemelo' | 'portales' | 'vehiculos' | 'ofrenda' | 'ruinas';
+export type Part = KitName | 'monte-de-piedad' | 'hotel' | 'catedral' | 'sagrario' | 'palacio-nacional' | 'ayuntamiento' | 'edificio-gemelo' | 'portales' | 'vehiculos' | 'ofrenda' | 'ruinas' | 'puente';
 
 export type Surface = 'stone' | 'wood' | 'metal';
 
@@ -64,8 +64,8 @@ type Barrier = { axis: Axis; u: Axis; v: Axis; plane: number; lo: number; hi: nu
 
 export class Occlusion {
   private readonly barriers: Barrier[] = [];
-  private readonly eye = { x: 0, y: 0, z: 0 };
-  private nearby: Barrier[] = [];
+  private readonly eye = { x: Infinity, y: 0, z: 0 };
+  private readonly nearby: Barrier[] = [];
 
   constructor(boxes: readonly Box[], private readonly openings: readonly Rect[]) {
     for (const b of boxes) {
@@ -83,9 +83,17 @@ export class Occlusion {
 
   update(eye: Bounds['min']): void {
     const { x, y, z } = eye;
-    Object.assign(this.eye, { x, y, z });
-    this.nearby = this.barriers.filter(({ axis, u, v, plane, lo, hi, bottom, top }) =>
-      Math.abs(eye[axis] - plane) < 28 && eye[u] > lo - 24 && eye[u] < hi + 24 && eye[v] > bottom - 24 && eye[v] < top + 24);
+    if (this.eye.x === x && this.eye.y === y && this.eye.z === z) return;
+    this.eye.x = x;
+    this.eye.y = y;
+    this.eye.z = z;
+    this.nearby.length = 0;
+    for (const face of this.barriers) {
+      const { axis, u, v, plane, lo, hi, bottom, top } = face;
+      if (Math.abs(eye[axis] - plane) < 28 && eye[u] > lo - 24 && eye[u] < hi + 24 && eye[v] > bottom - 24 && eye[v] < top + 24) {
+        this.nearby.push(face);
+      }
+    }
   }
 
   hidden({ min, max }: Bounds): boolean {

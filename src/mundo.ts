@@ -3,12 +3,12 @@ import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { Occlusion, type KitName, type Part, type Rect } from './geometry';
 import { buildGraybox } from './graybox';
-import { FOOTPRINTS, batchBuilding, distantGeometry, nightMaterial, unpackKit, type Fixture, type Placement } from './modelos';
+import { FOOTPRINTS, batchBuilding, buildingView, distantGeometry, nightMaterial, unpackKit, type Fixture, type Placement } from './modelos';
 import { MAP_SIZE, type ZocaloMap } from './zocalo';
 import sky from '../art/models/luces/cielo.webp';
 
 const FILES = {
-  ...import.meta.glob<string>('../art/models/*/{monte-de-piedad,hotel,catedral,sagrario,palacio-nacional,ayuntamiento,edificio-gemelo,portales,ruinas,plaza,calle,luces}{,-lejos}.glb', {
+  ...import.meta.glob<string>('../art/models/*/{monte-de-piedad,hotel,catedral,sagrario,palacio-nacional,ayuntamiento,edificio-gemelo,portales,ruinas,puente,plaza,calle,luces}{,-lejos}.glb', {
     query: '?url',
     import: 'default',
     eager: true,
@@ -121,22 +121,25 @@ export class ModelLoader extends GLTFLoader {
 // a detail range, so it must not cut another hole through the pavement.
 const LANDMARKS = {
   ...FOOTPRINTS,
-  ruinas: [[158, 2, 188, 34], [130, 14.45, 171, 17.55]],
+  ruinas: [[158, 2, 188, 34]],
+  puente: [[130, 14.45, 171, 17.55]],
 } satisfies Partial<Record<Part, readonly Rect[]>>;
 type BuildingName = keyof typeof LANDMARKS;
 
 interface Building {
-  near?: THREE.Group;
-  far: THREE.Group;
+  near?: ReturnType<typeof buildingView>;
+  far: ReturnType<typeof buildingView>;
   areas: readonly Rect[];
   bounds: THREE.Box3;
-  request?: () => Promise<void>;
+  request?: (renderer: THREE.WebGLRenderer, camera: THREE.Camera) => Promise<void>;
 }
 
+type Copies = THREE.InstancedMesh | { batch: THREE.BatchedMesh; ids: number[] };
+
 interface Flock {
-  places: { matrix: THREE.Matrix4; bounds: THREE.Box3 }[];
-  near: THREE.InstancedMesh;
-  far: THREE.InstancedMesh;
+  places: { matrix: THREE.Matrix4; bounds: THREE.Box3; mesh?: Copies; slot?: number }[];
+  near: Copies;
+  far: Copies;
   detail?: number;
   range?: number;
 }
@@ -234,6 +237,9 @@ export class World {
   private readonly distances = new Float64Array(this.lamps.length + 1);
   private readonly field: THREE.Data3DTexture;
   private readonly shaded = new WeakSet<THREE.Material>();
+  private readonly pendingTextures = new Set<THREE.Texture>();
+  private batchesPending = false;
+  private updateShadows?: () => void;
   private aerial = false;
   private readonly seen = new THREE.Vector3(Infinity, 0, 0);
 
@@ -269,7 +275,20 @@ export class World {
     }
     this.field = bounce(spill, map);
     this.occlusion = new Occlusion(map.boxes.filter((b) => b.part && b.part in LANDMARKS), map.openings);
-    this.scene.onBeforeRender = (_renderer, _scene, camera) => this.prepare(camera);
+    this.scene.onBeforeRender = (renderer, _scene, camera) => {
+      if (this.batchesPending) {
+        this.batchesPending = false;
+        if (renderer.extensions.has('WEBGL_multi_draw')) this.batchFixtures();
+      }
+      // A nearby facade may sit behind the player at spawn. Upload its
+      // maps one at a time so the first turn stays responsive.
+      if (this.pendingTextures.size) {
+        const texture = this.pendingTextures.values().next().value!;
+        this.pendingTextures.delete(texture);
+        renderer.initTexture(texture);
+      }
+      this.prepare(camera, renderer);
+    };
     const names = new Set(map.boxes.map(({ part }) => part));
     for (const name of names) {
       const boxes = map.boxes.filter(({ part }) => part === name);
@@ -285,6 +304,7 @@ export class World {
     this.moon.shadow.bias = -0.0004;
     const reach = SHADOW_REACH;
     Object.assign(this.moon.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: 320 });
+    this.moon.shadow.camera.updateProjectionMatrix();
     this.scene.background = new THREE.Color(NIGHT);
     new THREE.TextureLoader().load(sky, (texture) => {
       texture.colorSpace = THREE.SRGBColorSpace;
@@ -303,27 +323,38 @@ export class World {
       return model;
     };
     const building = async (name: BuildingName) => {
-      const path = `../art/models/${name}/${name}`;
+      const folder = name === 'puente' ? 'ruinas' : name;
+      const path = `../art/models/${folder}/${name}`;
       const read = async (suffix: string) => {
         const model = await get(path + suffix + '.glb');
         if (model) {
           model.name = name + suffix;
           batchBuilding(model);
           model.traverse((item) => {
-            if (item instanceof THREE.Mesh) this.light(item.material);
+            if (!(item instanceof THREE.Mesh)) return;
+            this.light(item.material);
+            if (!suffix && item.material instanceof THREE.MeshStandardMaterial) {
+              for (const value of Object.values(item.material)) {
+                if (value instanceof THREE.Texture) this.pendingTextures.add(value);
+              }
+            }
           });
-          this.models.add(model);
+          return buildingView(model);
         }
-        return model;
       };
       const far = await read('-lejos');
       const first = far ?? await read('');
       done();
       if (!first) return;
-      const target: Building = { far: first, areas: LANDMARKS[name], bounds: new THREE.Box3().setFromObject(first) };
-      if (far) target.request = async () => {
-        target.near = await read('');
-        if (target.near) target.bounds.expandByObject(target.near);
+      this.models.add(first.model);
+      const target: Building = { far: first, areas: LANDMARKS[name], bounds: new THREE.Box3().setFromObject(first.model) };
+      if (far) target.request = async (renderer, camera) => {
+        const near = await read('');
+        if (!near) return;
+        await renderer.compileAsync(near.model, camera, this.scene);
+        this.models.add(near.model);
+        target.bounds.expandByObject(near.model);
+        target.near = near;
       };
       this.buildings.push(target);
       this.parts.get(name)!.replaced = true;
@@ -387,6 +418,7 @@ export class World {
     ]);
     this.parts.get('vehiculos')!.replaced = cars.every(Boolean);
     this.parts.get('ofrenda')!.replaced = skull;
+    this.batchesPending = true;
     this.addShadows();
     this.seen.setX(Infinity);
     this.setAerial(this.aerial);
@@ -480,6 +512,46 @@ export class World {
     this.flocks.push({ places, detail: list[0].detail, near: make(high, ''), far: make(low, '-lejos') });
   }
 
+  // Each kit LOD already shares one texture atlas. Group its compatible
+  // geometry into one multi-draw, keeping individual transforms, visibility
+  // and detail selection. Normal-mapped paving keeps its own material.
+  private batchFixtures(): void {
+    const levels = ['near', 'far'] as const;
+    const sources = this.flocks.flatMap((flock) => levels.flatMap((level) => {
+      const mesh = flock[level];
+      if (!(mesh instanceof THREE.InstancedMesh) || !mesh.geometry.hasAttribute('tile')) return [];
+      if (!(mesh.material instanceof THREE.MeshStandardMaterial) || !mesh.material.map) return [];
+      return [{ mesh, flock, level, material: mesh.material }];
+    }));
+    for (const [, kit] of Map.groupBy(sources, ({ material }) => material.map)) {
+      if (kit.length < 2) continue;
+      const count = kit.reduce((n, { flock }) => n + flock.places.length, 0);
+      const vertices = kit.reduce((n, { mesh }) => n + mesh.geometry.attributes.position.count, 0);
+      const indices = kit.reduce((n, { mesh }) => n + mesh.geometry.index!.count, 0);
+      // A kit may mix cloth cutouts and solid props. Each face still has
+      // its own alpha threshold, including zero on solid surfaces.
+      const { material } = kit.find(({ material }) => material.defines?.MASKED_ATLAS) ?? kit[0];
+      const batch = new THREE.BatchedMesh(count, vertices, indices, material);
+      batch.name = 'Shared atlas / ' + kit[0].mesh.name;
+      batch.frustumCulled = batch.perObjectFrustumCulled = batch.sortObjects = false;
+      batch.receiveShadow = true;
+      for (const { mesh, flock, level } of kit) {
+        const geometry = batch.addGeometry(mesh.geometry);
+        const ids = flock.places.map(({ matrix }) => {
+          const id = batch.addInstance(geometry);
+          batch.setMatrixAt(id, this.instance.multiplyMatrices(matrix, mesh.userData.base));
+          batch.setVisibleAt(id, false);
+          return id;
+        });
+        flock[level] = { batch, ids };
+        mesh.removeFromParent();
+        mesh.dispose();
+        mesh.geometry.dispose();
+      }
+      this.models.add(batch);
+    }
+  }
+
   // Use the solid map volumes for moon shadows. Openings stay open and the
   // high-detail facade, stall contents and vehicle interiors cost no shadow pass.
   private addShadows(): void {
@@ -487,11 +559,28 @@ export class World {
     const boxes = this.map.boxes.filter((b) => b.solid && this.parts.get(b.part)?.replaced && b.height > 0.2);
     const shade = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
     const proxy = new THREE.InstancedMesh(new THREE.BoxGeometry(), shade, boxes.length);
-    const matrix = new THREE.Matrix4();
-    for (const [i, box] of boxes.entries()) {
-      matrix.makeRotationY(box.yaw).scale(new THREE.Vector3(box.width, box.height, box.depth));
-      proxy.setMatrixAt(i, matrix.setPosition(box.x, box.y, box.z));
-    }
+    const unit = new THREE.Box3(new THREE.Vector3(-0.5, -0.5, -0.5), new THREE.Vector3(0.5, 0.5, 0.5));
+    const casters = boxes.map((box) => {
+      const matrix = new THREE.Matrix4().makeRotationY(box.yaw).scale(new THREE.Vector3(box.width, box.height, box.depth));
+      matrix.setPosition(box.x, box.y, box.z);
+      return { matrix, bounds: unit.clone().applyMatrix4(matrix) };
+    });
+    // An off-screen building may still cast a visible shadow. Test the
+    // moon's own projection, and only rebuild when its snapped center moves.
+    const center = new THREE.Vector3(Infinity, 0, 0);
+    this.updateShadows = () => {
+      if (center.equals(this.moon.target.position)) return;
+      center.copy(this.moon.target.position);
+      this.moon.shadow.updateMatrices(this.moon);
+      const frustum = this.moon.shadow.getFrustum();
+      proxy.count = 0;
+      for (const { bounds, matrix } of casters) {
+        if (frustum.intersectsBox(bounds)) proxy.setMatrixAt(proxy.count++, matrix);
+      }
+      proxy.instanceMatrix.needsUpdate = true;
+    };
+    proxy.frustumCulled = false;
+    proxy.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     proxy.name = 'Moon shadow geometry';
     proxy.castShadow = true;
     this.models.add(proxy);
@@ -499,8 +588,9 @@ export class World {
 
   // This hook runs after the camera matrices have been updated, including on
   // turns in place. Only visible instances are sent to the colour pass.
-  private prepare(camera: THREE.Camera): void {
+  private prepare(camera: THREE.Camera, renderer: THREE.WebGLRenderer): void {
     if (this.aerial) return;
+    this.updateShadows?.();
     const eye = camera.position;
     const reach = QUALITY[this.quality].near * this.zoom;
     this.frustum.setFromProjectionMatrix(this.clip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
@@ -508,30 +598,44 @@ export class World {
     const visible = (b: THREE.Box3) => this.frustum.intersectsBox(b) && !this.occlusion.hidden(b);
     for (const building of this.buildings) {
       const { areas, bounds, near, far } = building;
-      const distance = Math.min(...areas.map((rect) => distanceTo(rect, eye.x, eye.z)));
+      let distance = Infinity;
+      for (const rect of areas) distance = Math.min(distance, distanceTo(rect, eye.x, eye.z));
       const show = visible(bounds);
-      // The lightweight model stays in place until its detailed counterpart arrives.
-      if (building.request && (show || distance < 12) && distance < reach + 8) {
-        void building.request();
+      // Include the chapel behind the north spawn during the countdown.
+      // The light model stays visible until the detailed shaders are ready.
+      if (building.request && (show || distance < 22) && distance < reach + 8) {
+        void building.request(renderer, camera);
         building.request = undefined;
       }
       const detail = near !== undefined && distance < reach;
-      far.visible = show && !detail;
-      if (near) near.visible = show && detail;
+      far.model.visible = show && !detail;
+      if (near) near.model.visible = show && detail;
+      if (show) (detail ? near : far).clip(this.frustum);
     }
     for (const { places, near, far, detail, range } of this.flocks) {
-      near.count = far.count = 0;
-      for (const place of places) {
-        if (!visible(place.bounds)) continue;
-        const distance = place.bounds.distanceToPoint(eye);
-        if (range && distance >= range * this.zoom) continue;
-        const instance = distance < (detail ? Math.min(reach, detail * this.zoom) : reach) ? near : far;
-        instance.setMatrixAt(instance.count++, this.instance.multiplyMatrices(place.matrix, instance.userData.base));
+      const limit = range ? range * this.zoom : Infinity;
+      const cutoff = detail ? Math.min(reach, detail * this.zoom) : reach;
+      if (near instanceof THREE.InstancedMesh) near.count = 0;
+      if (far instanceof THREE.InstancedMesh) far.count = 0;
+      for (let i = 0; i < places.length; i++) {
+        const place = places[i];
+        const previous = place.mesh;
+        const distance = visible(place.bounds) ? place.bounds.distanceToPoint(eye) : Infinity;
+        const next = distance >= limit ? undefined : distance < cutoff ? near : far;
+        if (previous !== next) {
+          if (previous && 'batch' in previous) previous.batch.setVisibleAt(previous.ids[i], false);
+          if (next && 'batch' in next) next.batch.setVisibleAt(next.ids[i], true);
+          place.mesh = next;
+        }
+        if (!(next instanceof THREE.InstancedMesh)) continue;
+        const slot = next.count++;
+        if (next === previous && slot === place.slot) continue;
+        place.slot = slot;
+        next.setMatrixAt(slot, this.instance.multiplyMatrices(place.matrix, next.userData.base));
+        next.instanceMatrix.needsUpdate = true;
       }
-      for (const mesh of [near, far]) {
-        mesh.visible = mesh.count > 0;
-        if (mesh.visible) mesh.instanceMatrix.needsUpdate = true;
-      }
+      if (near instanceof THREE.InstancedMesh) near.visible = near.count > 0;
+      if (far instanceof THREE.InstancedMesh) far.visible = far.count > 0;
     }
   }
 

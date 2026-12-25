@@ -102,6 +102,12 @@ function atlasFor(meshes: StaticMesh[]) {
   return { map, tiles };
 }
 
+// Outside a lamp's range, Three sets its incident light to zero. Avoid full
+// PBR evaluation there. Keep the built-in attenuation and shadow functions.
+const localLights = THREE.ShaderChunk.lights_fragment_begin.replace(
+  'RE_Direct( directLight,', 'if (directLight.visible) RE_Direct( directLight,',
+);
+
 // Inject after the atlas has supplied the original material values. The
 // volume is sampled in world space, also on scaled and rotated instances.
 export function nightMaterial(material: THREE.MeshStandardMaterial, field: THREE.Data3DTexture, wet: boolean): void {
@@ -119,7 +125,7 @@ export function nightMaterial(material: THREE.MeshStandardMaterial, field: THREE
         vec2 border = min(p.xz, size.xy * 0.5 - p.xz);
         return texture(spill, uv) * (1. - smoothstep(0.86, 1., uv.z)) * smoothstep(-0.1, 0.32, min(border.x, border.y));
       }
-    ` + shader.fragmentShader.replace('#include <opaque_fragment>', `
+    ` + shader.fragmentShader.replace('#include <lights_fragment_begin>', localLights).replace('#include <opaque_fragment>', `
       vec3 spot = cameraPosition - (vec4(vViewPosition, 0.) * viewMatrix).xyz;
       vec3 glow = lightAt(spot).rgb;
       outgoingLight += vec3(0.005, 0.007, 0.014) + glow * (1.02 * diffuseColor.rgb + 0.028);
@@ -151,8 +157,9 @@ export function nightMaterial(material: THREE.MeshStandardMaterial, field: THREE
   };
 }
 
-function atlasMaterial(map: THREE.Texture, side: THREE.Side) {
+function atlasMaterial(map: THREE.Texture, side: THREE.Side, masked: boolean) {
   const material = new THREE.MeshStandardMaterial({ map, vertexColors: true, side });
+  if (masked) material.defines = { ...material.defines, MASKED_ATLAS: true };
   material.onBeforeCompile = (shader) => {
     const varyings = 'varying vec4 vTile; varying vec4 vGlow; varying vec3 vFinish;\n';
     shader.vertexShader = varyings + 'attribute vec4 tile; attribute vec4 glow; attribute vec3 finish;\n' +
@@ -164,7 +171,9 @@ function atlasMaterial(map: THREE.Texture, side: THREE.Side) {
         vec2 dx = clamp(dFdx(vMapUv) * vTile.zw, -pixel, pixel);
         vec2 dy = clamp(dFdy(vMapUv) * vTile.zw, -pixel, pixel);
         vec4 sampleColor = vTile.z > 0.0 ? textureGrad(map, uv, dx, dy) : vec4(1.);
-        if (sampleColor.a < vFinish.z) discard;
+        #ifdef MASKED_ATLAS
+          if (sampleColor.a < vFinish.z) discard;
+        #endif
         diffuseColor.rgb *= sampleColor.rgb;`)
       .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance = vGlow.rgb * mix(vec3(1.), sampleColor.rgb, vGlow.a);')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vFinish.x;')
@@ -241,10 +250,72 @@ export function batchBuilding(model: THREE.Group, kit?: ReturnType<typeof atlasF
       mesh.removeFromParent();
     }
     g.setIndex(indices);
-    const combined = new THREE.Mesh(g, atlasMaterial(map, side));
+    const masked = batch.some(({ material }) => material.alphaTest > 0);
+    const combined = new THREE.Mesh(g, atlasMaterial(map, side, masked));
     combined.receiveShadow = true;
     model.add(combined);
   }
+}
+
+// Meshopt keeps related triangles together. Test consecutive runs against the
+// camera and pack just the visible indices into the original draw call. Keep
+// the vertex data and triangle order intact, including the material seams.
+export function buildingView(model: THREE.Group) {
+  model.updateMatrixWorld(true);
+  const clips: ((frustum: THREE.Frustum) => void)[] = [];
+  const point = new THREE.Vector3();
+  const stride = 192 * 3;
+  const used = new Set<THREE.BufferGeometry>();
+  const shared = new Set<THREE.BufferGeometry>();
+  model.traverse((item) => {
+    if (!(item instanceof THREE.Mesh)) return;
+    if (used.has(item.geometry)) shared.add(item.geometry);
+    used.add(item.geometry);
+  });
+  model.traverse((item) => {
+    if (!(item instanceof THREE.Mesh) || !(item.material instanceof THREE.MeshStandardMaterial) || item.material.transparent) return;
+    const geometry: THREE.BufferGeometry = item.geometry;
+    const { index, attributes: { position } } = geometry;
+    if (!index || geometry.groups.length || shared.has(geometry) || index.count < 4096 * 3) return;
+    const source = index.array.slice();
+    const runs: { faces: THREE.TypedArray; bounds: THREE.Box3; slot: number }[] = [];
+    for (let start = 0; start < source.length; start += stride) {
+      const faces = source.subarray(start, start + stride);
+      const bounds = new THREE.Box3();
+      for (const vertex of faces) bounds.expandByPoint(point.fromBufferAttribute(position, vertex));
+      bounds.applyMatrix4(item.matrixWorld).expandByScalar(0.01);
+      runs.push({ faces, bounds, slot: start });
+    }
+    index.setUsage(THREE.DynamicDrawUsage);
+    clips.push((frustum) => {
+      let count = 0;
+      let dirty = false;
+      for (const run of runs) {
+        if (!frustum.intersectsBox(run.bounds)) {
+          run.slot = -1;
+          continue;
+        }
+        if (run.slot !== count) {
+          index.array.set(run.faces, count);
+          run.slot = count;
+          dirty = true;
+        }
+        count += run.faces.length;
+      }
+      geometry.setDrawRange(0, count);
+      if (dirty) {
+        index.clearUpdateRanges();
+        index.addUpdateRange(0, count);
+        index.needsUpdate = true;
+      }
+    });
+  });
+  return {
+    model,
+    clip(frustum: THREE.Frustum) {
+      for (const clip of clips) clip(frustum);
+    },
+  };
 }
 
 // Each kit has one atlas across all its prototypes, including masked cloth

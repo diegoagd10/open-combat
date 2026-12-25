@@ -29,7 +29,9 @@
 - [x] Los personajes pueden saltar y esquivar con un brinco a la izquierda o a la derecha. No ruedan.
 - [x] Animar a Luz con las 17 animaciones, incluidas caminar de lado y hacia atrás mientras apunta.
 - [x] Diego aprobó las animaciones de Luz.
-- [ ] Decidir la tecla del esquive y la espera entre esquives. La propuesta es doble toque de la tecla de lado y 1 s de espera.
+- [x] Esquivar con doble toque de la tecla de lado, con 1 s de espera entre esquives. Lo decidió Diego.
+- [x] Agregar el esquive al mapa de prueba, con los 3 m y los tiempos de la animación. Los valores están juntos en `src/dodge.ts`.
+- [ ] Diego prueba cómo se siente el esquive.
 - [x] Modelar a El Patrón y mostrarlo a Diego antes de animarlo. Diego pidió el cuello un poco más delgado y ya está corregido.
 - [x] Animar a El Patrón con las mismas 17 animaciones.
 - [x] Diego aprobó a El Patrón.

@@ -77,6 +77,25 @@ async function frame() {
     const [cos, sin] = [Math.cos(box.yaw ?? 0), Math.sin(box.yaw ?? 0)];
     return Math.abs(dx * cos - dz * sin) < box.width / 2 && Math.abs(dx * sin + dz * cos) < box.depth / 2 && Math.abs(y - box.y) < box.height / 2;
   });
+  // Camina junto a las columnas de los Portales: no debe brincar de hombro en cada una.
+  for (const x of [34.6, 34.2]) {
+    shoulder.cut();
+    let before = null;
+    let swaps = 0;
+    let jump = 0;
+    for (let z = 83; z > 49; z -= 4.3 / 60) {
+      shoulder.look(new Vector3(x, 0.15, z), 0, 0, false, 1 / 60);
+      shoulder.follow(VIEW.walk, 1 / 60);
+      const aside = camera.position.x - x;
+      if (before !== null) {
+        if (Math.sign(aside) !== Math.sign(before)) swaps++;
+        jump = Math.max(jump, Math.abs(aside - before));
+      }
+      before = aside;
+    }
+    assert(swaps <= 1, `La cámara cambia de hombro ${swaps} veces junto a las columnas`);
+    assert(jump < 0.06, `La cámara brinca ${jump.toFixed(2)} m en un cuadro junto a las columnas`);
+  }
   let total = 0;
   let covered = 0;
   let hidden = 0;

@@ -155,7 +155,7 @@ Va cerca del hombro derecho, como la de Leon en Resident Evil Requiem. **Pedido 
 
 - Mira desde 1.62 m de alto, y baja 0.35 m al agacharse.
 - Si hay un muro detrás, se acerca de inmediato y luego se aleja poco a poco. Si no queda espacio, el personaje deja de verse.
-- Con un muro pegado a la derecha, pasa al hombro izquierdo para que la espalda no tape la mira.
+- Con un muro pegado a la derecha, pasa al hombro izquierdo para que la espalda no tape la mira. Regresa al derecho después de 1 s con espacio libre, para no brincar en cada columna.
 
 ## Controles
 

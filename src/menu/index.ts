@@ -210,7 +210,10 @@ window.addEventListener('popstate', ({ state }) => {
   else closeGame();
 });
 window.addEventListener('message', ({ data, origin, source }) => {
-  if (data === LEAVE && origin === location.origin && source === game?.contentWindow) history.back();
+  if (data !== LEAVE || origin !== location.origin || !game || source !== game.contentWindow) return;
+  // Closing first ignores the second click of a double click, which would go back twice.
+  closeGame();
+  history.back();
 });
 
 const items = () => [...current.querySelectorAll<HTMLElement>('button,a,input,select')];

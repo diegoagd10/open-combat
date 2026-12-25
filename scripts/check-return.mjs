@@ -73,11 +73,14 @@ try {
       return context;
     };
   });
+  // With another page before the game, one step back too many leaves the site.
+  await player.goto(new URL('mapa.html', root).href);
   await player.goto(root + '#principal');
+  models.length = 0;
   await player.waitForTimeout(1000);
   assert.deepEqual(models, [], 'The menu loads the models of the match');
   const game = player.frameLocator('#game');
-  for (const leave of ['link', 'browser', 'link']) {
+  for (const leave of ['link', 'browser', 'double click']) {
     await player.locator('#principal [data-to="partida"]').click();
     await player.locator('[data-first]:visible').click();
     await game.locator('body[data-ready]').waitFor({ timeout: 90000 });
@@ -90,7 +93,11 @@ try {
     await player.keyboard.press('Escape');
     await game.getByRole('button', { name: 'Resume' }).waitFor();
     if (leave === 'link') await game.getByRole('link', { name: 'Back to menu' }).click();
-    else await player.goBack();
+    else if (leave === 'browser') await player.goBack();
+    else {
+      await game.getByRole('link', { name: 'Back to menu' }).evaluate(link => { link.click(); link.click(); });
+      await player.waitForTimeout(500);
+    }
     await player.locator('#principal').waitFor();
     assert.equal(await player.locator('#game').count(), 0);
     assert.equal(player.url(), root);

@@ -10,5 +10,8 @@ export function connectToMenu(renderer: { forceContextLoss(): void }): void {
     window.parent.postMessage(LEAVE, location.origin);
   });
   // Browsers can take a while to release the graphics memory of a closed page.
-  window.addEventListener('pagehide', () => renderer.forceContextLoss());
+  // A page kept for the back button (persisted) still needs its graphics.
+  window.addEventListener('pagehide', ({ persisted }) => {
+    if (!persisted) renderer.forceContextLoss();
+  });
 }

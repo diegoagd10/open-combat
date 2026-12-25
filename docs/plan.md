@@ -39,6 +39,14 @@
 - [x] [Recorrer el patio, la escalera y ambos puentes con el personaje](../art/models/ayuntamiento/recorrido.jpg) en una prueba local del modelo sobre las colisiones del mapa.
 - [x] Obtener la aprobación de Diego antes de integrar el Ayuntamiento y continuar con Portales.
 
+### Portales norte y sur
+
+- [x] Modelar en Blender los dos bloques de 36 × 38 m con sus 24 arcos, seis entradas comerciales y dos escaleras. Se usaron 0 créditos de Tripo.
+- [x] Entregar la [comparativa, el giro, el archivo de Blender y ambos GLB](../art/models/portales). Los dos bloques juntos tienen 59,738 triángulos y pesan 2.87 MB. La versión lejana tiene 19,578 y pesa 0.54 MB.
+- [x] Revisar [arcos, marcos, faroles, muros y apoyos de las vigas](../art/models/portales/README.md#revisión-de-cerca). Verificar en ambos GLB los pasos, los 28 peldaños y las 30 coberturas.
+- [x] [Recorrer los 24 arcos, las tiendas, ambas escaleras y los tres puentes](../art/models/portales/recorrido.jpg) con el personaje y las colisiones del mapa en Chromium.
+- [ ] Obtener la aprobación de Diego antes de integrar los Portales y continuar con el Monte de Piedad.
+
 ## 3. Personajes · [PR #7](https://github.com/diegoagd10/open-combat/pull/7), [PR #8](https://github.com/diegoagd10/open-combat/pull/8) y [PR #12](https://github.com/diegoagd10/open-combat/pull/12)
 
 - [x] La cámara principal es en tercera persona.

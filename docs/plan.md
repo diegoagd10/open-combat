@@ -22,12 +22,14 @@
 - [x] Diego aprobó la corrección de la Catedral.
 - [ ] Probar el recorrido tras sustituir la geometría visible del mapa en una entrega posterior. Ajustar entonces las colisiones de las torres sobre la cubierta, porque ahora son más angostas.
 
-## 3. Personajes · [PR #7](https://github.com/diegoagd10/open-combat/pull/7)
+## 3. Personajes · [PR #7](https://github.com/diegoagd10/open-combat/pull/7) y [PR #8](https://github.com/diegoagd10/open-combat/pull/8)
 
 - [x] La cámara principal es en tercera persona.
 - [x] Los personajes pueden saltar y esquivar con un brinco a la izquierda o a la derecha. No ruedan.
-- [x] Animar a Luz con las 14 animaciones.
-- [ ] Decidir si se agrega caminar de lado y hacia atrás mientras apunta.
-- [ ] Hacer a El Patrón con las mismas 14 animaciones.
+- [x] Animar a Luz con las 17 animaciones, incluidas caminar de lado y hacia atrás mientras apunta.
+- [x] Diego aprobó las animaciones de Luz.
+- [ ] Decidir la tecla del esquive y la espera entre esquives. La propuesta es doble toque de la tecla de lado y 1 s de espera.
+- [ ] Modelar a El Patrón y mostrarlo a Diego antes de animarlo.
+- [ ] Animar a El Patrón con las mismas 17 animaciones.
 
 Quedan fuera de estas entregas las mecánicas de combate y la sustitución del graybox en el juego.

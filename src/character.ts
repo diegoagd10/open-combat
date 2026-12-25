@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 
 const STRIDE_FREQUENCY = 2.1;
+const LIMB_SPREAD = 0.45;
 
 export class Character {
   readonly root = new THREE.Group();
@@ -25,6 +26,11 @@ export class Character {
     for (const { pivot, phase } of this.limbs) {
       pivot.rotation.x = Math.sin(this.stride + phase) * this.swing;
     }
+  }
+
+  lean(angle: number, spread: number): void {
+    this.root.rotation.z = angle;
+    for (const { pivot } of this.limbs) pivot.rotation.z = Math.sign(pivot.position.x) * spread * LIMB_SPREAD;
   }
 
   private limb(x: number, y: number, size: [number, number, number], shade: number, phase: number): void {

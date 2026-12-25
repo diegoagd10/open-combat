@@ -1,99 +1,99 @@
-# Plan de entregas del Zócalo
+# Zócalo delivery plan
 
-[Ver el menú en los planos](planos/index.html#entregas) · [Ver la Catedral](planos/index.html#catedral)
+[See the menu in the plans](planos/index.html#entregas) · [See the Catedral](planos/index.html#catedral)
 
-## Cómo va
+## Status
 
-| Estado | Qué |
+| Status | What |
 |---|---|
-| Hecho | Menús e intro, esquive, Luz y El Patrón con sus 36 animaciones, las tres armas y el portaarmas, vehículos, seis objetos, [demostración de los efectos](juego.md#cómo-se-hace-efectos-y-pantalla), Catedral, Palacio Nacional, Ayuntamiento, Portales, Monte de Piedad, Hotel, Edificio gemelo y Sagrario |
+| Done | Menus and intro, dodge, Luz and El Patrón with their 36 animations, the three weapons and the weapon holster, vehicles, six objects, [effects demo](juego.md#how-it-is-made-effects-and-screen), Catedral, Palacio Nacional, Ayuntamiento, Portales, Monte de Piedad, Hotel, Edificio gemelo and Sagrario |
 | Awaiting Diego’s approval | [Ruinas and west bridge](../art/models/ruinas) · [Festival plaza](../art/models/plaza) · [Streets, bridges and subway](../art/models/calle) · [Fixtures and night lighting](../art/models/luces) |
 | Ready for review | [Map performance](../art/models/rendimiento) |
-| En curso | [Construir el juego](juego.md#orden-de-trabajo). La [partida de 4 contra 4](juego.md#cómo-quedó) ya se puede jugar. Falta que Diego la pruebe y ajustarla |
+| In progress | [Building the game](juego.md#work-order). The [4 vs 4 match](juego.md#how-it-turned-out) can already be played. Diego still has to try it, and it has to be tuned |
 
-El [diseño del juego](juego.md) dice cómo se juega y en qué orden se construye. También cuenta [una partida de inicio a fin](juego.md#una-partida-de-inicio-a-fin). Los efectos, las pantallas, los [sonidos y la música](planos/index.html#sonido) ya están en el juego.
+The [game design](juego.md) says how the game is played and in what order it is built. It also describes [a match from start to finish](juego.md#a-match-from-start-to-finish). The effects, the screens, the [sounds and the music](planos/index.html#sonido) are already in the game.
 
 The night map uses the approved buildings, Ruinas and the new plaza and street models.
 
-## 1. Menús · [PR #5](https://github.com/diegoagd10/open-combat/pull/5), [PR #10](https://github.com/diegoagd10/open-combat/pull/10) y [PR #11](https://github.com/diegoagd10/open-combat/pull/11)
+## 1. Menus · [PR #5](https://github.com/diegoagd10/open-combat/pull/5), [PR #10](https://github.com/diegoagd10/open-combat/pull/10) and [PR #11](https://github.com/diegoagd10/open-combat/pull/11)
 
-- [x] Inicio, menú principal, opciones y nueva partida con ratón y teclado.
-- [x] Guardar volumen, sensibilidad, calidad y controles en el navegador.
-- [x] Abrir el recorrido actual con Jugar y conservar el acceso directo en `/mapa.html`.
-- [x] Volver al menú principal desde el mapa.
-- [x] Documentar las [pantallas](menus) y comprobar el flujo en Chromium.
-- [x] Sustituir la plaza estática por una animación de Luz en reposo, con pausa y modo de movimiento reducido.
-- [x] Mantener el tema instrumental Guardia en bucle al navegar entre pantallas.
-- [x] Diego autorizó la integración del menú.
-- [x] Rehacer el intro: vuelve la luz al Zócalo y Luz toma guardia frente a la Catedral. Diego aprobó la secuencia.
-- [x] Empezar con «Presiona cualquier tecla», porque el navegador no deja sonar la música antes. Esa tecla arranca juntas la entrada y el tema Guardia, y otra la salta. The whole game lives at `/`, and `/partida.html` goes there.
+- [x] Start, main menu, options and new match, with mouse and keyboard.
+- [x] Save volume, sensitivity, quality and controls in the browser.
+- [x] Open the current walkthrough with Play and keep the direct address `/mapa.html`.
+- [x] Go back to the main menu from the map.
+- [x] Document the [screens](menus) and check the flow in Chromium.
+- [x] Replace the static plaza with an animation of Luz standing idle, with a pause button and a reduced motion mode.
+- [x] Keep the instrumental theme On Guard looping while moving between screens.
+- [x] Diego authorized merging the menu.
+- [x] Remake the intro: the light comes back to the Zócalo and Luz takes up guard in front of the Catedral. Diego approved the sequence.
+- [x] Begin with “Press any key”, because the browser does not let music play before that. That key starts the intro and the On Guard theme together, and another key skips it. The whole game lives at `/`, and `/partida.html` goes there.
 
-## 2. Edificios
+## 2. Buildings
 
-### Catedral · [PR #6](https://github.com/diegoagd10/open-combat/pull/6) y [PR #9](https://github.com/diegoagd10/open-combat/pull/9)
+### Catedral · [PR #6](https://github.com/diegoagd10/open-combat/pull/6) and [PR #9](https://github.com/diegoagd10/open-combat/pull/9)
 
-- [x] Modelar solo la Catedral con el kit nocturno y las cotas de `src/zocalo.ts`.
-- [x] Verificar puertas, mirador, escaleras, galerías y conexiones de ambos puentes.
-- [x] Presentar GLB, fuente de Blender, giro y triángulos en un PR separado. La versión de cerca tiene 140,909 triángulos y la de distancia tiene 33,642.
-- [x] Diego autorizó la integración de la Catedral en el repositorio.
-- [x] Corregir la bóveda y las torres en Blender, y rehacer la portada y el retablo con Tripo. La versión de cerca tiene ahora 168,266 triángulos y 5.94 MB, y la de distancia 37,727 y 1.16 MB.
-- [x] Diego aprobó la corrección de la Catedral.
+- [x] Model only the Catedral, with the night kit and the dimensions in `src/zocalo.ts`.
+- [x] Check doors, lookout, stairs, galleries and the connections of both bridges.
+- [x] Present the GLB, Blender source, turntable and triangle counts in a separate PR. The near version has 140,909 triangles and the distant one has 33,642.
+- [x] Diego authorized merging the Catedral into the repository.
+- [x] Correct the vault and the towers in Blender, and remake the portal and the altarpiece with Tripo. The near version now has 168,266 triangles and 5.94 MB, and the distant one 37,727 and 1.16 MB.
+- [x] Diego approved the corrected Catedral.
 
 ### Palacio Nacional · [PR #13](https://github.com/diegoagd10/open-combat/pull/13)
 
-- [x] Modelar el Palacio según las cotas del mapa y preparar la [comparativa, el giro, la fuente de Blender y los dos GLB](../art/models/palacio-nacional). El modelo completo tiene 59,961 triángulos y 2.91 MB. El lejano tiene 19,936 y 0.52 MB. La campana se generó una vez en Tripo por 40 créditos según la tarifa confirmada.
-- [x] Tallar el águila en Blender, corregir las tres portadas y los balcones y ajustar el bronce de la campana en ambos modelos. [Ver los acercamientos de frente y desde abajo](../art/models/palacio-nacional/README.md#portada-central).
-- [x] Verificar puertas, balcones, escaleras, patios, coberturas y accesos a los dos puentes.
-- [x] Diego aprobó el modelo.
+- [x] Model the Palacio to the map's dimensions and prepare the [comparison, the turntable, the Blender source and both GLBs](../art/models/palacio-nacional). The full model has 59,961 triangles and 2.91 MB. The distant one has 19,936 and 0.52 MB. The bell was generated once in Tripo for 40 credits, at the confirmed rate.
+- [x] Carve the eagle in Blender, correct the three portals and the balconies, and adjust the bronze of the bell in both models. [See the close-ups from the front and from below](../art/models/palacio-nacional/README.md#central-portal).
+- [x] Check doors, balconies, stairs, courtyards, cover and access to both bridges.
+- [x] Diego approved the model.
 
 ### Ayuntamiento · [PR #17](https://github.com/diegoagd10/open-combat/pull/17)
 
-- [x] Modelar el edificio de 36 × 24 m y el águila en relieve en Blender. Se reutilizó la campana del Palacio Nacional sin gastar créditos adicionales de Tripo.
-- [x] Entregar la [comparativa, el giro, el archivo de Blender y los dos GLB](../art/models/ayuntamiento). El completo tiene 59,936 triángulos y pesa 2.90 MB. El lejano tiene 19,914 y pesa 0.56 MB.
-- [x] Revisar [el relieve, los arcos y los marcos](../art/models/ayuntamiento/README.md#portada-y-balcones) de frente y desde abajo. Comprobar los 22 vanos y los 14 peldaños en ambos GLB.
-- [x] Enderezar la campana, unificar el estuco de la planta baja y dar apoyo a las vigas en ambos modelos. [Ver los acercamientos y la comparativa](../art/models/ayuntamiento/README.md#correcciones-del-modelo).
-- [x] [Recorrer el patio, la escalera y ambos puentes con el personaje](../art/models/ayuntamiento/recorrido.jpg) en una prueba local del modelo sobre las colisiones del mapa.
-- [x] Diego aprobó el modelo.
+- [x] Model the 36 × 24 m building and the eagle relief in Blender. The bell from Palacio Nacional was reused without spending more Tripo credits.
+- [x] Deliver the [comparison, the turntable, the Blender file and both GLBs](../art/models/ayuntamiento). The full one has 59,936 triangles and weighs 2.90 MB. The distant one has 19,914 and weighs 0.56 MB.
+- [x] Review [the relief, the arches and the frames](../art/models/ayuntamiento/README.md#portal-and-balconies) from the front and from below. Check the 22 openings and the 14 steps in both GLBs.
+- [x] Straighten the bell, even out the ground floor stucco and support the beams in both models. [See the close-ups and the comparison](../art/models/ayuntamiento/README.md#model-corrections).
+- [x] [Walk the courtyard, the staircase and both bridges with the character](../art/models/ayuntamiento/recorrido.jpg) in a local test of the model over the map's collisions.
+- [x] Diego approved the model.
 
-### Portales norte y sur · [PR #23](https://github.com/diegoagd10/open-combat/pull/23)
+### Portales norte and sur · [PR #23](https://github.com/diegoagd10/open-combat/pull/23)
 
-- [x] Modelar en Blender los dos bloques de 36 × 38 m con sus 24 arcos, seis entradas comerciales y dos escaleras. Se usaron 0 créditos de Tripo.
-- [x] Entregar la [comparativa, el giro, el archivo de Blender y ambos GLB](../art/models/portales). Los dos bloques juntos tienen 59,738 triángulos y pesan 2.87 MB. La versión lejana tiene 19,578 y pesa 0.54 MB.
-- [x] Revisar [arcos, marcos, faroles, muros y apoyos de las vigas](../art/models/portales/README.md#revisión-de-cerca). Verificar en ambos GLB los pasos, los 28 peldaños y las 30 coberturas.
-- [x] [Recorrer los 24 arcos, las tiendas, ambas escaleras y los tres puentes](../art/models/portales/recorrido.jpg) con el personaje y las colisiones del mapa en Chromium.
-- [x] Obtener la aprobación de Diego antes de integrar los Portales y continuar con el Monte de Piedad.
+- [x] Model in Blender the two 36 × 38 m blocks with their 24 arches, six shop entrances and two staircases. 0 Tripo credits were used.
+- [x] Deliver the [comparison, the turntable, the Blender file and both GLBs](../art/models/portales). The two blocks together have 59,738 triangles and weigh 2.87 MB. The distant version has 19,578 and weighs 0.54 MB.
+- [x] Review [arches, frames, lanterns, walls and beam supports](../art/models/portales/README.md#close-review). Check the passages, the 28 steps and the 30 pieces of cover in both GLBs.
+- [x] [Walk the 24 arches, the shops, both staircases and the three bridges](../art/models/portales/recorrido.jpg) with the character and the map's collisions in Chromium.
+- [x] Get Diego's approval before merging the Portales and moving on to the Monte de Piedad.
 
 ### Monte de Piedad · [PR #29](https://github.com/diegoagd10/open-combat/pull/29)
 
-- [x] Modelar en Blender las dos plantas de 36 × 38 m y el patio de 13 × 14 m con 28 arcos. Se usaron 0 créditos de Tripo.
-- [x] Entregar la [comparativa, el giro, el archivo de Blender y ambos GLB](../art/models/monte-de-piedad). El completo tiene 59,953 triángulos y pesa 2.87 MB. El lejano tiene 19,751 y pesa 0.67 MB.
-- [x] Revisar [el relieve, los arcos, los marcos, el estuco y las vigas](../art/models/monte-de-piedad/README.md#revisión-de-cerca). Comprobar los pasos, los 14 peldaños y las 11 coberturas en ambos GLB.
-- [x] [Recorrer los 14 arcos de la planta baja, la escalera y los dos puentes](../art/models/monte-de-piedad/recorrido.jpg) con el personaje y las colisiones del mapa en Chromium.
-- [x] Obtener la aprobación de Diego antes de integrar el Monte de Piedad y continuar con el Hotel.
+- [x] Model in Blender the two 36 × 38 m floors and the 13 × 14 m courtyard with 28 arches. 0 Tripo credits were used.
+- [x] Deliver the [comparison, the turntable, the Blender file and both GLBs](../art/models/monte-de-piedad). The full one has 59,953 triangles and weighs 2.87 MB. The distant one has 19,751 and weighs 0.67 MB.
+- [x] Review [the relief, the arches, the frames, the stucco and the beams](../art/models/monte-de-piedad/README.md#close-review). Check the passages, the 14 steps and the 11 pieces of cover in both GLBs.
+- [x] [Walk the 14 ground floor arches, the staircase and both bridges](../art/models/monte-de-piedad/recorrido.jpg) with the character and the map's collisions in Chromium.
+- [x] Get Diego's approval before merging the Monte de Piedad and moving on to the Hotel.
 
 ### Hotel · [PR #36](https://github.com/diegoagd10/open-combat/pull/36)
 
-- [x] Modelar en Blender las dos plantas de 36 × 32 m, el mirador de la esquina y la recepción. Se usaron 0 créditos de Tripo.
-- [x] Entregar la [comparativa con el arte, el giro, el archivo de Blender y ambos GLB](../art/models/hotel). El completo tiene 58,445 triángulos y pesa 2.97 MB. El lejano tiene 19,971 y pesa 0.74 MB.
-- [x] Revisar [los arcos, los balcones, el estuco y los apoyos de las vigas](../art/models/hotel/README.md#revisión-de-cerca). Comprobar las tres entradas, los seis pasos interiores, las diez ventanas abiertas, los 14 peldaños y las 11 coberturas en ambos GLB.
-- [x] [Recorrer las dos plantas y los puentes a los Portales y al Ayuntamiento](../art/models/hotel/recorrido.jpg) con Luz y las colisiones del mapa en Chromium.
-- [x] Obtener la aprobación de Diego antes de integrar el Hotel y continuar con el Edificio gemelo.
+- [x] Model in Blender the two 36 × 32 m floors, the corner bay and the reception. 0 Tripo credits were used.
+- [x] Deliver the [comparison with the art, the turntable, the Blender file and both GLBs](../art/models/hotel). The full one has 58,445 triangles and weighs 2.97 MB. The distant one has 19,971 and weighs 0.74 MB.
+- [x] Review [the arches, the balconies, the stucco and the beam supports](../art/models/hotel/README.md#close-review). Check the three entrances, the six interior passages, the ten open windows, the 14 steps and the 11 pieces of cover in both GLBs.
+- [x] [Walk both floors and the bridges to the Portales and the Ayuntamiento](../art/models/hotel/recorrido.jpg) with Luz and the map's collisions in Chromium.
+- [x] Get Diego's approval before merging the Hotel and moving on to the Edificio gemelo.
 
 ### Edificio gemelo · [PR #38](https://github.com/diegoagd10/open-combat/pull/38)
 
-- [x] Modelar en Blender las dos plantas de 28 × 24 m, las torres con antenas y el patio de 12 × 9 m. Se usaron 0 créditos de Tripo.
-- [x] Entregar la [comparativa con el arte, el giro, el archivo de Blender y ambos GLB](../art/models/edificio-gemelo). El completo tiene 59,470 triángulos y pesa 2.79 MB. El lejano tiene 19,870 y pesa 0.70 MB.
-- [x] Revisar [los arcos, los marcos, el estuco y los apoyos de las vigas](../art/models/edificio-gemelo/README.md#revisión-de-cerca). Comprobar las tres entradas, los cuatro pasos interiores, las 11 ventanas abiertas, los 14 peldaños y las nueve coberturas en ambos GLB.
-- [x] [Recorrer los diez arcos del patio en planta baja, la escalera y los puentes al Ayuntamiento y al Palacio Nacional](../art/models/edificio-gemelo/recorrido.jpg) con Luz y las colisiones del mapa en Chromium.
-- [x] Obtener la aprobación de Diego antes de integrar el Edificio gemelo y continuar con el Sagrario.
+- [x] Model in Blender the two 28 × 24 m floors, the towers with antennas and the 12 × 9 m courtyard. 0 Tripo credits were used.
+- [x] Deliver the [comparison with the art, the turntable, the Blender file and both GLBs](../art/models/edificio-gemelo). The full one has 59,470 triangles and weighs 2.79 MB. The distant one has 19,870 and weighs 0.70 MB.
+- [x] Review [the arches, the frames, the stucco and the beam supports](../art/models/edificio-gemelo/README.md#close-review). Check the three entrances, the four interior passages, the 11 open windows, the 14 steps and the nine pieces of cover in both GLBs.
+- [x] [Walk the ten ground floor arches of the courtyard, the staircase and the bridges to the Ayuntamiento and Palacio Nacional](../art/models/edificio-gemelo/recorrido.jpg) with Luz and the map's collisions in Chromium.
+- [x] Get Diego's approval before merging the Edificio gemelo and moving on to the Sagrario.
 
 ### Sagrario · [PR #40](https://github.com/diegoagd10/open-combat/pull/40)
 
-- [x] Modelar en Blender las dos plantas de 16 × 30 m, la cúpula de Talavera y los retablos. Se adaptó el relieve de la portada de la Catedral con 0 créditos de Tripo adicionales.
-- [x] Entregar la [comparativa con el arte, el giro, el archivo de Blender y ambos GLB](../art/models/sagrario). El completo tiene 59,830 triángulos y pesa 2.82 MB. El lejano tiene 19,424 y pesa 0.67 MB.
-- [x] Revisar [los arcos, los marcos, los muros y las bóvedas](../art/models/sagrario/README.md#revisión-de-cerca). Comprobar en ambos GLB las tres entradas, los dos pasos interiores, las ocho ventanas abiertas, los 14 peldaños, las seis coberturas y [la unión con la Catedral](../art/models/sagrario/catedral.jpg).
-- [x] [Recorrer las dos plantas, el callejón y los dos puentes](../art/models/sagrario/recorrido.jpg) con Luz y las colisiones del mapa en Chromium.
-- [x] Obtener la aprobación de Diego antes de integrar el Sagrario y continuar con las Ruinas.
+- [x] Model in Blender the two 16 × 30 m floors, the Talavera dome and the altarpieces. The relief of the Catedral portal was adapted with 0 additional Tripo credits.
+- [x] Deliver the [comparison with the art, the turntable, the Blender file and both GLBs](../art/models/sagrario). The full one has 59,830 triangles and weighs 2.82 MB. The distant one has 19,424 and weighs 0.67 MB.
+- [x] Review [the arches, the frames, the walls and the vaults](../art/models/sagrario/README.md#close-review). Check in both GLBs the three entrances, the two interior passages, the eight open windows, the 14 steps, the six pieces of cover and [the join with the Catedral](../art/models/sagrario/catedral.jpg).
+- [x] [Walk both floors, the alley and both bridges](../art/models/sagrario/recorrido.jpg) with Luz and the map's collisions in Chromium.
+- [x] Get Diego's approval before merging the Sagrario and moving on to Ruinas.
 
 ### Ruinas · [PR #46](https://github.com/diegoagd10/open-combat/pull/46)
 
@@ -102,47 +102,47 @@ The night map uses the approved buildings, Ruinas and the new plaza and street m
 - [x] [Walk both stairs, the pit, both gates and both upper connections](../art/models/ruinas/recorrido.jpg) with the original collisions. Check 2,969 floor and clearance samples in each of the four detail combinations.
 - [ ] Get Diego’s approval.
 
-## 3. Personajes · [PR #7](https://github.com/diegoagd10/open-combat/pull/7), [PR #8](https://github.com/diegoagd10/open-combat/pull/8), [PR #12](https://github.com/diegoagd10/open-combat/pull/12) y [PR #14](https://github.com/diegoagd10/open-combat/pull/14)
+## 3. Characters · [PR #7](https://github.com/diegoagd10/open-combat/pull/7), [PR #8](https://github.com/diegoagd10/open-combat/pull/8), [PR #12](https://github.com/diegoagd10/open-combat/pull/12) and [PR #14](https://github.com/diegoagd10/open-combat/pull/14)
 
-- [x] La cámara principal es en tercera persona.
-- [x] Los personajes pueden saltar y esquivar con un brinco a la izquierda o a la derecha. No ruedan.
-- [x] Animar a Luz con las 17 animaciones, incluidas caminar de lado y hacia atrás mientras apunta.
-- [x] Diego aprobó las animaciones de Luz.
-- [x] Esquivar con doble toque de la tecla de lado, con 1 s de espera entre esquives. Lo decidió Diego.
-- [x] Agregar el esquive al mapa de prueba, con los 3 m y los tiempos de la animación. Los valores están juntos en `src/dodge.ts`.
-- [x] Diego probó el esquive y se siente bien.
-- [x] Modelar a El Patrón y mostrarlo a Diego antes de animarlo. Diego pidió el cuello un poco más delgado y ya está corregido.
-- [x] Animar a El Patrón con las mismas 17 animaciones.
-- [x] Diego aprobó a El Patrón.
-- [x] Los dos personajes pueden usar cualquier arma. En los videos llevan la Colibrí.
-- [x] Animar a Luz y a El Patrón apuntando, disparando y recargando con la Jaguar y la Garza.
-- [x] Diego aprobó los videos con la [Jaguar](planos/index.html#arma-jaguar), la [Garza](planos/index.html#arma-garza) y los [cambios de arma](planos/index.html#portaarmas).
-- [x] Hacer las [ocho animaciones que pide la partida](juego.md#cómo-se-hace-animaciones): reposo, aparecer al revivir, golpe por la espalda, por la izquierda y por la derecha, caída hacia adelante, victoria y derrota.
-- [x] Diego aprobó los videos de las [ocho animaciones de la partida](planos/index.html#animaciones).
-- [x] Aligerar los archivos de los dos y hacer su versión de lejos. Las copias están en `art/modelos/juego` y pesan 3.7 y 3.3 MB.
+- [x] The main camera is third person.
+- [x] The characters can jump, and dodge with a hop to the left or to the right. They do not roll.
+- [x] Animate Luz with the 17 animations, including walking sideways and backward while aiming.
+- [x] Diego approved Luz's animations.
+- [x] Dodge with a double tap of the side key, with a 1 s wait between dodges. Diego decided this.
+- [x] Add the dodge to the test map, with the 3 m and the timing of the animation. The values are together in `src/dodge.ts`.
+- [x] Diego tried the dodge and it feels good.
+- [x] Model El Patrón and show him to Diego before animating him. Diego asked for a slightly thinner neck, and it is already corrected.
+- [x] Animate El Patrón with the same 17 animations.
+- [x] Diego approved El Patrón.
+- [x] Both characters can use any weapon. In the videos they carry the Colibrí.
+- [x] Animate Luz and El Patrón aiming, firing and reloading with the Jaguar and the Garza.
+- [x] Diego approved the videos with the [Jaguar](planos/index.html#arma-jaguar), the [Garza](planos/index.html#arma-garza) and the [weapon switches](planos/index.html#portaarmas).
+- [x] Make the [eight animations the match needs](juego.md#how-it-is-made-animations): idle, respawn, hits from behind, from the left and from the right, forward fall, victory and defeat.
+- [x] Diego approved the videos of the [eight match animations](planos/index.html#animaciones).
+- [x] Lighten the files of both characters and make their distant version. The copies are in `art/modelos/juego` and weigh 3.7 and 3.3 MB.
 
-## 4. Armas · [PR #15](https://github.com/diegoagd10/open-combat/pull/15) y [PR #19](https://github.com/diegoagd10/open-combat/pull/19)
+## 4. Weapons · [PR #15](https://github.com/diegoagd10/open-combat/pull/15) and [PR #19](https://github.com/diegoagd10/open-combat/pull/19)
 
-- [x] Modelar la Jaguar y la Garza, con sus piezas móviles separadas y una versión ligera.
-- [x] Hacer la versión ligera de la Colibrí, con sus piezas móviles separadas y los puntos de agarre.
-- [x] Mostrar en video cómo giran, disparan y recargan.
-- [x] Diseñar el portaarmas y probar las tres armas, en la mano y guardadas, con Luz y con El Patrón.
-- [x] Diego aprobó los modelos, los videos y el [portaarmas](planos/index.html#portaarmas).
-- [x] Diego aprobó las mecánicas propuestas de la [Jaguar](planos/index.html#modelo-jaguar) y la [Garza](planos/index.html#modelo-garza).
-- [x] Poner el portaarmas en los archivos de Luz y El Patrón, en lugar del bloque gris.
-- [x] Hacer un cambio de arma para cada una de las seis combinaciones, con las manos sobre cada arma. Los videos anteriores tenían un error: el arma nueva cruzaba el torso. [Cómo colocarlas en el juego](../art/modelos/README.md#cómo-ponerle-las-armas-al-personaje).
+- [x] Model the Jaguar and the Garza, with their moving parts separate and a light version.
+- [x] Make the light version of the Colibrí, with its moving parts separate and the grip points.
+- [x] Show on video how they turn, fire and reload.
+- [x] Design the weapon holster and test the three weapons, in hand and holstered, with Luz and with El Patrón.
+- [x] Diego approved the models, the videos and the [weapon holster](planos/index.html#portaarmas).
+- [x] Diego approved the proposed mechanics of the [Jaguar](planos/index.html#modelo-jaguar) and the [Garza](planos/index.html#modelo-garza).
+- [x] Put the weapon holster in the Luz and El Patrón files, in place of the gray block.
+- [x] Make a weapon switch for each of the six combinations, with the hands on each weapon. The earlier videos had a mistake: the new weapon crossed the torso. [How to place them in the game](../art/modelos/README.md#how-to-attach-the-weapons-to-the-character).
 
-## 5. Vehículos · [PR #16](https://github.com/diegoagd10/open-combat/pull/16) y [PR #19](https://github.com/diegoagd10/open-combat/pull/19)
+## 5. Vehicles · [PR #16](https://github.com/diegoagd10/open-combat/pull/16) and [PR #19](https://github.com/diegoagd10/open-combat/pull/19)
 
-- [x] Modelar el camión de caja, el camión de lona y el auto a partir del [arte](../art/concept/zocalo/noche/kit-vehiculos.png), con una versión de cerca, otra de lejos y otra detallada. Un intento por modelo en Tripo, unos 135 créditos en total según la tarifa publicada.
-- [x] Diego aprobó los tres modelos. [Verlos junto al arte](planos/index.html#modelo-vehiculos).
-- [x] Hacer la versión ligera y la de lejos del taxi, en Blender y sin créditos.
+- [x] Model the box truck, the canvas truck and the car from the [art](../art/concept/zocalo/noche/kit-vehiculos.png), each with a near, a distant and a detailed version. One attempt per model in Tripo, about 135 credits in total at the published rate.
+- [x] Diego approved the three models. [See them next to the art](planos/index.html#modelo-vehiculos).
+- [x] Make the light and distant versions of the taxi, in Blender and without credits.
 
-## 6. Objetos · [PR #18](https://github.com/diegoagd10/open-combat/pull/18)
+## 6. Objects · [PR #18](https://github.com/diegoagd10/open-combat/pull/18)
 
-- [x] Modelar la batería con la X, el carrete, la báscula y la calavera cúbica en Blender.
-- [x] Generar el generador y la calavera en Tripo, un intento cada uno, unos 90 créditos en total según la tarifa publicada.
-- [x] Diego aprobó los seis modelos. [Verlos junto al arte](planos/index.html#modelo-objetos).
+- [x] Model the battery with the X, the cable reel, the scale and the cube skull in Blender.
+- [x] Generate the generator and the skull in Tripo, one attempt each, about 90 credits in total at the published rate.
+- [x] Diego approved the six models. [See them next to the art](planos/index.html#modelo-objetos).
 
 ### Festival plaza · [PR #47](https://github.com/diegoagd10/open-combat/pull/47)
 
@@ -162,19 +162,21 @@ The night map uses the approved buildings, Ruinas and the new plaza and street m
 - [x] Export [near and far versions](../art/models/luces/distancias.jpg) with 8,126 and 1,874 triangles. The files weigh 0.32 MB and 0.07 MB. Tripo usage was 0 credits.
 - [ ] Get Diego’s approval for the fixtures and lighting.
 
-## 7. Poner todo en el mapa
+<a id="7-poner-todo-en-el-mapa"></a>
 
-Los modelos aprobados sustituyen a las cajas del prototipo en lo que se ve. Las cajas siguen dando las colisiones. El código está en `src/mundo.ts` y `src/modelos.ts`.
+## 7. Putting everything on the map
 
-- [x] **Edificios:** Catedral, Palacio Nacional, Ayuntamiento, Portales, Monte de Piedad, Hotel, Edificio gemelo y Sagrario.
-  - Las colisiones de las torres de la Catedral se angostaron sobre la cubierta para seguir al modelo.
-  - Las aceras ya no pasan por debajo de los edificios con modelo.
-  - De lejos se usa la versión ligera de cada uno.
-- [x] **Vehículos:** los 44.
-  - Las colisiones no cuentan los espejos. El auto y los camiones tienen una caja para el cofre y otra para el resto.
-  - Se movieron cinco que no cabían con sus medidas reales, un auto que estorbaba en una puerta del Monte de Piedad, un camión que tapaba la puerta de oriente del Hotel y un taxi que estorbaba en la de poniente del Edificio gemelo.
-- [x] **Objetos:** generadores, baterías, carretes, básculas y calaveras en los puestos y la plaza. La calavera cúbica descansa sobre una base.
-- [ ] Decidir si se cierran tres atajos. Desde el techo de los camiones en `15, 90`, `31, 134` y `165, 37` se puede saltar a un segundo piso o a un puente. Los bots no los usan.
+The approved models replace the prototype's boxes in what is seen. The boxes still provide the collisions. The code is in `src/mundo.ts` and `src/modelos.ts`.
+
+- [x] **Buildings:** Catedral, Palacio Nacional, Ayuntamiento, Portales, Monte de Piedad, Hotel, Edificio gemelo and Sagrario.
+  - The collisions of the Catedral towers were narrowed above the roof to follow the model.
+  - The sidewalks no longer run under the buildings that have a model.
+  - From a distance, the light version of each one is used.
+- [x] **Vehicles:** all 44.
+  - The collisions do not include the mirrors. The car and the trucks have one box for the hood and another for the rest.
+  - Several were moved: five that did not fit at their real size, a car in the way of a Monte de Piedad door, a truck covering the east door of the Hotel and a taxi in the way of the west door of the Edificio gemelo.
+- [x] **Objects:** generators, batteries, cable reels, scales and skulls in the stalls and the plaza. The cube skull rests on a base.
+- [ ] Decide whether to close three shortcuts. From the roofs of the trucks at `15, 90`, `31, 134` and `165, 37` you can jump to an upper floor or a bridge. The bots do not use them.
 - [x] Add [Ruinas at night](../art/models/ruinas/noche.jpg), including the west bridge. With eight characters and shadows, the [scene check](../art/models/ruinas/README.md#scene-check) peaked at 1,150,580 triangles on Medium.
 - [x] Add the [plaza at night](../art/models/plaza/noche.jpg) and [walk the six routes](../art/models/plaza/recorrido.jpg). With eight characters and shadows, the [scene check](../art/models/plaza/README.md#scene-check) peaked at 1,181,130 triangles on Medium.
 - [x] Add the [street set](../art/models/calle/noche.jpg) and [walk both subway directions and the nine bridges](../art/models/calle/recorrido.jpg). The [scene check](../art/models/calle/README.md#scene-check) peaked at 1,219,382 triangles on Medium with eight characters and shadows.
@@ -185,7 +187,7 @@ Los modelos aprobados sustituyen a las cajas del prototipo en lo que se ve. Las 
 - [x] Time the [first walk on High](../art/models/rendimiento/README.md#first-walk-on-high) at 1080p. The peak fell from 76.87 ms on [PR #49](https://github.com/diegoagd10/open-combat/pull/49) to 18.69 ms on the 1,040.43 m match route. Including free roam and the integration check with main, five fresh starts produced 162,795 frames with a maximum of 20.955 ms. None exceeded 25 ms.
 - [ ] Review [pathfinding spikes above 2 ms](../art/models/rendimiento/README.md#bot-time) with Claude.
 - [ ] Check Low on integrated laptop graphics and get Diego’s approval.
-- [x] **Personajes:** el recorrido libre usa a Luz o a El Patrón, con las velocidades de sus animaciones.
+- [x] **Characters:** free roam uses Luz or El Patrón, at the speeds of their animations.
 
 ## 8. Ultra quality
 
@@ -205,4 +207,4 @@ Waiting for Astra's pull requests of the plaza, the streets and the lights, beca
 - [ ] Adjust brightness and reflections to the new floors and lights.
 - [ ] Remove the reflections on the plain boxes once every floor has its model.
 
-Las mecánicas de combate están en el [diseño del juego](juego.md).
+The combat mechanics are in the [game design](juego.md).

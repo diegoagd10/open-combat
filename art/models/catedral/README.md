@@ -1,60 +1,60 @@
-# Catedral del Zócalo
+# Zócalo Catedral
 
-Propuesta para revisión de estilo. El exterior toma como referencia [la plaza](../../concept/zocalo/noche/07-plaza.png) y [el kit de la catedral](../../concept/zocalo/noche/kit-catedral.png). La iluminación de las columnas, el tapiz y el retablo siguen la [escena de la nave](../../concept/zocalo/noche/02-catedral.png).
+Proposal for style review. The exterior takes [the plaza](../../concept/zocalo/noche/07-plaza.png) and [the Catedral kit](../../concept/zocalo/noche/kit-catedral.png) as references. The lighting of the columns, the tapestry and the altarpiece follow the [nave scene](../../concept/zocalo/noche/02-catedral.png).
 
-![Fachada sur con campanarios abiertos y cúpula de talavera](portada.jpg)
-![Nave central vista desde el pasillo](nave.jpg)
-![Concepto, versión anterior y versión corregida](antes-y-despues.jpg)
+![South facade with open bell towers and Talavera dome](portada.jpg)
+![Central nave seen from the aisle](nave.jpg)
+![Concept, previous version and corrected version](antes-y-despues.jpg)
 
-| Cantera, nichos y rosetón | Retablo y veladoras |
+| Stone, niches and rose window | Altarpiece and votive candles |
 | --- | --- |
-| ![Detalle de la portada oeste](detalle.jpg) | ![Vista del altar](retablo.jpg) |
+| ![Detail of the west portal](detalle.jpg) | ![View of the altar](retablo.jpg) |
 
-[Ver el giro de 360° en Three.js](giro.mp4) · [Ver la cubierta desde arriba](cenital.jpg) · [Abrir el original de Blender 5.3](catedral.blend)
+[See the 360° turntable in Three.js](giro.mp4) · [See the roof from above](cenital.jpg) · [Open the Blender 5.3 original](catedral.blend)
 
-## Modelos para navegador
+## Models for the browser
 
-| Uso | Triángulos | Materiales | Bytes |
+| Use | Triangles | Materials | Bytes |
 | --- | ---: | ---: | ---: |
-| [Edificio completo](catedral.glb) | 168,266 | 16 | 5,938,776 |
-| [Exterior a distancia](catedral-lejos.glb) | 37,727 | 13 | 1,157,172 |
+| [Full building](catedral.glb) | 168,266 | 16 | 5,938,776 |
+| [Distant exterior](catedral-lejos.glb) | 37,727 | 13 | 1,157,172 |
 
-El modelo de distancia conserva el contorno de los campanarios, las campanas, la cúpula, las portadas y los vitrales. Simplifica la talla, los remates y la vegetación. Para acercarse o recorrer la nave se necesita el modelo completo. Ambos comparten origen y escala.
+The distant model keeps the outline of the bell towers, the bells, the dome, the portals and the stained glass windows. It simplifies the carving, the finials and the vegetation. Getting close or walking the nave needs the full model. Both share origin and scale.
 
-La fuente incluye módulos enlazados de bancas, pilares y campanarios. Las texturas originales están empaquetadas en Blender y en los GLB. La cantera y el pavimento del modelo completo tienen mapas de normales. La portada y el retablo usan color a 2048 px y normales a 1024 px. Las demás imágenes llegan a 1024 px por lado en la versión completa, y todas a 256 px en la lejana. Las imágenes son WebP. Ambas versiones usan colores de vértice, `KHR_mesh_quantization` y `EXT_meshopt_compression`. Para cargarlas, `GLTFLoader` necesita `setMeshoptDecoder` con el `MeshoptDecoder` que incluye Three.js. Los GLB y el archivo de Blender llevan dentro la nota de origen y derechos.
+The source includes linked modules for pews, pillars and bell towers. The original textures are packed in Blender and in the GLBs. The stone and the paving of the full model have normal maps. The portal and the altarpiece use color at 2048 px and normals at 1024 px. The other images go up to 1024 px per side in the full version, and all are 256 px in the distant one. The images are WebP. Both versions use vertex colors, `KHR_mesh_quantization` and `EXT_meshopt_compression`. To load them, `GLTFLoader` needs `setMeshoptDecoder` with the `MeshoptDecoder` included in Three.js. The GLBs and the Blender file carry the note on origin and rights inside.
 
-Las imágenes fijas se renderizaron en Cycles. La colección de presentación guarda la peana, las luces y las cámaras. Los GLB incluyen materiales emisivos en vitrales, tubos, faroles y llamas. Las luces que iluminan el entorno y la peana se añaden solo en las vistas de revisión. El vídeo muestra el GLB completo en Three.js a 24 fotogramas por segundo.
+The still images were rendered in Cycles. The presentation collection holds the plinth, the lights and the cameras. The GLBs include emissive materials on stained glass, tubes, lanterns and flames. The lights for the surroundings and the plinth are added only in the review views. The video shows the full GLB in Three.js at 24 frames per second.
 
-## Corrección
+## Correction
 
-- **Bóveda:** cada tramo entre pilares tiene ahora una bóveda de arista con nervaduras y clave. Se quitaron los picos sueltos sobre los pilares y el borde que colgaba.
-- **Torres:** el campanario es más angosto a partir de Y 16.2 y tiene un segundo cuerpo. La cruz llega a Y 35.9. El fuste, el mirador y la entrada no cambian.
-- **Portada y retablo:** se generaron en Tripo (HD v3.5) a partir del [kit](../../concept/zocalo/noche/kit-catedral.png) y se redujeron en Blender de 379,986 a 18,500 triángulos y de 392,538 a 16,500. El detalle perdido se conserva en los mapas de normales. Lo que quedaba detrás del muro se recortó para que no asomara en los arcos. Las portadas laterales y los santos junto a los rosetones reutilizan partes de esas dos piezas.
+- **Vault:** each bay between pillars now has a groin vault with ribs and a keystone. The loose spikes above the pillars and the hanging edge were removed.
+- **Towers:** the bell tower is narrower from Y 16.2 up and has a second tier. The cross reaches Y 35.9. The shaft, the lookout and the entrance do not change.
+- **Portal and altarpiece:** they were generated in Tripo (HD v3.5) from the [kit](../../concept/zocalo/noche/kit-catedral.png) and reduced in Blender from 379,986 to 18,500 triangles and from 392,538 to 16,500. The lost detail is kept in the normal maps. What was behind the wall was cut away so that it would not show through the arches. The side portals and the saints next to the rose windows reuse parts of those two pieces.
 
-## Encaje con el mapa
+## Fit with the map
 
-El GLB usa metros, eje Y vertical y las coordenadas de la función `cathedral` de [zocalo.ts](../../../src/zocalo.ts). Añadir la escena completa con transformación identidad. La fachada mira hacia +Z. Conservar las colisiones del graybox. Este piloto no modifica el motor ni sustituye la geometría visible.
+The GLB uses meters, vertical Y axis and the coordinates of the `cathedral` function in [zocalo.ts](../../../src/zocalo.ts). Add the whole scene with an identity transform. The facade faces +Z. Keep the graybox collisions. This pilot does not change the engine or replace the visible geometry.
 
-| Elemento | Medida en metros |
+| Element | Measurement in meters |
 | --- | --- |
 | Nave | X 66–112, Z 0–38 |
-| Torres | X 65.2–73.2 y 104.8–112.8, Z 32–39.5 |
-| Puertas sur | X 76–79, 86.5–91.5 y 99–102. El arco central arranca a Y 4.1 y los laterales a Y 2.8 |
-| Accesos oeste y este | Z 11–14 y 3–6 |
-| Puentes hacia Monte de Piedad y Sagrario | Z 20–23, Y 4.15, altura libre 2.7 |
-| Escaleras de las galerías | Dos de 14 peldaños desde Y 0.15 hasta 4.15 |
-| Mirador oeste | Dos tramos de 10 peldaños hasta Y 6.15 |
+| Towers | X 65.2–73.2 and 104.8–112.8, Z 32–39.5 |
+| South doors | X 76–79, 86.5–91.5 and 99–102. The central arch starts at Y 4.1 and the side ones at Y 2.8 |
+| West and east entrances | Z 11–14 and 3–6 |
+| Bridges toward Monte de Piedad and Sagrario | Z 20–23, Y 4.15, clear height 2.7 |
+| Gallery stairs | Two of 14 steps from Y 0.15 to 4.15 |
+| West lookout | Two flights of 10 steps up to Y 6.15 |
 
-Los puentes pertenecen al mapa y se mantienen sus huecos. Las cúpulas y los remates sustituyen los volúmenes de referencia sobre las cubiertas. La ornamentación no se usa para colisiones.
+The bridges belong to the map and their openings are kept. The domes and the finials replace the reference volumes on the roofs. The ornamentation is not used for collisions.
 
-Los arcos de las puertas sur bajan en las esquinas más que el hueco rectangular del mapa, por encima de la cabeza de quien pasa. Sobre la cubierta, las torres son más angostas que sus colisiones, así que ahí un disparo puede chocar sin tocar piedra visible.
+The arches of the south doors come down lower at the corners than the map's rectangular opening, above the head of anyone passing. Above the roof, the towers are narrower than their collisions, so a shot there can hit without touching visible stone.
 
-## Verificación
+## Verification
 
-Se cargaron ambos modelos con `GLTFLoader` en Chromium. Se calcularon con las colisiones del mapa las posiciones donde cabe un jugador de 1.8 m, cada 20 cm. En ellas se lanzaron rayos sobre el GLB completo hacia los lados, hacia arriba y hacia el piso. No hay geometría que invada el paso en las tres puertas sur, los accesos oeste y este, los dos puentes, la torre, la nave ni las galerías. Los pisos coinciden con los de la versión anterior.
+Both models were loaded with `GLTFLoader` in Chromium. The map's collisions were used to compute the positions where a 1.8 m player fits, every 20 cm. From them, rays were cast at the full GLB to the sides, upward and toward the floor. No geometry intrudes on the way through the three south doors, the west and east entrances, the two bridges, the tower, the nave or the galleries. The floors match those of the previous version.
 
-En el navegador, el modelo completo se dibuja en 16 llamadas y el lejano en 13. En una RTX 4060 Ti, a 1152 × 768, cada cuadro tarda menos de 4 ms. No se ha medido en equipos modestos. Falta probar el recorrido cuando el modelo se integre en el mapa.
+In the browser, the full model is drawn in 16 calls and the distant one in 13. On an RTX 4060 Ti, at 1152 × 768, each frame takes less than 4 ms. It has not been measured on modest machines. The walkthrough still has to be tested once the model is added to the map.
 
-## Licencia
+## License
 
-Todos los derechos reservados, con las [mismas condiciones que los demás modelos](../../modelos/LICENSE.md): se puede usar para jugar y desarrollar open-combat, no en otros proyectos ni para entrenar IA.
+All rights reserved, under the [same conditions as the other models](../../modelos/LICENSE.md): it may be used to play and develop open-combat, not in other projects or to train AI.

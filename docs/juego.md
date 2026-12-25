@@ -325,7 +325,7 @@ Measured at 1080p on an RTX 4060 Ti, in 44 seconds of a match between bots: abou
 - Movement and collisions still use the map code, in `src/physics.ts`. Rapier was considered at first, but what exists already climbs stairs, jumps and dodges.
 - The game advances in fixed steps of 60 per second, separate from drawing. That way it behaves the same on any screen, and it makes adding multiplayer later easier.
 - The values for weapons, health, lives, bots and match are in data files, so they can be tuned without touching the logic.
-- The models provide the image, and the map boxes still provide the collisions, with the adjustments the [plan](plan.md#7-poner-todo-en-el-mapa) asks for.
+- The models provide the image, and the map boxes still provide the collisions, with the adjustments the [plan](plan.md#7-putting-everything-on-the-map) asks for.
 - Each step adds an automatic test in Chromium, like those in `scripts/`.
 
 <a id="orden-de-trabajo"></a>
@@ -336,7 +336,7 @@ Steps 1 to 7 are already built. Diego still has to try them, and the tuning in s
 
 | Step | What is built | It is ready when |
 |---|---|---|
-| 1 | Place the approved models in the map, with the [precautions in the plan](plan.md#7-poner-todo-en-el-mapa) | Everything can be walked through without getting stuck, and the performance limits are met |
+| 1 | Place the approved models in the map, with the [precautions in the plan](plan.md#7-putting-everything-on-the-map) | Everything can be walked through without getting stuck, and the performance limits are met |
 | 2 | Luz and El Patrón instead of the box character, with their animations blended by parts, the idle, speeds, crouching and the aiming camera | The feet do not slide and you can go anywhere on the map |
 | 3 | Colibrí: firing, reloading, damage and test targets | The times and the damage match its table |
 | 4 | Jaguar, Garza and weapon switching | All three match their tables, in hand and holstered |

@@ -1,139 +1,143 @@
-# Modelos 3D
+# 3D models
 
-Todos los derechos reservados. Lee la [licencia](LICENSE.md) antes de usarlos. Puedes verlos en movimiento en [el documento](../../docs/planos/index.html#modelos).
+All rights reserved. Read the [license](LICENSE.md) before using them. You can see them in motion in [the document](../../docs/planos/index.html#modelos).
 
-| Archivo | Contenido |
+| File | Contents |
 |---|---|
-| `luz.blend` | Luz para el juego, con esqueleto, portaarmas, Colibrí en las manos y 36 animaciones. Editable en Blender 5.3. |
-| `luz.glb` | Lo mismo, listo para Three.js. |
-| `luz-detallada.glb` | Luz en alta resolución, sin esqueleto. |
-| `patron.blend` | El Patrón para el juego, con esqueleto, portaarmas, Colibrí en las manos y las mismas 36 animaciones. |
-| `patron.glb` | Lo mismo, listo para Three.js. |
-| `patron-detallado.glb` | El Patrón en alta resolución, sin esqueleto. |
-| `fuentes/` | Los scripts de Blender con los que se hicieron las ocho animaciones de la partida. Son de referencia: para ejecutarlos hacen falta las capturas originales y ajustar las rutas. |
-| `colibri.blend` | La Colibrí en alta resolución, con cuerpo, tambor, gatillo y boca separados. |
-| `colibri.glb` | Lo mismo en versión ligera, de unos 21,000 triángulos, en metros y con los puntos de agarre, para Three.js. |
-| `jaguar.blend`, `garza.blend` | La escopeta y el rifle en alta resolución, con las piezas móviles separadas y los puntos de agarre. |
-| `jaguar.glb`, `garza.glb` | Lo mismo en versión ligera, de unos 21,000 triángulos, para Three.js. |
-| `taxi.glb` | El taxi para el juego, en metros, con el origen en el piso y el frente hacia +X. |
-| `taxi-lejos.glb`, `taxi-detallado.glb` | El taxi para verse a distancia, con 1,200 triángulos, y en alta resolución. |
-| `camion-caja.glb`, `camion-lona.glb`, `auto.glb` | Vehículos para el juego, en metros, con el origen en el piso y el frente hacia +X. |
-| `camion-caja-lejos.glb`, `camion-lona-lejos.glb`, `auto-lejos.glb` | Los mismos vehículos para verse a distancia: 4,000 triángulos cada camión y 1,200 el auto. |
-| `camion-caja-detallado.glb`, `camion-lona-detallado.glb`, `auto-detallado.glb` | Los mismos vehículos en alta resolución. |
-| `bateria.glb`, `carrete.glb`, `bascula.glb`, `calavera-cubica.glb` | Objetos para el juego hechos en Blender, en metros, con el origen en el piso y el frente hacia +X. |
-| `bateria.blend`, `carrete.blend`, `bascula.blend` | Los originales editables, con las piezas separadas y los materiales de Blender. |
-| `calavera-cubica.blend` | El original editable, en una sola malla y con la pintura incluida. |
-| `generador.glb`, `calavera.glb` | Objetos para el juego generados en Tripo, también en metros y con el frente hacia +X. |
-| `generador-detallado.glb`, `calavera-detallada.glb` | Los mismos dos objetos en alta resolución. |
+| `luz.blend` | Luz for the game, with skeleton, weapon holster, Colibrí in hand and 36 animations. Editable in Blender 5.3. |
+| `luz.glb` | The same, ready for Three.js. |
+| `luz-detallada.glb` | Luz in high resolution, without a skeleton. |
+| `patron.blend` | El Patrón for the game, with skeleton, weapon holster, Colibrí in hand and the same 36 animations. |
+| `patron.glb` | The same, ready for Three.js. |
+| `patron-detallado.glb` | El Patrón in high resolution, without a skeleton. |
+| `fuentes/` | The Blender scripts used to make the eight match animations. They are for reference: running them needs the original captures and adjusted paths. |
+| `colibri.blend` | The Colibrí in high resolution, with body, drum, trigger and muzzle separate. |
+| `colibri.glb` | The same in a light version of about 21,000 triangles, in meters and with the grip points, for Three.js. |
+| `jaguar.blend`, `garza.blend` | The shotgun and the rifle in high resolution, with the moving parts separate and the grip points. |
+| `jaguar.glb`, `garza.glb` | The same in a light version of about 21,000 triangles, for Three.js. |
+| `taxi.glb` | The taxi for the game, in meters, with the origin on the ground and the front toward +X. |
+| `taxi-lejos.glb`, `taxi-detallado.glb` | The taxi for viewing at a distance, with 1,200 triangles, and in high resolution. |
+| `camion-caja.glb`, `camion-lona.glb`, `auto.glb` | Vehicles for the game, in meters, with the origin on the ground and the front toward +X. |
+| `camion-caja-lejos.glb`, `camion-lona-lejos.glb`, `auto-lejos.glb` | The same vehicles for viewing at a distance: 4,000 triangles for each truck and 1,200 for the car. |
+| `camion-caja-detallado.glb`, `camion-lona-detallado.glb`, `auto-detallado.glb` | The same vehicles in high resolution. |
+| `bateria.glb`, `carrete.glb`, `bascula.glb`, `calavera-cubica.glb` | Objects for the game made in Blender, in meters, with the origin on the ground and the front toward +X. |
+| `bateria.blend`, `carrete.blend`, `bascula.blend` | The editable originals, with separate pieces and Blender materials. |
+| `calavera-cubica.blend` | The editable original, in a single mesh and with the paint included. |
+| `generador.glb`, `calavera.glb` | Objects for the game generated in Tripo, also in meters and with the front toward +X. |
+| `generador-detallado.glb`, `calavera-detallada.glb` | The same two objects in high resolution. |
 
-## Animaciones de Luz y El Patrón
+## Animations of Luz and El Patrón
 
-Los dos tienen las mismas, a 30 cuadros por segundo. Cada modelo mide casi 1 unidad de alto. Para obtener metros, escala a Luz por 1.73 y a El Patrón por 1.80.
+Both have the same ones, at 30 frames per second. Each model is almost 1 unit tall. To get meters, scale Luz by 1.73 and El Patrón by 1.80.
 
-| Nombre | Se repite | Velocidad |
+| Name | Loops | Speed |
 |---|---|---|
-| `Sigilo` | Sí | 1 m/s |
-| `Caminar` | Sí | 1.7 m/s |
-| `Retroceder` | Sí | 1.2 m/s, hacia atrás |
-| `CaminarIzquierda` | Sí | 1.2 m/s, hacia la izquierda |
-| `CaminarDerecha` | Sí | 1.2 m/s, hacia la derecha |
-| `Trotar` | Sí | 4.3 m/s |
-| `Esprintar` | Sí | 7.5 m/s |
-| `Saltar` | No | Despega en 0.12 s y sube 1 m; 0.67 s en el aire |
-| `EsquivarIzquierda`, `EsquivarDerecha` | No | 3 m hacia un lado en unos 0.6 s |
-| `Apuntar`, `Disparar`, `Recargar`, `Agacharse`, `RecibirDano`, `Morir` | No | En el lugar, con la Colibrí |
-| `ApuntarJaguar`, `ApuntarGarza` | No | En el lugar. Sube el arma, apunta de 0.5 a 1.8 s y la baja |
-| `DispararJaguar`, `DispararGarza` | Sí | Un disparo por vuelta, a los 0.03 s: 1 s con la Jaguar y 1.9 s con la Garza |
-| `RecargarJaguar`, `RecargarGarza` | No | 3 s y 3.4 s. La carga conecta a los 2 s y a los 2.4 s |
-| `CambiarColibriPorJaguar`, `CambiarColibriPorGarza`, `CambiarJaguarPorColibri`, `CambiarJaguarPorGarza`, `CambiarGarzaPorColibri`, `CambiarGarzaPorJaguar` | No | 2.1 s. La izquierda suelta un arma a los 0.53 s y la derecha saca la otra desde los 0.6 s |
-| `Reposo` | Sí | En el lugar, 4 s |
-| `GolpeEspalda`, `GolpeIzquierda`, `GolpeDerecha` | No | 0.4 s, desde y hacia la postura de `Apuntar`. El nombre dice de dónde viene el disparo |
-| `Aparecer` | No | 2 s. Empieza con una rodilla abajo y termina en el primer cuadro de `Reposo` |
-| `CaerAdelante` | No | 2.4 s, desde la postura de `Apuntar`. Suelta la Colibrí a los 0.33 s |
-| `Victoria`, `Derrota` | No | 3.2 s, desde el primer cuadro de `Reposo`. Quédate en el último cuadro. Cada personaje tiene su gesto |
+| `Sigilo` | Yes | 1 m/s |
+| `Caminar` | Yes | 1.7 m/s |
+| `Retroceder` | Yes | 1.2 m/s, backward |
+| `CaminarIzquierda` | Yes | 1.2 m/s, to the left |
+| `CaminarDerecha` | Yes | 1.2 m/s, to the right |
+| `Trotar` | Yes | 4.3 m/s |
+| `Esprintar` | Yes | 7.5 m/s |
+| `Saltar` | No | Takes off at 0.12 s and rises 1 m; 0.67 s in the air |
+| `EsquivarIzquierda`, `EsquivarDerecha` | No | 3 m to one side in about 0.6 s |
+| `Apuntar`, `Disparar`, `Recargar`, `Agacharse`, `RecibirDano`, `Morir` | No | In place, with the Colibrí |
+| `ApuntarJaguar`, `ApuntarGarza` | No | In place. Raises the weapon, aims from 0.5 to 1.8 s and lowers it |
+| `DispararJaguar`, `DispararGarza` | Yes | One shot per loop, at 0.03 s: 1 s with the Jaguar and 1.9 s with the Garza |
+| `RecargarJaguar`, `RecargarGarza` | No | 3 s and 3.4 s. The charge connects at 2 s and at 2.4 s |
+| `CambiarColibriPorJaguar`, `CambiarColibriPorGarza`, `CambiarJaguarPorColibri`, `CambiarJaguarPorGarza`, `CambiarGarzaPorColibri`, `CambiarGarzaPorJaguar` | No | 2.1 s. The left hand releases one weapon at 0.53 s and the right hand draws the other from 0.6 s |
+| `Reposo` | Yes | In place, 4 s |
+| `GolpeEspalda`, `GolpeIzquierda`, `GolpeDerecha` | No | 0.4 s, from and back to the `Apuntar` stance. The name says where the shot comes from |
+| `Aparecer` | No | 2 s. Starts with one knee down and ends on the first frame of `Reposo` |
+| `CaerAdelante` | No | 2.4 s, from the `Apuntar` stance. Drops the Colibrí at 0.33 s |
+| `Victoria`, `Derrota` | No | 3.2 s, from the first frame of `Reposo`. Hold the last frame. Each character has their own gesture |
 
-Las animaciones de movimiento avanzan por el eje X en Blender, los esquives y los pasos de lado van por el eje Y y el salto sube por el eje Z. Al integrarlas, quita ese desplazamiento de la cadera y mueve al personaje desde el juego.
+The movement animations advance along the X axis in Blender, the dodges and side steps go along the Y axis and the jump rises along the Z axis. When you add them to the game, remove that displacement from the hips and move the character from the game.
 
-El encendido y apagado del tambor, el fogonazo y el destello de `Aparecer` se ven en los videos, pero no van en estos archivos.
+The drum lighting up and going dark, the muzzle flash and the flash in `Aparecer` appear in the videos, but they are not in these files.
 
-## Copias para la partida
+## Copies for the match
 
-`juego/` tiene copias ligeras que hace `node scripts/aligerar.mjs`: `luz.glb` y `patron.glb` sin el arma integrada y con la malla `Lejos` de 6,000 triángulos, y las tres armas de lejos. No las edites. Cambia el original y vuelve a correr el comando.
+`juego/` has light copies made by `node scripts/aligerar.mjs`: `luz.glb` and `patron.glb` without the built-in weapon and with the 6,000 triangle `Lejos` mesh, and the distant versions of the three weapons. Do not edit them. Change the original and run the command again.
 
-## Armas y portaarmas
+## Weapons and weapon holster
 
-Las armas de esta sección y `colibri.glb` están en metros, con la punta hacia +X y la parte de arriba hacia +Z en Blender. Cada arma trae estos puntos vacíos:
+The weapons in this section and `colibri.glb` are in meters, with the tip toward +X and the top toward +Z in Blender. Each weapon has these empty points:
 
-| Punto | Para qué sirve |
+| Point | What it is for |
 |---|---|
-| `ManoDerechaLuz`, `ManoIzquierdaLuz`, `ManoDerechaPatron`, `ManoIzquierdaPatron` | Posición y giro de los huesos `RightHand` y `LeftHand` al empuñarla |
-| `Enganche` | Centro de la pieza redonda que encaja en el soporte del portaarmas. `colibri.blend` también lo trae, a la escala de ese archivo: multiplica por 0.5536 para obtener metros |
-| `SalidaDisparo`, `Mira`, `Hombro` | Punta del cañón, ojo al apuntar y culata |
+| `ManoDerechaLuz`, `ManoIzquierdaLuz`, `ManoDerechaPatron`, `ManoIzquierdaPatron` | Position and rotation of the `RightHand` and `LeftHand` bones when gripping it |
+| `Enganche` | Center of the round piece that fits into the holster mount. `colibri.blend` has it too, at that file's scale: multiply by 0.5536 to get meters |
+| `SalidaDisparo`, `Mira`, `Hombro` | Tip of the barrel, eye when aiming, and stock |
 
-| Arma | Piezas móviles |
+| Weapon | Moving parts |
 |---|---|
-| Jaguar | `Corredera` retrocede 3 cm, `Cartucho` sale hacia abajo, `Gatillo` y `Boca` |
-| Garza | `Boca` retrocede 3.2 cm, `PerillaIzquierda` y `PerillaDerecha` giran sobre Y, `Bateria` sale hacia abajo y `Gatillo` |
-| Colibrí | `drum` sale hacia abajo, `trigger` y `muzzle`, con `body` como pieza principal |
+| Jaguar | `Corredera` slides back 3 cm, `Cartucho` comes out downward, `Gatillo` and `Boca` |
+| Garza | `Boca` slides back 3.2 cm, `PerillaIzquierda` and `PerillaDerecha` turn on Y, `Bateria` comes out downward, and `Gatillo` |
+| Colibrí | `drum` comes out downward, `trigger` and `muzzle`, with `body` as the main piece |
 
-La luz de `Cartucho`, `Bateria` y `drum`, este último en `colibri.glb`, tiene su propio material, para bajarla sin apagar el resto del arma.
+The light of `Cartucho`, `Bateria` and `drum`, the last one in `colibri.glb`, has its own material, so it can be dimmed without turning off the rest of the weapon.
 
-`jaguar` y `garza` traen dos animaciones, `Disparar` y `Recargar`, que mueven la corredera, el gatillo, la boca y las perillas. Duran lo mismo que las del personaje: empiézalas juntas.
+`jaguar` and `garza` have two animations, `Disparar` and `Recargar`, which move the slide, the trigger, the muzzle and the knobs. They last as long as the character's: start them together.
 
-### Cómo ponerle las armas al personaje
+### How to attach the weapons to the character
 
-Los archivos de Luz y El Patrón traen el portaarmas en la cintura, unido al hueso `mixamorig:Spine`, y la Colibrí con sus tambores. La Jaguar y la Garza se agregan en estos puntos vacíos, que ya están a escala. Coloca cada pieza en el origen del punto, sin moverla ni girarla:
+The Luz and El Patrón files have the weapon holster at the waist, attached to the `mixamorig:Spine` bone, and the Colibrí with its drums. The Jaguar and the Garza are added at these empty points, which are already to scale. Place each piece at the point's origin, without moving or rotating it:
 
-| Punto | Qué va ahí | Cuándo se usa |
+| Point | What goes there | When it is used |
 |---|---|---|
-| `Arma` | El arma en la mano. En un cambio, la que entra | Animaciones con la Jaguar o la Garza |
-| `ArmaGuardada` | El arma que se guarda | Cambios que empiezan con la Jaguar o la Garza |
-| `Carga` | El `Cartucho` o la `Bateria` del arma. Durante la recarga sale, cae y entra la nueva | Animaciones de apuntar, disparar y recargar con esa arma |
-| `CargaRepuesto1`, `CargaRepuesto2` | Copias de `Cartucho` o `Bateria` en la cadera | Las mismas, y los cambios |
+| `Arma` | The weapon in hand. In a switch, the one coming in | Animations with the Jaguar or the Garza |
+| `ArmaGuardada` | The weapon being holstered | Switches that start with the Jaguar or the Garza |
+| `Carga` | The weapon's `Cartucho` or `Bateria`. During the reload it comes out, falls, and the new one goes in | Aiming, firing and reloading animations with that weapon |
+| `CargaRepuesto1`, `CargaRepuesto2` | Copies of `Cartucho` or `Bateria` at the hip | The same ones, and the switches |
 
-- Fuera de esas animaciones, los puntos se encogen hasta desaparecer. La Colibrí y sus tambores hacen lo mismo cuando no se usan.
-- La cadera lleva las cargas del arma que está en la mano. En un cambio se encogen de 0.47 a 0.6 s y crecen de 0.6 a 0.73 s. Cambia ahí `Cartucho` por `Bateria`.
-- El arma guardada se coloca haciendo coincidir su `Enganche` con `GuardarJaguar`, `GuardarGarza` o `GuardarColibri`, con `Luz` o `Patron` al final del nombre. Los tres están en el portaarmas. Los cambios empiezan y terminan justo en esa posición.
-- `Arma` pasa de un arma a otra al empezar un cambio. Mezcla los huesos entre animaciones, pero no este punto: si lo mezclas, el arma nueva cruza el cuerpo.
+- Outside those animations, the points shrink until they disappear. The Colibrí and its drums do the same when they are not in use.
+- The hip carries the charges of the weapon in hand. In a switch they shrink from 0.47 to 0.6 s and grow from 0.6 to 0.73 s. Swap `Cartucho` for `Bateria` there.
+- The holstered weapon is placed by matching its `Enganche` with `GuardarJaguar`, `GuardarGarza` or `GuardarColibri`, with `Luz` or `Patron` at the end of the name. All three are in the weapon holster. The switches start and end exactly in that position.
+- `Arma` goes from one weapon to the other when a switch starts. Blend the bones between animations, but not this point: if you blend it, the new weapon crosses the body.
 
-## Origen
+<a id="origen"></a>
 
-| Parte | De dónde sale |
+## Origin
+
+| Part | Where it comes from |
 |---|---|
-| Mallas, texturas y esqueleto | Tripo, plan de pago |
-| Batería, carrete, báscula y calavera cúbica | Modelados y pintados en Blender a partir del arte del proyecto |
-| Piernas y cuerpo de `Caminar`, `Sigilo`, `Retroceder`, `CaminarIzquierda` y `CaminarDerecha` | Captura de movimiento de [100STYLE](https://zenodo.org/records/8127870), de Ian Mason, Sebastian Starke y Taku Komura, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| Postura de pie y balanceo de `Agacharse`, de los cambios de arma y de `Apuntar`, `Disparar` y `Recargar` con las tres armas, y postura inicial de `Morir` | Captura de movimiento de 100STYLE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| Postura de pie y torso de `Saltar`, `EsquivarIzquierda` y `EsquivarDerecha` | Captura de movimiento de 100STYLE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Las piernas y la trayectoria se hicieron en Blender |
-| Piernas y cuerpo de `Trotar` | Captura de movimiento de [Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data), de ACCAD, The Ohio State University, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
-| Torso de los cambios de arma | Captura de movimiento de [CMU Graphics Lab](http://mocap.cs.cmu.edu/), Carnegie Mellon University. Se permite en juegos, también comerciales. No se permite revender los datos, ni convertidos. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. |
-| Cuerpo completo de `Morir`, con brazos y manos | Animación `Death01` de [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html), de Quaternius, [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| Pies y cadera de `Esprintar` | Animación prediseñada de Tripo, aplicada a Luz, corregida en Blender y adaptada a El Patrón |
-| Gesto base de `RecibirDano` | Animación prediseñada de Tripo, aplicada a Luz, corregida en Blender y adaptada a El Patrón |
-| Balanceo de `Reposo`, `Victoria` y `Derrota` | Captura de movimiento de 100STYLE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Los gestos de `Victoria` y `Derrota` se hicieron en Blender |
-| Piernas y torso de `Aparecer` y `CaerAdelante` | Captura de movimiento de CMU Graphics Lab, con las mismas condiciones que la anterior |
-| Lo demás, incluidos los otros brazos, las manos y el arma | Hecho en Blender para este proyecto |
+| Meshes, textures and skeleton | Tripo, paid plan |
+| Battery, cable reel, scale and cube skull | Modeled and painted in Blender from the project's art |
+| Legs and body of `Caminar`, `Sigilo`, `Retroceder`, `CaminarIzquierda` and `CaminarDerecha` | Motion capture from [100STYLE](https://zenodo.org/records/8127870), by Ian Mason, Sebastian Starke and Taku Komura, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Standing stance and sway of `Agacharse`, of the weapon switches and of `Apuntar`, `Disparar` and `Recargar` with the three weapons, and starting stance of `Morir` | Motion capture from 100STYLE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Standing stance and torso of `Saltar`, `EsquivarIzquierda` and `EsquivarDerecha` | Motion capture from 100STYLE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The legs and the trajectory were made in Blender |
+| Legs and body of `Trotar` | Motion capture from the [Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data), by ACCAD, The Ohio State University, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| Torso of the weapon switches | Motion capture from [CMU Graphics Lab](http://mocap.cs.cmu.edu/), Carnegie Mellon University. Use in games is allowed, including commercial ones. Reselling the data is not allowed, even in converted form. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. |
+| Full body of `Morir`, with arms and hands | `Death01` animation from the [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html), by Quaternius, [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Feet and hips of `Esprintar` | Tripo preset animation, applied to Luz, corrected in Blender and adapted to El Patrón |
+| Base gesture of `RecibirDano` | Tripo preset animation, applied to Luz, corrected in Blender and adapted to El Patrón |
+| Sway of `Reposo`, `Victoria` and `Derrota` | Motion capture from 100STYLE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The gestures of `Victoria` and `Derrota` were made in Blender |
+| Legs and torso of `Aparecer` and `CaerAdelante` | Motion capture from CMU Graphics Lab, under the same conditions as the one above |
+| Everything else, including the other arms, the hands and the weapon | Made in Blender for this project |
 
-No hay material de Mixamo. Los huesos usan los nombres `mixamorig` por compatibilidad.
+There is no Mixamo material. The bones use the `mixamorig` names for compatibility.
 
-### Capturas usadas
+<a id="capturas-usadas"></a>
 
-| Animación | Archivo original | Cuadros |
+### Captures used
+
+| Animation | Original file | Frames |
 |---|---|---|
-| `Caminar` | 100STYLE, `Swat_FR.bvh` | 3699 a 3755 |
-| `Sigilo` | 100STYLE, `Crouched_FR.bvh` | 3780 a 3832, más lento |
-| `Trotar` | ACCAD, `Male1_C03_Run.bvh` | 13 a 32, un poco más lento |
-| `Retroceder` | 100STYLE, `Swat_BW.bvh` | 1058 a 1122, más rápido y con zancada más larga |
-| `CaminarIzquierda` | 100STYLE, `Swat_SW.bvh` | 3706 a 3768, más rápido y con zancada más larga |
-| `CaminarDerecha` | 100STYLE, `Swat_SW.bvh` | 3420 a 3480, más rápido y con zancada más larga |
-| `Agacharse`, `Morir`, los cambios de arma y `Apuntar`, `Disparar` y `Recargar` con las tres armas | 100STYLE, `Swat_ID.bvh` | Desde el 700; en `Morir`, solo el inicio |
-| Cambios de arma | CMU, `139_05`, *Pulling a Gun* | 84 a 200, un poco más lento |
-| `Morir` | Quaternius, `Death01` | Completa, con una patada más baja |
-| `Saltar` | 100STYLE, `Swat_ID.bvh` y `TwoFootJump_SR.bvh` | Desde el 700 y 325 a 343 |
-| `EsquivarIzquierda` | 100STYLE, `Swat_ID.bvh` y `TwoFootJump_SR.bvh` | Desde el 700 y 1657 a 1675 |
-| `EsquivarDerecha` | 100STYLE, `Swat_ID.bvh` y `TwoFootJump_SR.bvh` | Desde el 700 y 387 a 405 |
-| `Reposo`, `Victoria`, `Derrota` | 100STYLE, `Swat_ID.bvh` | 820 a 1060 |
-| `Aparecer` | CMU, `140_01` | 425 a 560 |
-| `CaerAdelante` | CMU, `139_16` | 452 a 110, al revés |
+| `Caminar` | 100STYLE, `Swat_FR.bvh` | 3699 to 3755 |
+| `Sigilo` | 100STYLE, `Crouched_FR.bvh` | 3780 to 3832, slower |
+| `Trotar` | ACCAD, `Male1_C03_Run.bvh` | 13 to 32, slightly slower |
+| `Retroceder` | 100STYLE, `Swat_BW.bvh` | 1058 to 1122, faster and with a longer stride |
+| `CaminarIzquierda` | 100STYLE, `Swat_SW.bvh` | 3706 to 3768, faster and with a longer stride |
+| `CaminarDerecha` | 100STYLE, `Swat_SW.bvh` | 3420 to 3480, faster and with a longer stride |
+| `Agacharse`, `Morir`, the weapon switches and `Apuntar`, `Disparar` and `Recargar` with the three weapons | 100STYLE, `Swat_ID.bvh` | From 700; in `Morir`, only the start |
+| Weapon switches | CMU, `139_05`, *Pulling a Gun* | 84 to 200, slightly slower |
+| `Morir` | Quaternius, `Death01` | Complete, with a lower kick |
+| `Saltar` | 100STYLE, `Swat_ID.bvh` and `TwoFootJump_SR.bvh` | From 700 and 325 to 343 |
+| `EsquivarIzquierda` | 100STYLE, `Swat_ID.bvh` and `TwoFootJump_SR.bvh` | From 700 and 1657 to 1675 |
+| `EsquivarDerecha` | 100STYLE, `Swat_ID.bvh` and `TwoFootJump_SR.bvh` | From 700 and 387 to 405 |
+| `Reposo`, `Victoria`, `Derrota` | 100STYLE, `Swat_ID.bvh` | 820 to 1060 |
+| `Aparecer` | CMU, `140_01` | 425 to 560 |
+| `CaerAdelante` | CMU, `139_16` | 452 to 110, in reverse |
 
-Cambios sobre las capturas: se adaptaron a las proporciones de Luz y de El Patrón, se cerraron los ciclos y se ajustaron el apoyo de los pies, la altura de la cadera, el torso y la mirada. Salvo en `Morir`, los brazos, las manos y el arma se animaron aparte.
+Changes to the captures: they were adapted to the proportions of Luz and El Patrón, the loops were closed, and the foot contact, the hip height, the torso and the gaze were adjusted. Except in `Morir`, the arms, the hands and the weapon were animated separately.

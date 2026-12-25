@@ -1,82 +1,82 @@
-# Hotel del Zócalo
+# Zócalo Hotel
 
-[PR #36](https://github.com/diegoagd10/open-combat/pull/36) · [Comparar con el arte](comparacion.jpg) · [Giro de 360°](giro.mp4) · [Recorrido con Luz](paseo.mp4) · [Ver el trayecto completo](recorrido.jpg) · [Abrir en Blender 5.3](hotel.blend)
+[PR #36](https://github.com/diegoagd10/open-combat/pull/36) · [Compare with the art](comparacion.jpg) · [360° turntable](giro.mp4) · [Walkthrough with Luz](paseo.mp4) · [See the full route](recorrido.jpg) · [Open in Blender 5.3](hotel.blend)
 
-![Esquina noreste del Hotel con los balcones curvos, el toldo color vino y los faroles encendidos](esquina.jpg)
+![Northeast corner of the Hotel with the curved balconies, the wine-colored awning and the lanterns lit](esquina.jpg)
 
-El Hotel ocupa la esquina suroeste del mapa. Tiene dos entradas al norte y una al oriente, junto a la recepción. Al fondo del salón sur, la escalera sube a la galería que comunica con los Portales y el Ayuntamiento. Diego aprobó el modelo y ya está en el mapa que se juega.
+The Hotel occupies the southwest corner of the map. It has two entrances to the north and one to the east, next to the reception. At the back of the south hall, the staircase goes up to the gallery that connects with the Portales and the Ayuntamiento. Diego approved the model and it is already on the playable map.
 
-| Modelo para Three.js | Triángulos | Tamaño | Materiales | Bytes |
+| Model for Three.js | Triangles | Size | Materials | Bytes |
 | --- | ---: | ---: | ---: | ---: |
-| [Completo](hotel.glb) | 58,445 | 2.97 MB | 35 | 2,973,796 |
-| [A distancia](hotel-lejos.glb) | 19,971 | 0.74 MB | 33 | 735,540 |
+| [Full](hotel.glb) | 58,445 | 2.97 MB | 35 | 2,973,796 |
+| [Distant](hotel-lejos.glb) | 19,971 | 0.74 MB | 33 | 735,540 |
 
-La [comparativa de ambos GLB](distancias.jpg) repite cinco vistas con la misma cámara y luz. La versión lejana conserva los accesos, las rejas, las jardineras, el tapiz de la escalera y las coberturas. Simplifica la forja, las molduras, los faroles y el mobiliario.
+The [comparison of both GLBs](distancias.jpg) repeats five views with the same camera and light. The distant version keeps the entrances, the grilles, the planters, the stair carpet and the cover. It simplifies the ironwork, the moldings, the lanterns and the furniture.
 
-## Del arte al mapa
+## From the art to the map
 
-El [kit de fachadas](../../concept/zocalo/noche/kit-fachadas.png) muestra una entrada en la esquina, dos hileras de balcones y un toldo de gajos. Se hicieron tres ajustes para conservar las zonas transitables.
+The [facades kit](../../concept/zocalo/noche/kit-fachadas.png) shows an entrance at the corner, two rows of balconies and a segmented awning. Three adjustments were made to keep the walkable areas.
 
-- La esquina redonda es un mirador acristalado sobre el zócalo cuadrado del mapa. Las puertas abiertas están en la [fachada norte](frente.jpg) y el [costado de oriente](costado.jpg). El toldo norte queda por debajo de la losa del puente de los Portales.
-- La hilera más alta de ventanas es decorativa. Se mantiene el ritmo de tres niveles del dibujo dentro de las dos plantas del mapa. Los balcones de la galería dejan libres las diez ventanas abiertas.
-- El tablero de llaves, el libro de visitas, la lámpara y el timbre del [kit de comercio](../../concept/zocalo/noche/kit-comercio.png) se empotran en el muro de oriente. Los dos mostradores que sirven de cobertura conservan sus medidas y posiciones. Las macetas del mirador se alojan en el zócalo para dejar libre la acera.
+- The round corner is a glazed bay on the map's square plinth. The open doors are on the [north facade](frente.jpg) and the [east side](costado.jpg). The north awning sits below the slab of the Portales bridge.
+- The highest row of windows is decorative. The three-level rhythm of the drawing is kept within the map's two floors. The gallery balconies leave the ten open windows clear.
+- The key board, the guest book, the lamp and the bell of the [shops kit](../../concept/zocalo/noche/kit-comercio.png) are built into the east wall. The two counters that serve as cover keep their measurements and positions. The flowerpots of the bay sit in the plinth to leave the sidewalk clear.
 
-![La fachada y la recepción junto a las dos referencias del arte conceptual](comparacion.jpg)
+![The facade and the reception next to the two references from the concept art](comparacion.jpg)
 
-## Medidas del mapa
+## Map measurements
 
-Se tomaron las cotas de [la función del Hotel](../../../src/zocalo.ts#L149-L166), [los dos puentes](../../../src/zocalo.ts#L413-L418) y [el constructor del mapa](../../../src/builder.ts). Ambos GLB se cargan en el origen del mapa, en metros, con Y hacia arriba y sin rotación ni cambio de escala. Las coordenadas de Three.js (X, Y, Z) corresponden a (X, −Z, Y) en Blender.
+The dimensions were taken from [the Hotel function](../../../src/zocalo.ts#L149-L166), [the two bridges](../../../src/zocalo.ts#L413-L418) and [the map builder](../../../src/builder.ts). Both GLBs load at the map's origin, in meters, with Y up and without rotation or scale changes. The Three.js coordinates (X, Y, Z) correspond to (X, −Z, Y) in Blender.
 
-| Elemento | Límites en el mapa, en metros | Medida |
+| Element | Limits on the map, in meters | Measurement |
 | --- | --- | --- |
-| Edificio | X 0–36, Z 138–170 | 36 × 32 m |
-| Planta baja | Piso a 0.15, techo a 3.85 | 3.70 m libres entre losas |
-| Planta alta | Piso a 4.15, techo a 8.80 | 4.65 m entre losas, azotea a 9.20 m |
-| Dos entradas al norte | X 6–9 y 26–29 | 3 × 2.90 m cada una |
-| Entrada de oriente | Z 149–152 | 3 × 2.90 m |
-| Escalera de 14 peldaños | Sube de X 13 a 7 en Z 166.40–168.80 | 6 × 2.40 m |
-| Hueco de la escalera | X 7–13.50, Z 166.40–168.80 | 6.50 × 2.40 m, barandal de 1 m |
-| Puente de los Portales | Norte, X 24–27, Z 130–138 | Paso de 3 × 2.70 m, puente de 8 m |
-| Puente del Ayuntamiento | Oriente, X 36–52, Z 156–159 | Paso de 3 × 2.70 m, puente de 16 m |
-| Ventanas abiertas | Cinco al norte y cinco al oriente, de 5.05 a 6.75 de altura | 2 × 1.70 m cada una |
+| Building | X 0–36, Z 138–170 | 36 × 32 m |
+| Ground floor | Floor at 0.15, ceiling at 3.85 | 3.70 m clear between slabs |
+| Upper floor | Floor at 4.15, ceiling at 8.80 | 4.65 m between slabs, rooftop at 9.20 m |
+| Two north entrances | X 6–9 and 26–29 | 3 × 2.90 m each |
+| East entrance | Z 149–152 | 3 × 2.90 m |
+| Staircase of 14 steps | Rises from X 13 to 7 at Z 166.40–168.80 | 6 × 2.40 m |
+| Stairwell | X 7–13.50, Z 166.40–168.80 | 6.50 × 2.40 m, 1 m railing |
+| Portales bridge | North, X 24–27, Z 130–138 | 3 × 2.70 m passage, 8 m bridge |
+| Ayuntamiento bridge | East, X 36–52, Z 156–159 | 3 × 2.70 m passage, 16 m bridge |
+| Open windows | Five to the north and five to the east, from 5.05 to 6.75 in height | 2 × 1.70 m each |
 
-Los tabiques dejan tres pasos por planta, dos de 2.50 m y uno de 3 m de ancho, todos de 2.90 m de alto. En la planta baja hay dos mostradores de 5 × 1.10 × 1.10 m y cuatro cajas de cobertura. En la planta alta hay otras cinco. Las nueve cajas son cuatro baúles de viaje y cinco cajones, todos de 1.40 m por lado.
+The partitions leave three passages per floor, two 2.50 m wide and one 3 m wide, all 2.90 m high. On the ground floor there are two 5 × 1.10 × 1.10 m counters and four cover crates. On the upper floor there are another five. The nine crates are four travel trunks and five boxes, all 1.40 m per side.
 
-La [vista sin cubierta](sin-cubierta.jpg) muestra la distribución de la galería. Para esa vista se ocultaron la losa de la azotea, las vigas superiores y sus faroles. En las [dos plantas](plantas.jpg) se superponen las colisiones a cortes del GLB completo. El mapa aporta ambos puentes y la acera. Al sustituir la geometría visible hay que conservar la franja exterior de la acera y evitar que se duplique bajo el piso.
+The [view without the roof](sin-cubierta.jpg) shows the layout of the gallery. For that view the rooftop slab, the upper beams and their lanterns were hidden. In the [two floors](plantas.jpg) the collisions are overlaid on sections of the full GLB. The map provides both bridges and the sidewalk. When replacing the visible geometry, keep the outer strip of the sidewalk and avoid duplicating it under the floor.
 
-![Vestíbulo, mostrador, reloj y tablero de llaves junto a la salida de oriente](vestibulo.jpg)
+![Lobby, counter, clock and key board next to the east exit](vestibulo.jpg)
 
-## Revisión de cerca
+## Close review
 
-[Arcos, toldos y balcones de frente y desde abajo](detalles.jpg) · [Muros y vigas](muros-y-vigas.jpg) · [Recepción, equipaje y salidas altas](interior.jpg) · [Escalera](escalera.jpg) · [Galería](galeria.jpg)
+[Arches, awnings and balconies from the front and from below](detalles.jpg) · [Walls and beams](muros-y-vigas.jpg) · [Reception, luggage and upper exits](interior.jpg) · [Staircase](escalera.jpg) · [Gallery](galeria.jpg)
 
-Las roscas de los arcos son continuas. Los marcos unen las jambas y el dintel en una sola pieza. Las hojas de cedro abiertas quedan recogidas en las jambas. Los faroles del vestíbulo cuelgan de las vigas y las cuatro llaves largas del tablero tienen volumen.
+The arch rings are continuous. The frames join the jambs and the lintel in a single piece. The open cedar leaves fold back into the jambs. The lobby lanterns hang from the beams and the four long keys on the board have volume.
 
-En Blender se revisaron las normales, la continuidad de las piezas y los dos apoyos de cada viga, 125 en el modelo completo y 47 en el lejano. No quedaron piezas sueltas. En ambos GLB se compararon las coordenadas de textura y el color en 2,646 puntos de unión del estuco.
+In Blender, the normals, the continuity of the pieces and the two supports of each beam were reviewed, 125 in the full model and 47 in the distant one. No loose pieces were left. In both GLBs, the texture coordinates and the color were compared at 2,646 joining points of the stucco.
 
-## Pruebas de paso
+## Passage tests
 
-- Se hicieron 53 comprobaciones por GLB después de descomprimirlo. Cubren las tres entradas, los seis pasos interiores, las diez ventanas abiertas, las dos salidas altas, las losas y barandales de ambos puentes, los 14 peldaños, el descanso y las 11 coberturas. La desviación máxima de los peldaños y las coberturas quedó por debajo de 0.30 mm.
-- En una cuadrícula de 2 cm se compararon los suelos y las superficies del modelo con el espacio del personaje, de 0.35 m de radio y 1.80 m de alto. Se comprobaron 4,785,048 posiciones por GLB con una tolerancia de 3 mm. Se encontraron cero huecos y cero obstáculos añadidos.
-- La [física del juego](../../../src/physics.ts) completó 200 pruebas con Luz. Incluyen recorridos en ambos sentidos por el centro y los laterales de cada acceso, la escalera y los puentes, además de vueltas a las 11 coberturas.
-- En una compilación temporal de `mapa.html` solo se sustituyó la geometría visible del Hotel y de la acera que coincide con su piso. Con los controles, la cámara al hombro y las colisiones de `main`, Luz recorrió **416.31 m seguidos con cada GLB**. Subió y bajó la escalera y recorrió los dos puentes de ida y vuelta. Mantuvo contacto con el suelo durante los 5,809 pasos de simulación de cada prueba.
+- 53 checks were made per GLB after decompressing it. They cover the three entrances, the six interior passages, the ten open windows, the two upper exits, the slabs and railings of both bridges, the 14 steps, the landing and the 11 pieces of cover. The maximum deviation of the steps and the cover was below 0.30 mm.
+- On a 2 cm grid, the floors and surfaces of the model were compared with the character's space, 0.35 m in radius and 1.80 m tall. 4,785,048 positions per GLB were checked with a 3 mm tolerance. Zero gaps and zero added obstacles were found.
+- The [game's physics](../../../src/physics.ts) completed 200 tests with Luz. They include walks in both directions through the center and the sides of each entrance, the staircase and the bridges, as well as laps around the 11 pieces of cover.
+- In a temporary build of `mapa.html`, only the visible geometry of the Hotel and of the sidewalk that coincides with its floor was replaced. With the controls, the shoulder camera and the collisions of `main`, Luz walked **416.31 m in a row with each GLB**. She went up and down the staircase and crossed both bridges and back. She kept contact with the ground during the 5,809 simulation steps of each test.
 
-El [video de 24 segundos](paseo.mp4) reúne ocho tomas con luz de apoyo. La [lámina del recorrido](recorrido.jpg) muestra el trayecto continuo y las capturas. En la última fila se repite la entrada por oriente con la iluminación original del juego, primero con las cajas del mapa y luego con cada GLB.
+The [24-second video](paseo.mp4) gathers eight shots with supporting light. The [walkthrough sheet](recorrido.jpg) shows the continuous route and the captures. The last row repeats the east entrance with the game's original lighting, first with the map's boxes and then with each GLB.
 
-![Ruta de Luz por el Hotel, el Ayuntamiento y los Portales con la cámara del juego](recorrido.jpg)
+![Luz's route through the Hotel, the Ayuntamiento and the Portales with the game's camera](recorrido.jpg)
 
-## Archivos y origen
+## Files and origin
 
-El Hotel se modeló en Blender con **0 créditos de Tripo**. Se adaptaron arcos, ventanas, balcones y faroles de los Portales y del Monte de Piedad. La cantera, el damero, la madera y la forja proceden del proyecto. Los toldos, los rótulos, las alfombras y el tablero de llaves se prepararon para el Hotel.
+The Hotel was modeled in Blender with **0 Tripo credits**. Arches, windows, balconies and lanterns from the Portales and the Monte de Piedad were adapted. The stone, the checkerboard floor, the wood and the ironwork come from the project. The awnings, the signs, the carpets and the key board were prepared for the Hotel.
 
-El [archivo de Blender](hotel.blend) guarda 33 imágenes empaquetadas y 203 objetos que comparten 63 mallas. Los ocho apliques exteriores comparten una malla. La colección `Presentación · solo Blender` contiene las luces y las 56 cámaras de revisión.
+The [Blender file](hotel.blend) holds 33 packed images and 203 objects that share 63 meshes. The eight exterior wall lamps share a mesh. The `Presentación · solo Blender` collection contains the lights and the 56 review cameras.
 
-Las vistas de arquitectura se renderizaron en Cycles. El [giro de 15 segundos](giro.mp4), las plantas y la comparativa de distancias muestran los GLB en Three.js. Los dos videos son H.264 de 1280 × 720 a 24 fotogramas por segundo.
+The architecture views were rendered in Cycles. The [15-second turntable](giro.mp4), the floor plans and the distance comparison show the GLBs in Three.js. Both videos are 1280 × 720 H.264 at 24 frames per second.
 
-Los dos GLB usan la misma compresión que la Catedral, con cuantización, Meshopt y texturas WebP incrustadas. Se cargan con `GLTFLoader` y `MeshoptDecoder`. Se exportaron sin cámaras, luces ni fondo de estudio. El validador de Khronos informó de cero errores y cero advertencias en ambos archivos.
+Both GLBs use the same compression as the Catedral, with quantization, Meshopt and embedded WebP textures. They load with `GLTFLoader` and `MeshoptDecoder`. They were exported without cameras, lights or studio background. The Khronos validator reported zero errors and zero warnings in both files.
 
-## Licencia
+## License
 
-Copyright © 2026 diegoagd10. Todos los derechos reservados. Se aplica la [licencia de modelos de open-combat](../../modelos/LICENSE.md) a los modelos, las imágenes y los videos.
+Copyright © 2026 diegoagd10. All rights reserved. The [open-combat model license](../../modelos/LICENSE.md) applies to the models, the images and the videos.
 
-El recorrido usa a Luz y las [animaciones del proyecto](../../modelos/README.md#origen). La animación `Trotar` adapta una captura de [Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data), de ACCAD, The Ohio State University, con licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Las capturas de movimiento mantienen [sus créditos y licencias](../../modelos/LICENSE.md#capturas-de-movimiento-de-terceros).
+The walkthrough uses Luz and the [project's animations](../../modelos/README.md#origin). The `Trotar` animation adapts a capture from the [Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data), by ACCAD, The Ohio State University, licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The motion captures keep [their credits and licenses](../../modelos/LICENSE.md#third-party-motion-capture).

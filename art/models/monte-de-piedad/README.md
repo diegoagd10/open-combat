@@ -1,79 +1,79 @@
-# Monte de Piedad del Zócalo
+# Zócalo Monte de Piedad
 
-[PR #29](https://github.com/diegoagd10/open-combat/pull/29) · [Comparar con el arte](comparacion.jpg) · [Giro de 360°](giro.mp4) · [Caminar con el personaje](paseo.mp4) · [Trazado del recorrido](recorrido.jpg) · [Abrir en Blender 5.3](monte-de-piedad.blend)
+[PR #29](https://github.com/diegoagd10/open-combat/pull/29) · [Compare with the art](comparacion.jpg) · [360° turntable](giro.mp4) · [Walk with the character](paseo.mp4) · [Walkthrough route](recorrido.jpg) · [Open in Blender 5.3](monte-de-piedad.blend)
 
-![Galería alta del Monte de Piedad, con el patio a la izquierda y las vitrinas a la derecha](galeria.jpg)
+![Upper gallery of the Monte de Piedad, with the courtyard on the left and the display cases on the right](galeria.jpg)
 
-El edificio ocupa la esquina noroeste del mapa. La entrada de la plaza conduce al patio y la escalera del norte sube a las galerías que conectan con la Catedral y los Portales. Diego aprobó el modelo y ya está en el mapa que se juega.
+The building occupies the northwest corner of the map. The plaza entrance leads to the courtyard, and the north staircase goes up to the galleries that connect with the Catedral and the Portales. Diego approved the model and it is already on the playable map.
 
-| Modelo para Three.js | Triángulos | Tamaño | Materiales | Bytes |
+| Model for Three.js | Triangles | Size | Materials | Bytes |
 | --- | ---: | ---: | ---: | ---: |
-| [Completo](monte-de-piedad.glb) | 59,953 | 2.87 MB | 36 | 2,866,824 |
-| [A distancia](monte-de-piedad-lejos.glb) | 19,751 | 0.67 MB | 33 | 672,920 |
+| [Full](monte-de-piedad.glb) | 59,953 | 2.87 MB | 36 | 2,866,824 |
+| [Distant](monte-de-piedad-lejos.glb) | 19,751 | 0.67 MB | 33 | 672,920 |
 
-La [comparativa de los dos GLB](distancias.jpg) muestra los mismos cuatro encuadres en Three.js. El lejano conserva las dos plantas, los pasos, las ventanas, los 14 peldaños y las 11 coberturas. Simplifica las molduras, los arcos, la forja y el interior de las vitrinas.
+The [comparison of the two GLBs](distancias.jpg) shows the same four framings in Three.js. The distant one keeps both floors, the passages, the windows, the 14 steps and the 11 pieces of cover. It simplifies the moldings, the arches, the ironwork and the inside of the display cases.
 
-![Entrada desde la plaza. A la izquierda del rosetón se ve el acceso alto al puente de la Catedral](frente.jpg)
+![Entrance from the plaza. To the left of the rose window is the upper access to the Catedral bridge](frente.jpg)
 
-## Medidas del mapa
+## Map measurements
 
-Las cotas proceden de [la función que genera el Monte de Piedad](../../../src/zocalo.ts#L75-L91), [los puentes](../../../src/zocalo.ts#L394-L406) y [el constructor del mapa](../../../src/builder.ts). Ambos GLB se cargan en el origen, en metros, con Y hacia arriba, sin rotar ni cambiar de escala. En Blender los ejes (X, Y, Z) del mapa corresponden a (X, −Z, Y).
+The dimensions come from [the function that generates the Monte de Piedad](../../../src/zocalo.ts#L75-L91), [the bridges](../../../src/zocalo.ts#L394-L406) and [the map builder](../../../src/builder.ts). Both GLBs load at the origin, in meters, with Y up, without rotating or changing the scale. In Blender, the map's axes (X, Y, Z) correspond to (X, −Z, Y).
 
-| Elemento | Límites en el mapa, en metros | Medida |
+| Element | Limits on the map, in meters | Measurement |
 | --- | --- | --- |
-| Edificio | X 0–36, Z 0–38 | 36 × 38 m |
-| Patio y hueco de la cubierta | X 12–25, Z 12–26 | 13 × 14 m |
-| Entrada de la plaza | Oriente, Z 15–19 | 4 × 3.50 m |
-| Dos entradas al sur | X 8–11 y 27–30 | 3 × 2.90 m cada una |
-| Escalera de 14 peldaños | Sube de X 12 a 6, en Z 1.2–3.4 | 6 × 2.20 m |
-| Hueco de la escalera | X 6–12.5, Z 1.2–3.4 | 6.50 × 2.20 m |
-| Salida a la Catedral | Oriente, Z 20–23 | 3 × 2.70 m, puente de 30 m |
-| Salida a los Portales | Sur, X 22–25 | 3 × 2.70 m, puente de 8 m |
+| Building | X 0–36, Z 0–38 | 36 × 38 m |
+| Courtyard and roof opening | X 12–25, Z 12–26 | 13 × 14 m |
+| Plaza entrance | East, Z 15–19 | 4 × 3.50 m |
+| Two south entrances | X 8–11 and 27–30 | 3 × 2.90 m each |
+| Staircase of 14 steps | Rises from X 12 to 6, at Z 1.2–3.4 | 6 × 2.20 m |
+| Stairwell | X 6–12.5, Z 1.2–3.4 | 6.50 × 2.20 m |
+| Exit to the Catedral | East, Z 20–23 | 3 × 2.70 m, 30 m bridge |
+| Exit to the Portales | South, X 22–25 | 3 × 2.70 m, 8 m bridge |
 
-- La planta baja va de 0.15 a 3.85 m, la alta de 4.15 a 8.80 m y la azotea queda a 9.20 m. La barandilla que rodea el patio mide 1 m de alto.
-- Los 14 pilares de cada planta tienen basas de 0.80 × 0.80 m. Los seis arcos del norte y del sur dejan 3.533 m entre basas. Los ocho del oriente y del poniente dejan 2.70 m.
-- En la planta alta hay seis ventanas abiertas al sur y seis al oriente. Cada una deja libres 2 × 1.70 m entre las cotas 5.05 y 6.75 m. Los tabiques interiores tienen tres pasos en la planta baja y dos en la alta.
+- The ground floor goes from 0.15 to 3.85 m, the upper floor from 4.15 to 8.80 m, and the rooftop is at 9.20 m. The railing around the courtyard is 1 m high.
+- The 14 pillars on each floor have 0.80 × 0.80 m bases. The six arches to the north and south leave 3.533 m between bases. The eight to the east and west leave 2.70 m.
+- On the upper floor there are six open windows to the south and six to the east. Each one leaves 2 × 1.70 m clear between heights 5.05 and 6.75 m. The interior partitions have three passages on the ground floor and two on the upper one.
 
-La [vista de las dos plantas](plantas.jpg) superpone al modelo las colisiones del juego. Los puentes y la acera pertenecen al mapa. Al sustituir la geometría visible hay que conservar el borde exterior de la acera y evitar duplicar su superficie bajo el piso.
+The [view of both floors](plantas.jpg) overlays the game's collisions on the model. The bridges and the sidewalk belong to the map. When replacing the visible geometry, keep the outer edge of the sidewalk and avoid duplicating its surface under the floor.
 
-## Del arte al mapa
+## From the art to the map
 
-El damero, el estuco verde y las vigas de cedro siguen la [galería de empeños del arte conceptual](../../concept/zocalo/noche/04-monte-de-piedad.png). En la planta alta, la luz cian del patio contrasta con la magenta de las vitrinas. La [fachada](fachada.jpg) sigue la cantera, el estuco rojo y las cornisas con hiedra del [kit de fachadas](../../concept/zocalo/noche/kit-fachadas.png).
+The checkerboard floor, the green stucco and the cedar beams follow the [pawnshop gallery in the concept art](../../concept/zocalo/noche/04-monte-de-piedad.png). On the upper floor, the cyan light of the courtyard contrasts with the magenta of the display cases. The [facade](fachada.jpg) follows the stone, the red stucco and the ivy-covered cornices of the [facades kit](../../concept/zocalo/noche/kit-fachadas.png).
 
-- El mapa deja un patio más pequeño en proporción al edificio que el del kit. La cubierta llega hasta el límite del hueco. En la [vista sin cubierta](sin-cubierta.jpg) se ocultaron la losa de la azotea, las vigas altas y sus lámparas para mostrar la distribución. Las hojas de madera quedan recogidas en las jambas para mantener libres las tres entradas. Las rejas van sobre paños ciegos.
-- Las vitrinas del [kit de comercio](../../concept/zocalo/noche/kit-comercio.png) se empotran en los muros. Las seis coberturas de abajo son dos cajas fuertes, tres cajones y la fuente. Las cinco de arriba son cajas fuertes. Todas conservan los límites del cubo de 1.40 m por lado.
-- La [fuente del patio](patio.jpg) ocupa la cobertura en X 17–18.4 y Z 18–19.4. El zócalo de Talavera marca la base y el remate de latón alcanza las cuatro esquinas a 1.55 m del origen del mapa.
+- The map leaves a courtyard that is smaller, in proportion to the building, than the kit's. The roof reaches the edge of the opening. In the [view without the roof](sin-cubierta.jpg) the rooftop slab, the upper beams and their lamps were hidden to show the layout. The wooden leaves fold back into the jambs to keep the three entrances clear. The grilles sit on blind panels.
+- The display cases of the [shops kit](../../concept/zocalo/noche/kit-comercio.png) are built into the walls. The six pieces of cover downstairs are two safes, three crates and the fountain. The five upstairs are safes. All keep the limits of the cube of 1.40 m per side.
+- The [courtyard fountain](patio.jpg) occupies the cover at X 17–18.4 and Z 18–19.4. The Talavera plinth marks the base, and the brass finial reaches the four corners at 1.55 m from the map's origin.
 
-![Galería, fachada, patio y mobiliario frente al arte conceptual del proyecto](comparacion.jpg)
+![Gallery, facade, courtyard and furniture next to the project's concept art](comparacion.jpg)
 
-## Revisión de cerca
+## Close review
 
-[Portada, arcos y balcones de frente y desde abajo](detalles.jpg) · [Estuco y apoyos de las vigas](muros-y-vigas.jpg) · [Costado sur](costado.jpg) · [Escalera](escalera.jpg)
+[Portal, arches and balconies from the front and from below](detalles.jpg) · [Stucco and beam supports](muros-y-vigas.jpg) · [South side](costado.jpg) · [Staircase](escalera.jpg)
 
-El rosetón tiene doce pétalos tallados en relieve. Las roscas de los arcos son continuas entre apoyos y las jambas se unen a los dinteles. En Blender se comprobaron las normales, la continuidad del estuco y las uniones del conjunto. No quedaron piezas sueltas. Se verificaron los dos apoyos de cada una de las 136 vigas del modelo completo y las 88 del lejano.
+The rose window has twelve petals carved in relief. The arch rings are continuous between supports and the jambs join the lintels. In Blender, the normals, the continuity of the stucco and the joints of the whole were checked. No loose pieces were left. The two supports of each of the 136 beams in the full model and the 88 in the distant one were checked.
 
-![Relieve del rosetón, entradas, arco del patio y balcón de la fachada](detalles.jpg)
+![Relief of the rose window, entrances, courtyard arch and facade balcony](detalles.jpg)
 
-## Pruebas de paso
+## Passage tests
 
-- Se hicieron 62 comprobaciones por GLB después de descomprimirlo. Cubren los 14 arcos de abajo, las tres entradas, los cinco pasos interiores, las dos salidas altas, las 12 ventanas, los 14 peldaños, el descanso y las 11 coberturas. La desviación máxima de los peldaños y las coberturas fue inferior a 0.30 mm tras cuantizar la geometría.
-- Se comparó el espacio del personaje con los suelos y obstáculos en una cuadrícula de 2 cm. En las 5,300,902 posiciones comprobadas por GLB se encontraron cero huecos y cero obstáculos añadidos. Se usaron el radio de 0.35 m y la altura de 1.80 m del personaje, con 3 mm de tolerancia.
-- La [física del juego](../../../src/physics.ts) completó 272 pruebas de movimiento. Se recorrió cada arco por el centro y por cuatro trazados laterales en ambos sentidos.
-- En una compilación temporal de `mapa.html` se sustituyó la geometría visible del Monte por el GLB completo. Con los controles y las colisiones del juego, el personaje caminó **514.17 m seguidos**. Cruzó los 14 arcos de la planta baja, subió y bajó la escalera y recorrió ambos puentes de ida y vuelta.
-- El [video de 18 segundos](paseo.mp4) reúne seis tomas con luz de apoyo. El personaje, los puentes y los edificios vecinos conservan el aspecto del prototipo. La [lámina del recorrido](recorrido.jpg) muestra el trayecto completo. En la última fila se repite la entrada desde la calle con el ciclo de juego y la iluminación originales, primero en el prototipo y luego con cada GLB.
+- 62 checks were made per GLB after decompressing it. They cover the 14 arches downstairs, the three entrances, the five interior passages, the two upper exits, the 12 windows, the 14 steps, the landing and the 11 pieces of cover. The maximum deviation of the steps and the cover was under 0.30 mm after quantizing the geometry.
+- The character's space was compared with the floors and obstacles on a 2 cm grid. In the 5,300,902 positions checked per GLB, zero gaps and zero added obstacles were found. The character's 0.35 m radius and 1.80 m height were used, with a 3 mm tolerance.
+- The [game's physics](../../../src/physics.ts) completed 272 movement tests. Each arch was walked through the center and along four side paths in both directions.
+- In a temporary build of `mapa.html`, the visible geometry of the Monte was replaced with the full GLB. With the game's controls and collisions, the character walked **514.17 m in a row**. It crossed the 14 ground floor arches, went up and down the staircase and crossed both bridges and back.
+- The [18-second video](paseo.mp4) gathers six shots with supporting light. The character, the bridges and the neighboring buildings keep the prototype's look. The [walkthrough sheet](recorrido.jpg) shows the full route. The last row repeats the entrance from the street with the original game loop and lighting, first in the prototype and then with each GLB.
 
-![Recorrido de las dos plantas, capturas del personaje y comparación en el mapa de prueba](recorrido.jpg)
+![Walkthrough of both floors, captures of the character and comparison on the test map](recorrido.jpg)
 
-## Archivos y origen
+## Files and origin
 
-La arquitectura, los relieves, la fuente y el mobiliario se modelaron en Blender. Se adaptaron las ventanas, los arcos y los balcones de los Portales y se reutilizaron materiales del proyecto, entre ellos la cantera, el cedro, el damero y la forja. Las ilustraciones de las vitrinas, el lienzo de la galería y el rótulo se prepararon para este edificio. **0 créditos de Tripo**.
+The architecture, the reliefs, the fountain and the furniture were modeled in Blender. The windows, the arches and the balconies of the Portales were adapted and project materials were reused, among them the stone, the cedar, the checkerboard floor and the ironwork. The illustrations in the display cases, the gallery canvas and the sign were prepared for this building. **0 Tripo credits**.
 
-El [archivo de Blender](monte-de-piedad.blend) guarda 31 imágenes empaquetadas y 322 objetos de geometría que comparten 64 mallas. Los 28 arcos del patio utilizan cuatro variantes de la misma pieza y los 12 balcones comparten una malla. La colección `Presentación · solo Blender` contiene las luces y las 43 cámaras de revisión.
+The [Blender file](monte-de-piedad.blend) holds 31 packed images and 322 geometry objects that share 64 meshes. The 28 courtyard arches use four variants of the same piece and the 12 balconies share a mesh. The `Presentación · solo Blender` collection contains the lights and the 43 review cameras.
 
-Los dos GLB llevan texturas WebP incrustadas, cuantización y compresión Meshopt como la Catedral. Se cargan con `GLTFLoader` y `MeshoptDecoder`. El validador de Khronos informó de cero errores y cero advertencias en los dos archivos.
+Both GLBs have embedded WebP textures, quantization and Meshopt compression, like the Catedral. They load with `GLTFLoader` and `MeshoptDecoder`. The Khronos validator reported zero errors and zero warnings in both files.
 
-Las vistas de arquitectura se renderizaron en Cycles. El [giro de 15 segundos](giro.mp4), las plantas y la comparativa de distancias muestran los GLB en Three.js. Los modelos se exportaron sin las cámaras, las luces ni el fondo de estudio. Los dos videos son de 1280 × 720 a 24 fotogramas por segundo.
+The architecture views were rendered in Cycles. The [15-second turntable](giro.mp4), the floor plans and the distance comparison show the GLBs in Three.js. The models were exported without the cameras, the lights or the studio background. Both videos are 1280 × 720 at 24 frames per second.
 
-## Licencia
+## License
 
-Copyright © 2026 diegoagd10. Todos los derechos reservados. Se aplica la [licencia de modelos de open-combat](../../modelos/LICENSE.md) a los modelos, las imágenes y los videos.
+Copyright © 2026 diegoagd10. All rights reserved. The [open-combat model license](../../modelos/LICENSE.md) applies to the models, the images and the videos.

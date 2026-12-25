@@ -1,86 +1,86 @@
-# Edificio gemelo del Zócalo
+# Zócalo Edificio gemelo
 
-[PR #38](https://github.com/diegoagd10/open-combat/pull/38) · [Comparar con el arte](comparacion.jpg) · [Giro de 360°](giro.mp4) · [Recorrido con Luz](paseo.mp4) · [Ver el trayecto completo](recorrido.jpg) · [Abrir en Blender 5.3](edificio-gemelo.blend)
+[PR #38](https://github.com/diegoagd10/open-combat/pull/38) · [Compare with the art](comparacion.jpg) · [360° turntable](giro.mp4) · [Walkthrough with Luz](paseo.mp4) · [See the full route](recorrido.jpg) · [Open in Blender 5.3](edificio-gemelo.blend)
 
-![El Edificio gemelo desde la plaza, con dos torres, balizas rojas y nueve arcos de cantera](esquina.jpg)
+![The Edificio gemelo from the plaza, with two towers, red beacons and nine stone arches](esquina.jpg)
 
-El arco central da paso a un patio con galerías en dos plantas. La escalera del fondo sube a los puentes que llevan al Ayuntamiento y al Palacio Nacional. Diego aprobó el modelo y ya está en el mapa que se juega.
+The central arch leads into a courtyard with galleries on two floors. The staircase at the back goes up to the bridges that lead to the Ayuntamiento and Palacio Nacional. Diego approved the model and it is already on the playable map.
 
-| Modelo para Three.js | Triángulos | Tamaño | Materiales | Bytes |
+| Model for Three.js | Triangles | Size | Materials | Bytes |
 | --- | ---: | ---: | ---: | ---: |
-| [Completo](edificio-gemelo.glb) | 59,470 | 2.79 MB | 32 | 2,787,284 |
-| [A distancia](edificio-gemelo-lejos.glb) | 19,870 | 0.70 MB | 30 | 699,040 |
+| [Full](edificio-gemelo.glb) | 59,470 | 2.79 MB | 32 | 2,787,284 |
+| [Distant](edificio-gemelo-lejos.glb) | 19,870 | 0.70 MB | 30 | 699,040 |
 
-La [comparativa de ambos GLB](distancias.jpg) muestra cinco vistas con la misma cámara y luz. De lejos se conservan las antenas, los arcos, las aberturas, la escalera, las coberturas y los rótulos de los puentes. Se simplificaron las molduras, la forja, los faroles y el mobiliario.
+The [comparison of both GLBs](distancias.jpg) shows five views with the same camera and light. From a distance, the antennas, the arches, the openings, the staircase, the cover and the bridge signs are kept. The moldings, the ironwork, the lanterns and the furniture were simplified.
 
-## Del arte al mapa
+## From the art to the map
 
-El [kit de fachadas](../../concept/zocalo/noche/kit-fachadas.png) muestra el Edificio gemelo a la derecha del Ayuntamiento. Las torres tienen antenas con balizas rojas, remates de cantera y franjas de neón. El modelo conserva el estuco rojizo, las enredaderas y los balcones de hierro con cempasúchil.
+The [facades kit](../../concept/zocalo/noche/kit-fachadas.png) shows the Edificio gemelo to the right of the Ayuntamiento. The towers have antennas with red beacons, stone finials and neon strips. The model keeps the reddish stucco, the vines and the iron balconies with marigolds.
 
-- En la [fachada norte](frente.jpg) se ensanchó el arco central para dejar el paso de 5 m del mapa. En los otros ocho arcos hay portones de cedro cerrados. Sobre el zaguán, un balcón corrido reúne la ventana abierta del centro y dos ventanas iluminadas sobre muro macizo.
-- En los costados se dejaron los accesos de la planta baja y las salidas a los puentes en las posiciones del mapa. En el [costado de oriente](costado.jpg) el paso hacia el Palacio queda junto a la torre.
-- La referencia de patio del mismo kit tiene una fuente. En el [patio del Edificio gemelo](patio.jpg) hay una jardinera de 4 × 4 m con el seto que sirve de cobertura en el juego.
-- El interior se interpretó como un archivo de planos. Los libreros, las esferas armilares y los jarrones quedan en nichos para dejar libres los corredores. El plano que cuelga en la pared se dibujó a partir de la geometría del Zócalo.
+- On the [north facade](frente.jpg) the central arch was widened to leave the map's 5 m passage. The other eight arches have closed cedar doors. Above the entrance hall, a continuous balcony joins the open window in the center and two lit windows on solid wall.
+- On the sides, the ground floor entrances and the exits to the bridges were left at the map's positions. On the [east side](costado.jpg) the way to the Palacio is next to the tower.
+- The courtyard reference in the same kit has a fountain. In the [Edificio gemelo courtyard](patio.jpg) there is a 4 × 4 m planter with the hedge that serves as cover in the game.
+- The interior was interpreted as an archive of plans. The bookcases, the armillary spheres and the vases sit in niches to leave the corridors clear. The plan hanging on the wall was drawn from the geometry of the Zócalo.
 
-![La fachada y el patio del kit junto a las vistas del modelo, el zaguán y la galería](comparacion.jpg)
+![The facade and the courtyard of the kit next to the views of the model, the entrance hall and the gallery](comparacion.jpg)
 
-## Medidas del mapa
+## Map measurements
 
-Las cotas proceden de [la función del Edificio gemelo](../../../src/zocalo.ts#L184-L198), [los dos puentes](../../../src/zocalo.ts#L418-L420) y [el constructor del mapa](../../../src/builder.ts). Para cargar cualquiera de los dos GLB se usa el origen del mapa, en metros, con Y hacia arriba, sin rotación ni cambio de escala. Las coordenadas de Three.js (X, Y, Z) corresponden a (X, −Z, Y) en Blender.
+The dimensions come from [the Edificio gemelo function](../../../src/zocalo.ts#L184-L198), [the two bridges](../../../src/zocalo.ts#L418-L420) and [the map builder](../../../src/builder.ts). To load either GLB, use the map's origin, in meters, with Y up, without rotation or scale changes. The Three.js coordinates (X, Y, Z) correspond to (X, −Z, Y) in Blender.
 
-| Elemento | Límites en el mapa, en metros | Medida |
+| Element | Limits on the map, in meters | Measurement |
 | --- | --- | --- |
-| Edificio | X 104–132, Z 146–170 | 28 × 24 m |
-| Planta baja | Piso a 0.15, techo a 3.85 | 3.70 m entre losas |
-| Planta alta | Piso a 4.15, techo a 8.80 | 4.65 m entre losas, azotea a 9.20 m |
-| Entrada norte | X 115.50–120.50 | 5 × 3.50 m |
-| Entradas de poniente y oriente | Z 159–162 | 3 × 2.90 m cada una |
-| Patio | X 112–124, Z 154–163 | 12 × 9 m, diez pilares de 0.80 × 0.80 m por nivel |
-| Escalera de 14 peldaños | Sube de X 121 a 115 en Z 166.60–168.80 | 6 × 2.20 m |
-| Hueco de la escalera | X 115–121.50, Z 166.60–168.80 | 6.50 × 2.20 m, barandal de 1 m |
-| Puente del Ayuntamiento | Poniente, X 88–104, Z 152–155 | Paso de 3 × 2.70 m, puente de 16 m |
-| Puente del Palacio Nacional | Oriente, X 132–150, Z 147.40–149.90 | Paso de 2.50 × 2.70 m, tramo de 17.30 m y enlace de 0.70 m |
-| Ventanas abiertas | Cinco al norte y tres por costado, de 5.05 a 6.75 de altura | 2 × 1.70 m cada una |
+| Building | X 104–132, Z 146–170 | 28 × 24 m |
+| Ground floor | Floor at 0.15, ceiling at 3.85 | 3.70 m between slabs |
+| Upper floor | Floor at 4.15, ceiling at 8.80 | 4.65 m between slabs, rooftop at 9.20 m |
+| North entrance | X 115.50–120.50 | 5 × 3.50 m |
+| West and east entrances | Z 159–162 | 3 × 2.90 m each |
+| Courtyard | X 112–124, Z 154–163 | 12 × 9 m, ten 0.80 × 0.80 m pillars per level |
+| Staircase of 14 steps | Rises from X 121 to 115 at Z 166.60–168.80 | 6 × 2.20 m |
+| Stairwell | X 115–121.50, Z 166.60–168.80 | 6.50 × 2.20 m, 1 m railing |
+| Ayuntamiento bridge | West, X 88–104, Z 152–155 | 3 × 2.70 m passage, 16 m bridge |
+| Palacio Nacional bridge | East, X 132–150, Z 147.40–149.90 | 2.50 × 2.70 m passage, 17.30 m span and 0.70 m link |
+| Open windows | Five to the north and three per side, from 5.05 to 6.75 in height | 2 × 1.70 m each |
 
-El tabique de la planta baja está entre X 126 y 126.40 y deja pasos en Z 153–155.50 y 164–166.50. El de arriba está entre X 108.60 y 109 y deja pasos en Z 148–150.50 y 163–166. Los cuatro miden 2.90 m de alto.
+The ground floor partition is between X 126 and 126.40 and leaves passages at Z 153–155.50 and 164–166.50. The upper one is between X 108.60 and 109 and leaves passages at Z 148–150.50 and 163–166. All four are 2.90 m high.
 
-Cada planta tiene cuatro cajas de cobertura de 1.40 m por lado. En el centro del patio, la jardinera ocupa X 116–120 y Z 156.50–160.50. La piedra llega a 0.95 m de altura y el seto de 3.50 × 3.50 m llega a 2.65 m.
+Each floor has four cover crates of 1.40 m per side. In the center of the courtyard, the planter occupies X 116–120 and Z 156.50–160.50. The stone reaches 0.95 m in height and the 3.50 × 3.50 m hedge reaches 2.65 m.
 
-En la [vista sin cubierta](sin-cubierta.jpg) se ocultaron la losa de la azotea, las vigas superiores y sus faroles. En las [dos plantas](plantas.jpg) se superponen las colisiones a cortes del GLB completo. El mapa aporta los puentes y la acera. Al integrar el modelo hay que conservar las franjas exteriores de la acera al norte, oriente y poniente y evitar que se duplique bajo el piso.
+In the [view without the roof](sin-cubierta.jpg) the rooftop slab, the upper beams and their lanterns were hidden. In the [two floors](plantas.jpg) the collisions are overlaid on sections of the full GLB. The map provides the bridges and the sidewalk. When adding the model, keep the outer strips of the sidewalk to the north, east and west, and avoid duplicating it under the floor.
 
-![Vista desde el patio hacia las dos galerías con barandales de azulejos](patio.jpg)
+![View from the courtyard toward the two galleries with tiled railings](patio.jpg)
 
-## Revisión de cerca
+## Close review
 
-[Arcos, portones, balcones y torres](detalles.jpg) · [Muros y vigas](muros-y-vigas.jpg) · [Archivo y salidas a los puentes](interior.jpg) · [Escalera](escalera.jpg) · [Galería](galeria.jpg)
+[Arches, doors, balconies and towers](detalles.jpg) · [Walls and beams](muros-y-vigas.jpg) · [Archive and exits to the bridges](interior.jpg) · [Staircase](escalera.jpg) · [Gallery](galeria.jpg)
 
-Se revisaron los arcos y balcones de frente y desde abajo, y los mástiles desde la plaza y la azotea. Las roscas de cantera son continuas. Las jambas llegan al dintel y los herrajes de los portones van sobre madera. Las dos antenas se apoyan en sus bases y puntales.
+The arches and balconies were reviewed from the front and from below, and the masts from the plaza and the rooftop. The stone arch rings are continuous. The jambs reach the lintel and the door ironwork sits on wood. The two antennas rest on their bases and struts.
 
-En Blender se comprobaron las normales, la unión de las piezas y los apoyos de las vigas y sus molduras. Los 282 extremos del modelo completo y los 114 del lejano tienen apoyo. No quedaron piezas sueltas. En los dos GLB se comprobó la continuidad del color y las coordenadas de textura en 3,795 y 1,866 puntos de unión del estuco, respectivamente.
+In Blender, the normals, the joints between pieces and the supports of the beams and their moldings were checked. The 282 ends in the full model and the 114 in the distant one are supported. No loose pieces were left. In the two GLBs, the continuity of the color and the texture coordinates was checked at 3,795 and 1,866 joining points of the stucco, respectively.
 
-## Pruebas de paso
+## Passage tests
 
-- Después de descomprimir cada GLB se hicieron 61 comprobaciones de las entradas, los pasos de los tabiques, las ventanas abiertas, los diez arcos de la planta baja del patio, los peldaños, el descanso, los puentes y las coberturas. La desviación máxima medida en peldaños, barandales y coberturas quedó por debajo de 0.23 mm.
-- Se compararon los pisos y el espacio del personaje, de 0.35 m de radio y 1.80 m de alto, con la geometría del mapa en una cuadrícula de 2 cm. De las 2,535,712 posiciones por GLB, ninguna presentó huecos ni obstáculos añadidos con una tolerancia de 3 mm.
-- Con la [física del juego](../../../src/physics.ts) se completaron 258 pruebas con Luz por los accesos, la arquería, la escalera, los puentes y los lados libres de las coberturas.
-- En una compilación temporal de `mapa.html` se sustituyó la geometría visible de los 109 volúmenes del edificio y de la parte de la acera que coincide con el piso. Se mantuvieron las colisiones del juego. Con la cámara al hombro y los controles del mapa, Luz recorrió **410.4 m seguidos con cada GLB**. Pasó por los diez arcos del patio, subió y bajó la escalera y cruzó los dos puentes de ida y vuelta. Mantuvo contacto con el suelo durante los 5,727 pasos de simulación de cada prueba.
+- After decompressing each GLB, 61 checks were made of the entrances, the partition passages, the open windows, the ten ground floor arches of the courtyard, the steps, the landing, the bridges and the cover. The maximum deviation measured in steps, railings and cover was below 0.23 mm.
+- The floors and the character's space, 0.35 m in radius and 1.80 m tall, were compared with the map's geometry on a 2 cm grid. Of the 2,535,712 positions per GLB, none showed gaps or added obstacles with a 3 mm tolerance.
+- With the [game's physics](../../../src/physics.ts), 258 tests with Luz were completed through the entrances, the arcade, the staircase, the bridges and the free sides of the cover.
+- In a temporary build of `mapa.html`, the visible geometry of the building's 109 volumes and of the part of the sidewalk that coincides with the floor was replaced. The game's collisions were kept. With the shoulder camera and the map's controls, Luz walked **410.4 m in a row with each GLB**. She went through the ten courtyard arches, up and down the staircase and across both bridges and back. She kept contact with the ground during the 5,727 simulation steps of each test.
 
-El [video de 24 segundos](paseo.mp4) reúne nueve tomas con luz de apoyo. La [lámina del recorrido](recorrido.jpg) muestra el trayecto continuo con ocho capturas numeradas. Las dos últimas filas repiten la entrada de oriente y la vista del archivo con la iluminación original del juego, primero con las cajas del mapa y luego con cada GLB.
+The [24-second video](paseo.mp4) gathers nine shots with supporting light. The [walkthrough sheet](recorrido.jpg) shows the continuous route with eight numbered captures. The last two rows repeat the east entrance and the view of the archive with the game's original lighting, first with the map's boxes and then with each GLB.
 
-![Trayecto de Luz por las dos plantas y los puentes al Ayuntamiento y al Palacio Nacional](recorrido.jpg)
+![Luz's route through the two floors and the bridges to the Ayuntamiento and Palacio Nacional](recorrido.jpg)
 
-## Archivos y origen
+## Files and origin
 
-El Edificio gemelo se modeló en Blender con **0 créditos de Tripo**. Se adaptaron los portones y la arquería del Ayuntamiento, los marcos, faroles y balcones del Hotel y los materiales de cantera, madera, azulejo y forja del proyecto. El plano, los lomos de los libros y las placas esmaltadas se prepararon para el archivo.
+The Edificio gemelo was modeled in Blender with **0 Tripo credits**. The doors and the arcade of the Ayuntamiento, the frames, lanterns and balconies of the Hotel, and the project's stone, wood, tile and ironwork materials were adapted. The plan, the book spines and the enameled plates were prepared for the archive.
 
-El [archivo de Blender](edificio-gemelo.blend) guarda 29 imágenes empaquetadas y 243 objetos de malla que comparten 73 mallas. La colección `Presentación · solo Blender` contiene las luces y 43 cámaras de revisión.
+The [Blender file](edificio-gemelo.blend) holds 29 packed images and 243 mesh objects that share 73 meshes. The `Presentación · solo Blender` collection contains the lights and 43 review cameras.
 
-Las vistas de arquitectura se renderizaron en Cycles. El [giro de 15 segundos](giro.mp4), las plantas y la comparativa de distancias muestran los GLB en Three.js. Los dos videos son H.264 de 1280 × 720 a 24 fotogramas por segundo.
+The architecture views were rendered in Cycles. The [15-second turntable](giro.mp4), the floor plans and the distance comparison show the GLBs in Three.js. Both videos are 1280 × 720 H.264 at 24 frames per second.
 
-Los GLB usan la misma compresión que la Catedral, con cuantización, Meshopt y texturas WebP incrustadas. Se cargan con `GLTFLoader` y `MeshoptDecoder`. Se exportaron sin cámaras, luces ni fondo de estudio. El validador de Khronos informó de cero errores y cero advertencias en ambos archivos.
+The GLBs use the same compression as the Catedral, with quantization, Meshopt and embedded WebP textures. They load with `GLTFLoader` and `MeshoptDecoder`. They were exported without cameras, lights or studio background. The Khronos validator reported zero errors and zero warnings in both files.
 
-## Licencia
+## License
 
-Copyright © 2026 diegoagd10. Todos los derechos reservados. Se aplica la [licencia de modelos de open-combat](../../modelos/LICENSE.md) a los modelos, las imágenes y los videos.
+Copyright © 2026 diegoagd10. All rights reserved. The [open-combat model license](../../modelos/LICENSE.md) applies to the models, the images and the videos.
 
-El recorrido usa a Luz y las [animaciones del proyecto](../../modelos/README.md#origen). La animación `Trotar` adapta una captura de [Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data), de ACCAD, The Ohio State University, con licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Las capturas de movimiento mantienen [sus créditos y licencias](../../modelos/LICENSE.md#capturas-de-movimiento-de-terceros).
+The walkthrough uses Luz and the [project's animations](../../modelos/README.md#origin). The `Trotar` animation adapts a capture from the [Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data), by ACCAD, The Ohio State University, licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The motion captures keep [their credits and licenses](../../modelos/LICENSE.md#third-party-motion-capture).

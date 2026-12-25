@@ -1,76 +1,76 @@
-# Portales norte y sur del Zócalo
+# Zócalo Portales norte and sur
 
-[PR #23](https://github.com/diegoagd10/open-combat/pull/23) · [Comparar con el arte](comparacion.jpg) · [Giro de 360°](giro.mp4) · [Caminar por los Portales](paseo.mp4) · [Trazado del recorrido](recorrido.jpg) · [Abrir en Blender 5.3](portales.blend)
+[PR #23](https://github.com/diegoagd10/open-combat/pull/23) · [Compare with the art](comparacion.jpg) · [360° turntable](giro.mp4) · [Walk through the Portales](paseo.mp4) · [Walkthrough route](recorrido.jpg) · [Open in Blender 5.3](portales.blend)
 
-![Galería y planta alta del bloque norte, con el bloque sur al fondo](fachada-norte.jpg)
+![Gallery and upper floor of the north block, with the south block in the background](fachada-norte.jpg)
 
-Cada archivo contiene **los dos bloques**. Las dos galerías miran al oriente, hacia la plaza. Las seis tiendas abren bajo la arquería. El modelo está aprobado y la integración en el mapa queda pendiente.
+Each file contains **both blocks**. The two galleries face east, toward the plaza. The six shops open under the arcade. Diego approved the model and it is already on the playable map.
 
-| Modelo para Three.js | Triángulos | Tamaño | Materiales | Bytes |
+| Model for Three.js | Triangles | Size | Materials | Bytes |
 | --- | ---: | ---: | ---: | ---: |
-| [Completo](portales.glb) | 59,738 | 2.87 MB | 22 | 2,870,876 |
-| [A distancia](portales-lejos.glb) | 19,578 | 0.54 MB | 22 | 538,572 |
+| [Full](portales.glb) | 59,738 | 2.87 MB | 22 | 2,870,876 |
+| [Distant](portales-lejos.glb) | 19,578 | 0.54 MB | 22 | 538,572 |
 
-La [comparativa de los dos GLB](distancias.jpg) usa las mismas cámaras en Three.js. La versión lejana conserva la silueta, los dos pisos, las aberturas, las escaleras, los mostradores y las cajas. Reduce los segmentos de los arcos y simplifica molduras, vigas, faroles y vitrinas. Conviene pasar al modelo completo al acercarse a las tiendas.
+The [comparison of the two GLBs](distancias.jpg) uses the same cameras in Three.js. The distant version keeps the silhouette, the two floors, the openings, the staircases, the counters and the crates. It reduces the segments of the arches and simplifies moldings, beams, lanterns and display cases. It is best to switch to the full model when approaching the shops.
 
-![Fachadas de los dos bloques vistas desde la plaza](frente.jpg)
+![Facades of the two blocks seen from the plaza](frente.jpg)
 
-## Medidas del mapa
+## Map measurements
 
-Las coordenadas siguen [la función que genera los Portales](../../../src/zocalo.ts#L93-L132), [la posición de cada bloque](../../../src/zocalo.ts#L581-L582) y [el constructor del mapa](../../../src/builder.ts). Los GLB se cargan en el origen, en metros, con Y hacia arriba, sin rotación ni cambio de escala. En Blender, los ejes del mapa (X, Y, Z) corresponden a (X, −Z, Y).
+The coordinates follow [the function that generates the Portales](../../../src/zocalo.ts#L93-L132), [the position of each block](../../../src/zocalo.ts#L581-L582) and [the map builder](../../../src/builder.ts). The GLBs load at the origin, in meters, with Y up, without rotation or scale changes. In Blender, the map's axes (X, Y, Z) correspond to (X, −Z, Y).
 
-| Elemento | Norte | Sur |
+| Element | North | South |
 | --- | --- | --- |
-| Huella con galería | X de 0 a 36, Z de 46 a 84 | X de 0 a 36, Z de 92 a 130 |
-| Entradas por el oriente, en Z | 50–52.5, 63–66 y 76–78.5 | 96–98.5, 109–112 y 122–124.5 |
-| Escalera de 14 peldaños, en X de 1.2 a 3.4 | Sube de Z 68 a 62 | Sube de Z 114 a 108 |
-| Acceso alto al norte | X 22–25 hacia el Monte de Piedad | X 16–19 hacia Portales norte |
-| Acceso alto al sur | X 16–19 hacia Portales sur | X 24–27 hacia el Hotel |
+| Footprint with gallery | X from 0 to 36, Z from 46 to 84 | X from 0 to 36, Z from 92 to 130 |
+| East entrances, at Z | 50–52.5, 63–66 and 76–78.5 | 96–98.5, 109–112 and 122–124.5 |
+| Staircase of 14 steps, at X from 1.2 to 3.4 | Rises from Z 68 to 62 | Rises from Z 114 to 108 |
+| Upper access to the north | X 22–25 toward the Monte de Piedad | X 16–19 toward Portales norte |
+| Upper access to the south | X 16–19 toward Portales sur | X 24–27 toward the Hotel |
 
-- La planta baja está a 0.15 m y la alta a 4.15 m. La losa sobre la galería sube a 4.20 m desde X 30. El techo interior llega a 8.80 m y la cubierta a 9.60 m. En ambos costados cortos se abren puertas de 3 m en X 5–8 y 20–23.
-- Cada galería mide 6 m de fondo, de X 30 a 36. Los 13 pilares por bloque forman 12 arcos. Entre fustes quedan 2.083 m y entre basas 1.883 m. Los 12 mostradores miden 1.10 m de alto y las 18 cajas son cubos de 1.40 m.
-- El mapa aporta las aceras y [los tres puentes de 8 m](../../../src/zocalo.ts#L395-L397). Al sustituir la geometría visible se debe conservar el margen de acera en el exterior y evitar duplicar la superficie bajo los pisos. Durante las pruebas se conservaron todas las colisiones del juego.
+- The ground floor is at 0.15 m and the upper floor at 4.15 m. The slab over the gallery rises to 4.20 m from X 30. The interior ceiling reaches 8.80 m and the roof 9.60 m. On both short sides there are 3 m doors at X 5–8 and 20–23.
+- Each gallery is 6 m deep, from X 30 to 36. The 13 pillars per block form 12 arches. There are 2.083 m between shafts and 1.883 m between bases. The 12 counters are 1.10 m high and the 18 crates are 1.40 m cubes.
+- The map provides the sidewalks and [the three 8 m bridges](../../../src/zocalo.ts#L395-L397). When replacing the visible geometry, keep the outer margin of the sidewalk and avoid duplicating the surface under the floors. All the game's collisions were kept during the tests.
 
-La [vista de ambas plantas con las colisiones superpuestas](plantas.jpg) muestra cómo coinciden los muros, los pilares, el mobiliario y las escaleras. Las flechas señalan los accesos altos.
+The [view of both floors with the collisions overlaid](plantas.jpg) shows how the walls, the pillars, the furniture and the staircases match. The arrows mark the upper accesses.
 
-## Del arte al mapa
+## From the art to the map
 
-El [kit de comercio](../../concept/zocalo/noche/kit-comercio.png) muestra tres arcos y una tienda. La fachada repite el módulo hasta completar las dos galerías del plano. La planta alta sigue los balcones del [kit de muros](../../concept/zocalo/noche/kit-muros.png). El damero, el cedro y los tubos de luz retoman también la [referencia del interior comercial](../../concept/zocalo/noche/04-monte-de-piedad.png).
+The [shops kit](../../concept/zocalo/noche/kit-comercio.png) shows three arches and a shop. The facade repeats the module until it completes the two galleries of the plan. The upper floor follows the balconies of the [walls kit](../../concept/zocalo/noche/kit-muros.png). The checkerboard floor, the cedar and the light tubes also draw on the [shop interior reference](../../concept/zocalo/noche/04-monte-de-piedad.png).
 
-- La parte superior del paso libre de cada arco está escalonada en el mapa. La curva de cantera conserva todo ese espacio. Los capiteles se ensanchan desde 2.75 m. La altura en el centro de la curva es 3.566 m y la colisión central empieza a 3.45 m.
-- Las vitrinas y los macetones de Talavera quedan empotrados en las paredes, fuera del pasillo. Las barandillas quedan por debajo de las 14 ventanas abiertas y los abanicos de vidrio por encima. Cada ventana deja libres 2 × 1.70 m. Las ventanas iluminadas de los otros lados son ciegas donde el mapa tiene muro.
-- El kit comercial lleva faroles, sin campana ni escudo. Las luminarias se suspenden de las vigas y la hiedra cuelga de las cornisas.
+- The top of the clear passage of each arch is stepped on the map. The stone curve keeps all that space. The capitals widen from 2.75 m up. The height at the center of the curve is 3.566 m and the central collision starts at 3.45 m.
+- The display cases and the large Talavera planters are built into the walls, out of the corridor. The railings are below the 14 open windows and the glass fanlights above them. Each window leaves 2 × 1.70 m clear. The lit windows on the other sides are blind where the map has a wall.
+- The shops kit has lanterns, without a bell or a coat of arms. The light fixtures hang from the beams and the ivy hangs from the cornices.
 
-![Referencia y modelo de las galerías, los locales y el conjunto](comparacion.jpg)
+![Reference and model of the galleries, the shops and the whole](comparacion.jpg)
 
-## Revisión de cerca
+## Close review
 
-[Arcos y marcos de frente y desde abajo](detalles.jpg) · [Muros y vigas de las dos plantas](muros-y-vigas.jpg) · [Costado norte](costado.jpg) · [Galería](galeria.jpg) · [Entrada de una tienda](tienda.jpg) · [Escalera](escalera.jpg)
+[Arches and frames from the front and from below](detalles.jpg) · [Walls and beams of both floors](muros-y-vigas.jpg) · [North side](costado.jpg) · [Gallery](galeria.jpg) · [Entrance to a shop](tienda.jpg) · [Staircase](escalera.jpg)
 
-Cada rosca de cantera forma una pieza cerrada de arranque a arranque. Los dinteles de los marcos comparten vértices con las jambas. En Blender se revisaron las normales, las uniones, el anclaje de los faroles y la continuidad del estuco. Cada bloque forma un conjunto conectado, sin piezas sueltas. En el completo se comprobó el apoyo de los 320 extremos de las 160 vigas y en el lejano el de los 184 extremos de sus 92 vigas.
+Each stone arch ring forms a closed piece from springing to springing. The lintels of the frames share vertices with the jambs. In Blender, the normals, the joints, the lantern anchors and the continuity of the stucco were reviewed. Each block forms a connected whole, without loose pieces. In the full model, the support of the 320 ends of the 160 beams was checked, and in the distant one that of the 184 ends of its 92 beams.
 
-![Encuentros de arcos, marcos y luminarias](detalles.jpg)
+![Joints of arches, frames and light fixtures](detalles.jpg)
 
-## Pruebas de paso
+## Passage tests
 
-- En ambos GLB decodificados se verificaron los 24 arcos a cuatro alturas, las 14 puertas de planta baja, los 18 pasos de tabique, los cuatro accesos a puentes, las 14 ventanas, los 28 peldaños y las 30 coberturas. Tras la compresión, la diferencia máxima en los extremos de las huellas y de las cubiertas de cajas y mostradores fue de 0.65 mm respecto a las cotas del mapa.
-- Se contrastaron el suelo y el espacio del personaje con las colisiones en una cuadrícula de 2 cm. Las 11,986,887 posiciones comprobadas por modelo quedaron libres de huecos de suelo y obstáculos añadidos. El personaje tiene 0.35 m de radio y 1.80 m de altura. La tolerancia de la prueba fue de 3 mm.
-- La [física del juego](../../../src/physics.ts) completó 390 recorridos en los dos sentidos. Se probaron el centro y dos trazados laterales en cada arco.
-- En una compilación temporal de `mapa.html` se sustituyeron los volúmenes visibles de ambos edificios por el GLB completo. Con los controles del juego, el personaje caminó **670.66 m seguidos** entre los arcos, las tiendas, las dos plantas y los tres puentes. El [video de juego](paseo.mp4) reúne cuatro tomas cortas de prueba. El trazado muestra el recorrido continuo. Se añadió luz de apoyo para ver las zonas interiores durante la prueba. Los edificios vecinos, los puentes y el personaje conservan el aspecto del prototipo.
-- Se repitió la entrada desde la calle hasta la tienda central con la tecla de avance, el ciclo normal de juego y la iluminación original. La última fila compara el prototipo con los dos niveles de detalle al pasar bajo el sexto arco.
+- In both decoded GLBs, the 24 arches were checked at four heights, along with the 14 ground floor doors, the 18 partition passages, the four accesses to bridges, the 14 windows, the 28 steps and the 30 pieces of cover. After compression, the maximum difference at the ends of the treads and the tops of crates and counters was 0.65 mm from the map's dimensions.
+- The floor and the character's space were compared with the collisions on a 2 cm grid. The 11,986,887 positions checked per model were free of floor gaps and added obstacles. The character has a 0.35 m radius and is 1.80 m tall. The tolerance of the test was 3 mm.
+- The [game's physics](../../../src/physics.ts) completed 390 walks in both directions. The center and two side paths were tested in each arch.
+- In a temporary build of `mapa.html`, the visible volumes of both buildings were replaced with the full GLB. With the game's controls, the character walked **670.66 m in a row** through the arches, the shops, the two floors and the three bridges. The [gameplay video](paseo.mp4) gathers four short test shots. The route map shows the continuous walk. Supporting light was added to see the interior areas during the test. The neighboring buildings, the bridges and the character keep the prototype's look.
+- The entrance from the street to the central shop was repeated with the forward key, the normal game loop and the original lighting. The last row compares the prototype with the two levels of detail when passing under the sixth arch.
 
-![Trazado en ambas plantas y capturas de la prueba en Chromium](recorrido.jpg)
+![Route on both floors and captures of the test in Chromium](recorrido.jpg)
 
-## Archivos y origen
+## Files and origin
 
-La arquitectura, los arcos, los balcones, la carpintería y el mobiliario se modelaron en Blender. Se reutilizaron materiales de cantera, cedro, vidrio y cerámica del proyecto. El estuco, el damero, las telas, la forja y los motivos de las vitrinas se prepararon para estos Portales. **0 créditos de Tripo**.
+The architecture, the arches, the balconies, the woodwork and the furniture were modeled in Blender. The project's stone, cedar, glass and ceramic materials were reused. The stucco, the checkerboard floor, the fabrics, the ironwork and the display case motifs were prepared for these Portales. **0 Tripo credits**.
 
-El [archivo de Blender](portales.blend) guarda 19 imágenes empaquetadas y 223 objetos de geometría que comparten 33 mallas. Los 24 arcos comparten la malla de `03 · Arco corrido`. Los 14 balcones usan `13 · Ventana al Zócalo`. La colección `Presentación · solo Blender` agrupa las luces y las 31 cámaras, entre ellas `Vista · arco-abajo`, `Vista · balcon-abajo` y `Vista · techo`.
+The [Blender file](portales.blend) holds 19 packed images and 223 geometry objects that share 33 meshes. The 24 arches share the `03 · Arco corrido` mesh. The 14 balconies use `13 · Ventana al Zócalo`. The `Presentación · solo Blender` collection groups the lights and the 31 cameras, among them `Vista · arco-abajo`, `Vista · balcon-abajo` and `Vista · techo`.
 
-Los dos GLB usan texturas WebP incrustadas, cuantización y compresión Meshopt como la Catedral. En Three.js se cargan con `GLTFLoader` y `MeshoptDecoder`. El validador de Khronos informó de cero errores y cero advertencias en ambos archivos.
+Both GLBs use embedded WebP textures, quantization and Meshopt compression, like the Catedral. In Three.js they load with `GLTFLoader` and `MeshoptDecoder`. The Khronos validator reported zero errors and zero warnings in both files.
 
-Las vistas de arquitectura se renderizaron en Cycles. El giro de 15 segundos, las plantas y la comparativa de distancias muestran los GLB en Three.js. Los GLB se exportaron sin cámaras, luces de presentación ni bases de estudio. Los dos videos se reproducen a 24 fotogramas por segundo.
+The architecture views were rendered in Cycles. The 15-second turntable, the floor plans and the distance comparison show the GLBs in Three.js. The GLBs were exported without cameras, presentation lights or studio bases. Both videos play at 24 frames per second.
 
-## Licencia
+## License
 
-Copyright © 2026 diegoagd10. Todos los derechos reservados. Se aplica la [licencia de modelos de open-combat](../../modelos/LICENSE.md) a los modelos, las imágenes y los videos.
+Copyright © 2026 diegoagd10. All rights reserved. The [open-combat model license](../../modelos/LICENSE.md) applies to the models, the images and the videos.

@@ -24,7 +24,7 @@ Los modelos se entregan tal cual, sin garantía de ningún tipo.
 
 ## Origen
 
-Las mallas, las texturas y el esqueleto de Luz, El Patrón, la Colibrí, el taxi, los dos camiones y el auto se generaron con inteligencia artificial en Tripo, durante una suscripción de pago, a partir del arte conceptual del proyecto. Después se editaron en Blender. No quites los identificadores que señalan ese origen. La Catedral se modeló en Blender, salvo la portada y el retablo, que se generaron en Tripo de la misma manera y se editaron en Blender. El Palacio Nacional, incluido el escudo del águila, se modeló en Blender. La campana se generó en Tripo a partir del arte conceptual del Palacio y se editó en Blender.
+Las mallas, las texturas y el esqueleto de Luz, El Patrón, la Colibrí, la Jaguar, la Garza, el taxi, los dos camiones y el auto se generaron con inteligencia artificial en Tripo, durante una suscripción de pago, a partir del arte conceptual del proyecto. Después se editaron en Blender. No quites los identificadores que señalan ese origen. La Catedral se modeló en Blender, salvo la portada y el retablo, que se generaron en Tripo de la misma manera y se editaron en Blender. El Palacio Nacional, incluido el escudo del águila, se modeló en Blender. La campana se generó en Tripo a partir del arte conceptual del Palacio y se editó en Blender. El portaarmas se modeló en Blender.
 
 El Ayuntamiento y su águila en relieve se modelaron en Blender. Su espadaña reutiliza la campana de Tripo del Palacio Nacional.
 
@@ -49,7 +49,7 @@ This license covers the models in `art/modelos/` and `art/models/` with their ac
 
 You may view and download the models, use them to play open-combat, and use and modify them to develop open-combat, including in a fork meant to contribute to this project. Without written permission you may not use them in any other game, product or project, sell, sublicense or redistribute them outside open-combat, or use them to train, fine-tune or evaluate artificial intelligence models or include them in datasets for that purpose.
 
-The models are provided as is, without warranty of any kind. Luz, El Patrón, the Colibrí, the taxi, the two trucks and the car were generated with AI in Tripo under a paid subscription and edited in Blender. The cathedral was modeled in Blender, except its portal and altarpiece, which were generated in Tripo in the same way and edited in Blender. The National Palace (Palacio Nacional), including the eagle relief, was modeled in Blender. The bell was generated in Tripo from the Palace concept art and edited in Blender. Do not remove the identifiers that disclose that origin.
+The models are provided as is, without warranty of any kind. Luz, El Patrón, the Colibrí, the Jaguar, the Garza, the taxi, the two trucks and the car were generated with AI in Tripo under a paid subscription and edited in Blender. The cathedral was modeled in Blender, except its portal and altarpiece, which were generated in Tripo in the same way and edited in Blender. The National Palace (Palacio Nacional), including the eagle relief, was modeled in Blender. The bell was generated in Tripo from the Palace concept art and edited in Blender. The weapon holster was modeled in Blender. Do not remove the identifiers that disclose that origin.
 
 The City Hall (Ayuntamiento) and its eagle relief were modeled in Blender. Its bell gable reuses the Tripo bell from the National Palace.
 

@@ -11,6 +11,9 @@ Todos los derechos reservados. Lee la [licencia](LICENSE.md) antes de usarlos. P
 | `patron.glb` | Lo mismo, listo para Three.js. |
 | `patron-detallado.glb` | El Patrón en alta resolución, sin esqueleto. |
 | `colibri.blend` | La Colibrí con cuerpo, tambor, gatillo y boca separados. |
+| `jaguar.blend`, `garza.blend` | La escopeta y el rifle en alta resolución, con las piezas móviles separadas y los puntos de agarre. |
+| `jaguar.glb`, `garza.glb` | Lo mismo en versión ligera, de unos 21,000 triángulos, para Three.js. |
+| `portaarmas.blend`, `portaarmas.glb` | El cinturón con riel y soporte para la segunda arma, uno para Luz y otro para El Patrón, con el recorrido de cada arma al guardarse. |
 | `taxi.glb` | El taxi, sin animaciones. |
 | `camion-caja.glb`, `camion-lona.glb`, `auto.glb` | Vehículos para el juego, en metros, con el origen en el piso y el frente hacia +X. |
 | `camion-caja-lejos.glb`, `camion-lona-lejos.glb`, `auto-lejos.glb` | Los mismos vehículos para verse a distancia: 4,000 triángulos cada camión y 1,200 el auto. |
@@ -35,7 +38,30 @@ Los dos tienen las mismas, a 30 cuadros por segundo. Cada modelo mide casi 1 uni
 
 Las animaciones de movimiento avanzan por el eje X en Blender, los esquives y los pasos de lado van por el eje Y y el salto sube por el eje Z. Al integrarlas, quita ese desplazamiento de la cadera y mueve al personaje desde el juego.
 
-El encendido y apagado del tambor y el fogonazo se ven en los videos, pero no van en estos archivos. `ArmaTemporal` es un bloque gris que ocupa el lugar de la segunda arma. Solo se ve en `CambiarArma`; el arma final irá guardada con correa o funda en todas.
+El encendido y apagado del tambor y el fogonazo se ven en los videos, pero no van en estos archivos. `ArmaTemporal` es un bloque gris que ocupa el lugar de la segunda arma. Solo se ve en `CambiarArma`; la reemplazará el [portaarmas](#jaguar-garza-y-portaarmas).
+
+## Jaguar, Garza y portaarmas
+
+Están en metros, con la punta hacia +X y la parte de arriba hacia +Z en Blender. Cada arma trae estos puntos vacíos:
+
+| Punto | Para qué sirve |
+|---|---|
+| `ManoDerechaLuz`, `ManoIzquierdaLuz`, `ManoDerechaPatron`, `ManoIzquierdaPatron` | Posición y giro de los huesos `RightHand` y `LeftHand` al empuñarla |
+| `Enganche` | Centro de la pieza redonda que encaja en el soporte del portaarmas. `colibri.blend` también lo trae |
+| `SalidaDisparo`, `Mira`, `Hombro` | Punta del cañón, ojo al apuntar y culata |
+
+| Arma | Piezas móviles |
+|---|---|
+| Jaguar | `Corredera` retrocede 3 cm, `Cartucho` sale hacia abajo, `Gatillo` y `Boca` |
+| Garza | `Boca` retrocede 3.2 cm, `PerillaIzquierda` y `PerillaDerecha` giran sobre Y, `Bateria` sale hacia abajo y `Gatillo` |
+
+La luz de `Cartucho` y `Bateria` tiene su propio material, para bajarla sin apagar el resto del arma. El movimiento de las armas solo está en los videos.
+
+En `portaarmas.glb`, agrega `PortaarmasLuz` o `PortaarmasPatron` como hijo del hueso `mixamorig:Spine` y conserva su posición, giro y escala. Así el cinturón sigue la inclinación de la cintura, y el arma guardada se inclina con la espalda.
+
+Cada uno trae tres puntos vacíos, `GuardarJaguar`, `GuardarGarza` y `GuardarColibri`, con `Luz` o `Patron` al final del nombre. El arma se coloca haciendo coincidir su `Enganche` con ese punto. Su animación es el recorrido al guardarse y dura lo mismo que `CambiarArma`: la mano izquierda suelta el arma a los 0.53 s y el último cuadro es la posición guardada.
+
+En los videos, los brazos de `CambiarArma` se ajustan para alcanzar cada arma. Esos ajustes no están en los archivos. Con la animación original, el brazo izquierdo de El Patrón entra unos 7 cm en la Jaguar y en la Garza al soltarlas.
 
 ## Origen
 

@@ -59,6 +59,49 @@ async function simulate() {
   }
 }
 
+// Los bots rodean al jugador y no se le enciman, ni quieto en la salida ni corriendo contra ellos.
+async function crowd() {
+  const load = (path) => server.ssrLoadModule(path);
+  const { buildZocalo, MAP_SIZE } = await load('/src/zocalo.ts');
+  const { Solids } = await load('/src/partida/solidos.ts');
+  const { Routes } = await load('/src/partida/rutas.ts');
+  const { Match } = await load('/src/partida/partida.ts');
+  const { buffer, byteOffset, length } = fs.readFileSync('src/partida/rutas.bin');
+  const { routes } = Routes.decode(buffer.slice(byteOffset, byteOffset + length));
+  const solids = new Solids(buildZocalo().filter((box) => box.solid), MAP_SIZE.width, MAP_SIZE.depth);
+  let least = Infinity;
+  for (let seed = 1; seed <= 24; seed++) {
+    let state = seed * 7919;
+    const random = () => {
+      state = (state * 48271) % 2147483647;
+      return state / 2147483647;
+    };
+    const match = new Match(solids, routes, { team: 'red', weapons: ['colibri', 'jaguar'], difficulty: 'Normal', south: seed % 2 === 0, human: true, random });
+    const { player } = match;
+    const mates = match.team('red').filter((mate) => mate !== player);
+    const beside = new Map();
+    while (match.time < 12 && player.alive) {
+      if (seed % 3 === 0) {
+        const { x, z } = mates[0].body;
+        player.look.yaw = Math.atan2(player.body.x - x, player.body.z - z);
+        player.intent = { ...player.intent, forward: 1, sprint: true };
+      }
+      match.step();
+      match.events = [];
+      for (const mate of mates) {
+        if (!mate.alive || Math.abs(mate.body.y - player.body.y) > 1.2) continue;
+        const distance = Math.hypot(mate.body.x - player.body.x, mate.body.z - player.body.z);
+        least = Math.min(least, distance);
+        const time = distance < 1.3 && seed % 3 ? (beside.get(mate) ?? 0) + 1 / 60 : 0;
+        beside.set(mate, time);
+        assert(time < 4, `${mate.name} se queda pegado al jugador`);
+      }
+    }
+  }
+  assert(least > 0.7, `Un compañero se encima con el jugador: ${least.toFixed(2)} m entre los dos`);
+  console.log(`Compañeros a ${least.toFixed(2)} m o más del jugador.`);
+}
+
 // Pone la cámara en todo el mapa y revisa que no entre en los muros ni quede detrás de la espalda.
 async function frame() {
   const load = (path) => server.ssrLoadModule(path);
@@ -326,7 +369,7 @@ async function play() {
 }
 
 try {
-  await Promise.all([simulate(), frame(), play()]);
+  await Promise.all([simulate(), crowd(), frame(), play()]);
 } finally {
   await browser?.close();
   await server.close();

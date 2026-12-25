@@ -237,6 +237,22 @@ function watch(step: number): void {
   Object.assign(watchLook, { yaw: watched.look.yaw, pitch: watched.look.pitch });
 }
 
+// Oculta a un compañero que se mete entre la cámara y el personaje.
+function clearView(subject: Fighter | null): void {
+  const { x, z } = camera.position;
+  const yaw = camera.rotation.y;
+  for (const [fighter, figure] of figures) {
+    if (fighter === subject || !fighter.alive || fighter.team !== match!.player.team) continue;
+    const { root } = figure;
+    if (Math.abs(root.position.y + 1 - camera.position.y) > 1.5) continue;
+    const dx = root.position.x - x;
+    const dz = root.position.z - z;
+    const ahead = -dx * Math.sin(yaw) - dz * Math.cos(yaw);
+    const side = dx * Math.cos(yaw) - dz * Math.sin(yaw);
+    if (ahead > -0.4 && ahead < 1.1 && Math.abs(side) < 0.6) root.visible = false;
+  }
+}
+
 function placeCamera(seconds: number): void {
   const { player } = match!;
   const figure = figures.get(player)!;
@@ -275,6 +291,7 @@ function placeCamera(seconds: number): void {
       if (shoulder.follow(VIEW.watch, seconds)) seen.root.visible = false;
     }
   }
+  clearView(player.alive ? player : watched);
   lens = THREE.MathUtils.damp(lens, goal, 18, seconds);
   if (Math.abs(camera.fov - lens) > 0.01) {
     camera.fov = lens;

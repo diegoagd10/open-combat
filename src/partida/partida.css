@@ -69,7 +69,7 @@ p { margin: 0 }
   transition: opacity .25s;
 }
 #notice.on { opacity: 1 }
-#wait { position: absolute; bottom: 20px; left: 50%; translate: -50%; padding: 8px 20px; background: #050b19d6; text-align: center }
+#wait { position: absolute; bottom: 20px; right: 24px; padding: 8px 20px; background: #050b19d6; text-align: center }
 #wait small { display: block; color: var(--pink); font: bold 14px monospace }
 #count { font: bold 32px/1.1 monospace; color: var(--cyan) }
 #names span {

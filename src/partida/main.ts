@@ -8,7 +8,8 @@ import { QUALITY, ModelLoader, World, createRenderer, type Quality } from '../mu
 import { MAP_SIZE, ZONES, buildMap } from '../zocalo';
 import { Armory } from './armas';
 import type { Fighter } from './combatiente';
-import { CROUCH_DROP, RULES, SWAP, TEAMS, WEAPONS } from './datos';
+import { ShoulderCamera } from './camara';
+import { RULES, SWAP, TEAMS, VIEW, WEAPONS } from './datos';
 import { Controls } from './entrada';
 import { Figure, Kit } from './figura';
 import { Match, TICK, type MatchEvent } from './partida';
@@ -19,11 +20,7 @@ import { Solids, type Point } from './solidos';
 import { Soundscape } from './sonido';
 import { Board, livesLeft } from './tablero';
 
-const EYE_HEIGHT = 1.65;
-const SHOULDER = 0.6;
-const DISTANCE = 3.6;
-const LENS = 70;
-const WALL = 0.25;
+const LENS = VIEW.walk.lens;
 const FALL_VIEW = 2.9;
 const RESULTS_WAIT = 3.2;
 const COMBAT_REACH = 30;
@@ -65,11 +62,10 @@ let running = false;
 let clock = 0;
 let lastCombat = -Infinity;
 let overFor = 0;
-let crouchView = 0;
 let lens = LENS;
 let counted = 0;
 let looked = 0;
-const eye = new THREE.Vector3();
+const shoulder = new ShoulderCamera(camera, solids);
 const watchLook = { yaw: 0, pitch: 0 };
 
 function begin(): void {
@@ -89,6 +85,7 @@ function begin(): void {
   lastCombat = -Infinity;
   counted = RULES.countdown + 1;
   controls.face(match.player.look.yaw);
+  shoulder.cut();
   board.begin(match);
   get('hud').hidden = false;
   sounds.muffled(false);
@@ -184,6 +181,7 @@ function react(event: MatchEvent): void {
         break;
       }
       controls.face(player.look.yaw);
+      shoulder.cut();
       sounds.play('regreso');
       board.now(livesLeft(player.lives), 2.5);
       if (player.lives === 1) sounds.play('ultima', 0.9, 0.6);
@@ -222,23 +220,8 @@ function react(event: MatchEvent): void {
 
 const scoped = () => {
   const player = match?.player;
-  return Boolean(player?.alive && player.weapon.zoom.scope && player.aim > SCOPED);
+  return Boolean(player?.alive && player.weapon.scope && player.aim > SCOPED);
 };
-
-const reachOf = (from: THREE.Vector3, way: THREE.Vector3, limit: number) =>
-  Math.max(0, solids.ray(from.x, from.y, from.z, way.x, way.y, way.z, limit + WALL).distance - WALL);
-
-// Pone la cámara detrás del hombro y la acerca si hay un muro.
-function follow(place: THREE.Vector3, yaw: number, pitch: number, height: number, distance: number, shoulder = SHOULDER): number {
-  camera.rotation.set(pitch, yaw, 0, 'YXZ');
-  eye.set(place.x, place.y + height, place.z);
-  const side = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
-  eye.addScaledVector(side, reachOf(eye, side, shoulder));
-  const back = camera.getWorldDirection(new THREE.Vector3()).negate();
-  const free = reachOf(eye, back, distance);
-  camera.position.copy(eye).addScaledVector(back, free);
-  return free;
-}
 
 function watch(step: number): void {
   const { player } = match!;
@@ -249,6 +232,7 @@ function watch(step: number): void {
   }
   const at = watched ? others.indexOf(watched) : -1;
   if (at >= 0 && !step) return;
+  shoulder.cut();
   watched = others[(at + step + others.length) % others.length] ?? others[0];
   Object.assign(watchLook, { yaw: watched.look.yaw, pitch: watched.look.pitch });
 }
@@ -258,22 +242,19 @@ function placeCamera(seconds: number): void {
   const figure = figures.get(player)!;
   let goal = LENS;
   if (player.alive) {
-    crouchView = THREE.MathUtils.damp(crouchView, player.crouched ? CROUCH_DROP : 0, 14, seconds);
-    const { zoom } = player.weapon;
-    const share = player.aim * player.aim * (3 - 2 * player.aim);
+    const { scope } = player.weapon;
     const yaw = controls.yaw + player.kick.yaw;
     const pitch = THREE.MathUtils.clamp(controls.pitch + player.kick.pitch, -1.45, 1.45);
-    const height = EYE_HEIGHT - crouchView;
-    if (scoped()) {
-      camera.rotation.set(pitch, yaw, 0, 'YXZ');
-      camera.position.set(figure.root.position.x, figure.root.position.y + height, figure.root.position.z);
-      lens = goal = zoom.lens;
+    const stance = shoulder.stance(player.sprinting, player.aim, VIEW.aim, seconds);
+    shoulder.look(figure.root.position, yaw, pitch, player.crouched, seconds);
+    if (scope && scoped()) {
+      camera.position.copy(shoulder.eye);
+      lens = goal = scope.lens;
       figure.root.visible = false;
     } else {
-      const free = follow(figure.root.position, yaw, pitch, height, DISTANCE + (zoom.distance - DISTANCE) * share);
-      goal = LENS + ((zoom.scope ? 50 : zoom.lens) - LENS) * share;
+      if (shoulder.follow(stance, seconds)) figure.root.visible = false;
+      goal = stance.lens;
       if (lens < 40) lens = goal;
-      if (free < 0.7) figure.root.visible = false;
     }
     // El tiro usa esta misma cámara, así pega donde está la mira.
     const way = camera.getWorldDirection(new THREE.Vector3());
@@ -281,13 +262,17 @@ function placeCamera(seconds: number): void {
   } else {
     const falling = player.dead! < FALL_VIEW;
     watch(0);
-    if (falling || !watched) follow(figure.root.position, controls.yaw, Math.min(controls.pitch, -0.25), 1.2, 4.2, 0);
-    else {
+    if (falling || !watched) {
+      shoulder.look(figure.root.position, controls.yaw, Math.min(controls.pitch, -0.25), true, seconds);
+      shoulder.follow(VIEW.fall, seconds);
+    } else {
       const share = 1 - Math.exp(-7 * seconds);
       const { yaw, pitch } = watched.look;
       watchLook.yaw += Math.atan2(Math.sin(yaw - watchLook.yaw), Math.cos(yaw - watchLook.yaw)) * share;
       watchLook.pitch += (pitch - watchLook.pitch) * share;
-      follow(figures.get(watched)!.root.position, watchLook.yaw, watchLook.pitch - 0.08, EYE_HEIGHT, DISTANCE);
+      const seen = figures.get(watched)!;
+      shoulder.look(seen.root.position, watchLook.yaw, watchLook.pitch - 0.08, watched.crouched, seconds);
+      if (shoulder.follow(VIEW.watch, seconds)) seen.root.visible = false;
     }
   }
   lens = THREE.MathUtils.damp(lens, goal, 18, seconds);

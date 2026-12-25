@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { chromium } from 'playwright-core';
+import { PerspectiveCamera, Vector3 } from 'three';
 import { createServer } from 'vite';
 
 const server = await createServer({ server: { host: '127.0.0.1', port: 0, watch: null }, logLevel: 'error' });
@@ -56,6 +57,74 @@ async function simulate() {
     if (match.winner) assert(match.fighters.filter(({ team }) => team !== match.winner).every(({ out }) => out));
     console.log(`${difficulty}: gana ${match.winner ?? 'nadie'} en ${match.time.toFixed(0)} s con ${downs} derribos.`);
   }
+}
+
+// Pone la cámara en todo el mapa y revisa que no entre en los muros ni quede detrás de la espalda.
+async function frame() {
+  const load = (path) => server.ssrLoadModule(path);
+  const { buildZocalo, MAP_SIZE } = await load('/src/zocalo.ts');
+  const { Solids } = await load('/src/partida/solidos.ts');
+  const { Routes } = await load('/src/partida/rutas.ts');
+  const { ShoulderCamera } = await load('/src/partida/camara.ts');
+  const { VIEW } = await load('/src/partida/datos.ts');
+  const solids = new Solids(buildZocalo().filter((box) => box.solid), MAP_SIZE.width, MAP_SIZE.depth);
+  const { buffer, byteOffset, length } = fs.readFileSync('src/partida/rutas.bin');
+  const { routes } = Routes.decode(buffer.slice(byteOffset, byteOffset + length));
+  const camera = new PerspectiveCamera(VIEW.walk.lens, 16 / 9, 0.05, 600);
+  const shoulder = new ShoulderCamera(camera, solids);
+  const inside = ({ x, y, z }) => solids.near(x, z, 0.1).some((box) => {
+    const [dx, dz] = [x - box.x, z - box.z];
+    const [cos, sin] = [Math.cos(box.yaw ?? 0), Math.sin(box.yaw ?? 0)];
+    return Math.abs(dx * cos - dz * sin) < box.width / 2 && Math.abs(dx * sin + dz * cos) < box.depth / 2 && Math.abs(y - box.y) < box.height / 2;
+  });
+  // Camina junto a las columnas de los Portales: no debe brincar de hombro en cada una.
+  for (const x of [34.6, 34.2]) {
+    shoulder.cut();
+    let before = null;
+    let swaps = 0;
+    let jump = 0;
+    for (let z = 83; z > 49; z -= 4.3 / 60) {
+      shoulder.look(new Vector3(x, 0.15, z), 0, 0, false, 1 / 60);
+      shoulder.follow(VIEW.walk, 1 / 60);
+      const aside = camera.position.x - x;
+      if (before !== null) {
+        if (Math.sign(aside) !== Math.sign(before)) swaps++;
+        jump = Math.max(jump, Math.abs(aside - before));
+      }
+      before = aside;
+    }
+    assert(swaps <= 1, `La cámara cambia de hombro ${swaps} veces junto a las columnas`);
+    assert(jump < 0.06, `La cámara brinca ${jump.toFixed(2)} m en un cuadro junto a las columnas`);
+  }
+  let total = 0;
+  let covered = 0;
+  let hidden = 0;
+  for (let node = 0; node < routes.size; node += 29) {
+    const place = new Vector3(routes.x[node], routes.y[node], routes.z[node]);
+    for (let turn = 0; turn < 8; turn++) {
+      for (const pitch of [-0.9, 0, 0.7]) {
+        for (const [stance, crouched] of [[VIEW.walk, false], [VIEW.aim, false], [VIEW.walk, true]]) {
+          shoulder.cut();
+          for (let i = 0; i < 2; i++) {
+            shoulder.look(place, (turn * Math.PI) / 4 + 0.1, pitch, crouched, 10);
+            if (shoulder.follow(stance, 10) && i) hidden++;
+          }
+          camera.fov = stance.lens;
+          camera.updateProjectionMatrix();
+          camera.updateMatrixWorld();
+          for (const [x, y] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+            const corner = new Vector3(x, y, -1).unproject(camera);
+            assert(!inside(corner), `La cámara entra en un muro en ${place.toArray().map((n) => n.toFixed(1))}`);
+          }
+          total++;
+          const aside = Math.abs((camera.position.x - place.x) * Math.cos(camera.rotation.y) - (camera.position.z - place.z) * Math.sin(camera.rotation.y));
+          if (aside < 0.25) covered++;
+        }
+      }
+    }
+  }
+  assert(covered / total < 0.002, `La espalda tapa la mira en ${covered} de ${total} vistas`);
+  console.log(`Cámara libre de muros en ${total} vistas: ${covered} con la espalda en la mira y ${hidden} sin personaje por falta de espacio.`);
 }
 
 async function play() {
@@ -186,6 +255,37 @@ async function play() {
   await advance(2.2);
   assert.equal((await look()).held, 'jaguar', 'No cambia de arma');
 
+  // Con un muro a la derecha la cámara cambia de hombro, y el tiro sigue pegando en la mira.
+  await page.evaluate(() => {
+    const { match, controls } = prueba;
+    match.player.place(114.65, 0.15, 118, 0);
+    match.fighters[5].place(114.2, 0.15, 111, Math.PI);
+    controls.face(0);
+  });
+  await page.mouse.down({ button: 'right' });
+  await advance(0.8);
+  await page.evaluate(() => {
+    const { match, camera, controls } = prueba;
+    for (let i = 0; i < 10; i++) {
+      const { x, y, z } = match.fighters[5].body;
+      const [dx, dy, dz] = [x - camera.position.x, y + 1.1 - camera.position.y, z - camera.position.z];
+      controls.yaw = Math.atan2(-dx, -dz);
+      controls.pitch = Math.atan2(dy, Math.hypot(dx, dz));
+      prueba.frame(1 / 60);
+    }
+  });
+  assert(await page.evaluate(() => prueba.camera.position.x < prueba.match.player.body.x - 0.25), 'La cámara no cambia de hombro');
+  await page.mouse.down();
+  await advance(0.1);
+  await page.mouse.up();
+  await page.mouse.up({ button: 'right' });
+  assert(await page.evaluate(() => prueba.match.fighters[5].health < 100), 'El tiro no pega en la mira junto a un muro');
+  await page.evaluate(() => {
+    prueba.match.player.place(96, 0.15, 126, 0);
+    prueba.controls.face(0);
+  });
+  await advance(1);
+
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Continuar' }).waitFor();
   before = await look();
@@ -226,7 +326,7 @@ async function play() {
 }
 
 try {
-  await Promise.all([simulate(), play()]);
+  await Promise.all([simulate(), frame(), play()]);
 } finally {
   await browser?.close();
   await server.close();

@@ -7,7 +7,7 @@
 | Estado | Qué |
 |---|---|
 | Hecho | Menús e intro, esquive, Luz y El Patrón con sus 36 animaciones, las tres armas y el portaarmas, vehículos, seis objetos, [demostración de los efectos](juego.md#cómo-se-hace-efectos-y-pantalla), Catedral, Palacio Nacional, Ayuntamiento, Portales y Monte de Piedad |
-| Pendiente, a cargo de Astra | Hotel, Edificio gemelo, Sagrario y Ruinas |
+| Pendiente, a cargo de Astra | Edificio gemelo, Sagrario y Ruinas |
 | Pendiente | Los modelos sin responsable de la sección 6 |
 | En curso | [Construir el juego](juego.md#orden-de-trabajo). La [partida de 4 contra 4](juego.md#cómo-quedó) ya se puede jugar. Falta que Diego la pruebe y ajustarla |
 
@@ -71,9 +71,16 @@ El mapa que se juega ya usa los modelos aprobados, de noche. Lo que falta por mo
 - [x] [Recorrer los 14 arcos de la planta baja, la escalera y los dos puentes](../art/models/monte-de-piedad/recorrido.jpg) con el personaje y las colisiones del mapa en Chromium.
 - [x] Obtener la aprobación de Diego antes de integrar el Monte de Piedad y continuar con el Hotel.
 
+### Hotel · [PR #36](https://github.com/diegoagd10/open-combat/pull/36)
+
+- [x] Modelar en Blender las dos plantas de 36 × 32 m, el mirador de la esquina y la recepción. Se usaron 0 créditos de Tripo.
+- [x] Entregar la [comparativa con el arte, el giro, el archivo de Blender y ambos GLB](../art/models/hotel). El completo tiene 58,445 triángulos y pesa 2.97 MB. El lejano tiene 19,971 y pesa 0.74 MB.
+- [x] Revisar [los arcos, los balcones, el estuco y los apoyos de las vigas](../art/models/hotel/README.md#revisión-de-cerca). Comprobar las tres entradas, los seis pasos interiores, las diez ventanas abiertas, los 14 peldaños y las 11 coberturas en ambos GLB.
+- [x] [Recorrer las dos plantas y los puentes a los Portales y al Ayuntamiento](../art/models/hotel/recorrido.jpg) con Luz y las colisiones del mapa en Chromium.
+- [ ] Obtener la aprobación de Diego antes de integrar el Hotel y continuar con el Edificio gemelo.
+
 ### Los demás edificios, a cargo de Astra
 
-- [ ] Hotel.
 - [ ] Edificio gemelo.
 - [ ] Sagrario.
 - [ ] Ruinas.

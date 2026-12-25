@@ -45,7 +45,7 @@ try {
   await playing('#entrance');
   await press('Enter');
   await playing('#scene');
-  assert(await entrance.isHidden());
+  await entrance.waitFor({ state: 'hidden' });
   assert(await page.locator('#inicio').isVisible());
   await press('Enter');
   await page.waitForFunction(() => document.querySelector('#theme').currentTime > 0.5);
@@ -110,7 +110,7 @@ try {
   await direct.waitForFunction(() => document.querySelector('#entrance').currentTime > 0 && !document.querySelector('#theme').paused);
   await direct.touchscreen.tap(200, 400);
   await direct.waitForFunction(() => document.querySelector('#scene').currentTime > 0);
-  assert(await direct.locator('#entrance').isHidden());
+  await direct.locator('#entrance').waitFor({ state: 'hidden' });
 
   // Si el video no carga, el menú aparece de todas formas.
   const broken = await browser.newContext({ reducedMotion: 'no-preference' });

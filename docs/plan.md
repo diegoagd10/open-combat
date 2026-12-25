@@ -11,7 +11,7 @@
 | Pendiente | Los modelos sin responsable de la sección 6 |
 | En curso | [Construir el juego](juego.md#orden-de-trabajo). La [partida de 4 contra 4](juego.md#cómo-quedó) ya se puede jugar. Falta que Diego la pruebe y ajustarla |
 
-El [diseño del juego](juego.md) dice cómo se juega y en qué orden se construye. También lista los [efectos y pantallas que faltan](juego.md#lo-que-hay-y-lo-que-falta). Los [sonidos y la música](planos/index.html#sonido) ya están hechos.
+El [diseño del juego](juego.md) dice cómo se juega y en qué orden se construye. También cuenta [una partida de inicio a fin](juego.md#una-partida-de-inicio-a-fin). Los efectos, las pantallas, los [sonidos y la música](planos/index.html#sonido) ya están en el juego.
 
 El mapa que se juega ya usa los modelos aprobados, de noche. Lo que falta por modelar sigue en cajas.
 

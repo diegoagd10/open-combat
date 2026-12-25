@@ -14,11 +14,12 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const entranceKey = 'open-combat-entrada';
 let background = scene;
 let moving = false;
+let entranceReady = false;
 
 function setMotion(enabled: boolean) {
   moving = enabled;
   motion.textContent = enabled ? 'Pausar fondo' : 'Animar fondo';
-  if (enabled && background === entrance && entrance.readyState < HTMLMediaElement.HAVE_ENOUGH_DATA) entrance.preload = 'auto';
+  if (enabled && background === entrance && !entranceReady) entrance.preload = 'auto';
   else if (enabled) void background.play().catch(() => { if (background.paused) setMotion(false); });
   else background.pause();
 }
@@ -35,9 +36,13 @@ function finishEntrance() {
 if (reduced.matches || sessionStorage.getItem(entranceKey)) entrance.hidden = true;
 else {
   background = entrance;
-  entrance.oncanplaythrough = () => {
+  const startEntrance = () => {
+    if (entranceReady) return;
+    entranceReady = true;
     if (background === entrance) setMotion(moving);
   };
+  entrance.addEventListener('canplaythrough', startEntrance, { once: true });
+  setTimeout(startEntrance, 8000);
   entrance.onprogress = entrance.ontimeupdate = () => {
     const { buffered, duration } = entrance;
     if (buffered.length && buffered.end(buffered.length - 1) >= duration - 0.1) scene.preload = 'auto';
@@ -46,7 +51,10 @@ else {
   entrance.querySelector('source')!.onerror = finishEntrance;
 }
 
-motion.onclick = () => setMotion(!moving);
+motion.onclick = () => {
+  entranceReady = true;
+  setMotion(!moving);
+};
 scene.querySelector('source')!.onerror = () => { motion.hidden = true; };
 reduced.onchange = () => {
   if (reduced.matches) {

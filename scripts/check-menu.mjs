@@ -69,6 +69,31 @@ try {
   await press('Enter');
   await page.locator('#partida a').click();
   await page.waitForURL('**/mapa.html');
+
+  const openWithoutPreload = async () => {
+    const context = await browser.newContext({ reducedMotion: 'no-preference' });
+    await context.addInitScript(() => {
+      Object.defineProperty(HTMLMediaElement.prototype, 'preload', {
+        set() { this.setAttribute('preload', 'metadata'); },
+      });
+      addEventListener('canplaythrough', event => event.stopImmediatePropagation(), true);
+    });
+    const limited = await context.newPage();
+    limited.on('pageerror', error => errors.push(error.message));
+    await limited.goto(server.resolvedUrls.local[0]);
+    return limited;
+  };
+  const entranceStarted = () => document.querySelector('#entrance').currentTime > 0;
+  const withButton = await openWithoutPreload();
+  await withButton.locator('#motion').click();
+  await withButton.locator('#motion').click();
+  await withButton.waitForFunction(entranceStarted, null, { timeout: 3000 });
+  const unattended = await openWithoutPreload();
+  await unattended.waitForTimeout(4000);
+  assert(!await unattended.evaluate(entranceStarted));
+  await unattended.waitForFunction(entranceStarted, null, { timeout: 8000 });
+  await unattended.waitForFunction(() => document.querySelector('#scene').currentTime > 0, null, { timeout: 15000 });
+  assert(await unattended.locator('#entrance').isHidden());
   assert.deepEqual(errors, []);
   console.log('Menú, música, fondo y navegación correctos.');
 } finally {

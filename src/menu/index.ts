@@ -1,6 +1,6 @@
 import './style.css';
 import { WEAPONS, type Difficulty, type TeamName, type WeaponName } from '../partida/datos';
-import { readChoice, readSettings, saveChoice, saveSettings } from './settings';
+import { VISITED, readChoice, readSettings, saveChoice, saveSettings } from './settings';
 import move from '../../art/audio/zocalo/menu-mover.wav';
 import accept from '../../art/audio/zocalo/menu-aceptar.wav';
 import back from '../../art/audio/zocalo/menu-volver.wav';
@@ -12,66 +12,91 @@ const entrance = document.querySelector<HTMLVideoElement>('#entrance')!;
 const motion = document.querySelector<HTMLButtonElement>('#motion')!;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-const entranceKey = 'open-combat-entrada';
-let background = scene;
-let moving = false;
-let entranceReady = false;
+const gate = document.querySelector<HTMLButtonElement>('#gate')!;
+const skip = document.querySelector<HTMLElement>('#skip')!;
+const menu = [...document.querySelectorAll<HTMLElement>('header,main,footer')];
+let moving = !reduced.matches;
+let stage: 'gate' | 'entrance' | 'menu' = location.hash === '#principal' ? 'menu' : 'gate';
 
 function setMotion(enabled: boolean) {
   moving = enabled;
   motion.textContent = enabled ? 'Pausar fondo' : 'Animar fondo';
-  if (enabled && background === entrance && !entranceReady) entrance.preload = 'auto';
-  else if (enabled) void background.play().catch(() => { if (background.paused) setMotion(false); });
-  else background.pause();
+  if (stage !== 'menu') return;
+  if (enabled) void scene.play().catch(() => { if (scene.paused) setMotion(false); });
+  else scene.pause();
 }
-
-function finishEntrance() {
-  if (background === scene) return;
-  background = scene;
-  sessionStorage.setItem(entranceKey, 'vista');
-  scene.addEventListener('playing', () => { entrance.hidden = true; }, { once: true });
-  setMotion(moving);
-  if (!moving) entrance.hidden = true;
-}
-
-if (reduced.matches || sessionStorage.getItem(entranceKey)) entrance.hidden = true;
-else {
-  background = entrance;
-  const startEntrance = () => {
-    if (entranceReady) return;
-    entranceReady = true;
-    if (background === entrance) setMotion(moving);
-  };
-  entrance.addEventListener('canplaythrough', startEntrance, { once: true });
-  setTimeout(startEntrance, 8000);
-  entrance.onprogress = entrance.ontimeupdate = () => {
-    const { buffered, duration } = entrance;
-    if (buffered.length && buffered.end(buffered.length - 1) >= duration - 0.1) scene.preload = 'auto';
-  };
-  entrance.onended = finishEntrance;
-  entrance.querySelector('source')!.onerror = finishEntrance;
-}
-
-motion.onclick = () => {
-  entranceReady = true;
-  setMotion(!moving);
-};
-scene.querySelector('source')!.onerror = () => { motion.hidden = true; };
-reduced.onchange = () => {
-  if (reduced.matches) {
-    moving = false;
-    finishEntrance();
-  }
-  setMotion(!reduced.matches);
-};
-setMotion(!reduced.matches);
 
 // El navegador permite iniciar el audio tras la primera interacción.
 function startMusic() {
   if (music.paused) void music.play().catch(() => {});
 }
-document.addEventListener('click', startMusic, { capture: true });
-document.addEventListener('keydown', startMusic);
+
+function openMenu() {
+  if (stage === 'menu') return;
+  stage = 'menu';
+  gate.hidden = skip.hidden = true;
+  document.body.classList.remove('entering');
+  for (const part of menu) part.inert = false;
+  entrance.pause();
+  if (moving) scene.addEventListener('playing', () => { entrance.hidden = true; }, { once: true });
+  else entrance.hidden = true;
+  setMotion(moving);
+  items()[0].focus();
+}
+
+// La primera tecla arranca la entrada con su música. La segunda la salta.
+function advance() {
+  startMusic();
+  if (stage === 'entrance') openMenu();
+  if (stage !== 'gate') return;
+  sessionStorage.setItem(VISITED, 'sí');
+  if (!moving) {
+    openMenu();
+    return;
+  }
+  stage = 'entrance';
+  gate.hidden = true;
+  skip.hidden = false;
+  scene.preload = 'auto';
+  void entrance.play().catch(openMenu);
+  // Si el video no carga, no se queda esperando.
+  setTimeout(() => { if (stage === 'entrance' && !entrance.currentTime) openMenu(); }, 8000);
+}
+
+function press(event: KeyboardEvent) {
+  if (stage === 'menu') {
+    startMusic();
+    return;
+  }
+  const alone = ['Shift', 'Control', 'Alt', 'Meta', 'CapsLock'].includes(event.key) || /^F\d+$/.test(event.key);
+  if (alone || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  advance();
+}
+
+if (stage === 'menu') {
+  entrance.hidden = gate.hidden = true;
+  sessionStorage.setItem(VISITED, 'sí');
+  startMusic();
+} else {
+  document.body.classList.add('entering');
+  for (const part of menu) part.inert = true;
+  if (moving) entrance.preload = 'auto';
+  music.preload = 'auto';
+  entrance.onended = openMenu;
+  entrance.querySelector('source')!.onerror = () => { if (stage === 'entrance') openMenu(); };
+}
+document.addEventListener('click', () => { if (stage === 'menu') startMusic(); else advance(); }, { capture: true });
+document.addEventListener('keydown', press);
+
+motion.onclick = () => setMotion(!moving);
+scene.querySelector('source')!.onerror = () => { motion.hidden = true; };
+reduced.onchange = () => {
+  setMotion(!reduced.matches);
+  if (reduced.matches && stage === 'entrance') openMenu();
+};
+setMotion(moving);
 
 const sounds = [music, new Audio(move), new Audio(accept), new Audio(back)];
 const [, tick, confirm, cancel] = sounds;
@@ -177,4 +202,5 @@ document.addEventListener('keydown', event => {
     play(tick);
   }
 });
-items()[0].focus();
+if (stage === 'menu') items()[0].focus();
+else gate.focus();

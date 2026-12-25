@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Open Combat · Partida</title>
+  <script>
+    // Quien abre esta dirección primero ve la entrada y el menú.
+    if (!sessionStorage.getItem('open-combat-entrada') && !new URLSearchParams(location.search).has('prueba')) location.replace('./');
+  </script>
 </head>
 <body>
   <div id="view"></div>

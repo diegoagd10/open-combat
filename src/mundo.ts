@@ -7,7 +7,7 @@ import { FOOTPRINTS, type BuildingName, type Placement } from './modelos';
 import type { ZocaloMap } from './zocalo';
 
 const FILES = {
-  ...import.meta.glob<string>('../art/models/*/{monte-de-piedad,catedral,palacio-nacional,ayuntamiento,portales}{,-lejos}.glb', {
+  ...import.meta.glob<string>('../art/models/*/{monte-de-piedad,hotel,catedral,palacio-nacional,ayuntamiento,portales}{,-lejos}.glb', {
     query: '?url',
     import: 'default',
     eager: true,
@@ -45,6 +45,11 @@ const LAMPS: readonly (readonly [x: number, y: number, z: number, color?: number
   [7.5, 3.1, 18.7], [30, 3.1, 18.7], [7.5, 7.5, 23], [30, 7.5, 23], [16.7, 3.2, 13], [21, 3.2, 25],
   [18.7, 7.4, 11, CYAN], [18.7, 7.4, 27.4, CYAN], [10.8, 7.4, 16, CYAN], [26.4, 7.4, 16, CYAN],
   [33.6, 7, 11, MAGENTA], [2.4, 7, 15, MAGENTA], [33.6, 2.9, 8, MAGENTA], [33.6, 2.9, 26, MAGENTA], [2.4, 2.9, 15, MAGENTA],
+  [6.9, 3, 143.2], [12.5, 3, 148.8], [26.4, 3, 143.2], [31, 3, 148.8], [4.5, 3, 157.5], [15, 3, 162.8], [24, 3, 157.5], [30.7, 3, 162.8],
+  [7, 7.7, 142.2], [17.2, 7.7, 146.7], [27, 7.7, 142.2], [11, 7.7, 154.1], [23, 7.7, 154.1], [27, 7.7, 159.8], [5, 7.7, 165.1], [30.8, 7.7, 165.1],
+  [7.5, 2.5, 137.2], [27.5, 2.5, 137.2], [36.8, 2.5, 150.5],
+  [34.3, 7.4, 144.5, CYAN], [11.6, 6.3, 168.2, CYAN], [13, 3.3, 139.8, CYAN],
+  [27, 7.3, 149, MAGENTA], [1.8, 7.3, 161.4, MAGENTA], [13, 3.1, 155, MAGENTA],
   ...[50, 58, 66, 74, 82, 96, 104, 112, 120, 128].map((z) => [33, 3.1, z] as const),
   ...[51, 65, 77, 97, 111, 123].flatMap((z) => [[20, 3.2, z] as const, [16, 7.4, z] as const]),
   ...[6, 16, 26].flatMap((z) => [[82, 6, z] as const, [96, 6, z] as const]),

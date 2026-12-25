@@ -93,7 +93,21 @@ async function capturePointer(): Promise<void> {
   }
 }
 
-document.querySelector('#start')!.addEventListener('click', () => {
+const start = document.querySelector<HTMLButtonElement>('#start')!;
+
+function pause() {
+  keys.clear();
+  intro.hidden = false;
+  start.textContent = 'Continuar';
+  start.focus();
+}
+
+// Con el ratón capturado, el navegador consume Esc y libera el puntero.
+document.addEventListener('pointerlockchange', () => {
+  if (!document.pointerLockElement && intro.hidden) pause();
+});
+
+start.addEventListener('click', () => {
   intro.hidden = true;
   void capturePointer();
 });
@@ -110,6 +124,11 @@ window.addEventListener('keydown', (event) => {
   if (!intro.hidden) return;
   if (event.code === 'Space' || event.code.startsWith('Arrow')) event.preventDefault();
   if (event.repeat) return;
+  if (event.key === 'Escape') {
+    if (document.pointerLockElement) document.exitPointerLock();
+    else pause();
+    return;
+  }
   keys.add(event.code);
   if (event.code === 'Space') jump(body);
   if (event.code === 'KeyV') setView(view === 'third' ? 'first' : 'third');
@@ -202,11 +221,12 @@ function resize(): void {
 window.addEventListener('resize', resize);
 resize();
 setView('third');
+step(0);
 
 const timer = new THREE.Timer();
 renderer.setAnimationLoop((time) => {
   timer.update(time);
-  step(Math.min(timer.getDelta(), 0.05));
+  if (!intro.hidden) step(Math.min(timer.getDelta(), 0.05));
   placeCamera();
   showZone();
   renderer.render(scene, camera);

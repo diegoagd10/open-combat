@@ -4,7 +4,7 @@
 
 ![Esquina noreste del Hotel con los balcones curvos, el toldo color vino y los faroles encendidos](esquina.jpg)
 
-El Hotel ocupa la esquina suroeste del mapa. Tiene dos entradas al norte y una al oriente, junto a la recepción. Al fondo del salón sur, la escalera sube a la galería que comunica con los Portales y el Ayuntamiento. El modelo está **listo para que Diego lo revise**. La integración en el juego queda pendiente.
+El Hotel ocupa la esquina suroeste del mapa. Tiene dos entradas al norte y una al oriente, junto a la recepción. Al fondo del salón sur, la escalera sube a la galería que comunica con los Portales y el Ayuntamiento. Diego aprobó el modelo y ya está en el mapa que se juega.
 
 | Modelo para Three.js | Triángulos | Tamaño | Materiales | Bytes |
 | --- | ---: | ---: | ---: | ---: |

@@ -18,6 +18,8 @@ const STUCK = 2;
 const LOST = 10;
 // Más que un peldaño: junto a una escalera todavía no se ha subido.
 const LEVEL = 0.4;
+const AVOID_REACH = 2.5;
+const AVOID_WIDTH = { player: 1.2, bot: 0.95 };
 const SNAGGED = 0.4;
 // Segundos sin avanzar por la ruta antes de dejar los atajos, y puntos que sigue así.
 const STALLED = 1.5;
@@ -46,6 +48,7 @@ export class Brain {
   private burst = 0;
   private error = { yaw: 0, pitch: 0, goalYaw: 0, goalPitch: 0, change: 0 };
   private anchor: Point = [0, 0, 0];
+  private around: { who: Fighter | null; side: number; time: number } = { who: null, side: 1, time: 0 };
   private anchorAge = 0;
   private frozen = 0;
   private stalled = 0;
@@ -395,8 +398,8 @@ export class Brain {
     if (this.stalled > STALLED && !this.careful) this.careful = CAREFUL;
     const before = this.at;
     const snagged = this.frozen > SNAGGED || this.careful > 0;
-    while (this.at < nodes.length - 1 && close(this.at, snagged ? 0.12 : 0.45)) this.at++;
-    if (this.at === nodes.length - 1 && close(this.at, 0.5)) {
+    while (this.at < nodes.length - 1 && (close(this.at, snagged ? 0.12 : 0.45) || (close(this.at, 2) && this.taken(nodes[this.at])))) this.at++;
+    if (this.at === nodes.length - 1 && (close(this.at, 0.5) || (close(this.at, 2) && this.taken(nodes[this.at])))) {
       this.path = null;
       return;
     }
@@ -418,11 +421,60 @@ export class Brain {
     }
     const yaw = Math.atan2(-(routes.x[goal] - x), -(routes.z[goal] - z));
     if (this.state !== 'attack') this.turn(yaw, 0, 1 / 60, 9);
-    const off = wrap(yaw - self.look.yaw);
+    const off = wrap(yaw + this.avoid(yaw) - self.look.yaw);
     self.intent.forward = Math.cos(off);
     self.intent.right = -Math.sin(off);
     self.intent.sprint = sprint && Math.abs(off) < 0.5 && nodes.length - this.at > 12;
     if (self.sprinting && this.clock % 0.5 < 1 / 60) match.noise(self, SENSES.sprint);
+  }
+
+  private berth(other: Fighter): number {
+    return other === this.match.player && !this.match.brains.has(other) ? AVOID_WIDTH.player : AVOID_WIDTH.bot;
+  }
+
+  // Alguien está parado en ese punto de la ruta.
+  private taken(node: number): boolean {
+    const { self, match } = this;
+    const { x, y, z } = match.routes;
+    return match.fighters.some(
+      (other) =>
+        other !== self && other.alive && Math.abs(other.body.y - y[node]) < 1.2 &&
+        Math.hypot(other.body.x - x[node], other.body.z - z[node]) < this.berth(other) + 0.1,
+    );
+  }
+
+  // Rodea a quien tiene enfrente. Al jugador le deja más espacio para no taparle la vista.
+  private avoid(yaw: number): number {
+    const { self, match } = this;
+    let nearest = AVOID_REACH;
+    let bearing = 0;
+    let berth = 0;
+    let who: Fighter | null = null;
+    for (const other of match.fighters) {
+      if (other === self || !other.alive || Math.abs(other.body.y - self.body.y) > 1.2) continue;
+      const dx = other.body.x - self.body.x;
+      const dz = other.body.z - self.body.z;
+      const distance = Math.hypot(dx, dz);
+      if (distance >= nearest) continue;
+      const angle = wrap(Math.atan2(-dx, -dz) - yaw);
+      const needed = Math.asin(Math.min(1, this.berth(other) / distance));
+      if (Math.abs(angle) >= needed) continue;
+      [nearest, bearing, berth, who] = [distance, angle, needed, other];
+    }
+    if (!who) return 0;
+    // Se queda con el lado que eligió, para no dudar frente a la misma persona.
+    if (this.around.who !== who || this.clock - this.around.time > 0.5) this.around = { who, side: bearing > 0 ? -1 : 1, time: 0 };
+    this.around.time = this.clock;
+    // Si por ese lado no avanza, prueba el otro.
+    if (this.frozen > 0.4 && this.frozen % 0.4 < 1 / 60) this.around.side *= -1;
+    const heading = yaw - self.look.yaw;
+    for (const side of [this.around.side, -this.around.side]) {
+      const turn = bearing + side * berth;
+      if (!this.gap(heading + turn, 0.8)) continue;
+      this.around.side = side;
+      return turn;
+    }
+    return 0;
   }
 
   private turn(yaw: number, pitch: number, seconds: number, speed: number): void {

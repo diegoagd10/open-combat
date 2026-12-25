@@ -343,6 +343,7 @@ La partida vive en `src/partida` y se abre desde el menú, en «Nueva partida».
 - **Golpes:** el torso se sacude en código hacia el lado contrario al disparo, con cualquier arma. `RecibirDano` y los tres golpes cortos no se usan todavía, porque se hicieron con la Colibrí en las manos.
 - **Aparecer:** se ve completa si te quedas quieto con la Colibrí. Al moverte, apuntar o disparar se corta, para no quitarte el control.
 - **Bots:** prefieren su arma principal y cambian cuando la distancia no le sirve. Si algo los detiene, siguen la ruta punto por punto.
+- **Compañeros:** los bots te rodean a 1.2 m y nadie atraviesa a nadie. Si chocas con uno, se quita él. Si un compañero queda entre la cámara y tu personaje, no se dibuja en ese momento.
 - **Música y efectos** tienen volúmenes separados en Opciones.
 - **Triángulos:** con los ocho en la plaza, en Media, hay unos 880,000 a la vista en 248 llamadas de dibujo. Con la pasada de sombras son 1.33 millones y 363. Las sombras de personajes y armas salen de su versión ligera.
 - **Texturas:** se reducen al cargar, a 1024 de ancho, o a 512 en Baja. Los personajes conservan 2048 en Alta y 1024 en lo demás. Ocupan cerca de 550 MB de memoria de video en Media.

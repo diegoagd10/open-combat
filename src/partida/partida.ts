@@ -12,7 +12,7 @@ import type { Point, Solids } from './solidos';
 export const TICK = 1 / 60;
 const PATH_WORK = 4000;
 const RADIANS = Math.PI / 180;
-const PERSONAL_SPACE = 0.7;
+const PERSONAL_SPACE = 0.8;
 const REACH = 250;
 
 export interface Impact {
@@ -58,7 +58,7 @@ export class Match {
   time = -RULES.countdown;
   winner: TeamName | null = null;
   aimFrom: { origin: Point; direction: Point } | null = null;
-  private readonly brains = new Map<Fighter, Brain>();
+  readonly brains = new Map<Fighter, Brain>();
   private readonly attackers = new Set<Fighter>();
   private readonly noticed: Record<TeamName, number> = { red: -Infinity, serpiente: -Infinity };
 
@@ -127,24 +127,32 @@ export class Match {
     fighter.place(x, y, z, fighter.look.yaw);
   }
 
+  // Nadie atraviesa a nadie. Entre un bot y el jugador se quita el bot, salvo que un muro no lo deje.
   private separate(): void {
     const { fighters } = this;
     for (let i = 0; i < fighters.length; i++) {
       for (let j = i + 1; j < fighters.length; j++) {
-        const a = fighters[i];
-        const b = fighters[j];
+        const [a, b] = [fighters[i], fighters[j]];
         if (!a.alive || !b.alive || Math.abs(a.body.y - b.body.y) > 1.2) continue;
-        const dx = b.body.x - a.body.x;
-        const dz = b.body.z - a.body.z;
-        const distance = Math.hypot(dx, dz);
-        if (distance >= PERSONAL_SPACE) continue;
-        const push = (PERSONAL_SPACE - distance) / 2 / TICK * 0.3;
-        const [x, z] = distance > 0.01 ? [(dx / distance) * push, (dz / distance) * push] : [push, 0];
-        for (const [fighter, way] of [[a, -1], [b, 1]] as const) {
-          if (fighter.body.grounded) move(fighter.body, x * way, z * way, TICK, this.solids.near(fighter.body.x, fighter.body.z, 2.5));
-        }
+        if (this.brains.has(a)) {
+          this.nudge(a, b, 0.5);
+          this.nudge(b, a, 1);
+        } else this.nudge(b, a, 1);
+        this.nudge(a, b, 1);
       }
     }
+  }
+
+  // Aleja a `fighter` de `other` la parte indicada de lo que se enciman.
+  private nudge(fighter: Fighter, other: Fighter, share: number): void {
+    const { body } = fighter;
+    const dx = body.x - other.body.x;
+    const dz = body.z - other.body.z;
+    const distance = Math.hypot(dx, dz);
+    if (distance >= PERSONAL_SPACE || !body.grounded) return;
+    const push = ((PERSONAL_SPACE - distance) * share) / TICK;
+    const [x, z] = distance > 0.01 ? [(dx / distance) * push, (dz / distance) * push] : [push, 0];
+    move(body, x, z, TICK, this.solids.near(body.x, body.z, 2.5));
   }
 
   private shoot(shooter: Fighter, standing: Set<Fighter>): void {

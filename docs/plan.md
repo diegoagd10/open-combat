@@ -26,6 +26,7 @@ El mapa que se juega ya usa los modelos aprobados, de noche. Lo que falta por mo
 - [x] Mantener el tema instrumental Guardia en bucle al navegar entre pantallas.
 - [x] Diego autorizó la integración del menú.
 - [x] Rehacer el intro: vuelve la luz al Zócalo y Luz toma guardia frente a la Catedral. Diego aprobó la secuencia.
+- [x] Empezar con «Presiona cualquier tecla», porque el navegador no deja sonar la música antes. Esa tecla arranca juntas la entrada y el tema Guardia, y otra la salta. Quien abre `/partida.html` pasa primero por ahí.
 
 ## 2. Edificios
 

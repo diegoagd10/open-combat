@@ -37,7 +37,7 @@ La historia ya está en el documento: tras el apagón, La Red de Luz y La Serpie
 | Victoria | Gana el equipo que sobreviva: el otro ya no tiene a nadie en pie ni vidas por usar. **Decidido** |
 | Espera para revivir | 30 s. **Decidido.** Se propone contarlos desde que caes |
 | Si todo un equipo cae mientras alguien espera | La partida sigue. Quien tenga otra vida revive al terminar su cuenta. El equipo pierde solo cuando nadie está en pie ni puede revivir |
-| Protección al revivir | 1.5 s, o hasta tu primer disparo |
+| Protección al revivir | 2 s, lo que dura `Aparecer`, o hasta tu primer disparo |
 | Límite de tiempo | No hay. **Decidido** |
 | Caen los dos últimos a la vez | Empate |
 | Fuego amigo | No hace daño. **Decidido** |
@@ -108,7 +108,7 @@ Las medidas se ajustan a Luz y a El Patrón. Las dos deben dar casi el mismo bla
 
 ### Movimiento
 
-Las velocidades son las de las animaciones. El mapa de prueba usa hoy 5 y 8.5 m/s.
+Las velocidades son las de las animaciones, también en el recorrido libre.
 
 | Acción | Velocidad |
 |---|---|
@@ -312,7 +312,7 @@ La escala ya funciona así en el mapa de prueba. Ya se sabe que hace falta:
 
 ## Orden de trabajo
 
-Se empieza cuando el plan esté completo. Cada paso es un PR que se puede jugar, y Diego lo prueba antes de pasar al siguiente.
+Los pasos 1 a 7 ya están construidos. Falta que Diego los pruebe y hacer el ajuste del paso 8. Lo que se decidió al construir está en [Cómo quedó](#cómo-quedó).
 
 | Paso | Qué se construye | Está listo cuando |
 |---|---|---|
@@ -326,6 +326,29 @@ Se empieza cuando el plan esté completo. Cada paso es un PR que se puede jugar,
 | 8 | Ajuste de dificultad, armas y rendimiento | Diego la juega y la aprueba |
 
 Los edificios que faltan entran al mapa conforme se aprueben. Mientras tanto se usan sus cajas, y eso no detiene los demás pasos.
+
+## Cómo quedó
+
+La partida vive en `src/partida` y se abre desde el menú, en «Nueva partida». Los valores de armas, vida, bots y partida están en `src/partida/datos.ts`.
+
+- **Dispersión:** los grados de la tabla son el ancho total del cono. El retroceso vuelve a su lugar cuando dejas de disparar.
+- **Golpes:** el torso se sacude en código hacia el lado contrario al disparo, con cualquier arma. `RecibirDano` y los tres golpes cortos no se usan todavía, porque se hicieron con la Colibrí en las manos.
+- **Aparecer:** se ve completa si te quedas quieto con la Colibrí. Al moverte, apuntar o disparar se corta, para no quitarte el control.
+- **Bots:** prefieren su arma principal y cambian cuando la distancia no le sirve. Si algo los detiene, siguen la ruta punto por punto.
+- **Música y efectos** tienen volúmenes separados en Opciones.
+- **Triángulos:** al empezar hay unos 860,000 a la vista en 193 llamadas de dibujo. Con la pasada de sombras son 1.7 millones y 357.
+
+| Si cambia | Corre |
+|---|---|
+| El mapa | `node scripts/rutas.mjs`, para que los bots lo conozcan |
+| `luz.glb`, `patron.glb` o un arma | `node scripts/aligerar.mjs`, que rehace las copias ligeras de `art/modelos/juego` |
+| Cualquier regla | `node scripts/check-partida.mjs`, que juega tres partidas sin pantalla y una en Chromium |
+
+### Falta
+
+- Medir los cuadros por segundo en una computadora con tarjeta de video.
+- Ajustar la dificultad y las armas jugando.
+- Volver a hacer las copias ligeras cuando se corrijan `Victoria` y `Aparecer`.
 
 ## Ideas para después
 

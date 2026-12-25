@@ -84,9 +84,11 @@ button:focus,a:focus,a:hover,#inicio button,#partida a {
 }
 :focus-visible { outline: 2px solid white; outline-offset: 2px }
 #inicio button { width: min(300px,100%) }
+#partida label { padding: 8px 20px; margin: 4px 0 }
 label { flex-wrap: wrap; font-size: 15px; gap: 8px }
 label:focus-within { border-color: var(--cyan) }
 input { width: 100%; accent-color: var(--cyan); cursor: pointer }
+select { max-width: 100% }
 output,select { color: var(--cyan); font: bold 16px monospace }
 select { padding: 6px; background: #102239 }
 p { line-height: 1.45; padding: 12px 16px; background: #050b19dc }

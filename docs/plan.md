@@ -9,7 +9,7 @@
 | Hecho | Menús e intro, esquive, Luz y El Patrón con sus 28 animaciones, las tres armas y el portaarmas, vehículos, seis objetos, [demostración de los efectos](juego.md#cómo-se-hace-efectos-y-pantalla), Catedral, Palacio Nacional, Ayuntamiento y Portales |
 | Pendiente, a cargo de Astra | Monte de Piedad, Hotel, Edificio gemelo, Sagrario y Ruinas |
 | Pendiente | [Ocho animaciones](juego.md#cómo-se-hace-animaciones) para Luz y El Patrón, y los modelos sin responsable de la sección 6 |
-| En curso | [Construir el juego](juego.md#orden-de-trabajo). Los modelos aprobados ya están [en el mapa](#7-poner-todo-en-el-mapa) |
+| En curso | [Construir el juego](juego.md#orden-de-trabajo). La [partida de 4 contra 4](juego.md#cómo-quedó) ya se puede jugar. Falta que Diego la pruebe y ajustarla |
 
 El [diseño del juego](juego.md) dice cómo se juega y en qué orden se construye. También lista las [animaciones, efectos y pantallas que faltan](juego.md#lo-que-hay-y-lo-que-falta). Los [sonidos y la música](planos/index.html#sonido) ya están hechos.
 
@@ -86,7 +86,7 @@ El mapa que se juega ya usa los modelos aprobados, de noche. Lo que falta por mo
 - [x] Animar a Luz y a El Patrón apuntando, disparando y recargando con la Jaguar y la Garza.
 - [x] Diego aprobó los videos con la [Jaguar](planos/index.html#arma-jaguar), la [Garza](planos/index.html#arma-garza) y los [cambios de arma](planos/index.html#portaarmas).
 - [ ] Hacer las [ocho animaciones que pide la partida](juego.md#cómo-se-hace-animaciones): reposo, aparecer al revivir, golpe por la espalda, por la izquierda y por la derecha, caída hacia adelante, victoria y derrota.
-- [ ] Aligerar los archivos de los dos y hacer su versión de lejos.
+- [x] Aligerar los archivos de los dos y hacer su versión de lejos. Las copias están en `art/modelos/juego` y pesan 3.7 y 3.3 MB.
 
 ## 4. Armas · [PR #15](https://github.com/diegoagd10/open-combat/pull/15) y [PR #19](https://github.com/diegoagd10/open-combat/pull/19)
 
@@ -128,7 +128,6 @@ Los modelos aprobados sustituyen a las cajas del prototipo en lo que se ve. Las 
 - [ ] Decidir si se cierran tres atajos. Desde el techo de los camiones en `15, 90`, `31, 134` y `165, 37` se puede saltar a un segundo piso o a un puente. Los bots no los usan.
 - [ ] Medir los cuadros por segundo en una computadora con tarjeta de video.
 - [ ] Poner el Monte de Piedad, el Hotel, el Edificio gemelo, el Sagrario y las Ruinas conforme se aprueben.
-- [ ] **Personajes**
-  - Cambiar las velocidades del mapa, de 5 y 8.5 m/s, a las de las animaciones, para que los pies no resbalen.
+- [x] **Personajes:** el recorrido libre usa a Luz o a El Patrón, con las velocidades de sus animaciones.
 
 Las mecánicas de combate están en el [diseño del juego](juego.md).

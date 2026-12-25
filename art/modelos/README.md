@@ -50,6 +50,10 @@ Las animaciones de movimiento avanzan por el eje X en Blender, los esquives y lo
 
 El encendido y apagado del tambor y el fogonazo se ven en los videos, pero no van en estos archivos.
 
+## Copias para la partida
+
+`juego/` tiene copias ligeras que hace `node scripts/aligerar.mjs`: `luz.glb` y `patron.glb` sin el arma integrada y con la malla `Lejos` de 6,000 triángulos, y las tres armas de lejos. No las edites. Cambia el original y vuelve a correr el comando.
+
 ## Armas y portaarmas
 
 Las armas de esta sección y `colibri.glb` están en metros, con la punta hacia +X y la parte de arriba hacia +Z en Blender. Cada arma trae estos puntos vacíos:

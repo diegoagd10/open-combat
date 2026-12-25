@@ -13,7 +13,6 @@ export type Side = -1 | 1;
 
 const TAKEOFF_SHARE = 0.18;
 const LANDING_SHARE = 0.84;
-const LEAN = 0.21;
 
 function smoothSpan(from: number, to: number, slopeFrom: number, slopeTo: number, span: number, u: number): number {
   const u2 = u * u;
@@ -37,14 +36,29 @@ export function dodgeProgress(time: number): number {
   return smoothSpan(LANDING_SHARE, 1, airSpeed, 0, span, (time - landing) / span);
 }
 
+// Reconoce dos toques seguidos de la misma tecla de lado.
+export class DoubleTap {
+  private side: Side | 0 = 0;
+  private time = -Infinity;
+
+  tap(side: Side, seconds: number): boolean {
+    const doubled = side === this.side && seconds - this.time <= DODGE.tapWindow;
+    this.side = doubled ? 0 : side;
+    this.time = seconds;
+    return doubled;
+  }
+
+  forget(): void {
+    this.side = 0;
+  }
+}
+
 export class Dodge {
   private side: Side = 1;
   private directionX = 0;
   private directionZ = 0;
   private time = Infinity;
   private wait = 0;
-  private lastSide: Side | 0 = 0;
-  private lastTap = -Infinity;
 
   get direction(): Side {
     return this.side;
@@ -58,27 +72,8 @@ export class Dodge {
     return this.time < DODGE.duration;
   }
 
-  get lean(): number {
-    if (!this.active) return 0;
-    const push = Math.sin(Math.PI * Math.min(this.time / DODGE.landing, 1));
-    const brake = this.time > DODGE.landing ? Math.sin((Math.PI * (this.time - DODGE.landing)) / (DODGE.duration - DODGE.landing)) : 0;
-    return this.side * LEAN * (brake * 0.5 - push);
-  }
-
-  get spread(): number {
-    return this.active ? Math.sin((Math.PI * this.time) / DODGE.duration) : 0;
-  }
-
-  tap(side: Side, seconds: number, heading: number, body: Body): void {
-    const doubled = side === this.lastSide && seconds - this.lastTap <= DODGE.tapWindow;
-    this.lastSide = side;
-    this.lastTap = seconds;
-    if (doubled) this.start(side, heading, body);
-  }
-
   start(side: Side, heading: number, body: Body): boolean {
     if (this.active || this.wait > 0 || !body.grounded) return false;
-    this.forgetTap();
     this.side = side;
     this.directionX = side * Math.cos(heading);
     this.directionZ = -side * Math.sin(heading);
@@ -87,15 +82,9 @@ export class Dodge {
     return true;
   }
 
-  forgetTap(): void {
-    this.lastSide = 0;
-    this.lastTap = -Infinity;
-  }
-
   reset(): void {
     this.time = Infinity;
     this.wait = 0;
-    this.forgetTap();
   }
 
   advance(seconds: number, body: Body): { x: number; z: number } {

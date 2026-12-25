@@ -23,6 +23,7 @@ const LOOK_UP = 50 * THREE.MathUtils.DEG2RAD;
 const LOOK_DOWN = 40 * THREE.MathUtils.DEG2RAD;
 const TWIST = 60 * THREE.MathUtils.DEG2RAD;
 const FLINCH = 0.3;
+const RISE = 1.9;
 
 const SUFFIX: Record<WeaponName, string> = { colibri: '', jaguar: 'Jaguar', garza: 'Garza' };
 const TITLE: Record<WeaponName, string> = { colibri: 'Colibri', jaguar: 'Jaguar', garza: 'Garza' };
@@ -328,6 +329,7 @@ export class Figure {
   private fallen = false;
   private ending: 'Victoria' | 'Derrota' | null = null;
   private endTime = 0;
+  private risen = Infinity;
   private pushed = Infinity;
   private pushedFrom = 0;
   private rested = 0;
@@ -432,7 +434,7 @@ export class Figure {
 
     const shine = fighter.alive ? Math.min(1, fighter.protection / 0.5) : 0;
     this.glow.visible = shine > 0;
-    this.glow.material.opacity = shine * 0.55;
+    this.glow.material.opacity = shine * 0.35;
   }
 
   private moveLegs(seconds: number, speed: number): void {
@@ -446,6 +448,11 @@ export class Figure {
     if (this.ending && this.kit.has(this.ending)) {
       this.endTime += seconds;
       legs.play(this.ending, this.endTime, seconds, 0.3);
+      return;
+    }
+    this.risen = speed > 0.35 || !body.grounded || fighter.intent.aim || fighter.intent.fire || fighter.swap ? Infinity : this.risen + seconds;
+    if (this.rising) {
+      legs.play('Aparecer', this.risen, seconds, 0.1);
       return;
     }
     if (fighter.dodge.active) {
@@ -482,6 +489,11 @@ export class Figure {
     legs.play(name, this.phase * length, seconds);
   }
 
+  // La animación se hizo con la Colibrí en las manos.
+  private get rising(): boolean {
+    return this.risen < RISE && this.fighter.held === 'colibri' && this.kit.has('Aparecer');
+  }
+
   private rest(seconds: number): number {
     this.rested = (this.rested + seconds) % this.kit.clips.get('Reposo')!.legs.duration;
     return this.rested;
@@ -492,8 +504,8 @@ export class Figure {
     const { held, swap, reload } = fighter;
     const raised = fighter.engaged || fighter.intent.fire;
     this.raise = THREE.MathUtils.clamp(this.raise + (raised ? seconds / 0.16 : -seconds / 0.3), 0, 1);
-    if (!fighter.alive || fighter.dodge.active || (this.ending && this.kit.has(this.ending))) {
-      const time = fighter.dead ?? (fighter.dodge.active ? fighter.dodge.elapsed : this.endTime);
+    if (!fighter.alive || fighter.dodge.active || this.rising || (this.ending && this.kit.has(this.ending))) {
+      const time = fighter.dead ?? (this.ending ? this.endTime : this.rising ? this.risen : fighter.dodge.elapsed);
       torso.play(legs.current, time, seconds, fighter.alive ? 0.08 : 0.1);
       return;
     }
@@ -571,6 +583,7 @@ export class Figure {
   private change(fallen: boolean): void {
     this.fallen = fallen;
     if (!fallen) {
+      this.risen = 0;
       this.loose.length = 0;
       this.smoothY = NaN;
       return;

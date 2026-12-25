@@ -1,0 +1,203 @@
+// Ejecutar con node scripts/check-partida.mjs. Juega partidas completas sin pantalla y luego una en Chromium.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { chromium } from 'playwright-core';
+import { createServer } from 'vite';
+
+const server = await createServer({ server: { host: '127.0.0.1', port: 0, watch: null }, logLevel: 'error' });
+await server.listen();
+const { port } = server.httpServer.address();
+let browser;
+
+async function simulate() {
+  const load = (path) => server.ssrLoadModule(path);
+  const { buildZocalo, MAP_SIZE } = await load('/src/zocalo.ts');
+  const { Solids } = await load('/src/partida/solidos.ts');
+  const { Routes, mapSignature } = await load('/src/partida/rutas.ts');
+  const { Match } = await load('/src/partida/partida.ts');
+  const { RETURNS, STARTS } = await load('/src/partida/datos.ts');
+  const boxes = buildZocalo().filter((box) => box.solid);
+  const { buffer, byteOffset, length } = fs.readFileSync('src/partida/rutas.bin');
+  const { routes, signature } = Routes.decode(buffer.slice(byteOffset, byteOffset + length));
+  assert.equal(signature, mapSignature(boxes), 'El mapa cambió: corre node scripts/rutas.mjs');
+  for (const [x, z] of [...STARTS.flat(), ...RETURNS]) assert(routes.nearest(x, 0.15, z) >= 0, `Punto aislado: ${x}, ${z}`);
+
+  const solids = new Solids(boxes, MAP_SIZE.width, MAP_SIZE.depth);
+  for (const [seed, difficulty] of ['Fácil', 'Normal', 'Difícil'].entries()) {
+    let state = (seed + 1) * 7919;
+    const random = () => {
+      state = (state * 48271) % 2147483647;
+      return state / 2147483647;
+    };
+    const match = new Match(solids, routes, { team: 'red', weapons: ['colibri', 'jaguar'], difficulty, south: seed === 1, human: false, random });
+    let downs = 0;
+    let moved = 0;
+    while (match.phase !== 'over') {
+      const before = match.fighters.map(({ body: { x, z }, alive }) => [x, z, alive]);
+      match.step();
+      match.fighters.forEach(({ body, alive }, i) => {
+        const [x, z, was] = before[i];
+        if (alive && was && Math.hypot(body.x - x, body.z - z) > 1) moved++;
+      });
+      downs += match.events.filter(({ type }) => type === 'down').length;
+      match.events = [];
+      assert(match.time < 900, `${difficulty}: la partida no termina`);
+    }
+    const lost = match.fighters.reduce((sum, { lives }) => sum + 2 - lives, 0);
+    assert.equal(lost, downs, `${difficulty}: vidas y derribos no coinciden`);
+    assert.equal(moved, 0, `${difficulty}: un bot quedó atorado`);
+    if (match.winner) assert(match.fighters.filter(({ team }) => team !== match.winner).every(({ out }) => out));
+    console.log(`${difficulty}: gana ${match.winner ?? 'nadie'} en ${match.time.toFixed(0)} s con ${downs} derribos.`);
+  }
+}
+
+async function play() {
+  browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
+    args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'],
+  });
+  const page = await browser.newPage({ viewport: { width: 640, height: 360 } });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('response', (response) => {
+    if (response.status() >= 400) errors.push(response.url());
+  });
+  await page.addInitScript(() => localStorage.setItem('open-combat.settings', JSON.stringify({ quality: 'Baja' })));
+  await page.goto(`http://127.0.0.1:${port}/partida.html?prueba`);
+  await page.locator('body[data-ready]').waitFor({ timeout: 60000 });
+  const go = page.locator('#go');
+  const advance = (seconds) => page.evaluate((frames) => {
+    for (let i = 0; i < frames; i++) prueba.frame(1 / 60);
+  }, Math.round(seconds * 60));
+  const look = () => page.evaluate(() => {
+    const { match } = prueba;
+    const { body, held, ammo, slot, crouched, health, lives, alive, downs } = match.player;
+    return { ...body, held, ammo: ammo[slot], crouched, health, lives, alive, downs, time: match.time, phase: match.phase };
+  });
+  const hold = async (keys, seconds) => {
+    for (const key of keys) await page.keyboard.down(key);
+    await advance(seconds);
+    for (const key of keys) await page.keyboard.up(key);
+  };
+  await page.evaluate(() => prueba.manual());
+  await go.click();
+  await hold(['KeyW'], 1);
+  assert.equal((await look()).z, 44, 'Se mueve antes de tiempo');
+  await advance(2.2);
+  assert.equal((await look()).phase, 'playing');
+
+  // Los demás se quedan quietos para medir solo al jugador.
+  await page.evaluate(() => {
+    const { match, controls } = prueba;
+    match.brains.clear();
+    match.fighters.forEach((fighter, i) => {
+      fighter.place(i ? 80 + i * 3 : 96, 0.15, i ? 164 : 128, 0);
+    });
+    match.fighters[4].place(96, 0.15, 118, Math.PI);
+    controls.face(0);
+  });
+  let before = await look();
+  await hold(['KeyD'], 1);
+  let now = await look();
+  assert(now.x - before.x > 3.8 && now.x - before.x < 4.5, `Trote: ${now.x - before.x} m`);
+  before = now;
+  await hold(['KeyA'], (before.x - 96) / 4.3);
+  before = await look();
+  await hold(['KeyS'], 1);
+  now = await look();
+  assert(now.z - before.z > 3.8, `Hacia atrás: ${now.z - before.z} m`);
+  before = now;
+  await hold(['KeyW', 'ShiftLeft'], 0.6);
+  now = await look();
+  assert(before.z - now.z > 4, `Carrera: ${before.z - now.z} m`);
+  await page.keyboard.press('Space');
+  await advance(0.3);
+  assert((await look()).y > now.y + 0.8, 'No salta');
+  await advance(1);
+  await page.keyboard.press('KeyC');
+  await advance(0.2);
+  assert((await look()).crouched, 'No se agacha');
+  await page.keyboard.press('KeyC');
+  before = await look();
+  await page.keyboard.press('KeyD');
+  await page.keyboard.press('KeyD');
+  await advance(1);
+  now = await look();
+  assert(Math.abs(now.x - before.x - 3) < 0.4, `Esquive: ${now.x - before.x} m`);
+
+  // Apunta a un rival y dispara hasta derribarlo.
+  await page.evaluate(() => {
+    prueba.match.player.place(96, 0.15, 126, 0);
+    prueba.controls.face(0);
+  });
+  await page.mouse.move(320, 180);
+  await page.mouse.down({ button: 'right' });
+  await advance(0.5);
+  await page.evaluate(() => {
+    const { match, camera, controls } = prueba;
+    for (let i = 0; i < 5; i++) {
+      const { x, y, z } = match.fighters[4].body;
+      const [dx, dy, dz] = [x - camera.position.x, y + 1.1 - camera.position.y, z - camera.position.z];
+      controls.yaw = Math.atan2(-dx, -dz);
+      controls.pitch = Math.atan2(dy, Math.hypot(dx, dz));
+      prueba.frame(1 / 60);
+    }
+  });
+  await page.mouse.down();
+  await advance(1);
+  await page.mouse.up();
+  await page.mouse.up({ button: 'right' });
+  now = await look();
+  assert(now.ammo < 40 && now.downs === 1, `Disparo: ${JSON.stringify(now)}`);
+  await page.keyboard.press('KeyR');
+  await advance(3);
+  assert.equal((await look()).ammo, 40, 'No recarga');
+  await page.keyboard.press('Digit2');
+  await advance(2.2);
+  assert.equal((await look()).held, 'jaguar', 'No cambia de arma');
+
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Continuar' }).waitFor();
+  before = await look();
+  await advance(1);
+  assert.equal((await look()).time, before.time, 'La pausa no detiene la partida');
+  await go.click();
+  await hold(['KeyS'], 0.5);
+  now = await look();
+  assert(now.time > before.time && now.z > before.z + 1.5, 'Al continuar no se puede caminar');
+
+  const fall = (who) => page.evaluate((who) => {
+    const { match } = prueba;
+    for (const fighter of match.fighters.filter((fighter) => (who === 'player' ? fighter === match.player : fighter.team !== match.player.team))) {
+      if (who !== 'player') fighter.lives = 1;
+      fighter.protection = 0;
+      if (fighter.alive) fighter.hurt(100, 0);
+    }
+  }, who);
+  await fall('player');
+  await advance(4);
+  assert(await page.locator('#watching').isVisible(), 'No se ve a los compañeros');
+  await advance(24);
+  assert.equal((await look()).alive, false);
+  await advance(3);
+  now = await look();
+  assert(now.alive && now.lives === 1 && now.health === 100, 'No revive a los 30 s');
+  await fall('rivals');
+  await advance(0.1);
+  assert.equal((await look()).phase, 'over');
+  await advance(4);
+  assert.equal(await page.locator('#title').textContent(), 'Victoria');
+  assert(await page.locator('#results').isVisible());
+  await go.click();
+  now = await look();
+  assert(now.phase === 'countdown' && now.lives === 2, 'No empieza otra partida');
+  assert.deepEqual(errors, []);
+  console.log('Caminar, correr, saltar, agacharse, esquivar, disparar, recargar, cambiar, pausar, morir, revivir y ganar correctos.');
+}
+
+try {
+  await Promise.all([simulate(), play()]);
+} finally {
+  await browser?.close();
+  await server.close();
+}

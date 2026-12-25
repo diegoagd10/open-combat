@@ -122,12 +122,14 @@ export class Board {
   }
 
   // `watched`: a quién sigue la cámara mientras esperas.
-  waiting(match: Match, watched: Fighter | null, killer: string): void {
+  // `falling`: la cámara todavía muestra la caída.
+  waiting(match: Match, falling: boolean, watched: Fighter | null, killer: string): void {
     const { player } = match;
     const on = !player.alive && match.phase !== 'over';
     show('wait', on);
     if (!on) return;
     put('fallen', killer ? `TE DERRIBÓ ${killer.toUpperCase()}` : '');
+    show('watching', !falling);
     if (watched) put('watching', `Ves a ${watched.name} · ${Math.ceil(watched.health)} de vida · clic para cambiar`);
     else {
       const next = match.team(player.team).filter(({ dead, lives }) => dead !== null && lives > 0).sort((a, b) => b.dead! - a.dead!)[0];

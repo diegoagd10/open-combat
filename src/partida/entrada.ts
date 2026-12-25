@@ -1,4 +1,4 @@
-import { DODGE, type Side } from '../dodge';
+import { DoubleTap, type Side } from '../dodge';
 import type { readSettings } from '../menu/settings';
 import { still, type Fighter, type Intent } from './combatiente';
 
@@ -21,7 +21,7 @@ export class Controls {
   private dodge: Side | 0 = 0;
   private change = 0;
   private clicked = false;
-  private tap = { side: 0 as Side | 0, time: -Infinity };
+  private readonly taps = new DoubleTap();
   private readonly keys = new Set<string>();
   private readonly buttons = new Set<number>();
   private readonly left: string[];
@@ -92,7 +92,7 @@ export class Controls {
     this.swap = null;
     this.dodge = 0;
     this.change = 0;
-    this.tap.side = 0;
+    this.taps.forget();
   }
 
   // Lo que se pide para este paso. Los toques sueltos se gastan al leerlos.
@@ -145,11 +145,6 @@ export class Controls {
     if (code === 'Digit1') this.swap = 0;
     if (code === 'Digit2') this.swap = 1;
     const side: Side | 0 = RIGHT.includes(code) ? 1 : this.left.includes(code) ? -1 : 0;
-    if (!side) return;
-    const time = event.timeStamp / 1000;
-    if (side === this.tap.side && time - this.tap.time <= DODGE.tapWindow) {
-      this.dodge = side;
-      this.tap.side = 0;
-    } else this.tap = { side, time };
+    if (side && this.taps.tap(side, event.timeStamp / 1000)) this.dodge = side;
   }
 }

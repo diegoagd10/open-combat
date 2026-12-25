@@ -398,7 +398,7 @@ function frame(seconds: number): void {
     tellTime();
     board.scope(scoped());
     board.update(match, seconds);
-    board.waiting(match, match.player.dead! > FALL_VIEW ? watched : null, killer);
+    board.waiting(match, (match.player.dead ?? 0) < FALL_VIEW, watched, killer);
     showNames();
     plan.open = controls.plan;
     plan.update(match.player, match.team(match.player.team));
@@ -426,7 +426,7 @@ function pause(): void {
   running = false;
   controls.stop();
   sounds.pause();
-  get('results').hidden = true;
+  get('results').hidden = get('score').hidden = true;
   panel('PARTIDA EN PAUSA', 'Pausa', '', 'Continuar', true);
 }
 
@@ -442,7 +442,7 @@ function results(): void {
   saveChoice(choice);
   get('results').replaceChildren(board.table(match!));
   get('results').hidden = false;
-  get('hud').hidden = true;
+  get('hud').hidden = get('score').hidden = true;
   match = null;
   panel('FIN DE LA PARTIDA', title, text, 'Jugar otra vez', false);
 }

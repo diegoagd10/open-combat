@@ -85,7 +85,7 @@ export const RULES = {
   recoveryWait: 30,
   recoverySpeed: 25,
   respawnWait: 30,
-  protection: 1.5,
+  protection: 2,
   countdown: 3,
   bodyStays: 10,
   lowHealth: 30,

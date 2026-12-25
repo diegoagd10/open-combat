@@ -16,6 +16,9 @@ const QUIET = 30;
 const SWAP_WAIT = 5;
 const STUCK = 2;
 const LOST = 10;
+// Más que un peldaño: junto a una escalera todavía no se ha subido.
+const LEVEL = 0.4;
+const SNAGGED = 0.4;
 const HALF_SIGHT = (SENSES.angle / 2) * (Math.PI / 180);
 const RADIANS = Math.PI / 180;
 
@@ -381,8 +384,10 @@ export class Brain {
     const { nodes } = path;
     const { x, y, z } = self.body;
     const close = (i: number, reach: number) =>
-      Math.hypot(routes.x[nodes[i]] - x, routes.z[nodes[i]] - z) < reach && Math.abs(routes.y[nodes[i]] - y) < 1;
-    while (this.at < nodes.length - 1 && close(this.at, 0.45)) this.at++;
+      Math.hypot(routes.x[nodes[i]] - x, routes.z[nodes[i]] - z) < reach && Math.abs(routes.y[nodes[i]] - y) < LEVEL;
+    // Si algo lo detiene, deja los atajos y va punto por punto.
+    const snagged = this.frozen > SNAGGED;
+    while (this.at < nodes.length - 1 && close(this.at, snagged ? 0.12 : 0.45)) this.at++;
     if (this.at === nodes.length - 1 && close(this.at, 0.5)) {
       this.path = null;
       return;
@@ -390,7 +395,7 @@ export class Brain {
     if (this.aimed < this.at || this.clock * 60 % 10 < 1) {
       const from = routes.nearest(x, y, z, 1);
       this.aimed = this.at;
-      for (const skip of [20, 12, 7, 4, 2]) {
+      for (const skip of snagged ? [] : [20, 12, 7, 4, 2]) {
         const i = Math.min(nodes.length - 1, this.at + skip);
         if (from < 0 || !routes.straight(from, nodes[i])) continue;
         this.aimed = i;

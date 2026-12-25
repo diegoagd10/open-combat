@@ -50,7 +50,7 @@ p { margin: 0 }
 #feed b { color: var(--team) }
 #life { position: absolute; left: 24px; bottom: 22px; display: grid; grid-template-columns: auto auto; align-items: center; gap: 4px 12px }
 #lives { grid-column: 1 / -1; font: bold 14px monospace; letter-spacing: .06em }
-#lives.last { color: #ff5a68 }
+#lives.last { color: #ff8a94 }
 #health { width: 220px; height: 16px }
 #points { font: bold 26px monospace }
 #gun { position: absolute; right: 24px; bottom: 22px; display: grid; justify-items: end }
@@ -69,9 +69,9 @@ p { margin: 0 }
   transition: opacity .25s;
 }
 #notice.on { opacity: 1 }
-#wait { position: absolute; bottom: 11%; left: 50%; translate: -50%; padding: 14px 26px; background: #050b19d6; text-align: center }
-#wait small { color: var(--pink); font: bold 14px monospace }
-#count { font: bold 48px/1.1 monospace; color: var(--cyan) }
+#wait { position: absolute; bottom: 20px; left: 50%; translate: -50%; padding: 8px 20px; background: #050b19d6; text-align: center }
+#wait small { display: block; color: var(--pink); font: bold 14px monospace }
+#count { font: bold 32px/1.1 monospace; color: var(--cyan) }
 #names span {
   position: absolute;
   translate: -50% -100%;
@@ -91,7 +91,7 @@ p { margin: 0 }
   pointer-events: none;
 }
 table { border-collapse: collapse; min-width: min(420px,84vw) }
-th,td { padding: 5px 12px; text-align: right }
+th,td { padding: clamp(2px,.7vh,6px) 12px; text-align: right }
 th { color: #c7d3e4; font: bold 12px monospace }
 th:first-child,td:first-child { text-align: left }
 td:first-child { border-left: 3px solid var(--team) }
@@ -105,16 +105,16 @@ tr.gone { opacity: .5 }
   flex-direction: column;
   align-items: flex-start;
   justify-content: safe center;
-  gap: 14px;
+  gap: clamp(8px,2vh,14px);
   padding: 4vh 6vw;
   background: linear-gradient(90deg,#030914f2,#030914b0 45%,#03091466);
 }
 #panel > small { color: var(--cyan); font: bold 13px monospace; letter-spacing: .09em }
-h1 { margin: 0; font-size: clamp(40px,7vw,92px); line-height: .9; font-weight: 1000; letter-spacing: -.05em; text-transform: uppercase }
+h1 { margin: 0; font-size: clamp(36px,min(7vw,11vh),92px); line-height: .9; font-weight: 1000; letter-spacing: -.05em; text-transform: uppercase }
 progress { width: min(420px,84vw); accent-color: var(--cyan) }
 #panel button,#panel a {
   width: min(320px,84vw);
-  padding: 14px 20px;
+  padding: clamp(8px,2vh,14px) 20px;
   border: none;
   border-left: 3px solid #8597ac;
   background: #0b1527ed;

@@ -1,6 +1,6 @@
 # Sagrario del Zócalo
 
-[Comparar con el arte](comparacion.jpg) · [Giro de 360°](giro.mp4) · [Recorrido con Luz](paseo.mp4) · [Ver el trayecto completo](recorrido.jpg) · [Abrir en Blender 5.3](sagrario.blend)
+[PR #40](https://github.com/diegoagd10/open-combat/pull/40) · [Comparar con el arte](comparacion.jpg) · [Giro de 360°](giro.mp4) · [Recorrido con Luz](paseo.mp4) · [Ver el trayecto completo](recorrido.jpg) · [Abrir en Blender 5.3](sagrario.blend)
 
 ![El Sagrario desde el sureste, con la portada de cantera y la cúpula de Talavera](esquina.jpg)
 

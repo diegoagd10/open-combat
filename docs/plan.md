@@ -87,7 +87,7 @@ El mapa que se juega ya usa los modelos aprobados, de noche. Lo que falta por mo
 - [x] [Recorrer los diez arcos del patio en planta baja, la escalera y los puentes al Ayuntamiento y al Palacio Nacional](../art/models/edificio-gemelo/recorrido.jpg) con Luz y las colisiones del mapa en Chromium.
 - [x] Obtener la aprobación de Diego antes de integrar el Edificio gemelo y continuar con el Sagrario.
 
-### Sagrario
+### Sagrario · [PR #40](https://github.com/diegoagd10/open-combat/pull/40)
 
 - [x] Modelar en Blender las dos plantas de 16 × 30 m, la cúpula de Talavera y los retablos. Se adaptó el relieve de la portada de la Catedral con 0 créditos de Tripo adicionales.
 - [x] Entregar la [comparativa con el arte, el giro, el archivo de Blender y ambos GLB](../art/models/sagrario). El completo tiene 59,830 triángulos y pesa 2.82 MB. El lejano tiene 19,424 y pesa 0.67 MB.

@@ -28,7 +28,16 @@
 - [x] Modelar el Palacio según las cotas del mapa y preparar la [comparativa, el giro, la fuente de Blender y los dos GLB](../art/models/palacio-nacional). El modelo completo tiene 59,961 triángulos y 2.91 MB. El lejano tiene 19,936 y 0.52 MB. La campana se generó una vez en Tripo por 40 créditos según la tarifa confirmada.
 - [x] Tallar el águila en Blender, corregir las tres portadas y los balcones y ajustar el bronce de la campana en ambos modelos. [Ver los acercamientos de frente y desde abajo](../art/models/palacio-nacional/README.md#portada-central).
 - [x] Verificar puertas, balcones, escaleras, patios, coberturas y accesos a los dos puentes.
-- [ ] Obtener la aprobación de Diego antes de integrar el Palacio y continuar con el Ayuntamiento.
+- [x] Aprobado; falta integrarlo en el mapa.
+
+### Ayuntamiento · [PR #17](https://github.com/diegoagd10/open-combat/pull/17)
+
+- [x] Modelar el edificio de 36 × 24 m y el águila en relieve en Blender. Se reutilizó la campana del Palacio Nacional sin gastar créditos adicionales de Tripo.
+- [x] Entregar la [comparativa, el giro, el archivo de Blender y los dos GLB](../art/models/ayuntamiento). El completo tiene 59,936 triángulos y pesa 2.90 MB. El lejano tiene 19,914 y pesa 0.56 MB.
+- [x] Revisar [el relieve, los arcos y los marcos](../art/models/ayuntamiento/README.md#portada-y-balcones) de frente y desde abajo. Comprobar los 22 vanos y los 14 peldaños en ambos GLB.
+- [x] Enderezar la campana, unificar el estuco de la planta baja y dar apoyo a las vigas en ambos modelos. [Ver los acercamientos y la comparativa](../art/models/ayuntamiento/README.md#correcciones-del-modelo).
+- [x] [Recorrer el patio, la escalera y ambos puentes con el personaje](../art/models/ayuntamiento/recorrido.jpg) en una prueba local del modelo sobre las colisiones del mapa.
+- [ ] Obtener la aprobación de Diego antes de integrar el Ayuntamiento y continuar con Portales.
 
 ## 3. Personajes · [PR #7](https://github.com/diegoagd10/open-combat/pull/7), [PR #8](https://github.com/diegoagd10/open-combat/pull/8) y [PR #12](https://github.com/diegoagd10/open-combat/pull/12)
 

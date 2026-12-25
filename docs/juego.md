@@ -224,16 +224,16 @@ Este es el recorrido completo de una partida. Después de la tabla se explica c�
 
 | Momento | Ya existe | Falta |
 |---|---|---|
-| Inicio | Música «Después del apagón», 9.8 s, y señal de inicio | **Animación:** reposo con el arma en las manos. **Pantalla:** los dos equipos y cuenta de 3 s |
-| Te disparan | `RecibirDano`, 1.7 s, sonido de golpe, quejidos y latido con poca vida | **Animación:** golpes cortos por la espalda y por los dos lados. El de frente usa el inicio de `RecibirDano`. **Efecto:** chispa en el cuerpo. **Pantalla:** aro rojo |
+| Inicio | `Reposo`, 4 s que se repiten, música «Después del apagón», 9.8 s, y señal de inicio | **Pantalla:** los dos equipos y cuenta de 3 s |
+| Te disparan | `GolpeEspalda`, `GolpeIzquierda` y `GolpeDerecha`, 0.4 s. De frente se usa el inicio de `RecibirDano`. Sonido de golpe, quejidos y latido con poca vida | **Efecto:** chispa en el cuerpo. **Pantalla:** aro rojo |
 | Le das a un rival | Sonidos de golpe, de acierto y de derribo | **Pantalla:** marca de acierto y de derribo |
-| Caes | `Morir`, 2.9 s, cayendo de espaldas, su sonido y el aviso para tus compañeros | **Animación:** caída hacia adelante, para disparos por la espalda. **Efecto:** el arma se suelta. **Pantalla:** quién te derribó |
+| Caes | `Morir`, 2.9 s, cayendo de espaldas, y `CaerAdelante`, 2.4 s, para disparos por la espalda. En las dos se suelta la Colibrí. Su sonido y el aviso para tus compañeros | **Efecto:** la Jaguar y la Garza también se sueltan. **Pantalla:** quién te derribó |
 | Esperas y ves a tu equipo | Música de espera, 30 s, y pulso de los últimos 5 s | **Pantalla:** cámara de compañero, su nombre y vida, y cuenta de 30 s. **Sonido:** entorno apagado |
-| Revives | Sonido de regreso | **Animación:** aparecer y ponerse en guardia. **Efecto:** destello del color del bando y brillo mientras dura la protección |
+| Revives | `Aparecer`, 2 s, de una rodilla en el piso a la guardia, y sonido de regreso | **Efecto:** destello del color del bando y brillo mientras dura la protección |
 | Última vida | Sonido de aviso | **Pantalla:** aviso al revivir y vida marcada en rojo |
 | Queda uno en un equipo | Sonido de última vida | **Pantalla:** aviso y zona del último rival |
-| Ganas | Música de victoria | **Animación:** una celebración para Luz y otra para El Patrón. **Pantalla:** victoria y resultados |
-| Pierdes | Música de derrota | **Animación:** derrota, una para cada uno. **Pantalla:** derrota y resultados |
+| Ganas | `Victoria`, 3.2 s, distinta para cada uno, y su música | **Pantalla:** victoria y resultados |
+| Pierdes | `Derrota`, 3.2 s, distinta para cada uno, y su música | **Pantalla:** derrota y resultados |
 | Empate | Música de derrota | **Pantalla:** empate y resultados. Se usa el reposo |
 
 El empate solo pasa si caen a la vez los dos últimos.
@@ -264,17 +264,19 @@ Ya hay una demostración del aro rojo, las marcas de acierto y derribo, el fogon
 
 ### Cómo se hace: animaciones
 
-Las animaciones se hacen en Blender, con capturas de movimiento de licencia libre cuando ayuden, como las 28 actuales. No gastan créditos.
+Las animaciones se hacen en Blender, con capturas de movimiento de licencia libre cuando ayudan. No gastan créditos. Las ocho de la partida ya están en los archivos de Luz y El Patrón, y se ven en [el documento](planos/index.html#animaciones). Falta que Diego las apruebe.
 
-| Animación, para Luz y El Patrón | Cómo |
+| Animación, para Luz y El Patrón | Cómo se hizo |
 |---|---|
-| Reposo con el arma | Captura de una persona de pie, con respiración |
-| Golpe por la espalda, por la izquierda y por la derecha | Blender, solo en el torso y en menos de 0.4 s |
-| Aparecer al revivir | Blender, a partir de ponerse de pie, junto con el destello |
-| Caída hacia adelante | Captura de una caída, con el arma suelta |
-| Victoria y derrota | Captura, con un gesto propio para cada uno |
+| Reposo con el arma | Captura de una persona de pie, con respiración. El final une con el inicio |
+| Golpe por la espalda, por la izquierda y por la derecha | Blender, en 0.4 s. Se mueve sobre todo el torso. Empieza y termina en la postura de apuntar |
+| Aparecer al revivir | Captura de una persona que se pone de pie. El destello lo dibuja el juego |
+| Caída hacia adelante | Captura de una persona que se levanta, al revés: cae de rodillas y luego de frente. El arma se suelta a los 0.33 s |
+| Victoria y derrota | Blender, con el balanceo de la captura de reposo. Luz alza el arma y el puño, y al perder baja la cabeza. El Patrón se echa el arma al hombro, llama con la mano y la lleva al pecho, y al perder se hinca apoyado en el arma |
 
-**Son ocho animaciones nuevas para cada personaje.** Ya se pueden empezar: las de la Jaguar y la Garza, que usan los mismos archivos, están terminadas. Trotar de lado y hacia atrás se hace solo si disparar sin apuntar se siente lento.
+Están hechas con la Colibrí. Con la Jaguar o la Garza, el juego conserva en los brazos la postura de esa arma en reposo y en los golpes. Aparecer, caer, ganar y perder con ellas se ajusta al integrarlas.
+
+Trotar de lado y hacia atrás se hace solo si disparar sin apuntar se siente lento.
 
 ## Rendimiento
 

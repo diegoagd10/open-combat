@@ -298,7 +298,7 @@ export class UltraView implements View {
         for (int i = 0; i < ${this.lamps.length}; i++) {
           vec3 gap = eye - spots[i];
           float b = dot(way, gap);
-          float h = sqrt(max(dot(gap, gap) - b * b, 0.2));
+          float h = sqrt(max(dot(gap, gap) - b * b, 0.0) + 0.6);
           air += tints[i] * (atan((away + b) / h) - atan(b / h)) / h;
         }
         color += air * 0.0007;

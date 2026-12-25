@@ -28,6 +28,8 @@ Las mallas, las texturas y el esqueleto de Luz, El Patrón, la Colibrí, la Jagu
 
 El Ayuntamiento y su águila en relieve se modelaron en Blender. Su espadaña reutiliza la campana de Tripo del Palacio Nacional.
 
+Los dos bloques de los Portales, incluidos los arcos, las vitrinas y el mobiliario, se modelaron en Blender con texturas propias del proyecto.
+
 ## Capturas de movimiento de terceros
 
 Algunas animaciones de `luz.blend`, `luz.glb`, `patron.blend` y `patron.glb`, y los videos del menú, parten de capturas y animaciones publicadas por otros autores. Ese material conserva su propia licencia, y las restricciones de este archivo no se aplican a él:
@@ -52,6 +54,8 @@ You may view and download the models, use them to play open-combat, and use and 
 The models are provided as is, without warranty of any kind. Luz, El Patrón, the Colibrí, the Jaguar, the Garza, the taxi, the two trucks, the car, the generator and the skull were generated with AI in Tripo under a paid subscription and edited in Blender. The cathedral was modeled in Blender, except its portal and altarpiece, which were generated in Tripo in the same way and edited in Blender. The National Palace (Palacio Nacional), including the eagle relief, was modeled in Blender. The bell was generated in Tripo from the Palace concept art and edited in Blender. The weapon holster, the battery, the cable reel, the scale and the cube skull were modeled in Blender. Do not remove the identifiers that disclose that origin.
 
 The City Hall (Ayuntamiento) and its eagle relief were modeled in Blender. Its bell gable reuses the Tripo bell from the National Palace.
+
+Both Portales buildings, including their arcades, display cases and furnishings, were modeled in Blender using the project's own textures.
 
 Some animations in `luz.blend`, `luz.glb`, `patron.blend` and `patron.glb`, and the menu videos, are adapted from third-party motion capture and animation that keeps its own license, and the restrictions above do not apply to that material: [100STYLE](https://zenodo.org/records/8127870) by Ian Mason, Sebastian Starke and Taku Komura ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), the [Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data) by ACCAD, The Ohio State University ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)), the [CMU Graphics Lab Motion Capture Database](http://mocap.cs.cmu.edu/) by Carnegie Mellon University (may be included in products, including commercial ones, but the data may not be resold directly, even in converted form; only an adapted excerpt is included here, free of charge; the data used in this project was obtained from mocap.cs.cmu.edu; the database was created with funding from NSF EIA-0196217) and the [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html) by Quaternius ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). The [README](README.md#capturas-usadas) lists each use and the changes made. The authors do not endorse this project.
 

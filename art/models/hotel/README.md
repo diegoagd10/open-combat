@@ -1,6 +1,6 @@
 # Hotel del Zócalo
 
-[Comparar con el arte](comparacion.jpg) · [Giro de 360°](giro.mp4) · [Recorrido con Luz](paseo.mp4) · [Ver el trayecto completo](recorrido.jpg) · [Abrir en Blender 5.3](hotel.blend)
+[PR #36](https://github.com/diegoagd10/open-combat/pull/36) · [Comparar con el arte](comparacion.jpg) · [Giro de 360°](giro.mp4) · [Recorrido con Luz](paseo.mp4) · [Ver el trayecto completo](recorrido.jpg) · [Abrir en Blender 5.3](hotel.blend)
 
 ![Esquina noreste del Hotel con los balcones curvos, el toldo color vino y los faroles encendidos](esquina.jpg)
 

@@ -71,7 +71,7 @@ El mapa que se juega ya usa los modelos aprobados, de noche. Lo que falta por mo
 - [x] [Recorrer los 14 arcos de la planta baja, la escalera y los dos puentes](../art/models/monte-de-piedad/recorrido.jpg) con el personaje y las colisiones del mapa en Chromium.
 - [x] Obtener la aprobación de Diego antes de integrar el Monte de Piedad y continuar con el Hotel.
 
-### Hotel
+### Hotel · [PR #36](https://github.com/diegoagd10/open-combat/pull/36)
 
 - [x] Modelar en Blender las dos plantas de 36 × 32 m, el mirador de la esquina y la recepción. Se usaron 0 créditos de Tripo.
 - [x] Entregar la [comparativa con el arte, el giro, el archivo de Blender y ambos GLB](../art/models/hotel). El completo tiene 58,445 triángulos y pesa 2.97 MB. El lejano tiene 19,971 y pesa 0.74 MB.

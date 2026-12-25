@@ -46,6 +46,14 @@ export class Dodge {
   private lastSide: Side | 0 = 0;
   private lastTap = -Infinity;
 
+  get direction(): Side {
+    return this.side;
+  }
+
+  get elapsed(): number {
+    return this.time;
+  }
+
   get active(): boolean {
     return this.time < DODGE.duration;
   }
@@ -65,13 +73,18 @@ export class Dodge {
     const doubled = side === this.lastSide && seconds - this.lastTap <= DODGE.tapWindow;
     this.lastSide = side;
     this.lastTap = seconds;
-    if (!doubled || this.active || this.wait > 0 || !body.grounded) return;
+    if (doubled) this.start(side, heading, body);
+  }
+
+  start(side: Side, heading: number, body: Body): boolean {
+    if (this.active || this.wait > 0 || !body.grounded) return false;
     this.forgetTap();
     this.side = side;
     this.directionX = side * Math.cos(heading);
     this.directionZ = -side * Math.sin(heading);
     this.time = 0;
     this.wait = DODGE.cooldown;
+    return true;
   }
 
   forgetTap(): void {

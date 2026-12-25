@@ -5,7 +5,7 @@ export const PLAYER_HEIGHT = 1.8;
 
 const STEP_HEIGHT = 0.45;
 export const GRAVITY = 18;
-const JUMP_SPEED = 6;
+export const JUMP_SPEED = 6;
 const MAX_STRIDE = 0.1;
 
 export interface Body {
@@ -14,6 +14,7 @@ export interface Body {
   z: number;
   verticalSpeed: number;
   grounded: boolean;
+  height?: number;
 }
 
 export function nearby(boxes: readonly Box[], x: number, z: number, range: number): Box[] {
@@ -22,10 +23,11 @@ export function nearby(boxes: readonly Box[], x: number, z: number, range: numbe
   );
 }
 
+const heightOf = (body: Body) => body.height ?? PLAYER_HEIGHT;
 const bottom = (box: Box) => box.y - box.height / 2;
 const top = (box: Box) => box.y + box.height / 2;
 
-function overlapsCircle(box: Box, x: number, z: number): boolean {
+export function overlapsCircle(box: Box, x: number, z: number): boolean {
   const [lx, lz] = toLocal(box, x, z);
   const dx = Math.max(Math.abs(lx) - box.width / 2, 0);
   const dz = Math.max(Math.abs(lz) - box.depth / 2, 0);
@@ -61,7 +63,7 @@ function pushOut(body: Body, box: Box): void {
 function resolveWalls(body: Body, solids: readonly Box[]): void {
   for (let pass = 0; pass < 3; pass++) {
     for (const box of solids) {
-      if (top(box) > body.y + STEP_HEIGHT && bottom(box) < body.y + PLAYER_HEIGHT) {
+      if (top(box) > body.y + STEP_HEIGHT && bottom(box) < body.y + heightOf(body)) {
         pushOut(body, box);
       }
     }
@@ -83,11 +85,15 @@ function ceilingAbove(body: Body, solids: readonly Box[]): number {
   let ceiling = Infinity;
   for (const box of solids) {
     const height = bottom(box);
-    if (height < ceiling && height >= body.y + PLAYER_HEIGHT - 1e-3 && overlapsCircle(box, body.x, body.z)) {
+    if (height < ceiling && height >= body.y + heightOf(body) - 1e-3 && overlapsCircle(box, body.x, body.z)) {
       ceiling = height;
     }
   }
   return ceiling;
+}
+
+export function canStand(body: Body, solids: readonly Box[]): boolean {
+  return ceilingAbove(body, solids) >= body.y + PLAYER_HEIGHT;
 }
 
 export function jump(body: Body): void {
@@ -124,7 +130,7 @@ export function move(
     body.verticalSpeed -= GRAVITY * dt;
     let nextY = body.y + body.verticalSpeed * dt;
     if (body.verticalSpeed > 0) {
-      const highest = ceilingAbove(body, solids) - PLAYER_HEIGHT;
+      const highest = ceilingAbove(body, solids) - heightOf(body);
       if (nextY > highest) {
         nextY = highest;
         body.verticalSpeed = 0;

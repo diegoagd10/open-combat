@@ -1,0 +1,154 @@
+import type { Point } from './solidos';
+
+export type WeaponName = 'colibri' | 'jaguar' | 'garza';
+export type TeamName = 'red' | 'serpiente';
+export type CharacterName = 'luz' | 'patron';
+export type Difficulty = 'Fácil' | 'Normal' | 'Difícil';
+
+type Falloff = readonly (readonly [distance: number, damage: number])[];
+
+export interface Weapon {
+  label: string;
+  automatic: boolean;
+  wait: number;
+  magazine: number;
+  reload: number;
+  loadedAt: number;
+  aimTime: number;
+  pellets: number;
+  body: Falloff;
+  head: Falloff;
+  // Ancho total del cono de tiro, en grados.
+  spread: { hip: number; aim: number; crouch: number };
+  recoil: { up: number; side: number; recover: number };
+  zoom: { distance: number; lens: number; scope: boolean };
+  range: readonly [best: number, longest: number];
+}
+
+export const WEAPONS: Record<WeaponName, Weapon> = {
+  colibri: {
+    label: 'Colibrí',
+    automatic: true,
+    wait: 0.1,
+    magazine: 40,
+    reload: 2.8,
+    loadedAt: 1.7,
+    aimTime: 0.3,
+    pellets: 1,
+    body: [[15, 20], [35, 12]],
+    head: [[15, 30], [35, 18]],
+    spread: { hip: 3, aim: 0.8, crouch: 0.6 },
+    recoil: { up: 0.45, side: 1.2, recover: 0.3 },
+    zoom: { distance: 1.8, lens: 50, scope: false },
+    range: [18, 45],
+  },
+  jaguar: {
+    label: 'Jaguar',
+    automatic: false,
+    wait: 1,
+    magazine: 6,
+    reload: 3,
+    loadedAt: 2,
+    aimTime: 0.35,
+    pellets: 9,
+    body: [[6, 13], [10, 10], [18, 4]],
+    head: [[6, 13], [10, 10], [18, 4]],
+    spread: { hip: 5, aim: 3, crouch: 2.5 },
+    recoil: { up: 3, side: 0.5, recover: 0.45 },
+    zoom: { distance: 1.8, lens: 50, scope: false },
+    range: [7, 16],
+  },
+  garza: {
+    label: 'Garza',
+    automatic: false,
+    wait: 1.9,
+    magazine: 5,
+    reload: 3.4,
+    loadedAt: 2.4,
+    aimTime: 0.45,
+    pellets: 1,
+    body: [[0, 85]],
+    head: [[0, 170]],
+    spread: { hip: 6, aim: 0, crouch: 0 },
+    recoil: { up: 2.8, side: 0.3, recover: 0.6 },
+    zoom: { distance: 1.8, lens: 20, scope: true },
+    range: [38, 60],
+  },
+};
+
+export const SWAP = { duration: 2.1, change: 0.6, ready: 1.5 };
+
+export const RULES = {
+  size: 4,
+  lives: 2,
+  health: 100,
+  recoveryWait: 30,
+  recoverySpeed: 25,
+  respawnWait: 30,
+  protection: 1.5,
+  countdown: 3,
+  bodyStays: 10,
+  lowHealth: 30,
+  lastStandNotice: 15,
+};
+
+export const SPEEDS = { jog: 4.3, sprint: 7.5, aimForward: 1.7, aimSide: 1.2, crouch: 1, busy: 1.7 };
+export const CROUCH_DROP = 0.35;
+
+export const HITBOX = { head: 0.14, body: 0.28 };
+
+export const CHARACTERS: Record<CharacterName, { label: string; height: number }> = {
+  luz: { label: 'Luz', height: 1.73 },
+  patron: { label: 'El Patrón', height: 1.8 },
+};
+
+export const TEAMS: Record<TeamName, { label: string; character: CharacterName; color: number; names: readonly string[] }> = {
+  red: { label: 'La Red', character: 'luz', color: 0x51ffea, names: ['Centella', 'Farol', 'Brasa', 'Destello'] },
+  serpiente: { label: 'La Serpiente', character: 'patron', color: 0xff529d, names: ['Colmillo', 'Ceniza', 'Sombra', 'Escama'] },
+};
+
+// Cada equipo lleva al menos una de cada arma. La primera pareja la elige quien juega.
+export const LOADOUTS: readonly (readonly [WeaponName, WeaponName])[] = [
+  ['colibri', 'jaguar'],
+  ['colibri', 'jaguar'],
+  ['garza', 'colibri'],
+  ['jaguar', 'colibri'],
+];
+
+export interface Skill {
+  reaction: number;
+  error: number;
+  attackers: number;
+}
+
+export const SKILLS: Record<Difficulty, Skill> = {
+  Fácil: { reaction: 0.8, error: 5, attackers: 1 },
+  Normal: { reaction: 0.5, error: 3, attackers: 2 },
+  Difícil: { reaction: 0.3, error: 1.5, attackers: Infinity },
+};
+
+export const SENSES = { sight: 60, angle: 120, shots: 40, sprint: 15 };
+
+type Spot = readonly [x: number, z: number];
+
+export const STARTS: readonly [north: readonly Spot[], south: readonly Spot[]] = [
+  [[96, 44], [92, 44], [99, 44], [104, 44]],
+  [[95, 163], [92, 164], [98, 163], [101, 163]],
+];
+
+export const RETURNS: readonly Spot[] = [
+  [44, 18], [60, 42], [128, 42], [144, 20], [167, 16],
+  [42, 65], [33, 88], [44, 108], [44, 154],
+  [71, 135], [120, 135], [139, 150],
+  [142, 65], [142, 110], [171, 63], [171, 137],
+];
+export const RETURN_DISTANCE = 30;
+
+// Zonas por las que patrullan los bots, en los dos pisos.
+export const PATROL: readonly Point[] = [
+  [89, 0.15, 30], [70, 4.15, 24], [108, 4.15, 24], [96, 0.15, 43], [58, 0.15, 20], [122, 0.15, 30], [18, 0.15, 20], [20, 4.15, 32],
+  [33, 0.15, 65], [33, 0.15, 111], [20, 4.15, 70], [20, 4.15, 104], [44, 0, 90], [18, 0.15, 146], [58, 4.15, 158], [70, 0.15, 149],
+  [96, 0, 150], [118, 0.15, 151], [118, 4.15, 149], [140, 0, 90], [140, 0, 130], [157, 0.15, 100], [156, 4.15, 100], [177, 0.15, 88],
+  [176, 0.15, 75], [157, 4.15, 60], [176, 0.15, 130], [156, 4.15, 140], [68, 0.15, 70], [93, 0.15, 80], [121, 0.15, 90], [84, 0.15, 112],
+  [108, 0.15, 112], [122, 0.15, 74], [70, 0.15, 120], [92, -3.75, 95], [96, 0, 52], [140, 4.15, 16],
+];

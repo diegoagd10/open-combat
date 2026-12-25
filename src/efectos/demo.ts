@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import luzUrl from '../../art/modelos/luz.glb?url';
 import './demo.css';
-import { MuzzleFlash, type FlashStyle } from './fogonazo';
+import { SHOTS } from './estilos';
+import { MuzzleFlash } from './fogonazo';
 import { Aim, DamageRing } from './pantalla';
 import { Particles, type Surface } from './particulas';
 import { Sounds } from './sonido';
@@ -15,9 +16,6 @@ type Weapon = {
   spread: number;
   body: number;
   head: number;
-  kick: number;
-  beam: { width: number; life: number };
-  flash: FlashStyle;
 };
 
 const WEAPONS: Record<WeaponName, Weapon> = {
@@ -28,9 +26,6 @@ const WEAPONS: Record<WeaponName, Weapon> = {
     spread: 0.008,
     body: 20,
     head: 30,
-    kick: 0.25,
-    beam: { width: 0.014, life: 0.07 },
-    flash: { color: 0x3df5e4, size: 0.5, life: 0.055, light: 14, spikes: 6, smoke: 1 },
   },
   jaguar: {
     wait: 1,
@@ -39,9 +34,6 @@ const WEAPONS: Record<WeaponName, Weapon> = {
     spread: 0.05,
     body: 13,
     head: 13,
-    kick: 0.9,
-    beam: { width: 0.012, life: 0.1 },
-    flash: { color: 0xff3fa4, size: 1.05, life: 0.1, light: 40, spikes: 10, smoke: 7 },
   },
   garza: {
     wait: 1.9,
@@ -50,9 +42,6 @@ const WEAPONS: Record<WeaponName, Weapon> = {
     spread: 0,
     body: 85,
     head: 170,
-    kick: 0.7,
-    beam: { width: 0.028, life: 0.28 },
-    flash: { color: 0xffa52e, size: 0.85, life: 0.12, light: 30, spikes: 4, smoke: 4 },
   },
 };
 
@@ -322,7 +311,8 @@ function lookAhead(point: THREE.Vector2): THREE.Intersection | undefined {
 
 function shoot(): void {
   if (!luz) return;
-  const { pellets, spread, beam, flash: style, body, head, kick: push } = WEAPONS[weapon];
+  const { pellets, spread, body, head } = WEAPONS[weapon];
+  const { beam, flash: style, kick: push } = SHOTS[weapon];
   readWeapon(luz);
   flash.fire(style, muzzle, barrel);
   sounds.play(weapon, weapon === 'colibri' ? 0.35 : 0.6);

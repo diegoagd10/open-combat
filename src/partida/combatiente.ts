@@ -1,0 +1,377 @@
+import type { Box } from '../geometry';
+import { Dodge, type Side } from '../dodge';
+import { JUMP_SPEED, PLAYER_HEIGHT, canStand, jump, move, type Body } from '../physics';
+import { CHARACTERS, CROUCH_DROP, RULES, SPEEDS, SWAP, TEAMS, WEAPONS, type CharacterName, type TeamName, type Weapon, type WeaponName } from './datos';
+import type { Point } from './solidos';
+
+const TURN = 14;
+const READY = 0.9;
+const MEMORY = 64;
+const RADIANS = Math.PI / 180;
+// Los disparos se espacian con cuadros de 1/60 s. El margen evita perder un cuadro por redondeo.
+const SLACK = 1e-6;
+
+export interface Intent {
+  forward: number;
+  right: number;
+  sprint: boolean;
+  crouch: boolean;
+  aim: boolean;
+  fire: boolean;
+  jump: boolean;
+  dodge: Side | 0;
+  reload: boolean;
+  swap: boolean;
+}
+
+export const still = (): Intent => ({
+  forward: 0, right: 0, sprint: false, crouch: false, aim: false, fire: false, jump: false, dodge: 0, reload: false, swap: false,
+});
+
+export type FighterEvent = 'jump' | 'land' | 'dodge' | 'reload' | 'reloadCancel' | 'swap' | 'empty';
+
+export interface Swap {
+  time: number;
+  from: WeaponName;
+  to: WeaponName;
+}
+
+const turnTo = (from: number, to: number, share: number) => from + Math.atan2(Math.sin(to - from), Math.cos(to - from)) * share;
+
+export class Fighter {
+  readonly body: Body = { x: 0, y: 0, z: 0, verticalSpeed: 0, grounded: true, height: PLAYER_HEIGHT };
+  readonly before = { x: 0, y: 0, z: 0 };
+  readonly velocity = { x: 0, z: 0 };
+  readonly look = { yaw: 0, pitch: 0 };
+  readonly kick = { yaw: 0, pitch: 0 };
+  readonly dodge = new Dodge();
+  readonly ammo: [number, number];
+  readonly character: CharacterName;
+  readonly height: number;
+  // Las escribe la figura con los huesos. Sin figura se calculan con la postura.
+  readonly pose = { live: false, head: [0, 0, 0] as Point, neck: [0, 0, 0] as Point, muzzle: [0, 0, 0] as Point };
+  intent = still();
+  facing = 0;
+  slot: 0 | 1 = 0;
+  crouched = false;
+  sprinting = false;
+  airTime = 0;
+  aim = 0;
+  shotAge = Infinity;
+  shots = 0;
+  reload: number | null = null;
+  swap: Swap | null = null;
+  health = RULES.health;
+  calm = Infinity;
+  lives = RULES.lives;
+  dead: number | null = null;
+  protection = 0;
+  downs = 0;
+  hurtAge = Infinity;
+  hurtAngle = 0;
+  heard: (event: FighterEvent) => void = () => undefined;
+  private wait = 0;
+  private trigger = false;
+  private loaded = false;
+  private readonly trail = new Float32Array(MEMORY * 3);
+  private ticks = 0;
+
+  constructor(
+    readonly id: number,
+    readonly team: TeamName,
+    readonly name: string,
+    readonly weapons: readonly [WeaponName, WeaponName],
+  ) {
+    this.character = TEAMS[team].character;
+    this.height = CHARACTERS[this.character].height;
+    this.ammo = [WEAPONS[weapons[0]].magazine, WEAPONS[weapons[1]].magazine];
+  }
+
+  get held(): WeaponName {
+    return this.weapons[this.slot];
+  }
+
+  get stored(): WeaponName {
+    return this.weapons[this.slot ? 0 : 1];
+  }
+
+  get weapon(): Weapon {
+    return WEAPONS[this.held];
+  }
+
+  get alive(): boolean {
+    return this.dead === null;
+  }
+
+  get out(): boolean {
+    return !this.alive && this.lives === 0;
+  }
+
+  get engaged(): boolean {
+    return this.intent.aim || this.shotAge < READY;
+  }
+
+  get spread(): number {
+    const { hip, aim, crouch } = this.weapon.spread;
+    return hip + ((this.crouched ? crouch : aim) - hip) * this.aim;
+  }
+
+  get direction(): Point {
+    const yaw = this.look.yaw + this.kick.yaw;
+    const pitch = this.look.pitch + this.kick.pitch;
+    return [-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch)];
+  }
+
+  get eye(): Point {
+    const { x, y, z } = this.body;
+    return [x, y + this.height * 0.91 - (this.crouched ? CROUCH_DROP : 0), z];
+  }
+
+  get head(): Point {
+    return this.pose.live ? this.pose.head : this.at(0.93, 0.08, 0);
+  }
+
+  get neck(): Point {
+    return this.pose.live ? this.pose.neck : this.at(0.82, 0.05, 0);
+  }
+
+  get chest(): Point {
+    const { x, y, z } = this.body;
+    const neck = this.neck;
+    return [(x + neck[0]) / 2, y + (neck[1] - y) * 0.85, (z + neck[2]) / 2];
+  }
+
+  get muzzle(): Point {
+    if (this.pose.live && this.aim > 0.8) return this.pose.muzzle;
+    const [dx, dy, dz] = this.direction;
+    const [x, y, z] = this.at(0.8, 0, 0.12);
+    return [x + dx * 0.6, y + dy * 0.6, z + dz * 0.6];
+  }
+
+  private at(share: number, ahead: number, aside: number): Point {
+    const { x, y, z } = this.body;
+    const sin = Math.sin(this.facing);
+    const cos = Math.cos(this.facing);
+    return [x - sin * ahead + cos * aside, y + this.height * share - (this.crouched ? CROUCH_DROP : 0), z - cos * ahead - sin * aside];
+  }
+
+  // Dónde estaba hace unos segundos, para que los bots reaccionen tarde.
+  past(seconds: number): Point {
+    const back = Math.min(this.ticks - 1, Math.round(seconds * 60), MEMORY - 1);
+    if (back < 0) return [this.body.x, this.body.y, this.body.z];
+    const at = ((this.ticks - 1 - back) % MEMORY) * 3;
+    return [this.trail[at], this.trail[at + 1], this.trail[at + 2]];
+  }
+
+  place(x: number, y: number, z: number, yaw: number): void {
+    Object.assign(this.body, { x, y, z, verticalSpeed: 0, grounded: true, height: PLAYER_HEIGHT });
+    Object.assign(this.before, { x, y, z });
+    Object.assign(this.velocity, { x: 0, z: 0 });
+    Object.assign(this.look, { yaw, pitch: 0 });
+    Object.assign(this.kick, { yaw: 0, pitch: 0 });
+    this.facing = yaw;
+    this.intent = still();
+    this.dodge.reset();
+    this.ticks = 0;
+    this.crouched = this.sprinting = this.trigger = false;
+    this.airTime = this.aim = this.wait = 0;
+    this.pose.live = false;
+  }
+
+  revive(x: number, y: number, z: number, yaw: number): void {
+    this.place(x, y, z, yaw);
+    this.health = RULES.health;
+    this.calm = this.shotAge = this.hurtAge = Infinity;
+    this.dead = this.reload = this.swap = null;
+    this.slot = 0;
+    this.ammo[0] = WEAPONS[this.weapons[0]].magazine;
+    this.ammo[1] = WEAPONS[this.weapons[1]].magazine;
+    this.protection = RULES.protection;
+  }
+
+  hurt(damage: number, angle: number): boolean {
+    this.health = Math.max(0, this.health - damage);
+    this.calm = this.hurtAge = 0;
+    this.hurtAngle = angle;
+    if (this.health > 0) return false;
+    this.dead = 0;
+    this.lives--;
+    this.sprinting = this.trigger = false;
+    this.reload = this.swap = null;
+    this.dodge.reset();
+    this.body.height = PLAYER_HEIGHT;
+    return true;
+  }
+
+  // Avanza un paso. Devuelve verdadero si sale un disparo.
+  step(seconds: number, solids: readonly Box[]): boolean {
+    Object.assign(this.before, { x: this.body.x, y: this.body.y, z: this.body.z });
+    this.shotAge += seconds;
+    this.hurtAge += seconds;
+    this.settle(seconds);
+    if (this.dead !== null) {
+      this.dead += seconds;
+      this.velocity.x = this.velocity.z = 0;
+      if (!this.body.grounded) move(this.body, 0, 0, seconds, solids);
+      return false;
+    }
+    this.protection = Math.max(0, this.protection - seconds);
+    this.calm += seconds;
+    if (this.calm > RULES.recoveryWait) this.health = Math.min(RULES.health, this.health + RULES.recoverySpeed * seconds);
+    this.handle(seconds);
+    this.walk(seconds, solids);
+    return this.shoot(seconds);
+  }
+
+  private settle(seconds: number): void {
+    const { recover } = this.weapon.recoil;
+    if (this.shotAge < this.weapon.wait * (this.weapon.automatic ? 1.3 : 0.2)) return;
+    const share = 1 - Math.exp((-3.5 / recover) * seconds);
+    this.kick.yaw -= this.kick.yaw * share;
+    this.kick.pitch -= this.kick.pitch * share;
+  }
+
+  private handle(seconds: number): void {
+    const { intent, weapon } = this;
+    const busy = this.reload !== null || this.swap !== null;
+    if (intent.swap && !this.swap) {
+      this.cancelReload();
+      this.swap = { time: 0, from: this.held, to: this.stored };
+      this.heard('swap');
+    } else if (intent.reload && !busy && this.ammo[this.slot] < weapon.magazine) this.startReload();
+
+    if (this.swap) {
+      const before = this.swap.time;
+      this.swap.time += seconds;
+      if (before < SWAP.change && this.swap.time >= SWAP.change) {
+        this.slot = this.slot ? 0 : 1;
+        this.shotAge = Infinity;
+        this.wait = 0;
+        Object.assign(this.kick, { yaw: 0, pitch: 0 });
+      }
+      if (this.swap.time >= SWAP.duration) this.swap = null;
+    }
+    if (this.reload !== null) {
+      this.reload += seconds;
+      if (!this.loaded && this.reload >= weapon.loadedAt) {
+        this.loaded = true;
+        this.ammo[this.slot] = weapon.magazine;
+      }
+      if (this.reload >= weapon.reload) this.reload = null;
+    }
+    const raised = (intent.aim && !this.sprinting && this.reload === null && !this.swap && !this.dodge.active) as boolean;
+    this.aim = Math.min(1, Math.max(0, this.aim + (raised ? seconds : -seconds) / weapon.aimTime));
+  }
+
+  private startReload(): void {
+    this.reload = 0;
+    this.loaded = false;
+    this.heard('reload');
+  }
+
+  private cancelReload(): void {
+    if (this.reload === null) return;
+    this.reload = null;
+    if (!this.loaded) this.heard('reloadCancel');
+  }
+
+  private walk(seconds: number, solids: readonly Box[]): void {
+    const { body, intent, dodge, look } = this;
+    if (intent.dodge && dodge.start(intent.dodge, look.yaw, body)) {
+      this.crouched = this.crouched && !canStand(body, solids);
+      this.sprinting = false;
+      this.heard('dodge');
+    }
+    const wantsUp = !intent.crouch || intent.sprint || intent.jump;
+    if (!wantsUp && body.grounded && !dodge.active) this.crouched = true;
+    else if (this.crouched && wantsUp && canStand(body, solids)) this.crouched = false;
+    body.height = PLAYER_HEIGHT - (this.crouched ? CROUCH_DROP : 0);
+
+    const length = Math.hypot(intent.forward, intent.right);
+    const moving = length > 0.01;
+    this.sprinting =
+      intent.sprint && intent.forward > 0.5 && !this.crouched && !intent.aim && !this.swap && !dodge.active && moving;
+    if (this.sprinting && this.reload !== null) this.cancelReload();
+
+    const { x, z } = body;
+    const wasGrounded = body.grounded;
+    if (dodge.active) {
+      const speed = dodge.advance(seconds, body);
+      move(body, speed.x, speed.z, seconds, solids);
+    } else {
+      dodge.rest(seconds);
+      if (intent.jump && body.grounded && !this.crouched) {
+        jump(body);
+        this.heard('jump');
+      }
+      const forward = moving ? intent.forward / Math.max(1, length) : 0;
+      const right = moving ? intent.right / Math.max(1, length) : 0;
+      const [ahead, aside] = this.pace(forward);
+      const sin = Math.sin(look.yaw);
+      const cos = Math.cos(look.yaw);
+      move(body, right * cos * aside - forward * sin * ahead, -right * sin * aside - forward * cos * ahead, seconds, solids);
+    }
+    if (!body.grounded) this.airTime = wasGrounded && body.verticalSpeed < JUMP_SPEED / 2 ? 0.3 : this.airTime + seconds;
+    else if (!wasGrounded) {
+      if (this.airTime > 0.35) this.heard('land');
+      this.airTime = 0;
+    }
+    this.velocity.x = (body.x - x) / seconds;
+    this.velocity.z = (body.z - z) / seconds;
+
+    const speed = Math.hypot(this.velocity.x, this.velocity.z);
+    const goal = this.engaged || dodge.active || intent.fire ? look.yaw : speed > 0.4 ? Math.atan2(-this.velocity.x, -this.velocity.z) : this.facing;
+    this.facing = turnTo(this.facing, goal, 1 - Math.exp(-TURN * seconds));
+
+    const at = (this.ticks++ % MEMORY) * 3;
+    this.trail[at] = body.x;
+    this.trail[at + 1] = body.y;
+    this.trail[at + 2] = body.z;
+  }
+
+  private pace(forward: number): [ahead: number, aside: number] {
+    if (this.crouched) return [SPEEDS.crouch, SPEEDS.crouch];
+    if (this.sprinting) return [SPEEDS.sprint, SPEEDS.sprint];
+    if (this.engaged || this.intent.fire) return [forward > 0 ? SPEEDS.aimForward : SPEEDS.aimSide, SPEEDS.aimSide];
+    if (this.reload !== null || this.swap) return [SPEEDS.busy, SPEEDS.busy];
+    return [SPEEDS.jog, SPEEDS.jog];
+  }
+
+  private shoot(seconds: number): boolean {
+    const { intent, weapon } = this;
+    this.wait = Math.max(0, this.wait - seconds);
+    const pulled = intent.fire && (weapon.automatic || !this.trigger);
+    // Un clic durante la espera se guarda mientras siga presionado.
+    const blocked = this.sprinting || this.dodge.active || (this.swap !== null && this.swap.time < SWAP.ready);
+    if (!pulled) {
+      this.trigger = intent.fire;
+      return false;
+    }
+    if (blocked || this.wait > SLACK) return false;
+    if (this.reload !== null) {
+      if (!this.loaded) return false;
+      this.reload = null;
+    }
+    if (this.ammo[this.slot] === 0) {
+      if (!this.trigger) this.heard('empty');
+      this.trigger = true;
+      this.startReload();
+      return false;
+    }
+    this.swap = null;
+    this.trigger = true;
+    this.ammo[this.slot]--;
+    this.wait = weapon.wait;
+    this.shotAge = 0;
+    this.shots++;
+    this.protection = 0;
+    return true;
+  }
+
+  recoil(random: () => number): void {
+    const { up, side } = this.weapon.recoil;
+    this.kick.pitch += up * RADIANS;
+    const limit = side * RADIANS;
+    this.kick.yaw = Math.min(limit, Math.max(-limit, this.kick.yaw + (random() - 0.5) * limit));
+  }
+}

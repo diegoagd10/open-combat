@@ -40,13 +40,17 @@ export class MuzzleFlash {
   private style: FlashStyle | null = null;
   private age = 0;
 
-  constructor(private readonly particles: Particles) {
+  constructor(
+    private readonly particles: Particles,
+    lit = true,
+  ) {
     const sprite = () =>
       new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
     this.glow = sprite();
     this.heart = sprite();
     this.glow.visible = this.heart.visible = false;
-    this.root.add(this.glow, this.heart, this.light);
+    this.root.add(this.glow, this.heart);
+    if (lit) this.root.add(this.light);
   }
 
   fire(style: FlashStyle, muzzle: THREE.Vector3, direction: THREE.Vector3): void {
@@ -74,6 +78,10 @@ export class MuzzleFlash {
 
   move(muzzle: THREE.Vector3): void {
     if (this.style) this.root.position.copy(muzzle);
+  }
+
+  get busy(): boolean {
+    return this.style !== null;
   }
 
   update(seconds: number): void {

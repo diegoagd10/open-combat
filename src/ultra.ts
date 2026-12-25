@@ -364,11 +364,11 @@ export class UltraView implements View {
     return this.floors.some((box) => Math.abs(box.x - x) < box.width / 2 && Math.abs(box.z - z) < box.depth / 2) ? CURB : 0;
   }
 
-  private reflect(camera: THREE.PerspectiveCamera): void {
+  private reflect(camera: THREE.PerspectiveCamera): boolean {
     const { mirrorCamera, renderer, scene } = this;
     const floor = this.floorAt(camera.position);
     shared.mirrorPower.value = 0;
-    if (camera.position.y <= floor) return;
+    if (camera.position.y <= floor) return false;
     const flip = new THREE.Matrix4().set(1, 0, 0, 0, 0, -1, 0, 2 * floor, 0, 0, 1, 0, 0, 0, 0, 1);
     const upright = new THREE.Matrix4().makeScale(1, -1, 1);
     mirrorCamera.position.copy(camera.position);
@@ -401,6 +401,7 @@ export class UltraView implements View {
     shared.mirrorMap.value = this.mirror.texture;
     shared.mirrorPower.value = 1;
     shared.mirrorHeight.value = floor;
+    return true;
   }
 
   draw(camera: THREE.PerspectiveCamera): void {
@@ -412,9 +413,9 @@ export class UltraView implements View {
     }
     this.lamps.forEach(({ color, intensity }, i) => this.tints[i].copy(color).multiplyScalar(intensity));
     camera.updateMatrixWorld();
-    this.reflect(camera);
     const { autoUpdate } = renderer.shadowMap;
-    renderer.shadowMap.autoUpdate = false;
+    const reflected = this.reflect(camera);
+    renderer.shadowMap.autoUpdate = autoUpdate && !reflected;
     renderer.setRenderTarget(this.picture);
     renderer.clear();
     renderer.render(scene, camera);

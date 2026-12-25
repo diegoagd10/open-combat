@@ -1,0 +1,184 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  --cyan: #51ffea;
+}
+
+body {
+  margin: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: #070b14;
+  color: #f6f8ff;
+  font: 16px/1.4 system-ui, sans-serif;
+}
+
+#view,
+#damage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#view {
+  cursor: none;
+  touch-action: none;
+}
+
+#damage {
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#aim {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding: 20px 24px;
+  pointer-events: none;
+  text-shadow: 0 1px 6px #000;
+}
+
+h1 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.1;
+}
+
+header p {
+  margin: 6px 0 0;
+  max-width: 34em;
+  color: #d3dcec;
+}
+
+#panel {
+  position: fixed;
+  inset: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px 28px;
+  padding: 28px 24px 18px;
+  background: linear-gradient(transparent, rgb(4 7 14 / 88%) 40%);
+  pointer-events: none;
+}
+
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0 0 4px;
+  color: #b9c5d9;
+  font-size: 14px;
+}
+
+button,
+label span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 6px;
+  background: rgb(10 18 32 / 80%);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+button:hover,
+label:hover span {
+  border-color: #fff;
+}
+
+button:active {
+  background: #a3142a;
+}
+
+label input {
+  position: absolute;
+  opacity: 0;
+}
+
+label input:checked + span {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+button:focus-visible,
+label input:focus-visible + span {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+#life {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-left: auto;
+}
+
+meter {
+  width: 130px;
+  height: 12px;
+}
+
+output {
+  min-width: 2em;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 700px) {
+  header {
+    padding: 14px 16px;
+  }
+
+  header p {
+    font-size: 14px;
+  }
+
+  #panel {
+    gap: 6px 14px;
+    padding: 20px 12px 10px;
+  }
+
+  legend {
+    padding-bottom: 2px;
+    font-size: 13px;
+  }
+
+  button,
+  label span {
+    padding: 0 11px;
+    font-size: 15px;
+  }
+
+  #life {
+    margin-left: 0;
+  }
+
+  meter {
+    width: 90px;
+  }
+}

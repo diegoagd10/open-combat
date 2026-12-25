@@ -67,4 +67,11 @@
   - Revisar los tres camiones cercanos a un segundo piso. El techo del camión de caja sube de 3 a 3.8 m y podría abrir un atajo.
   - Usar la versión de lejos a distancia. Con la de cerca, los 44 vehículos suman unos 620,000 triángulos.
 
+## 6. Objetos
+
+- [x] Modelar la batería con la X, el carrete, la báscula y la calavera cúbica en Blender.
+- [x] Generar el generador y la calavera en Tripo, un intento cada uno, unos 90 créditos en total según la tarifa publicada.
+- [x] Diego aprobó los seis modelos. [Verlos junto al arte](planos/index.html#modelo-objetos).
+- [ ] Ponerlos en el mapa en una entrega posterior. La calavera cúbica mide 1.86 m de ancho y el bloque que sustituye mide 2.4 m.
+
 Quedan fuera de estas entregas las mecánicas de combate y la sustitución del graybox en el juego.

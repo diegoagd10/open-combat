@@ -105,6 +105,33 @@ try {
     assert.notEqual(await player.evaluate(() => window.sound.state), 'running');
     assert.equal(await player.evaluate(() => document.activeElement.dataset.to), 'partida');
   }
+
+  // Esc also pauses while the browser is still capturing the mouse, and never leaves it captured.
+  for (const moment of ['asked', 'granted']) {
+    const early = await browser.newPage({ viewport: { width: 480, height: 300 } });
+    early.on('pageerror', error => errors.push(error.message));
+    await early.addInitScript(moment => {
+      const { requestPointerLock } = HTMLCanvasElement.prototype;
+      const escape = () => window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Escape' }));
+      HTMLCanvasElement.prototype.requestPointerLock = function () {
+        HTMLCanvasElement.prototype.requestPointerLock = requestPointerLock;
+        const answer = this.requestPointerLock();
+        if (moment === 'asked') queueMicrotask(escape);
+        window.answered = answer.then(() => { if (moment === 'granted') escape(); });
+        return answer;
+      };
+    }, moment);
+    await early.goto(new URL('mapa.html', root).href);
+    await early.locator('#start').click();
+    await early.getByRole('button', { name: 'Resume' }).waitFor();
+    await early.evaluate(() => window.answered);
+    await early.waitForFunction(() => !document.pointerLockElement);
+    await early.waitForTimeout(500);
+    await early.locator('#start').click();
+    await early.waitForFunction(() => document.pointerLockElement);
+    assert(await early.locator('#start').isHidden());
+    await early.close();
+  }
   assert.deepEqual(errors, []);
   console.log('Pausa, reanudación y regreso al menú correctos.');
 } finally {

@@ -22,7 +22,7 @@
 - [x] Diego aprobó la corrección de la Catedral.
 - [ ] Probar el recorrido tras sustituir la geometría visible del mapa en una entrega posterior. Ajustar entonces las colisiones de las torres sobre la cubierta, porque ahora son más angostas.
 
-## 3. Personajes · [PR #7](https://github.com/diegoagd10/open-combat/pull/7) y [PR #8](https://github.com/diegoagd10/open-combat/pull/8)
+## 3. Personajes · [PR #7](https://github.com/diegoagd10/open-combat/pull/7), [PR #8](https://github.com/diegoagd10/open-combat/pull/8) y [PR #12](https://github.com/diegoagd10/open-combat/pull/12)
 
 - [x] La cámara principal es en tercera persona.
 - [x] Los personajes pueden saltar y esquivar con un brinco a la izquierda o a la derecha. No ruedan.

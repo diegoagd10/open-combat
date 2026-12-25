@@ -19,9 +19,9 @@ Los tiempos de recarga se cuentan desde el inicio de la animación. Reproduce un
 | Evento | Cuándo se oye |
 | --- | --- |
 | `weapon.colibri.reload` | En 2.8 s, suelta el tambor a los 0.75 s, toma otro a los 1.1 s y lo conecta a los 1.7 s con encendido suave. |
-| `weapon.jaguar.reload` | En 3 s, suelta el cartucho a los 1.1 s, conecta el nuevo a los 2 s y bombea entre 2.2 y 2.5 s. |
+| `weapon.jaguar.reload` | En 3 s, suelta el cartucho a los 1.1 s, conecta el nuevo a los 2 s y mueve la corredera hacia atrás a los 2.24 s. El primer golpe suena al llegar al fondo a los 2.36 s. La corredera vuelve desde los 2.41 s y cierra con el segundo golpe a los 2.54 s. |
 | `weapon.garza.reload` | En 3.4 s, suelta la batería a los 1.1 s, conecta la nueva a los 2.4 s y sube la carga hasta los 3 s. |
-| `weapon.holster` / `weapon.draw` | Al guardar el arma en el riel del cinturón y al sacar la siguiente, respectivamente. |
+| `weapon.holster` / `weapon.draw` | Desde el inicio de `CambiarArma`, reproduce `guardar.wav` a los 0.28 s para que el golpe del archivo (0.25 s) coincida con la suelta del arma a los 0.53 s. Reproduce `sacar.wav` a los 0.60 s, cuando empieza a salir la siguiente arma. |
 | `weapon.empty` | Un clic por intento de disparo sin munición. |
 | `player.jump` / `player.land` | Al despegar y al volver a tocar el piso. |
 | `player.dodge` | Al iniciar el esquive lateral de 0.6 s en cualquier dirección. La rodada original se conserva como `player.roll` en `rodar.wav` y `rodar.mp3`. |

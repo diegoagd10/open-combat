@@ -137,7 +137,8 @@ Las velocidades son las de las animaciones. El mapa de prueba usa hoy 5 y 8.5 m/
 - Esquivar sirve porque los bots calculan hacia dónde vas, pero notan tarde los cambios de dirección. Si trotas en línea recta te pueden dar. Si esquivas, siguen apuntando a donde ibas hasta que reaccionan.
 - Las balas no atraviesan muros, vehículos ni puestos.
 - Al cambiar de arma, la nueva dispara a los 1.5 s.
-- Cada vida empieza con la munición completa de su tabla. No hay dónde rellenar, porque no hay objetos que recoger. Si en las pruebas se acaba, se sube la reserva.
+- El cargador se vacía y hay que recargar, pero la reserva no se acaba. Como no hay objetos que recoger ni límite de tiempo, los últimos en pie podrían quedarse sin balas y la partida no terminaría. Las tablas de las armas conservan su reserva, por si después hay objetos.
+- Cada vida empieza con los cargadores llenos.
 
 ### Cámara
 
@@ -178,10 +179,10 @@ Los bots siguen las mismas reglas que tú: vida, velocidad, daño, munición y t
 |---|---|---|
 | Patrullar | Va a una zona del mapa. Cada bot del equipo toma una distinta | Ve u oye a un rival |
 | Buscar | Va al último lugar donde lo vio u oyó | Lo ve, o pasan 8 s |
-| Atacar | Apunta, dispara y se mueve de lado o esquiva | Lo pierde de vista, baja de 40 de vida o se queda sin cargador |
+| Atacar | Apunta, dispara y se mueve de lado o esquiva | Lo pierde de vista. También si baja de 40 de vida o vacía el cargador, cuando ya puede cubrirse otra vez |
 | Cubrirse | Va a la cobertura más cercana y recarga | Tiene el cargador lleno, o pasan 6 s. Luego vuelve a buscar, aunque le falte vida |
 
-- **Nunca se quedan escondidos.** La vida tarda 30 s en empezar a recuperarse, así que un bot herido no espera a sanar. Solo se cubre una vez cada 20 s.
+- **Nunca se quedan escondidos.** La vida tarda 30 s en empezar a recuperarse, así que un bot herido no espera a sanar. Solo se cubre una vez cada 20 s. Entre una y otra, si vacía el cargador, recarga mientras se mueve de lado.
 - **Siempre buscan pelea.** Si un equipo pasa 30 s sin ver ni oír a un rival, sus bots van hacia la zona donde hay uno. Con eso la partida no se detiene aunque no haya límite de tiempo.
 - **Apuntar:** siguen tu velocidad y se adelantan. Un cambio de dirección lo notan después de su tiempo de reacción.
 - **Ver:** hasta 60 m, en un ángulo de 120°, si no hay nada en medio.
@@ -201,7 +202,7 @@ Los bots siguen las mismas reglas que tú: vida, velocidad, daño, munición y t
 - **Centro:** mira que se abre con la dispersión, marca al acertar, otra distinta al derribar y aviso de tiro tapado.
 - **Borde:** el [aro rojo](#aro-rojo) al recibir disparos.
 - **Abajo a la izquierda:** vida y vidas que te quedan.
-- **Abajo a la derecha:** arma, cargador y reserva, y el arma guardada. Aviso para recargar con menos de una cuarta parte.
+- **Abajo a la derecha:** arma, balas en el cargador, sin número de reserva, y el arma guardada. Aviso para recargar con menos de una cuarta parte.
 - **Arriba al centro:** los cuatro de cada equipo con sus vidas.
 - **Arriba a la derecha:** últimos cuatro derribos.
 - **Equipos:** los rivales se reconocen por el personaje. Tus compañeros llevan su nombre encima. La Red usa el cian y La Serpiente el magenta, como en el arte.

@@ -1,6 +1,6 @@
 # Monte de Piedad del Zócalo
 
-[Comparar con el arte](comparacion.jpg) · [Giro de 360°](giro.mp4) · [Caminar con el personaje](paseo.mp4) · [Trazado del recorrido](recorrido.jpg) · [Abrir en Blender 5.3](monte-de-piedad.blend)
+[PR #29](https://github.com/diegoagd10/open-combat/pull/29) · [Comparar con el arte](comparacion.jpg) · [Giro de 360°](giro.mp4) · [Caminar con el personaje](paseo.mp4) · [Trazado del recorrido](recorrido.jpg) · [Abrir en Blender 5.3](monte-de-piedad.blend)
 
 ![Galería alta del Monte de Piedad, con el patio a la izquierda y las vitrinas a la derecha](galeria.jpg)
 

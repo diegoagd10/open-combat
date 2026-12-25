@@ -38,7 +38,7 @@
 - [x] Diego aprobó las animaciones de Luz.
 - [x] Esquivar con doble toque de la tecla de lado, con 1 s de espera entre esquives. Lo decidió Diego.
 - [x] Agregar el esquive al mapa de prueba, con los 3 m y los tiempos de la animación. Los valores están juntos en `src/dodge.ts`.
-- [ ] Diego prueba cómo se siente el esquive.
+- [x] Diego probó el esquive y se siente bien.
 - [x] Modelar a El Patrón y mostrarlo a Diego antes de animarlo. Diego pidió el cuello un poco más delgado y ya está corregido.
 - [x] Animar a El Patrón con las mismas 17 animaciones.
 - [x] Diego aprobó a El Patrón.
@@ -53,5 +53,17 @@
 - [ ] Diego revisa los modelos, los videos y el [portaarmas](planos/index.html#portaarmas).
 - [ ] Diego revisa las mecánicas propuestas de la [Jaguar](planos/index.html#modelo-jaguar) y la [Garza](planos/index.html#modelo-garza).
 - [ ] Poner el portaarmas en los archivos de Luz y El Patrón, en lugar de `ArmaTemporal`.
+
+## 5. Vehículos
+
+- [x] Modelar el camión de caja, el camión de lona y el auto a partir del [arte](../art/concept/zocalo/noche/kit-vehiculos.png), con una versión de cerca, otra de lejos y otra detallada. Un intento por modelo en Tripo, unos 135 créditos en total según la tarifa publicada.
+- [x] Diego aprobó los tres modelos. [Verlos junto al arte](planos/index.html#modelo-vehiculos).
+- [ ] Hacer la versión ligera del taxi.
+- [ ] Sustituir los vehículos de cajas del mapa en una entrega posterior, con estos cuidados:
+  - Dejar los espejos fuera de las colisiones. Si cuentan, se cierran cinco pasos.
+  - Mover o cambiar dos camiones de lona de la calle este y un auto junto al Palacio, porque los modelos no caben donde están.
+  - Dar al auto una caja para el cofre y otra para la cabina, para poder disparar por encima y subirse.
+  - Revisar los tres camiones cercanos a un segundo piso. El techo del camión de caja sube de 3 a 3.8 m y podría abrir un atajo.
+  - Usar la versión de lejos a distancia. Con la de cerca, los 44 vehículos suman unos 620,000 triángulos.
 
 Quedan fuera de estas entregas las mecánicas de combate y la sustitución del graybox en el juego.

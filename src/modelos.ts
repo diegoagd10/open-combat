@@ -13,6 +13,18 @@ export interface Placement {
   yaw: number;
 }
 
+// Named nodes in the Blender kits. Each placement describes one instance
+// relative to the node's authored origin, in map axes and metres.
+export interface Fixture {
+  name: string;
+  x: number;
+  z: number;
+  y?: number;
+  yaw?: number;
+  scale?: [number, number, number];
+  detail?: number;
+}
+
 export interface Bulk {
   from: number;
   to: number;
@@ -115,7 +127,7 @@ function atlasMaterial(map: THREE.Texture, side: THREE.Side) {
 // Join static surfaces, preserving the glTF transform, tiled UVs, vertex tint
 // and per-surface PBR values. Transparent and normal-mapped surfaces keep
 // their original material, tangents and sorting.
-export function batchBuilding(model: THREE.Group): void {
+function surfaces(model: THREE.Group): StaticMesh[] {
   const meshes: StaticMesh[] = [];
   model.updateMatrixWorld(true);
   model.traverse((node) => {
@@ -125,11 +137,16 @@ export function batchBuilding(model: THREE.Group): void {
     if (m.emissiveMap && m.emissiveMap.image !== m.map?.image) return;
     meshes.push(node);
   });
-  if (meshes.length < 2) return;
-  const { tiles, map } = atlasFor(meshes);
+  return meshes;
+}
+
+export function batchBuilding(model: THREE.Group, kit?: ReturnType<typeof atlasFor>): void {
+  const meshes = surfaces(model);
+  if (meshes.length < (kit ? 1 : 2)) return;
+  const { tiles, map } = kit ?? atlasFor(meshes);
   const v = new THREE.Vector3();
   const uv = new THREE.Vector2();
-  for (const [side, batch] of Map.groupBy(meshes, (m) => m.material.side)) {
+  for (const [side, batch] of Map.groupBy(meshes, (m) => kit ? THREE.DoubleSide : m.material.side)) {
     const total = batch.reduce((n, m) => n + m.geometry.attributes.position.count, 0);
     const g = new THREE.BufferGeometry();
     function attribute(name: string, size: number) {
@@ -179,6 +196,31 @@ export function batchBuilding(model: THREE.Group): void {
     combined.receiveShadow = true;
     model.add(combined);
   }
+}
+
+// Each kit has one atlas across all its prototypes, including masked cloth
+// and leaves. Only the two LODs of a prototype can contribute a draw call.
+export function unpackKit(model: THREE.Group): Map<string, StaticMesh> {
+  const atlas = atlasFor(surfaces(model));
+  const parts = new Map<string, StaticMesh>();
+  for (const node of [...model.children]) {
+    const [x, y, z] = node.userData.pivot;
+    const local = new THREE.Group();
+    local.position.set(-x, -y, -z);
+    local.add(node);
+    // Single-surface paving can keep its tiled normal map. Preserve its
+    // transform on the instance so quantized positions stay in range.
+    if (node instanceof THREE.Mesh && node.material instanceof THREE.MeshStandardMaterial) {
+      local.updateMatrixWorld(true);
+      parts.set(node.name, node as StaticMesh);
+      continue;
+    }
+    batchBuilding(local, atlas);
+    const mesh = local.children.at(-1);
+    if (!(mesh instanceof THREE.Mesh)) throw new Error('Missing kit geometry for ' + node.name);
+    parts.set(node.name, mesh as StaticMesh);
+  }
+  return parts;
 }
 
 // Small props have no separate distant file. Keep their source UV seams and

@@ -7,7 +7,7 @@
 | Estado | Qué |
 |---|---|
 | Hecho | Menús e intro, esquive, Luz y El Patrón con sus 36 animaciones, las tres armas y el portaarmas, vehículos, seis objetos, [demostración de los efectos](juego.md#cómo-se-hace-efectos-y-pantalla), Catedral, Palacio Nacional, Ayuntamiento, Portales, Monte de Piedad, Hotel, Edificio gemelo y Sagrario |
-| Ready for review | [Temple ruins and west bridge](../art/models/ruinas) |
+| Ready for review | [Temple ruins and west bridge](../art/models/ruinas) · [Festival plaza](../art/models/plaza) |
 | Pendiente | Los modelos sin responsable de la sección 6 |
 | En curso | [Construir el juego](juego.md#orden-de-trabajo). La [partida de 4 contra 4](juego.md#cómo-quedó) ya se puede jugar. Falta que Diego la pruebe y ajustarla |
 
@@ -144,7 +144,13 @@ El mapa que se juega ya usa los modelos aprobados, de noche. Lo que falta por mo
 - [x] Generar el generador y la calavera en Tripo, un intento cada uno, unos 90 créditos en total según la tarifa publicada.
 - [x] Diego aprobó los seis modelos. [Verlos junto al arte](planos/index.html#modelo-objetos).
 
-Faltan por modelar los puestos, el comercio, la carpa y el escenario; la bandera, la ofrenda y los objetos de calle; los muros, los puentes y el Metro; y la caja eléctrica, la lámpara y los neones. Todavía no tienen responsable.
+### Festival plaza
+
+- [x] Model the [market and plaza](../art/models/plaza/comparacion.jpg) in Blender. The ten source meshes cover 93 placements, including the newsstands, freight crates, tent, stage, flag, offering and paving.
+- [x] Export [near and far versions](../art/models/plaza/distancias.jpg) with 39,656 and 6,636 triangles. The files weigh 1.49 MB and 0.37 MB. Tripo usage was 0 credits.
+- [ ] Get Diego’s approval for the plaza.
+
+Street objects, walls, bridges, the subway, the electrical box, lamps and neon signs are pending.
 
 ## 7. Poner todo en el mapa
 
@@ -161,6 +167,7 @@ Los modelos aprobados sustituyen a las cajas del prototipo en lo que se ve. Las 
 - [ ] Decidir si se cierran tres atajos. Desde el techo de los camiones en `15, 90`, `31, 134` y `165, 37` se puede saltar a un segundo piso o a un puente. Los bots no los usan.
 - [ ] Medir los cuadros por segundo en una computadora con tarjeta de video.
 - [x] Add the [temple ruins at night](../art/models/ruinas/noche.jpg), including the west bridge. With eight characters and shadows, the [scene check](../art/models/ruinas/README.md#scene-check) peaked at 1,150,580 triangles on Medium.
+- [x] Add the [plaza at night](../art/models/plaza/noche.jpg) and [walk the six routes](../art/models/plaza/recorrido.jpg). With eight characters and shadows, the [scene check](../art/models/plaza/README.md#scene-check) peaked at 1,181,130 triangles on Medium.
 - [x] **Personajes:** el recorrido libre usa a Luz o a El Patrón, con las velocidades de sus animaciones.
 
 Las mecánicas de combate están en el [diseño del juego](juego.md).

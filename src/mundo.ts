@@ -1,13 +1,13 @@
 import * as THREE from 'three';
 import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { Occlusion, type Part, type Rect } from './geometry';
+import { Occlusion, type KitName, type Part, type Rect } from './geometry';
 import { buildGraybox } from './graybox';
-import { FOOTPRINTS, batchBuilding, distantGeometry, type Placement } from './modelos';
+import { FOOTPRINTS, batchBuilding, distantGeometry, unpackKit, type Fixture, type Placement } from './modelos';
 import type { ZocaloMap } from './zocalo';
 
 const FILES = {
-  ...import.meta.glob<string>('../art/models/*/{monte-de-piedad,hotel,catedral,sagrario,palacio-nacional,ayuntamiento,edificio-gemelo,portales,ruinas}{,-lejos}.glb', {
+  ...import.meta.glob<string>('../art/models/*/{monte-de-piedad,hotel,catedral,sagrario,palacio-nacional,ayuntamiento,edificio-gemelo,portales,ruinas,plaza}{,-lejos}.glb', {
     query: '?url',
     import: 'default',
     eager: true,
@@ -40,7 +40,8 @@ const MOON = new THREE.Vector3(-70, 110, 60);
 const WARM = 0xffb469;
 const CYAN = 0x35dcff;
 const MAGENTA = 0xff3f9f;
-const LAMPS: readonly (readonly [x: number, y: number, z: number, color?: number])[] = [
+type Lamp = readonly [x: number, y: number, z: number, color?: number, power?: number];
+const LAMPS: readonly Lamp[] = [
   ...[6.7, 32.3].flatMap((z) => [9, 21.7, 30].flatMap((x) => [[x, 3.1, z] as const, [x, 7.5, z] as const])),
   [7.5, 3.1, 18.7], [30, 3.1, 18.7], [7.5, 7.5, 23], [30, 7.5, 23], [16.7, 3.2, 13], [21, 3.2, 25],
   [18.7, 7.4, 11, CYAN], [18.7, 7.4, 27.4, CYAN], [10.8, 7.4, 16, CYAN], [26.4, 7.4, 16, CYAN],
@@ -67,7 +68,12 @@ const LAMPS: readonly (readonly [x: number, y: number, z: number, color?: number
   ...[54, 72, 90, 110, 128, 146].flatMap((z) => [[157, 3.3, z] as const, [157, 7.6, z] as const, [194, 3.3, z] as const]),
   [176, 3.4, 78], [176, 3.4, 121], [176, 7.6, 78], [176, 7.6, 121], [176, 3.4, 48], [176, 3.4, 151],
   [151, 4.6, 67], [151, 4.6, 100], [151, 4.6, 133],
-  [62, 3.4, 70], [74, 3.4, 76], [66, 3.4, 82], [64, 2.9, 119], [121, 4.4, 66], [121, 6.4, 119], [93, 4.5, 93],
+  [60.9, 2.67, 116.5, WARM, 8], [68.1, 2.67, 116.5, WARM, 8], [64.4, 2.78, 119], [64, 2.68, 121.5, WARM, 9],
+  [68, 2.57, 124.68, WARM, 10], [63.98, 2.57, 113.32, WARM, 10], [56.8, 2.57, 119, WARM, 9], [72.2, 2.57, 119, WARM, 9],
+  [116.61, 3.94, 67.66, CYAN], [119.87, 3.94, 67.66, MAGENTA], [123.13, 3.94, 67.66, MAGENTA], [126.39, 3.94, 67.66, CYAN],
+  [121.5, 3.22, 63.64, MAGENTA, 20],
+  [121, 2.45, 121.8, WARM, 10], [121, 2.45, 112.2, WARM, 10], [125.1, 3.76, 117, WARM, 11], [116.9, 3.76, 117, WARM, 11],
+  [121, 5, 119.12, WARM, 12], [121, 5, 114.88, WARM, 12], [92.54, 3.5, 92.65, CYAN, 9], [93.46, 3.5, 93.35, MAGENTA, 9],
   [96, 4, 48], [96, 4, 134], [46, 4, 90], [140, 4, 90], [140, 4, 130], [44, 4, 140], [98, 4, 158], [166.66, -0.12, 10.5], [166.66, -0.12, 21.5],
   [168.66, 1.88, 10.5], [168.66, 1.88, 21.5], [170.66, 3.88, 10.5], [170.66, 3.88, 21.5],
   [158.35, 2.74, 13.51, CYAN], [158.35, 2.74, 18.48, MAGENTA], [172.51, 2.74, 33.64, CYAN], [178.48, 2.74, 33.64, MAGENTA],
@@ -126,7 +132,8 @@ interface Flock {
   places: { matrix: THREE.Matrix4; bounds: THREE.Box3 }[];
   near: THREE.InstancedMesh;
   far: THREE.InstancedMesh;
-  prop: boolean;
+  detail?: number;
+  range?: number;
 }
 
 const placeMatrix = ({ x, y, z, yaw }: Placement) => new THREE.Matrix4().makeRotationY(yaw).setPosition(x, y, z);
@@ -171,6 +178,7 @@ export class World {
   private readonly clip = new THREE.Matrix4();
   private readonly instance = new THREE.Matrix4();
   private readonly moon = new THREE.DirectionalLight(0xb9ccff, 2.3);
+  private readonly sources: Lamp[] = [...LAMPS];
   private readonly lamps = Array.from({ length: 5 }, () => new THREE.PointLight(WARM, 0, 17, 1.6));
   private aerial = false;
   private readonly seen = new THREE.Vector3(Infinity, 0, 0);
@@ -179,7 +187,14 @@ export class World {
     private readonly map: ZocaloMap,
     private readonly quality: Quality,
   ) {
-    this.occlusion = new Occlusion(map.boxes);
+    for (const { name, x, z, yaw = 0 } of map.kits.plaza) {
+      if (name.startsWith('puesto')) {
+        this.sources.push([x - 1.23, 2.19, z + 0.52, WARM, 4.3], [x + 0.41, 2.33, z + 0.14, name === 'puesto1' ? CYAN : MAGENTA, 5.2]);
+      } else if (name === 'quiosco') {
+        this.sources.push([x + 1.54 * Math.sin(yaw), 2.13, z + 1.54 * Math.cos(yaw), WARM, 5]);
+      }
+    }
+    this.occlusion = new Occlusion(map.boxes.filter((b) => b.part && b.part in LANDMARKS));
     this.scene.onBeforeRender = (_renderer, _scene, camera) => this.prepare(camera);
     const names = new Set(map.boxes.map(({ part }) => part));
     for (const name of names) {
@@ -258,9 +273,24 @@ export class World {
       if (far) bounds.expandByObject(far);
       this.flocks.push({
         places: places.map(placeMatrix).map((matrix) => ({ matrix, bounds: bounds.clone().applyMatrix4(matrix) })),
-        near: await spread(near, 1), far: await spread(far ?? near, far ? 0.55 : 0.12), prop: !vehicle,
+        near: await spread(near, 1), far: await spread(far ?? near, far ? 0.55 : 0.12),
+        detail: vehicle ? undefined : 9,
+        range: vehicle || name === 'calavera-cubica' || name === 'generador' ? undefined : PROP_REACH,
       });
       return true;
+    };
+    const kit = async (name: KitName) => {
+      const path = '../art/models/' + name + '/' + name;
+      const [near, far] = await Promise.all([get(path + '.glb'), get(path + '-lejos.glb')]);
+      done();
+      done();
+      if (!near && !far) return;
+      const high = unpackKit((near ?? far)!);
+      const low = far && near ? unpackKit(far) : high;
+      const groups = Map.groupBy(this.map.kits[name], (f) => f.name);
+      if (![...groups.keys()].every((key) => high.has(key) && low.has(key))) return;
+      for (const [key, list] of groups) this.addFixtures(key, list, high.get(key)!, low.get(key)!);
+      this.parts.get(name)!.replaced = true;
     };
     const { vehicles, props } = this.map;
     const named = (list: Placement[]) => Map.groupBy(list, ({ name }) => name);
@@ -268,6 +298,7 @@ export class World {
       Promise.all([...named(vehicles)].map(([name, places]) => flock(name, places, true))),
       Promise.all((Object.keys(LANDMARKS) as BuildingName[]).map(building)),
       flock('calavera-cubica', props.filter(({ name }) => name === 'calavera-cubica'), false),
+      ...(Object.keys(this.map.kits) as KitName[]).map(kit),
       ...[...named(props.filter(({ name }) => name !== 'calavera-cubica'))].map(([name, places]) => flock(name, places, false)),
     ]);
     this.parts.get('vehiculos')!.replaced = cars.every(Boolean);
@@ -277,9 +308,9 @@ export class World {
     this.setAerial(this.aerial);
   }
 
-  static fileCount({ vehicles, props }: ZocaloMap): number {
+  static fileCount({ vehicles, props, kits }: ZocaloMap): number {
     const kinds = (list: Placement[]) => new Set(list.map(({ name }) => name)).size;
-    return Object.keys(LANDMARKS).length + kinds(vehicles) * 2 + kinds(props);
+    return Object.keys(LANDMARKS).length + kinds(vehicles) * 2 + kinds(props) + Object.keys(kits).length * 2;
   }
 
   setAerial(aerial: boolean): void {
@@ -307,15 +338,38 @@ export class World {
     if (eye.distanceToSquared(this.seen) < 1 && zoom === this.zoom) return;
     this.seen.copy(eye);
     this.zoom = zoom;
-    const nearest = LAMPS.map((lamp) => ({ lamp, distance: Math.hypot(lamp[0] - eye.x, (lamp[1] - eye.y) * 2, lamp[2] - eye.z) }))
+    const nearest = this.sources.map((lamp) => ({ lamp, distance: Math.hypot(lamp[0] - eye.x, (lamp[1] - eye.y) * 2, lamp[2] - eye.z) }))
       .sort((a, b) => a.distance - b.distance);
     this.lamps.forEach((light, i) => {
       const { lamp, distance } = nearest[i];
-      const [x, y, z, color = WARM] = lamp;
+      const [x, y, z, color = WARM, power = 26] = lamp;
       light.position.set(x, y, z);
       light.color.set(color);
-      light.intensity = 26 * Math.max(0, 1 - distance / LAMP_REACH);
+      light.intensity = power * Math.max(0, 1 - distance / LAMP_REACH);
     });
+  }
+
+  private addFixtures(name: string, list: Fixture[], high: THREE.Mesh, low: THREE.Mesh): void {
+    const make = (source: THREE.Mesh, suffix: string) => {
+      const mesh = new THREE.InstancedMesh(source.geometry, source.material, list.length);
+      mesh.name = name + suffix;
+      mesh.userData.base = source.matrixWorld;
+      mesh.receiveShadow = true;
+      mesh.frustumCulled = false;
+      this.models.add(mesh);
+      return mesh;
+    };
+    const bounds = new THREE.Box3();
+    for (const { geometry, matrixWorld } of [high, low]) {
+      geometry.computeBoundingBox();
+      bounds.union(geometry.boundingBox!.clone().applyMatrix4(matrixWorld));
+    }
+    const places = list.map(({ x, y = 0, z, yaw = 0, scale }) => {
+      const matrix = new THREE.Matrix4().makeRotationY(yaw).setPosition(x, y, z);
+      if (scale) matrix.scale(new THREE.Vector3(...scale));
+      return { matrix, bounds: bounds.clone().applyMatrix4(matrix) };
+    });
+    this.flocks.push({ places, detail: list[0].detail, near: make(high, ''), far: make(low, '-lejos') });
   }
 
   // Use the solid map volumes for moon shadows. Openings stay open and the
@@ -357,13 +411,13 @@ export class World {
       far.visible = show && !detail;
       if (near) near.visible = show && detail;
     }
-    for (const { places, near, far, prop } of this.flocks) {
+    for (const { places, near, far, detail, range } of this.flocks) {
       near.count = far.count = 0;
       for (const place of places) {
         if (!visible(place.bounds)) continue;
-        const distance = Math.hypot(place.matrix.elements[12] - eye.x, place.matrix.elements[14] - eye.z);
-        if (prop && distance >= PROP_REACH * this.zoom) continue;
-        const instance = distance < (prop ? 9 * this.zoom : reach) ? near : far;
+        const distance = place.bounds.distanceToPoint(eye);
+        if (range && distance >= range * this.zoom) continue;
+        const instance = distance < (detail ? Math.min(reach, detail * this.zoom) : reach) ? near : far;
         instance.setMatrixAt(instance.count++, this.instance.multiplyMatrices(place.matrix, instance.userData.base));
       }
       for (const mesh of [near, far]) {

@@ -1,8 +1,8 @@
 import {
   BLACK, DARK, DECK, EAVES, GROUND, LIGHT, MIDDLE, UPPER, WHITE, createBuilder, type Opening, type Span,
 } from './builder';
-import type { Box, Rect } from './geometry';
-import { FOOTPRINTS, type BuildingName, type Placement } from './modelos';
+import type { Box, KitName, Rect } from './geometry';
+import { FOOTPRINTS, type BuildingName, type Fixture, type Placement } from './modelos';
 
 const WIDTH = 200;
 const DEPTH = 170;
@@ -56,6 +56,7 @@ export interface ZocaloMap {
   boxes: Box[];
   vehicles: Placement[];
   props: Placement[];
+  kits: Record<KitName, Fixture[]>;
 }
 
 export const buildZocalo = (): Box[] => buildMap().boxes;
@@ -63,8 +64,22 @@ export const buildZocalo = (): Box[] => buildMap().boxes;
 export function buildMap(): ZocaloMap {
   const {
     boxes, vehicles, props, at, part, prop, block, turnedBlock, slab, walls, partition, steps, facadeWindows, building, bridge,
-    tree, crates, furniture, planter, vehicle, kiosk, stall,
+    tree, crates, furniture, planter, vehicle, kiosk: kioskBoxes, stall: stallBoxes,
   } = createBuilder();
+
+  const kits: ZocaloMap['kits'] = { plaza: [] };
+  let stallIndex = 0;
+
+  function kiosk(x: number, z: number) {
+    part('plaza', () => kioskBoxes(x, z));
+    const yaw = x < 50 ? Math.PI / 2 : x > 134 ? -Math.PI / 2 : z < 90 ? 0 : Math.PI;
+    kits.plaza.push({ name: 'quiosco', x: x + 1.3, z: z + 1.3, yaw, detail: 18 });
+  }
+
+  function stall(x: number, z: number) {
+    part('plaza', () => stallBoxes(x, z));
+    kits.plaza.push({ name: 'puesto' + (stallIndex++ % 3), x: x + 1.85, z: z + 1.4, detail: 16 });
+  }
 
   function ground() {
     const flat = { outlined: false };
@@ -80,7 +95,8 @@ export function buildMap(): ZocaloMap {
         for (const area of areas) block(area, 0, GROUND, 0.7, flat);
       });
     }
-    slab(PLAZA, GROUND_HOLES, 0, GROUND, 0.82, flat);
+    part('plaza', () => slab(PLAZA, GROUND_HOLES, 0, GROUND, 0.82, flat));
+    kits.plaza.push({ name: 'piso', x: 93, z: 93 });
     const limits: Rect[] = [
       [-1, -1, WIDTH + 1, 0], [-1, DEPTH, WIDTH + 1, DEPTH + 1], [-1, 0, 0, DEPTH], [WIDTH, 0, WIDTH + 1, DEPTH],
     ];
@@ -490,10 +506,18 @@ export function buildMap(): ZocaloMap {
     for (const [z, columns] of [[78, [112, 115.9, 122.4]], [83.3, [109, 115.5, 119.4, 126]], [88.6, [112, 118.5, 122.4]]] as [number, number[]][]) {
       for (const x of columns) stall(x, z);
     }
-    at(33, 10, stage);
-    at(11, 42, tent);
-    at(33, 37, offering);
-    at(22.5, 25.5, flagpole);
+    part('plaza', () => {
+      at(33, 10, stage);
+      at(11, 42, tent);
+      at(33, 37, offering);
+      at(22.5, 25.5, flagpole);
+    });
+    kits.plaza.push(
+      { name: 'escenario', x: 121.5, z: 66.25 },
+      { name: 'carpa', x: 64.5, z: 119 },
+      { name: 'ofrenda', x: 121, z: 117 },
+      { name: 'bandera', x: 93, z: 93 },
+    );
 
     const trucks: Rect[] = [[86, 60, 8, 2.7], [99, 66, 2.7, 8], [77, 108, 8, 2.7], [97, 117, 2.7, 8], [55, 95, 2.7, 8], [104, 105, 8, 2.7]];
     for (const [x, z, width, depth] of trucks) vehicle(x, z, width, depth, GROUND);
@@ -506,10 +530,12 @@ export function buildMap(): ZocaloMap {
     for (const area of [[84, 70, 89, 71.6], [94, 84, 99, 85.6], [70, 105, 71.6, 110], [101, 101, 106, 102.6], [130, 76, 131.6, 82]] as Rect[]) {
       planter(area, false);
     }
-    crates('lower', [
+    const freight: [number, number][] = [
       [83, 82], [102, 88], [81, 101], [100, 112], [91, 113], [76, 122], [90, 125], [103, 60], [108, 72], [130, 92],
       [129, 108], [131, 118], [120, 126], [54, 88], [74, 116], [96, 71],
-    ]);
+    ];
+    part('plaza', () => crates('lower', freight));
+    for (const [x, z] of freight) kits.plaza.push({ name: 'caja', x: x + 0.7, y: GROUND, z: z + 0.7, detail: 13 });
   }
 
   function streets() {
@@ -621,5 +647,5 @@ export function buildMap(): ZocaloMap {
   plaza();
   streets();
   tunnel();
-  return { boxes, vehicles, props };
+  return { boxes, vehicles, props, kits };
 }

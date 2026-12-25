@@ -4,17 +4,16 @@ Todos los derechos reservados. Lee la [licencia](LICENSE.md) antes de usarlos. P
 
 | Archivo | Contenido |
 |---|---|
-| `luz.blend` | Luz para el juego, con esqueleto, Colibrí en las manos y 17 animaciones. Editable en Blender 5.3. |
+| `luz.blend` | Luz para el juego, con esqueleto, portaarmas, Colibrí en las manos y 28 animaciones. Editable en Blender 5.3. |
 | `luz.glb` | Lo mismo, listo para Three.js. |
 | `luz-detallada.glb` | Luz en alta resolución, sin esqueleto. |
-| `patron.blend` | El Patrón para el juego, con esqueleto, Colibrí en las manos y las mismas 17 animaciones. |
+| `patron.blend` | El Patrón para el juego, con esqueleto, portaarmas, Colibrí en las manos y las mismas 28 animaciones. |
 | `patron.glb` | Lo mismo, listo para Three.js. |
 | `patron-detallado.glb` | El Patrón en alta resolución, sin esqueleto. |
 | `colibri.blend` | La Colibrí en alta resolución, con cuerpo, tambor, gatillo y boca separados. |
 | `colibri.glb` | Lo mismo en versión ligera, de unos 21,000 triángulos, en metros y con los puntos de agarre, para Three.js. |
 | `jaguar.blend`, `garza.blend` | La escopeta y el rifle en alta resolución, con las piezas móviles separadas y los puntos de agarre. |
 | `jaguar.glb`, `garza.glb` | Lo mismo en versión ligera, de unos 21,000 triángulos, para Three.js. |
-| `portaarmas.blend`, `portaarmas.glb` | El cinturón con riel y soporte para la segunda arma, uno para Luz y otro para El Patrón, con el recorrido de cada arma al guardarse. |
 | `taxi.glb` | El taxi para el juego, en metros, con el origen en el piso y el frente hacia +X. |
 | `taxi-lejos.glb`, `taxi-detallado.glb` | El taxi para verse a distancia, con 1,200 triángulos, y en alta resolución. |
 | `camion-caja.glb`, `camion-lona.glb`, `auto.glb` | Vehículos para el juego, en metros, con el origen en el piso y el frente hacia +X. |
@@ -41,13 +40,17 @@ Los dos tienen las mismas, a 30 cuadros por segundo. Cada modelo mide casi 1 uni
 | `Esprintar` | Sí | 7.5 m/s |
 | `Saltar` | No | Despega en 0.12 s y sube 1 m; 0.67 s en el aire |
 | `EsquivarIzquierda`, `EsquivarDerecha` | No | 3 m hacia un lado en unos 0.6 s |
-| `Apuntar`, `Disparar`, `Recargar`, `Agacharse`, `CambiarArma`, `RecibirDano`, `Morir` | No | En el lugar |
+| `Apuntar`, `Disparar`, `Recargar`, `Agacharse`, `RecibirDano`, `Morir` | No | En el lugar, con la Colibrí |
+| `ApuntarJaguar`, `ApuntarGarza` | No | En el lugar. Sube el arma, apunta de 0.5 a 1.8 s y la baja |
+| `DispararJaguar`, `DispararGarza` | Sí | Un disparo por vuelta, a los 0.03 s: 1 s con la Jaguar y 1.9 s con la Garza |
+| `RecargarJaguar`, `RecargarGarza` | No | 3 s y 3.4 s. La carga conecta a los 2 s y a los 2.4 s |
+| `CambiarColibriPorJaguar`, `CambiarColibriPorGarza`, `CambiarJaguarPorColibri`, `CambiarJaguarPorGarza`, `CambiarGarzaPorColibri`, `CambiarGarzaPorJaguar` | No | 2.1 s. La izquierda suelta un arma a los 0.53 s y la derecha saca la otra desde los 0.6 s |
 
 Las animaciones de movimiento avanzan por el eje X en Blender, los esquives y los pasos de lado van por el eje Y y el salto sube por el eje Z. Al integrarlas, quita ese desplazamiento de la cadera y mueve al personaje desde el juego.
 
-El encendido y apagado del tambor y el fogonazo se ven en los videos, pero no van en estos archivos. `ArmaTemporal` es un bloque gris que ocupa el lugar de la segunda arma. Solo se ve en `CambiarArma`; la reemplazará el [portaarmas](#jaguar-garza-y-portaarmas).
+El encendido y apagado del tambor y el fogonazo se ven en los videos, pero no van en estos archivos.
 
-## Jaguar, Garza y portaarmas
+## Armas y portaarmas
 
 Las armas de esta sección y `colibri.glb` están en metros, con la punta hacia +X y la parte de arriba hacia +Z en Blender. Cada arma trae estos puntos vacíos:
 
@@ -63,13 +66,25 @@ Las armas de esta sección y `colibri.glb` están en metros, con la punta hacia 
 | Garza | `Boca` retrocede 3.2 cm, `PerillaIzquierda` y `PerillaDerecha` giran sobre Y, `Bateria` sale hacia abajo y `Gatillo` |
 | Colibrí | `drum` sale hacia abajo, `trigger` y `muzzle`, con `body` como pieza principal |
 
-La luz de `Cartucho`, `Bateria` y `drum`, este último en `colibri.glb`, tiene su propio material, para bajarla sin apagar el resto del arma. El movimiento de las armas solo está en los videos.
+La luz de `Cartucho`, `Bateria` y `drum`, este último en `colibri.glb`, tiene su propio material, para bajarla sin apagar el resto del arma.
 
-En `portaarmas.glb`, agrega `PortaarmasLuz` o `PortaarmasPatron` como hijo del hueso `mixamorig:Spine` y conserva su posición, giro y escala. Así el cinturón sigue la inclinación de la cintura, y el arma guardada se inclina con la espalda.
+`jaguar` y `garza` traen dos animaciones, `Disparar` y `Recargar`, que mueven la corredera, el gatillo, la boca y las perillas. Duran lo mismo que las del personaje: empiézalas juntas.
 
-Cada uno trae tres puntos vacíos, `GuardarJaguar`, `GuardarGarza` y `GuardarColibri`, con `Luz` o `Patron` al final del nombre. El arma se coloca haciendo coincidir su `Enganche` con ese punto. Su animación es el recorrido al guardarse y dura lo mismo que `CambiarArma`: la mano izquierda suelta el arma a los 0.53 s y el último cuadro es la posición guardada.
+### Cómo ponerle las armas al personaje
 
-En los videos, los brazos de `CambiarArma` se ajustan para alcanzar cada arma. Esos ajustes no están en los archivos. Con la animación original, el brazo izquierdo de El Patrón entra unos 7 cm en la Jaguar y en la Garza al soltarlas.
+Los archivos de Luz y El Patrón traen el portaarmas en la cintura, unido al hueso `mixamorig:Spine`, y la Colibrí con sus tambores. La Jaguar y la Garza se agregan en estos puntos vacíos, que ya están a escala. Coloca cada pieza en el origen del punto, sin moverla ni girarla:
+
+| Punto | Qué va ahí | Cuándo se usa |
+|---|---|---|
+| `Arma` | El arma en la mano. En un cambio, la que entra | Animaciones con la Jaguar o la Garza |
+| `ArmaGuardada` | El arma que se guarda | Cambios que empiezan con la Jaguar o la Garza |
+| `Carga` | El `Cartucho` o la `Bateria` del arma. Durante la recarga sale, cae y entra la nueva | Animaciones de apuntar, disparar y recargar con esa arma |
+| `CargaRepuesto1`, `CargaRepuesto2` | Copias de `Cartucho` o `Bateria` en la cadera | Las mismas, y los cambios |
+
+- Fuera de esas animaciones, los puntos se encogen hasta desaparecer. La Colibrí y sus tambores hacen lo mismo cuando no se usan.
+- La cadera lleva las cargas del arma que está en la mano. En un cambio se encogen de 0.47 a 0.6 s y crecen de 0.6 a 0.73 s. Cambia ahí `Cartucho` por `Bateria`.
+- El arma guardada se coloca haciendo coincidir su `Enganche` con `GuardarJaguar`, `GuardarGarza` o `GuardarColibri`, con `Luz` o `Patron` al final del nombre. Los tres están en el portaarmas. Los cambios empiezan y terminan justo en esa posición.
+- `Arma` pasa de un arma a otra al empezar un cambio. Mezcla los huesos entre animaciones, pero no este punto: si lo mezclas, el arma nueva cruza el cuerpo.
 
 ## Origen
 
@@ -78,10 +93,10 @@ En los videos, los brazos de `CambiarArma` se ajustan para alcanzar cada arma. E
 | Mallas, texturas y esqueleto | Tripo, plan de pago |
 | Batería, carrete, báscula y calavera cúbica | Modelados y pintados en Blender a partir del arte del proyecto |
 | Piernas y cuerpo de `Caminar`, `Sigilo`, `Retroceder`, `CaminarIzquierda` y `CaminarDerecha` | Captura de movimiento de [100STYLE](https://zenodo.org/records/8127870), de Ian Mason, Sebastian Starke y Taku Komura, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| Postura de pie y balanceo de `Apuntar`, `Disparar`, `Recargar`, `Agacharse` y `CambiarArma`, y postura inicial de `Morir` | Captura de movimiento de 100STYLE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Postura de pie y balanceo de `Agacharse`, de los cambios de arma y de `Apuntar`, `Disparar` y `Recargar` con las tres armas, y postura inicial de `Morir` | Captura de movimiento de 100STYLE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Postura de pie y torso de `Saltar`, `EsquivarIzquierda` y `EsquivarDerecha` | Captura de movimiento de 100STYLE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Las piernas y la trayectoria se hicieron en Blender |
 | Piernas y cuerpo de `Trotar` | Captura de movimiento de [Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data), de ACCAD, The Ohio State University, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
-| Brazo derecho y torso de `CambiarArma` | Captura de movimiento de [CMU Graphics Lab](http://mocap.cs.cmu.edu/), Carnegie Mellon University. Se permite en juegos, también comerciales. No se permite revender los datos, ni convertidos. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. |
+| Torso de los cambios de arma | Captura de movimiento de [CMU Graphics Lab](http://mocap.cs.cmu.edu/), Carnegie Mellon University. Se permite en juegos, también comerciales. No se permite revender los datos, ni convertidos. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. |
 | Cuerpo completo de `Morir`, con brazos y manos | Animación `Death01` de [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html), de Quaternius, [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Pies y cadera de `Esprintar` | Animación prediseñada de Tripo, aplicada a Luz, corregida en Blender y adaptada a El Patrón |
 | Gesto base de `RecibirDano` | Animación prediseñada de Tripo, aplicada a Luz, corregida en Blender y adaptada a El Patrón |
@@ -99,11 +114,11 @@ No hay material de Mixamo. Los huesos usan los nombres `mixamorig` por compatibi
 | `Retroceder` | 100STYLE, `Swat_BW.bvh` | 1058 a 1122, más rápido y con zancada más larga |
 | `CaminarIzquierda` | 100STYLE, `Swat_SW.bvh` | 3706 a 3768, más rápido y con zancada más larga |
 | `CaminarDerecha` | 100STYLE, `Swat_SW.bvh` | 3420 a 3480, más rápido y con zancada más larga |
-| `Apuntar`, `Disparar`, `Recargar`, `Agacharse`, `CambiarArma`, `Morir` | 100STYLE, `Swat_ID.bvh` | Desde el 700; en `Morir`, solo el inicio |
-| `CambiarArma` | CMU, `139_05`, *Pulling a Gun* | 84 a 200, un poco más lento |
+| `Agacharse`, `Morir`, los cambios de arma y `Apuntar`, `Disparar` y `Recargar` con las tres armas | 100STYLE, `Swat_ID.bvh` | Desde el 700; en `Morir`, solo el inicio |
+| Cambios de arma | CMU, `139_05`, *Pulling a Gun* | 84 a 200, un poco más lento |
 | `Morir` | Quaternius, `Death01` | Completa, con una patada más baja |
 | `Saltar` | 100STYLE, `Swat_ID.bvh` y `TwoFootJump_SR.bvh` | Desde el 700 y 325 a 343 |
 | `EsquivarIzquierda` | 100STYLE, `Swat_ID.bvh` y `TwoFootJump_SR.bvh` | Desde el 700 y 1657 a 1675 |
 | `EsquivarDerecha` | 100STYLE, `Swat_ID.bvh` y `TwoFootJump_SR.bvh` | Desde el 700 y 387 a 405 |
 
-Cambios sobre las capturas: se adaptaron a las proporciones de Luz y de El Patrón, se cerraron los ciclos y se ajustaron el apoyo de los pies, la altura de la cadera, el torso y la mirada. Salvo en `Morir` y en el brazo derecho de `CambiarArma`, los brazos, las manos y el arma se animaron aparte.
+Cambios sobre las capturas: se adaptaron a las proporciones de Luz y de El Patrón, se cerraron los ciclos y se ajustaron el apoyo de los pies, la altura de la cadera, el torso y la mirada. Salvo en `Morir`, los brazos, las manos y el arma se animaron aparte.

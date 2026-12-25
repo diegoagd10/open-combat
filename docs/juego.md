@@ -264,7 +264,7 @@ Ya hay una demostración del aro rojo, las marcas de acierto y derribo, el fogon
 
 ### Cómo se hace: animaciones
 
-Las animaciones se hacen en Blender, con capturas de movimiento de licencia libre cuando ayuden, como las 17 actuales. No gastan créditos.
+Las animaciones se hacen en Blender, con capturas de movimiento de licencia libre cuando ayuden, como las 28 actuales. No gastan créditos.
 
 | Animación, para Luz y El Patrón | Cómo |
 |---|---|
@@ -274,7 +274,7 @@ Las animaciones se hacen en Blender, con capturas de movimiento de licencia libr
 | Caída hacia adelante | Captura de una caída, con el arma suelta |
 | Victoria y derrota | Captura, con un gesto propio para cada uno |
 
-**Son ocho animaciones nuevas para cada personaje.** Se empiezan cuando estén en main las de la Jaguar y la Garza, porque usan los mismos archivos. Trotar de lado y hacia atrás se hace solo si disparar sin apuntar se siente lento.
+**Son ocho animaciones nuevas para cada personaje.** Ya se pueden empezar: las de la Jaguar y la Garza, que usan los mismos archivos, están terminadas. Trotar de lado y hacia atrás se hace solo si disparar sin apuntar se siente lento.
 
 ## Rendimiento
 
@@ -295,9 +295,9 @@ Meta: 60 cuadros por segundo a 1080p en calidad Media, en una computadora con ta
 
 La escala ya funciona así en el mapa de prueba. Ya se sabe que hace falta:
 
-- **Aligerar a los personajes.** `luz.glb` y `patron.glb` pesan unos 16 y 14 MB. La meta es bajar a unos 5 MB cada uno, con texturas de 2048.
+- **Aligerar a los personajes.** `luz.glb` y `patron.glb` pesan unos 19 y 17 MB. La meta es bajar a unos 5 MB cada uno, con texturas de 2048.
 - **Hacer versiones de lejos** de los personajes, de unos 6,000 triángulos, y de las armas, de unos 3,000. Con las armas ligeras, ocho personajes con dos armas cada uno suman unos 520,000 triángulos.
-- **Quitar el arma integrada.** `luz.glb` y `patron.glb` traen la Colibrí detallada y sus tambores de repuesto, unos 220,000 de los 245,000 triángulos de cada archivo. Con ocho personajes serían unos 2 millones. Hay que sustituirla por `colibri.glb`.
+- **Quitar el arma integrada.** `luz.glb` y `patron.glb` traen la Colibrí detallada y sus tambores de repuesto, unos 220,000 de los 257,000 y 256,000 triángulos de cada archivo. Con ocho personajes serían unos 2 millones. Hay que sustituirla por `colibri.glb`.
 - **Repetir modelos con instancias**, sobre todo los 44 vehículos.
 - **Cuidar las luces.** Una luz de luna con sombra y pocas luces cercanas sin sombra. Los faroles y neones brillan con su propio material.
 - **Cargar por partes** los edificios y los sonidos, con una barra de avance.
@@ -325,7 +325,7 @@ Se empieza cuando el plan esté completo. Cada paso es un PR que se puede jugar,
 | 7 | Animaciones, efectos y pantallas que faltan, todos los sonidos y luz de noche | Cada acción se ve y se oye |
 | 8 | Ajuste de dificultad, armas y rendimiento | Diego la juega y la aprueba |
 
-Los edificios que faltan entran al mapa conforme se aprueben. Mientras tanto se usan sus cajas, y eso no detiene los demás pasos. El paso 4 necesita terminadas las animaciones con la Jaguar y la Garza.
+Los edificios que faltan entran al mapa conforme se aprueben. Mientras tanto se usan sus cajas, y eso no detiene los demás pasos.
 
 ## Ideas para después
 

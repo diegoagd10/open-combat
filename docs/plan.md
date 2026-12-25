@@ -6,8 +6,7 @@
 
 | Estado | Qué |
 |---|---|
-| Hecho | Menús e intro, esquive, Luz y El Patrón con sus 17 animaciones, Colibrí, Jaguar, Garza y portaarmas, vehículos, seis objetos, [demostración de los efectos](juego.md#cómo-se-hace-efectos-y-pantalla), Catedral, Palacio Nacional y Ayuntamiento |
-| En proceso | Luz y El Patrón con la Jaguar y la Garza, y con el portaarmas en sus archivos. Portales, a cargo de Astra |
+| Hecho | Menús e intro, esquive, Luz y El Patrón con sus 28 animaciones, las tres armas y el portaarmas, vehículos, seis objetos, [demostración de los efectos](juego.md#cómo-se-hace-efectos-y-pantalla), Catedral, Palacio Nacional, Ayuntamiento y Portales |
 | Pendiente, a cargo de Astra | Monte de Piedad, Hotel, Edificio gemelo, Sagrario y Ruinas |
 | Pendiente | [Ocho animaciones](juego.md#cómo-se-hace-animaciones) para Luz y El Patrón, y los modelos sin responsable de la sección 6 |
 | Al terminar el plan | [Construir el juego](juego.md#orden-de-trabajo), empezando por [poner los modelos en el mapa](#7-poner-todo-en-el-mapa) |
@@ -55,9 +54,16 @@ Los modelos hechos están en el repositorio, pero el mapa que se juega sigue usa
 - [x] [Recorrer el patio, la escalera y ambos puentes con el personaje](../art/models/ayuntamiento/recorrido.jpg) en una prueba local del modelo sobre las colisiones del mapa.
 - [x] Diego aprobó el modelo.
 
+### Portales norte y sur · [PR #23](https://github.com/diegoagd10/open-combat/pull/23)
+
+- [x] Modelar en Blender los dos bloques de 36 × 38 m con sus 24 arcos, seis entradas comerciales y dos escaleras. Se usaron 0 créditos de Tripo.
+- [x] Entregar la [comparativa, el giro, el archivo de Blender y ambos GLB](../art/models/portales). Los dos bloques juntos tienen 59,738 triángulos y pesan 2.87 MB. La versión lejana tiene 19,578 y pesa 0.54 MB.
+- [x] Revisar [arcos, marcos, faroles, muros y apoyos de las vigas](../art/models/portales/README.md#revisión-de-cerca). Verificar en ambos GLB los pasos, los 28 peldaños y las 30 coberturas.
+- [x] [Recorrer los 24 arcos, las tiendas, ambas escaleras y los tres puentes](../art/models/portales/recorrido.jpg) con el personaje y las colisiones del mapa en Chromium.
+- [x] Obtener la aprobación de Diego antes de integrar los Portales y continuar con el Monte de Piedad.
+
 ### Los demás edificios, a cargo de Astra
 
-- [ ] Portales, en proceso.
 - [ ] Monte de Piedad.
 - [ ] Hotel.
 - [ ] Edificio gemelo.
@@ -77,7 +83,8 @@ Los modelos hechos están en el repositorio, pero el mapa que se juega sigue usa
 - [x] Animar a El Patrón con las mismas 17 animaciones.
 - [x] Diego aprobó a El Patrón.
 - [x] Los dos personajes pueden usar cualquier arma. En los videos llevan la Colibrí.
-- [ ] En proceso: animar a Luz y a El Patrón apuntando, disparando y recargando con la Jaguar y la Garza.
+- [x] Animar a Luz y a El Patrón apuntando, disparando y recargando con la Jaguar y la Garza.
+- [x] Diego aprobó los videos con la [Jaguar](planos/index.html#arma-jaguar), la [Garza](planos/index.html#arma-garza) y los [cambios de arma](planos/index.html#portaarmas).
 - [ ] Hacer las [ocho animaciones que pide la partida](juego.md#cómo-se-hace-animaciones): reposo, aparecer al revivir, golpe por la espalda, por la izquierda y por la derecha, caída hacia adelante, victoria y derrota.
 - [ ] Aligerar los archivos de los dos y hacer su versión de lejos.
 
@@ -89,8 +96,8 @@ Los modelos hechos están en el repositorio, pero el mapa que se juega sigue usa
 - [x] Diseñar el portaarmas y probar las tres armas, en la mano y guardadas, con Luz y con El Patrón.
 - [x] Diego aprobó los modelos, los videos y el [portaarmas](planos/index.html#portaarmas).
 - [x] Diego aprobó las mecánicas propuestas de la [Jaguar](planos/index.html#modelo-jaguar) y la [Garza](planos/index.html#modelo-garza).
-- [ ] En proceso: poner el portaarmas en los archivos de Luz y El Patrón, en lugar de `ArmaTemporal`.
-- [ ] En proceso: pasar a `CambiarArma` los ajustes de manos que hoy solo están en los videos. Con la animación original, el brazo izquierdo de El Patrón entra unos 7 cm en la Jaguar y en la Garza al soltarlas.
+- [x] Poner el portaarmas en los archivos de Luz y El Patrón, en lugar del bloque gris.
+- [x] Hacer un cambio de arma para cada una de las seis combinaciones, con las manos sobre cada arma. Los videos anteriores tenían un error: el arma nueva cruzaba el torso. [Cómo colocarlas en el juego](../art/modelos/README.md#cómo-ponerle-las-armas-al-personaje).
 
 ## 5. Vehículos · [PR #16](https://github.com/diegoagd10/open-combat/pull/16) y [PR #19](https://github.com/diegoagd10/open-combat/pull/19)
 

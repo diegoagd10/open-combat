@@ -1,13 +1,13 @@
 import * as THREE from 'three';
 import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import type { Part, Rect } from './geometry';
+import { Occlusion, type Part, type Rect } from './geometry';
 import { buildGraybox } from './graybox';
-import { FOOTPRINTS, type BuildingName, type Placement } from './modelos';
+import { FOOTPRINTS, batchBuilding, distantGeometry, type Placement } from './modelos';
 import type { ZocaloMap } from './zocalo';
 
 const FILES = {
-  ...import.meta.glob<string>('../art/models/*/{monte-de-piedad,hotel,catedral,sagrario,palacio-nacional,ayuntamiento,edificio-gemelo,portales}{,-lejos}.glb', {
+  ...import.meta.glob<string>('../art/models/*/{monte-de-piedad,hotel,catedral,sagrario,palacio-nacional,ayuntamiento,edificio-gemelo,portales,ruinas}{,-lejos}.glb', {
     query: '?url',
     import: 'default',
     eager: true,
@@ -69,7 +69,12 @@ const LAMPS: readonly (readonly [x: number, y: number, z: number, color?: number
   [176, 3.4, 78], [176, 3.4, 121], [176, 7.6, 78], [176, 7.6, 121], [176, 3.4, 48], [176, 3.4, 151],
   [151, 4.6, 67], [151, 4.6, 100], [151, 4.6, 133],
   [62, 3.4, 70], [74, 3.4, 76], [66, 3.4, 82], [64, 2.9, 119], [121, 4.4, 66], [121, 6.4, 119], [93, 4.5, 93],
-  [96, 4, 48], [96, 4, 134], [46, 4, 90], [140, 4, 90], [140, 4, 130], [44, 4, 140], [98, 4, 158], [168, 4.2, 12],
+  [96, 4, 48], [96, 4, 134], [46, 4, 90], [140, 4, 90], [140, 4, 130], [44, 4, 140], [98, 4, 158], [166.66, -0.12, 10.5], [166.66, -0.12, 21.5],
+  [168.66, 1.88, 10.5], [168.66, 1.88, 21.5], [170.66, 3.88, 10.5], [170.66, 3.88, 21.5],
+  [158.35, 2.74, 13.51, CYAN], [158.35, 2.74, 18.48, MAGENTA], [172.51, 2.74, 33.64, CYAN], [178.48, 2.74, 33.64, MAGENTA],
+  [187.64, 2.74, 15.97], [175.52, 2.74, 2.35], [173.98, 6.9, 14.52, CYAN], [173.98, 6.9, 17.48, MAGENTA],
+  ...[133.88, 142.88, 151.88, 160.88, 169.88].map((x) => [x, 5.99, 14.75, MAGENTA] as const),
+  ...[138.38, 147.38, 156.38, 165.38].map((x) => [x, 5.99, 17.25, CYAN] as const),
 ];
 
 // Reduce las texturas grandes antes de mandarlas a la tarjeta de video.
@@ -102,16 +107,27 @@ export class ModelLoader extends GLTFLoader {
   }
 }
 
+// The pit already cuts a hole in the ground. The span over the road is only
+// a detail range, so it must not cut another hole through the pavement.
+const LANDMARKS = {
+  ...FOOTPRINTS,
+  ruinas: [[158, 2, 188, 34], [130, 14.45, 171, 17.55]],
+} satisfies Partial<Record<Part, readonly Rect[]>>;
+type BuildingName = keyof typeof LANDMARKS;
+
 interface Building {
-  near?: THREE.Object3D;
-  far?: THREE.Object3D;
+  near?: THREE.Group;
+  far: THREE.Group;
   areas: readonly Rect[];
+  bounds: THREE.Box3;
+  request?: () => Promise<void>;
 }
 
 interface Flock {
-  places: THREE.Matrix4[];
+  places: { matrix: THREE.Matrix4; bounds: THREE.Box3 }[];
   near: THREE.InstancedMesh;
-  far?: THREE.InstancedMesh;
+  far: THREE.InstancedMesh;
+  prop: boolean;
 }
 
 const placeMatrix = ({ x, y, z, yaw }: Placement) => new THREE.Matrix4().makeRotationY(yaw).setPosition(x, y, z);
@@ -124,7 +140,8 @@ function nightSky(): THREE.Texture {
   const canvas = document.createElement('canvas');
   canvas.width = 2048;
   canvas.height = 1024;
-  const paint = canvas.getContext('2d')!;
+  // The first WebGL upload can race GPU canvas initialization on a cold start.
+  const paint = canvas.getContext('2d', { willReadFrequently: true })!;
   const glow = paint.createLinearGradient(0, 0, 0, 1024);
   glow.addColorStop(0, '#050914');
   glow.addColorStop(0.36, '#0b1630');
@@ -150,6 +167,10 @@ export class World {
   private readonly models = new THREE.Group();
   private readonly buildings: Building[] = [];
   private readonly flocks: Flock[] = [];
+  private readonly occlusion: Occlusion;
+  private readonly frustum = new THREE.Frustum();
+  private readonly clip = new THREE.Matrix4();
+  private readonly instance = new THREE.Matrix4();
   private readonly moon = new THREE.DirectionalLight(0xb9ccff, 2.3);
   private readonly lamps = Array.from({ length: 5 }, () => new THREE.PointLight(WARM, 0, 17, 1.6));
   private aerial = false;
@@ -159,6 +180,8 @@ export class World {
     private readonly map: ZocaloMap,
     private readonly quality: Quality,
   ) {
+    this.occlusion = new Occlusion(map.boxes);
+    this.scene.onBeforeRender = (_renderer, _scene, camera) => this.prepare(camera);
     const names = new Set(map.boxes.map(({ part }) => part));
     for (const name of names) {
       const boxes = map.boxes.filter(({ part }) => part === name);
@@ -183,59 +206,81 @@ export class World {
   async load(loader: GLTFLoader, done: () => void): Promise<void> {
     const get = async (path: string) => {
       const model = await loader.loadAsync(FILES[path]).then(({ scene }) => scene, () => undefined);
-      model?.traverse((item) => {
-        item.castShadow = item.receiveShadow = true;
-      });
-      done();
+      model?.traverse((item) => { item.receiveShadow = true; });
       return model;
     };
     const building = async (name: BuildingName) => {
       const path = `../art/models/${name}/${name}`;
-      const [near, far] = await Promise.all([get(`${path}.glb`), get(`${path}-lejos.glb`)]);
-      if (!near && !far) return;
-      for (const model of [near, far]) if (model) this.models.add(model);
-      this.buildings.push({ near: near ?? far, far: far ?? near, areas: FOOTPRINTS[name] });
+      const read = async (suffix: string) => {
+        const model = await get(path + suffix + '.glb');
+        if (model) {
+          model.name = name + suffix;
+          batchBuilding(model);
+          this.models.add(model);
+        }
+        return model;
+      };
+      const far = await read('-lejos');
+      const first = far ?? await read('');
+      done();
+      if (!first) return;
+      const target: Building = { far: first, areas: LANDMARKS[name], bounds: new THREE.Box3().setFromObject(first) };
+      if (far) target.request = async () => {
+        target.near = await read('');
+        if (target.near) target.bounds.expandByObject(target.near);
+      };
+      this.buildings.push(target);
       this.parts.get(name)!.replaced = true;
     };
-    const flock = async (name: Placement['name'], places: Placement[], distant: boolean) => {
+    const flock = async (name: Placement['name'], places: Placement[], vehicle: boolean) => {
       const [near, far] = await Promise.all([
         get(`../art/modelos/${name}.glb`),
-        distant ? get(`../art/modelos/${name}-lejos.glb`) : undefined,
+        vehicle ? get(`../art/modelos/${name}-lejos.glb`) : undefined,
       ]);
+      done();
+      if (vehicle) done();
       if (!near) return false;
-      const spread = (model: THREE.Object3D) => {
+      const spread = async (model: THREE.Group, fraction: number) => {
         let source: THREE.Mesh | undefined;
         model.updateMatrixWorld(true);
         model.traverse((item) => {
           if (item instanceof THREE.Mesh) source ??= item;
         });
-        const mesh = new THREE.InstancedMesh(source!.geometry, source!.material, places.length);
+        const geometry = source!.geometry;
+        const mesh = new THREE.InstancedMesh(fraction === 1 ? geometry : await distantGeometry(geometry, fraction), source!.material, places.length);
+        mesh.name = name + (fraction < 1 ? '-lejos' : '');
         mesh.userData.base = source!.matrixWorld.clone();
-        mesh.castShadow = mesh.receiveShadow = true;
+        mesh.receiveShadow = true;
         mesh.frustumCulled = false;
         this.models.add(mesh);
         return mesh;
       };
-      this.flocks.push({ places: places.map(placeMatrix), near: spread(near), far: far && spread(far) });
+      const bounds = new THREE.Box3().setFromObject(near);
+      if (far) bounds.expandByObject(far);
+      this.flocks.push({
+        places: places.map(placeMatrix).map((matrix) => ({ matrix, bounds: bounds.clone().applyMatrix4(matrix) })),
+        near: await spread(near, 1), far: await spread(far ?? near, far ? 0.55 : 0.12), prop: !vehicle,
+      });
       return true;
     };
     const { vehicles, props } = this.map;
     const named = (list: Placement[]) => Map.groupBy(list, ({ name }) => name);
     const [cars, , skull] = await Promise.all([
       Promise.all([...named(vehicles)].map(([name, places]) => flock(name, places, true))),
-      Promise.all((Object.keys(FOOTPRINTS) as BuildingName[]).map(building)),
+      Promise.all((Object.keys(LANDMARKS) as BuildingName[]).map(building)),
       flock('calavera-cubica', props.filter(({ name }) => name === 'calavera-cubica'), false),
       ...[...named(props.filter(({ name }) => name !== 'calavera-cubica'))].map(([name, places]) => flock(name, places, false)),
     ]);
     this.parts.get('vehiculos')!.replaced = cars.every(Boolean);
     this.parts.get('ofrenda')!.replaced = skull;
+    this.addShadows();
     this.seen.setX(Infinity);
     this.setAerial(this.aerial);
   }
 
   static fileCount({ vehicles, props }: ZocaloMap): number {
     const kinds = (list: Placement[]) => new Set(list.map(({ name }) => name)).size;
-    return Object.keys(FOOTPRINTS).length * 2 + kinds(vehicles) * 2 + kinds(props);
+    return Object.keys(LANDMARKS).length + kinds(vehicles) * 2 + kinds(props);
   }
 
   setAerial(aerial: boolean): void {
@@ -250,7 +295,7 @@ export class World {
   }
 
   update(eye: THREE.Vector3, zoom = 1): void {
-    const { shadow, near } = QUALITY[this.quality];
+    const { shadow } = QUALITY[this.quality];
     if (shadow) {
       // Se mueve por pasos de un punto del mapa de sombras para que los bordes no tiemblen.
       const grain = (SHADOW_REACH * 2) / shadow * 8;
@@ -263,29 +308,6 @@ export class World {
     if (eye.distanceToSquared(this.seen) < 1 && zoom === this.zoom) return;
     this.seen.copy(eye);
     this.zoom = zoom;
-    const reach = near * zoom;
-    for (const { near: close, far, areas } of this.buildings) {
-      const nearby = areas.some((area) => distanceTo(area, eye.x, eye.z) < reach);
-      close!.visible = nearby || close === far;
-      if (far !== close) far!.visible = !nearby;
-    }
-    const matrix = new THREE.Matrix4();
-    for (const { places, near: close, far } of this.flocks) {
-      let shown = 0;
-      let distant = 0;
-      for (const place of places) {
-        const distance = Math.hypot(place.elements[12] - eye.x, place.elements[14] - eye.z);
-        if (distance < (far ? reach : PROP_REACH * zoom)) close.setMatrixAt(shown++, matrix.multiplyMatrices(place, close.userData.base));
-        else far?.setMatrixAt(distant++, matrix.multiplyMatrices(place, far.userData.base));
-      }
-      close.count = shown;
-      close.visible = shown > 0;
-      close.instanceMatrix.needsUpdate = true;
-      if (!far) continue;
-      far.count = distant;
-      far.visible = distant > 0;
-      far.instanceMatrix.needsUpdate = true;
-    }
     const nearest = LAMPS.map((lamp) => ({ lamp, distance: Math.hypot(lamp[0] - eye.x, (lamp[1] - eye.y) * 2, lamp[2] - eye.z) }))
       .sort((a, b) => a.distance - b.distance);
     this.lamps.forEach((light, i) => {
@@ -297,6 +319,61 @@ export class World {
     });
   }
 
+  // Use the solid map volumes for moon shadows. Openings stay open and the
+  // high-detail facade, stall contents and vehicle interiors cost no shadow pass.
+  private addShadows(): void {
+    if (!this.moon.castShadow) return;
+    const boxes = this.map.boxes.filter((b) => b.solid && this.parts.get(b.part)?.replaced && b.height > 0.2);
+    const shade = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+    const proxy = new THREE.InstancedMesh(new THREE.BoxGeometry(), shade, boxes.length);
+    const matrix = new THREE.Matrix4();
+    for (const [i, box] of boxes.entries()) {
+      matrix.makeRotationY(box.yaw).scale(new THREE.Vector3(box.width, box.height, box.depth));
+      proxy.setMatrixAt(i, matrix.setPosition(box.x, box.y, box.z));
+    }
+    proxy.name = 'Moon shadow geometry';
+    proxy.castShadow = true;
+    this.models.add(proxy);
+  }
+
+  // This hook runs after the camera matrices have been updated, including on
+  // turns in place. Only visible instances are sent to the colour pass.
+  private prepare(camera: THREE.Camera): void {
+    if (this.aerial) return;
+    const eye = camera.position;
+    const reach = QUALITY[this.quality].near * this.zoom;
+    this.frustum.setFromProjectionMatrix(this.clip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+    this.occlusion.update(eye);
+    const visible = (b: THREE.Box3) => this.frustum.intersectsBox(b) && !this.occlusion.hidden(b);
+    for (const building of this.buildings) {
+      const { areas, bounds, near, far } = building;
+      const distance = Math.min(...areas.map((rect) => distanceTo(rect, eye.x, eye.z)));
+      const show = visible(bounds);
+      // The lightweight model stays in place until its detailed counterpart arrives.
+      if (building.request && (show || distance < 12) && distance < reach + 8) {
+        void building.request();
+        building.request = undefined;
+      }
+      const detail = near !== undefined && distance < reach;
+      far.visible = show && !detail;
+      if (near) near.visible = show && detail;
+    }
+    for (const { places, near, far, prop } of this.flocks) {
+      near.count = far.count = 0;
+      for (const place of places) {
+        if (!visible(place.bounds)) continue;
+        const distance = Math.hypot(place.matrix.elements[12] - eye.x, place.matrix.elements[14] - eye.z);
+        if (prop && distance >= PROP_REACH * this.zoom) continue;
+        const instance = distance < (prop ? 9 * this.zoom : reach) ? near : far;
+        instance.setMatrixAt(instance.count++, this.instance.multiplyMatrices(place.matrix, instance.userData.base));
+      }
+      for (const mesh of [near, far]) {
+        mesh.visible = mesh.count > 0;
+        if (mesh.visible) mesh.instanceMatrix.needsUpdate = true;
+      }
+    }
+  }
+
   private zoom = 1;
 }
 
@@ -305,5 +382,13 @@ export function createRenderer(quality: Quality): THREE.WebGLRenderer {
   renderer.shadowMap.enabled = QUALITY[quality].shadow > 0;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.25;
+  // Shadow-only meshes (including character stand-ins) write neither colour
+  // nor depth in the main pass. Their actual depth pass still runs as usual.
+  const submit = renderer.renderBufferDirect.bind(renderer);
+  renderer.renderBufferDirect = (camera, scene, geometry, material, object, group) => {
+    if (material.colorWrite || material.depthWrite || material.stencilWrite) {
+      submit(camera, scene, geometry, material, object, group);
+    }
+  };
   return renderer;
 }

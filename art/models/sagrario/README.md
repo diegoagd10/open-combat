@@ -4,7 +4,7 @@
 
 ![El Sagrario desde el sureste, con la portada de cantera y la cúpula de Talavera](esquina.jpg)
 
-La puerta sur da al atrio. Desde la nave se puede salir por el norte o por oriente y subir a la galería. Arriba, el puente corto lleva al coro de la Catedral y el largo cruza hacia las Ruinas. El modelo está listo para revisión. La integración en el mapa queda pendiente de aprobación.
+La puerta sur da al atrio. Desde la nave se puede salir por el norte o por oriente y subir a la galería. Arriba, el puente corto lleva al coro de la Catedral y el largo cruza hacia las Ruinas. Diego aprobó el modelo y ya está en el mapa que se juega.
 
 | Modelo para Three.js | Triángulos | Tamaño | Materiales | Bytes |
 | --- | ---: | ---: | ---: | ---: |

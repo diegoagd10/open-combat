@@ -7,7 +7,7 @@ import { FOOTPRINTS, type BuildingName, type Placement } from './modelos';
 import type { ZocaloMap } from './zocalo';
 
 const FILES = {
-  ...import.meta.glob<string>('../art/models/*/{monte-de-piedad,hotel,catedral,palacio-nacional,ayuntamiento,edificio-gemelo,portales}{,-lejos}.glb', {
+  ...import.meta.glob<string>('../art/models/*/{monte-de-piedad,hotel,catedral,sagrario,palacio-nacional,ayuntamiento,edificio-gemelo,portales}{,-lejos}.glb', {
     query: '?url',
     import: 'default',
     eager: true,
@@ -26,7 +26,7 @@ export type Quality = 'Baja' | 'Media' | 'Alta';
 // `detail`: ancho máximo de las texturas. `skin`: el de los personajes, que se ven más de cerca.
 export const QUALITY: Record<Quality, { ratio: number; shadow: number; near: number; detail: number; skin: number }> = {
   Baja: { ratio: 0.75, shadow: 0, near: 15, detail: 512, skin: 1024 },
-  Media: { ratio: 1, shadow: 2048, near: 30, detail: 1024, skin: 1024 },
+  Media: { ratio: 1, shadow: 2048, near: 26, detail: 1024, skin: 1024 },
   Alta: { ratio: 2, shadow: 4096, near: 50, detail: 1024, skin: 2048 },
 };
 
@@ -53,6 +53,10 @@ const LAMPS: readonly (readonly [x: number, y: number, z: number, color?: number
   ...[50, 58, 66, 74, 82, 96, 104, 112, 120, 128].map((z) => [33, 3.1, z] as const),
   ...[51, 65, 77, 97, 111, 123].flatMap((z) => [[20, 3.2, z] as const, [16, 7.4, z] as const]),
   ...[6, 16, 26].flatMap((z) => [[82, 6, z] as const, [96, 6, z] as const]),
+  [122, 3.1, 12.9], [122, 3.1, 20.8], [123.4, 3.1, 31.1], [122, 7.9, 13.4], [122, 7.9, 22.3], [122, 7.9, 32.1],
+  [121.5, 2.5, 38.9], [121.5, 2.5, 7.1], [130.9, 2.5, 29.5],
+  [118.9, 2.4, 25.8, CYAN], [115.5, 6.2, 17, CYAN], [128.5, 2.2, 13, CYAN],
+  [124.1, 2.4, 24.6, MAGENTA], [115.5, 6.2, 36, MAGENTA], [122.4, 6.6, 26.3, MAGENTA],
   [89, 6, 35], [70, 6.8, 18], [108, 6.8, 18],
   ...[[107, 149.5], [118, 149.5], [129, 149.5], [108, 166.1], [124.8, 166.1], [118, 163.5], [111.5, 156.3], [124.5, 160.8]]
     .flatMap(([x, z]) => [[x, 3.2, z] as const, [x, 7.9, z] as const]),

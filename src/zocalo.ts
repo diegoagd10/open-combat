@@ -286,7 +286,7 @@ export function buildMap(): ZocaloMap {
     for (const [x0, x1] of [[52, 62], [66, 75], [80.5, 85], [93, 98], [103, 114], [124, 134]]) {
       block([x0, 45.4, x1, 45.7], GROUND, GROUND + 1.2, DARK);
     }
-    for (const [x, z] of [[53, 6], [62, 9], [53, 17], [55, 30], [62, 34], [133, 30], [133, 41]]) tree(x, z);
+    for (const [x, z] of [[53, 6], [62, 9], [53, 17], [55, 30], [62, 34], [133, 25], [133, 41]]) tree(x, z);
     planter([56, 11, 61, 13], true);
     planter([54, 25.5, 62, 27.5], true);
     planter([117, 3, 122, 5], true);
@@ -612,7 +612,7 @@ export function buildMap(): ZocaloMap {
   part('ayuntamiento', ayuntamiento);
   part('edificio-gemelo', twinBuilding);
   part('catedral', cathedral);
-  sagrario();
+  part('sagrario', sagrario);
   atrium();
   at(...RUINS_ORIGIN, ruins);
   part('palacio-nacional', palace);

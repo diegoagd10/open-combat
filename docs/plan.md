@@ -6,7 +6,7 @@
 
 | Estado | Qué |
 |---|---|
-| Hecho | Menús e intro, esquive, Luz y El Patrón con sus 36 animaciones, las tres armas y el portaarmas, vehículos, seis objetos, [demostración de los efectos](juego.md#cómo-se-hace-efectos-y-pantalla), Catedral, Palacio Nacional, Ayuntamiento, Portales, Monte de Piedad, Hotel y Edificio gemelo |
+| Hecho | Menús e intro, esquive, Luz y El Patrón con sus 36 animaciones, las tres armas y el portaarmas, vehículos, seis objetos, [demostración de los efectos](juego.md#cómo-se-hace-efectos-y-pantalla), Catedral, Palacio Nacional, Ayuntamiento, Portales, Monte de Piedad, Hotel, Edificio gemelo y Sagrario |
 | Pendiente, a cargo de Astra | Ruinas |
 | Pendiente | Los modelos sin responsable de la sección 6 |
 | En curso | [Construir el juego](juego.md#orden-de-trabajo). La [partida de 4 contra 4](juego.md#cómo-quedó) ya se puede jugar. Falta que Diego la pruebe y ajustarla |
@@ -93,7 +93,7 @@ El mapa que se juega ya usa los modelos aprobados, de noche. Lo que falta por mo
 - [x] Entregar la [comparativa con el arte, el giro, el archivo de Blender y ambos GLB](../art/models/sagrario). El completo tiene 59,830 triángulos y pesa 2.82 MB. El lejano tiene 19,424 y pesa 0.67 MB.
 - [x] Revisar [los arcos, los marcos, los muros y las bóvedas](../art/models/sagrario/README.md#revisión-de-cerca). Comprobar en ambos GLB las tres entradas, los dos pasos interiores, las ocho ventanas abiertas, los 14 peldaños, las seis coberturas y [la unión con la Catedral](../art/models/sagrario/catedral.jpg).
 - [x] [Recorrer las dos plantas, el callejón y los dos puentes](../art/models/sagrario/recorrido.jpg) con Luz y las colisiones del mapa en Chromium.
-- [ ] Obtener la aprobación de Diego antes de integrar el Sagrario y continuar con las Ruinas.
+- [x] Obtener la aprobación de Diego antes de integrar el Sagrario y continuar con las Ruinas.
 
 ### Los demás edificios, a cargo de Astra
 
@@ -147,7 +147,7 @@ Faltan por modelar los puestos, el comercio, la carpa y el escenario; la bandera
 
 Los modelos aprobados sustituyen a las cajas del prototipo en lo que se ve. Las cajas siguen dando las colisiones. El código está en `src/mundo.ts` y `src/modelos.ts`.
 
-- [x] **Edificios:** Catedral, Palacio Nacional, Ayuntamiento, Portales, Monte de Piedad, Hotel y Edificio gemelo.
+- [x] **Edificios:** Catedral, Palacio Nacional, Ayuntamiento, Portales, Monte de Piedad, Hotel, Edificio gemelo y Sagrario.
   - Las colisiones de las torres de la Catedral se angostaron sobre la cubierta para seguir al modelo.
   - Las aceras ya no pasan por debajo de los edificios con modelo.
   - De lejos se usa la versión ligera de cada uno.
@@ -157,7 +157,7 @@ Los modelos aprobados sustituyen a las cajas del prototipo en lo que se ve. Las 
 - [x] **Objetos:** generadores, baterías, carretes, básculas y calaveras en los puestos y la plaza. La calavera cúbica descansa sobre una base.
 - [ ] Decidir si se cierran tres atajos. Desde el techo de los camiones en `15, 90`, `31, 134` y `165, 37` se puede saltar a un segundo piso o a un puente. Los bots no los usan.
 - [ ] Medir los cuadros por segundo en una computadora con tarjeta de video.
-- [ ] Poner el Sagrario y las Ruinas conforme se aprueben.
+- [ ] Poner las Ruinas cuando se aprueben.
 - [x] **Personajes:** el recorrido libre usa a Luz o a El Patrón, con las velocidades de sus animaciones.
 
 Las mecánicas de combate están en el [diseño del juego](juego.md).

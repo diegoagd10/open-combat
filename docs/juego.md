@@ -37,7 +37,7 @@ La historia ya está en el documento: tras el apagón, La Red de Luz y La Serpie
 | Victoria | Gana el equipo que sobreviva: el otro ya no tiene a nadie en pie ni vidas por usar. **Decidido** |
 | Espera para revivir | 30 s. **Decidido.** Se propone contarlos desde que caes |
 | Si todo un equipo cae mientras alguien espera | La partida sigue. Quien tenga otra vida revive al terminar su cuenta. El equipo pierde solo cuando nadie está en pie ni puede revivir |
-| Protección al revivir | 1.5 s, o hasta tu primer disparo |
+| Protección al revivir | 2 s, lo que dura `Aparecer`, o hasta tu primer disparo |
 | Límite de tiempo | No hay. **Decidido** |
 | Caen los dos últimos a la vez | Empate |
 | Fuego amigo | No hace daño. **Decidido** |
@@ -108,7 +108,7 @@ Las medidas se ajustan a Luz y a El Patrón. Las dos deben dar casi el mismo bla
 
 ### Movimiento
 
-Las velocidades son las de las animaciones. El mapa de prueba usa hoy 5 y 8.5 m/s.
+Las velocidades son las de las animaciones, también en el recorrido libre.
 
 | Acción | Velocidad |
 |---|---|
@@ -224,16 +224,16 @@ Este es el recorrido completo de una partida. Después de la tabla se explica c�
 
 | Momento | Ya existe | Falta |
 |---|---|---|
-| Inicio | Música «Después del apagón», 9.8 s, y señal de inicio | **Animación:** reposo con el arma en las manos. **Pantalla:** los dos equipos y cuenta de 3 s |
-| Te disparan | `RecibirDano`, 1.7 s, sonido de golpe, quejidos y latido con poca vida | **Animación:** golpes cortos por la espalda y por los dos lados. El de frente usa el inicio de `RecibirDano`. **Efecto:** chispa en el cuerpo. **Pantalla:** aro rojo |
+| Inicio | `Reposo`, 4 s que se repiten, música «Después del apagón», 9.8 s, y señal de inicio | **Pantalla:** los dos equipos y cuenta de 3 s |
+| Te disparan | `GolpeEspalda`, `GolpeIzquierda` y `GolpeDerecha`, 0.4 s. De frente se usa el inicio de `RecibirDano`. Sonido de golpe, quejidos y latido con poca vida | **Efecto:** chispa en el cuerpo. **Pantalla:** aro rojo |
 | Le das a un rival | Sonidos de golpe, de acierto y de derribo | **Pantalla:** marca de acierto y de derribo |
-| Caes | `Morir`, 2.9 s, cayendo de espaldas, su sonido y el aviso para tus compañeros | **Animación:** caída hacia adelante, para disparos por la espalda. **Efecto:** el arma se suelta. **Pantalla:** quién te derribó |
+| Caes | `Morir`, 2.9 s, cayendo de espaldas, y `CaerAdelante`, 2.4 s, para disparos por la espalda. En las dos se suelta la Colibrí. Su sonido y el aviso para tus compañeros | **Efecto:** la Jaguar y la Garza también se sueltan. **Pantalla:** quién te derribó |
 | Esperas y ves a tu equipo | Música de espera, 30 s, y pulso de los últimos 5 s | **Pantalla:** cámara de compañero, su nombre y vida, y cuenta de 30 s. **Sonido:** entorno apagado |
-| Revives | Sonido de regreso | **Animación:** aparecer y ponerse en guardia. **Efecto:** destello del color del bando y brillo mientras dura la protección |
+| Revives | `Aparecer`, 2 s, de una rodilla en el piso a la guardia, y sonido de regreso | **Efecto:** destello del color del bando y brillo mientras dura la protección |
 | Última vida | Sonido de aviso | **Pantalla:** aviso al revivir y vida marcada en rojo |
 | Queda uno en un equipo | Sonido de última vida | **Pantalla:** aviso y zona del último rival |
-| Ganas | Música de victoria | **Animación:** una celebración para Luz y otra para El Patrón. **Pantalla:** victoria y resultados |
-| Pierdes | Música de derrota | **Animación:** derrota, una para cada uno. **Pantalla:** derrota y resultados |
+| Ganas | `Victoria`, 3.2 s, distinta para cada uno, y su música | **Pantalla:** victoria y resultados |
+| Pierdes | `Derrota`, 3.2 s, distinta para cada uno, y su música | **Pantalla:** derrota y resultados |
 | Empate | Música de derrota | **Pantalla:** empate y resultados. Se usa el reposo |
 
 El empate solo pasa si caen a la vez los dos últimos.
@@ -264,17 +264,19 @@ Ya hay una demostración del aro rojo, las marcas de acierto y derribo, el fogon
 
 ### Cómo se hace: animaciones
 
-Las animaciones se hacen en Blender, con capturas de movimiento de licencia libre cuando ayuden, como las 28 actuales. No gastan créditos.
+Las animaciones se hacen en Blender, con capturas de movimiento de licencia libre cuando ayudan. No gastan créditos. Las ocho de la partida ya están en los archivos de Luz y El Patrón, y se ven en [el documento](planos/index.html#animaciones). Diego ya las aprobó.
 
-| Animación, para Luz y El Patrón | Cómo |
+| Animación, para Luz y El Patrón | Cómo se hizo |
 |---|---|
-| Reposo con el arma | Captura de una persona de pie, con respiración |
-| Golpe por la espalda, por la izquierda y por la derecha | Blender, solo en el torso y en menos de 0.4 s |
-| Aparecer al revivir | Blender, a partir de ponerse de pie, junto con el destello |
-| Caída hacia adelante | Captura de una caída, con el arma suelta |
-| Victoria y derrota | Captura, con un gesto propio para cada uno |
+| Reposo con el arma | Captura de una persona de pie, con respiración. El final une con el inicio |
+| Golpe por la espalda, por la izquierda y por la derecha | Blender, en 0.4 s. Se mueve sobre todo el torso. Empieza y termina en la postura de apuntar |
+| Aparecer al revivir | Captura de una persona que se pone de pie. El destello lo dibuja el juego |
+| Caída hacia adelante | Captura de una persona que se levanta, al revés: cae de rodillas y luego de frente. El arma se suelta a los 0.33 s |
+| Victoria y derrota | Blender, con el balanceo de la captura de reposo. Luz alza el arma y el puño, y al perder baja la cabeza. El Patrón se echa el arma al hombro, llama con la mano y la lleva al pecho, y al perder se hinca apoyado en el arma |
 
-**Son ocho animaciones nuevas para cada personaje.** Ya se pueden empezar: las de la Jaguar y la Garza, que usan los mismos archivos, están terminadas. Trotar de lado y hacia atrás se hace solo si disparar sin apuntar se siente lento.
+Están hechas con la Colibrí. Con la Jaguar o la Garza, el juego conserva en los brazos la postura de esa arma en reposo y en los golpes. Aparecer, caer, ganar y perder con ellas se ajusta al integrarlas.
+
+Trotar de lado y hacia atrás se hace solo si disparar sin apuntar se siente lento.
 
 ## Rendimiento
 
@@ -282,8 +284,8 @@ Meta: 60 cuadros por segundo a 1080p en calidad Media, en una computadora con ta
 
 | Límite | Valor |
 |---|---|
-| Triángulos a la vista | 1.5 millones |
-| Llamadas de dibujo | 300 |
+| Triángulos por cuadro, con sombras | 1.5 millones |
+| Llamadas de dibujo, sin contar las sombras | 300 |
 | Descarga para empezar a jugar | 60 MB |
 | Tiempo para los bots | 2 ms por cuadro |
 
@@ -295,7 +297,7 @@ Meta: 60 cuadros por segundo a 1080p en calidad Media, en una computadora con ta
 
 La escala ya funciona así en el mapa de prueba. Ya se sabe que hace falta:
 
-- **Aligerar a los personajes.** `luz.glb` y `patron.glb` pesan unos 19 y 17 MB. La meta es bajar a unos 5 MB cada uno, con texturas de 2048.
+- **Aligerar a los personajes.** `luz.glb` y `patron.glb` pesan unos 21 y 19 MB. La meta es bajar a unos 5 MB cada uno, con texturas de 2048.
 - **Hacer versiones de lejos** de los personajes, de unos 6,000 triángulos, y de las armas, de unos 3,000. Con las armas ligeras, ocho personajes con dos armas cada uno suman unos 520,000 triángulos.
 - **Quitar el arma integrada.** `luz.glb` y `patron.glb` traen la Colibrí detallada y sus tambores de repuesto, unos 220,000 de los 257,000 y 256,000 triángulos de cada archivo. Con ocho personajes serían unos 2 millones. Hay que sustituirla por `colibri.glb`.
 - **Repetir modelos con instancias**, sobre todo los 44 vehículos.
@@ -312,7 +314,7 @@ La escala ya funciona así en el mapa de prueba. Ya se sabe que hace falta:
 
 ## Orden de trabajo
 
-Se empieza cuando el plan esté completo. Cada paso es un PR que se puede jugar, y Diego lo prueba antes de pasar al siguiente.
+Los pasos 1 a 7 ya están construidos. Falta que Diego los pruebe y hacer el ajuste del paso 8. Lo que se decidió al construir está en [Cómo quedó](#cómo-quedó).
 
 | Paso | Qué se construye | Está listo cuando |
 |---|---|---|
@@ -326,6 +328,31 @@ Se empieza cuando el plan esté completo. Cada paso es un PR que se puede jugar,
 | 8 | Ajuste de dificultad, armas y rendimiento | Diego la juega y la aprueba |
 
 Los edificios que faltan entran al mapa conforme se aprueben. Mientras tanto se usan sus cajas, y eso no detiene los demás pasos.
+
+## Cómo quedó
+
+La partida vive en `src/partida` y se abre desde el menú, en «Nueva partida». Los valores de armas, vida, bots y partida están en `src/partida/datos.ts`.
+
+- **Dispersión:** los grados de la tabla son el ancho total del cono. El retroceso vuelve a su lugar cuando dejas de disparar.
+- **Golpes:** el torso se sacude en código hacia el lado contrario al disparo, con cualquier arma. `RecibirDano` y los tres golpes cortos no se usan todavía, porque se hicieron con la Colibrí en las manos.
+- **Aparecer:** se ve completa si te quedas quieto con la Colibrí. Al moverte, apuntar o disparar se corta, para no quitarte el control.
+- **Bots:** prefieren su arma principal y cambian cuando la distancia no le sirve. Si algo los detiene, siguen la ruta punto por punto.
+- **Música y efectos** tienen volúmenes separados en Opciones.
+- **Triángulos:** con los ocho en la plaza, en Media, hay unos 880,000 a la vista en 248 llamadas de dibujo. Con la pasada de sombras son 1.33 millones y 363. Las sombras de personajes y armas salen de su versión ligera.
+- **Texturas:** se reducen al cargar, a 1024 de ancho, o a 512 en Baja. Los personajes conservan 2048 en Alta y 1024 en lo demás. Ocupan cerca de 550 MB de memoria de video en Media.
+- **Ratón:** la vista no se mueve hasta que el navegador lo captura. Si lo niega, el siguiente clic lo pide otra vez.
+- **Celular:** la calidad inicial es Media y un aviso dice que faltan los controles táctiles.
+
+| Si cambia | Corre |
+|---|---|
+| El mapa | `node scripts/rutas.mjs`, para que los bots lo conozcan |
+| `luz.glb`, `patron.glb` o un arma | `node scripts/aligerar.mjs`, que rehace las copias ligeras de `art/modelos/juego` |
+| Cualquier regla | `node scripts/check-partida.mjs`, que juega tres partidas sin pantalla y una en Chromium |
+
+### Falta
+
+- Medir los cuadros por segundo en una computadora con tarjeta de video.
+- Ajustar la dificultad y las armas jugando.
 
 ## Ideas para después
 

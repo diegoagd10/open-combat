@@ -1,0 +1,161 @@
+import { DoubleTap, type Side } from '../dodge';
+import type { readSettings } from '../menu/settings';
+import { still, type Fighter, type Intent } from './combatiente';
+
+const LOOK_SPEED = 0.0023;
+const RIGHT = ['KeyD', 'ArrowRight'];
+
+// Teclado y ratón. La partida solo recibe lo que se quiere hacer en cada paso.
+export class Controls {
+  yaw = 0;
+  pitch = 0;
+  zoom = 1;
+  plan = false;
+  onPause: () => void = () => undefined;
+  private active = false;
+  private locked = false;
+  private asking = false;
+  private crouch = false;
+  private jump = false;
+  private reload = false;
+  private swap: 0 | 1 | 'next' | null = null;
+  private dodge: Side | 0 = 0;
+  private change = 0;
+  private clicked = false;
+  private readonly taps = new DoubleTap();
+  private readonly keys = new Set<string>();
+  private readonly buttons = new Set<number>();
+  private readonly left: string[];
+  private readonly forward: string[];
+  private readonly speed: number;
+
+  constructor(
+    private readonly canvas: HTMLCanvasElement,
+    settings: ReturnType<typeof readSettings>,
+  ) {
+    this.speed = (LOOK_SPEED * settings.speed) / 100;
+    this.forward = [`Key${settings.layout[0]}`, 'ArrowUp'];
+    this.left = [`Key${settings.layout[1]}`, 'ArrowLeft'];
+    window.addEventListener('keydown', (event) => this.press(event));
+    window.addEventListener('keyup', ({ code }) => this.keys.delete(code));
+    window.addEventListener('blur', () => this.release());
+    window.addEventListener('contextmenu', (event) => this.active && event.preventDefault());
+    window.addEventListener('mousedown', ({ button }) => {
+      if (!this.active) return;
+      if (!this.locked) this.capture();
+      this.buttons.add(button);
+      if (button === 0) this.clicked = true;
+      if (button !== 1) this.change = button === 0 ? 1 : -1;
+    });
+    window.addEventListener('mouseup', ({ button }) => this.buttons.delete(button));
+    window.addEventListener('wheel', () => {
+      if (this.active) this.swap = 'next';
+    }, { passive: true });
+    window.addEventListener('mousemove', ({ movementX, movementY }) => {
+      // Lo que se mueve el ratón antes de capturarlo no es para mirar.
+      if (!this.active || this.asking) return;
+      const speed = this.speed * this.zoom;
+      this.yaw -= movementX * speed;
+      this.pitch = Math.min(1.4, Math.max(-1.4, this.pitch - movementY * speed));
+    });
+    // Con el ratón capturado, el navegador consume Esc y libera el puntero.
+    document.addEventListener('pointerlockchange', () => {
+      const locked = document.pointerLockElement === canvas;
+      if (this.locked && !locked && this.active) this.onPause();
+      this.locked = locked;
+      this.asking = false;
+    });
+    document.addEventListener('pointerlockerror', () => (this.asking = false));
+  }
+
+  get score(): boolean {
+    return this.active && this.keys.has('Tab');
+  }
+
+  face(yaw: number): void {
+    this.yaw = yaw;
+    this.pitch = -0.05;
+    this.release();
+  }
+
+  start(): void {
+    this.release();
+    this.active = true;
+    this.capture();
+  }
+
+  // Si el navegador niega la captura, el ratón sigue moviendo la vista y el siguiente clic la pide otra vez.
+  private capture(): void {
+    if (this.asking) return;
+    this.asking = true;
+    void Promise.resolve(this.canvas.requestPointerLock()).catch(() => (this.asking = false));
+  }
+
+  stop(): void {
+    this.active = this.asking = false;
+    this.release();
+  }
+
+  release(): void {
+    this.keys.clear();
+    this.buttons.clear();
+    this.crouch = this.jump = this.reload = this.clicked = false;
+    this.swap = null;
+    this.dodge = 0;
+    this.change = 0;
+    this.taps.forget();
+  }
+
+  // Lo que se pide para este paso. Los toques sueltos se gastan al leerlos.
+  read(player: Fighter): Intent {
+    const intent = still();
+    const down = (codes: string[]) => (codes.some((code) => this.keys.has(code)) ? 1 : 0);
+    intent.forward = down(this.forward) - down(['KeyS', 'ArrowDown']);
+    intent.right = down(RIGHT) - down(this.left);
+    intent.sprint = down(['ShiftLeft', 'ShiftRight']) === 1;
+    if (this.jump || (intent.sprint && intent.forward > 0)) {
+      // Saltar o correr también te levanta.
+      intent.jump = this.jump && !player.crouched;
+      this.crouch = false;
+    }
+    intent.crouch = this.crouch;
+    intent.aim = this.buttons.has(2);
+    intent.fire = this.buttons.has(0) || this.clicked;
+    intent.reload = this.reload;
+    intent.dodge = this.dodge;
+    if (this.swap !== null) intent.swap = this.swap === 'next' || this.swap !== player.slot;
+    this.jump = this.reload = this.clicked = false;
+    this.swap = null;
+    this.dodge = 0;
+    this.change = 0;
+    return intent;
+  }
+
+  // Al esperar, un clic pasa a otro compañero.
+  readSwitch(): number {
+    const { change } = this;
+    this.change = 0;
+    return change;
+  }
+
+  private press(event: KeyboardEvent): void {
+    if (!this.active) return;
+    const { code } = event;
+    if (code === 'Space' || code === 'Tab' || code.startsWith('Arrow')) event.preventDefault();
+    if (event.repeat) return;
+    if (code === 'Escape') {
+      if (document.pointerLockElement) document.exitPointerLock();
+      else this.onPause();
+      return;
+    }
+    this.keys.add(code);
+    if (code === 'Space') this.jump = true;
+    if (code === 'KeyC') this.crouch = !this.crouch;
+    if (code === 'KeyR') this.reload = true;
+    if (code === 'KeyM') this.plan = !this.plan;
+    if (code === 'Digit1') this.swap = 0;
+    if (code === 'Digit2') this.swap = 1;
+    const side: Side | 0 = RIGHT.includes(code) ? 1 : this.left.includes(code) ? -1 : 0;
+    if (side && this.taps.tap(side, event.timeStamp / 1000)) this.dodge = side;
+  }
+}

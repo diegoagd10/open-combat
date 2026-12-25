@@ -44,7 +44,7 @@ try {
   });
   await page.goto(new URL('mapa.html', server.resolvedUrls.local[0]).href);
   await start.click();
-  await page.locator('body.drag-to-look').waitFor();
+  await start.waitFor({ state: 'hidden' });
   await press('Escape');
   await page.getByRole('link', { name: 'Volver al menú principal' }).click();
   await page.locator('#principal').waitFor();

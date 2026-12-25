@@ -1,9 +1,10 @@
-import { subtract, type Box, type Rect } from './geometry';
+import { subtract, type Box, type Part, type Rect } from './geometry';
+import { VEHICLES, type Placement, type PropName, type VehicleName } from './modelos';
 
 export type Side = 'N' | 'S' | 'W' | 'E';
 export type Span = readonly [side: Side, from: number, to: number];
 export type Opening = readonly [side: Side, from: number, to: number, bottom: number, top: number];
-export type Style = Partial<Pick<Box, 'solid' | 'roof' | 'outlined'>>;
+export type Style = Partial<Pick<Box, 'solid' | 'roof' | 'outlined' | 'color' | 'surface'>>;
 
 export interface Stair {
   axis: 'x' | 'z';
@@ -36,6 +37,8 @@ export const DECK = 3.85;
 export const EAVES = 8.8;
 
 const ROOF: Style = { roof: true };
+const LEAVES: Style = { color: 0x4d7a52, surface: 'wood' };
+const AWNINGS = [0x2f9d97, 0xb03a78, 0xb8812f] as const;
 const RAIL = 0.15;
 const DOOR_HEIGHT = 2.9;
 const GATE_HEIGHT = 2.7;
@@ -56,6 +59,11 @@ function windowSpans([x0, z0, x1, z1]: Rect, side: Side, spacing: number, size: 
 
 export function createBuilder() {
   const boxes: Box[] = [];
+  const vehicles: Placement[] = [];
+  const props: Placement[] = [];
+  let stalls = 0;
+  let cars = 0;
+  let current: Part | undefined;
   let originX = 0;
   let originZ = 0;
 
@@ -65,6 +73,17 @@ export function createBuilder() {
     originZ += z;
     build();
     [originX, originZ] = previous;
+  }
+
+  function part(name: Part, build: () => void) {
+    const previous = current;
+    current = name;
+    build();
+    current = previous;
+  }
+
+  function prop(name: PropName, x: number, y: number, z: number, yaw: number) {
+    props.push({ name, x: x + originX, y, z: z + originZ, yaw });
   }
 
   function turnedBlock(
@@ -88,6 +107,7 @@ export function createBuilder() {
       solid: true,
       roof: false,
       outlined: true,
+      part: current,
       ...style,
     });
   }
@@ -254,61 +274,62 @@ export function createBuilder() {
 
   function tree(x: number, z: number) {
     block([x - 0.2, z - 0.2, x + 0.2, z + 0.2], GROUND, GROUND + 2.2, DARK);
-    block([x - 1.1, z - 1.1, x + 1.1, z + 1.1], GROUND + 2.2, GROUND + 4, MIDDLE);
-    block([x - 0.7, z - 0.7, x + 0.7, z + 0.7], GROUND + 4, GROUND + 4.8, MIDDLE);
+    block([x - 1.1, z - 1.1, x + 1.1, z + 1.1], GROUND + 2.2, GROUND + 4, MIDDLE, LEAVES);
+    block([x - 0.7, z - 0.7, x + 0.7, z + 0.7], GROUND + 4, GROUND + 4.8, MIDDLE, LEAVES);
   }
 
   function crates(floor: 'lower' | 'upper', positions: readonly (readonly [number, number])[]) {
     const base = floor === 'lower' ? GROUND : UPPER;
-    for (const [x, z] of positions) block([x, z, x + 1.4, z + 1.4], base, base + 1.4, DARK, { roof: floor === 'upper' });
+    for (const [x, z] of positions) block([x, z, x + 1.4, z + 1.4], base, base + 1.4, DARK, { roof: floor === 'upper', surface: 'wood' });
   }
 
   function furniture(floor: 'lower' | 'upper', height: number, areas: readonly Rect[]) {
     const base = floor === 'lower' ? GROUND : UPPER;
-    for (const area of areas) block(area, base, base + height, DARK, { roof: floor === 'upper' });
+    for (const area of areas) block(area, base, base + height, DARK, { roof: floor === 'upper', surface: 'wood' });
   }
 
   function planter([x0, z0, x1, z1]: Rect, hedge: boolean) {
     block([x0, z0, x1, z1], 0, GROUND + 0.8, LIGHT);
-    block([x0 + 0.25, z0 + 0.25, x1 - 0.25, z1 - 0.25], GROUND + 0.8, GROUND + (hedge ? 2.5 : 1.1), MIDDLE);
+    block([x0 + 0.25, z0 + 0.25, x1 - 0.25, z1 - 0.25], GROUND + 0.8, GROUND + (hedge ? 2.5 : 1.1), MIDDLE, LEAVES);
   }
 
   function vehicle(x: number, z: number, width: number, depth: number, base = 0) {
     const long = width > depth;
     const length = Math.max(width, depth);
-    const along = (from: number, to: number, inset: number): Rect =>
-      long
-        ? [x + length * from, z + inset, x + length * to, z + depth - inset]
-        : [x + inset, z + length * from, x + width - inset, z + length * to];
-    for (const [from, to] of [[0.12, 0.26], [0.74, 0.88]]) {
-      block(along(from, to, -0.05), base, base + 0.7, BLACK);
-    }
-    if (length > 6) {
-      block(along(0, 0.22, 0.1), base + 0.35, base + 2.2, DARK);
-      block(along(0.24, 1, 0), base + 0.35, base + 3, LIGHT);
-      return;
-    }
-    block(along(0, 1, 0), base + 0.3, base + 0.95, LIGHT);
-    block(along(0.24, 0.82, 0.15), base + 0.95, base + 1.5, DARK);
+    const name: VehicleName =
+      length > 8.5 ? 'camion-lona' : length > 6 ? 'camion-caja' : cars++ % 2 ? 'taxi' : 'auto';
+    const center = [x + width / 2, z + depth / 2] as const;
+    vehicles.push({ name, x: center[0] + originX, y: base, z: center[1] + originZ, yaw: long ? Math.PI : Math.PI / 2 });
+    part('vehiculos', () => {
+      for (const { from, to, half, top } of VEHICLES[name]) {
+        const footprint: Rect = long
+          ? [center[0] - to, center[1] - half, center[0] - from, center[1] + half]
+          : [center[0] - half, center[1] - to, center[0] + half, center[1] - from];
+        block(footprint, base, base + top, LIGHT, { surface: 'metal' });
+      }
+    });
   }
 
   function kiosk(x: number, z: number) {
-    block([x, z, x + 2.6, z + 2.6], 0, 2.6, MIDDLE);
+    block([x, z, x + 2.6, z + 2.6], 0, 2.6, MIDDLE, { surface: 'metal' });
     block([x - 0.3, z - 0.3, x + 2.9, z + 2.9], 2.6, 2.85, WHITE);
   }
 
   function stall(x: number, z: number) {
     const x1 = x + 3.7;
     const z1 = z + 2.8;
-    block([x + 0.3, z + 0.7, x1 - 0.3, z1 - 0.3], GROUND, GROUND + 1.1, MIDDLE);
+    block([x + 0.3, z + 0.7, x1 - 0.3, z1 - 0.3], GROUND, GROUND + 1.1, MIDDLE, { surface: 'wood' });
     block([x + 0.1, z + 0.1, x1 - 0.1, z + 0.2], GROUND, GROUND + 2.4, LIGHT);
     for (const px of [x + 0.1, x1 - 0.2]) block([px, z1 - 0.2, px + 0.1, z1 - 0.1], GROUND, GROUND + 2.4, BLACK);
-    block([x, z, x1, z1], GROUND + 2.4, GROUND + 2.6, WHITE);
-    block([x + 0.7, z + 0.6, x1 - 0.7, z1 - 0.6], GROUND + 2.6, GROUND + 3, WHITE);
+    const awning = { color: AWNINGS[stalls % AWNINGS.length] };
+    block([x, z, x1, z1], GROUND + 2.4, GROUND + 2.6, WHITE, awning);
+    block([x + 0.7, z + 0.6, x1 - 0.7, z1 - 0.6], GROUND + 2.6, GROUND + 3, WHITE, awning);
+    const goods = (['bascula', 'bateria', 'calavera', 'carrete'] as const)[stalls++ % 4];
+    prop(goods, x + 0.9 + (stalls % 3) * 0.7, GROUND + 1.1, z + 1.7, -Math.PI / 2);
   }
 
   return {
-    boxes, at, block, turnedBlock, slab, walls, partition, steps, facadeWindows, building, bridge,
+    boxes, vehicles, props, at, part, prop, block, turnedBlock, slab, walls, partition, steps, facadeWindows, building, bridge,
     tree, crates, furniture, planter, vehicle, kiosk, stall,
   };
 }

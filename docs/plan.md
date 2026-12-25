@@ -6,14 +6,14 @@
 
 | Estado | Qué |
 |---|---|
-| Hecho | Menús e intro, esquive, Luz y El Patrón con sus 28 animaciones, las tres armas y el portaarmas, vehículos, seis objetos, [demostración de los efectos](juego.md#cómo-se-hace-efectos-y-pantalla), Catedral, Palacio Nacional, Ayuntamiento y Portales |
+| Hecho | Menús e intro, esquive, Luz y El Patrón con sus 36 animaciones, las tres armas y el portaarmas, vehículos, seis objetos, [demostración de los efectos](juego.md#cómo-se-hace-efectos-y-pantalla), Catedral, Palacio Nacional, Ayuntamiento, Portales y Monte de Piedad |
 | Pendiente, a cargo de Astra | Hotel, Edificio gemelo, Sagrario y Ruinas |
-| Pendiente | [Ocho animaciones](juego.md#cómo-se-hace-animaciones) para Luz y El Patrón, y los modelos sin responsable de la sección 6 |
-| Al terminar el plan | [Construir el juego](juego.md#orden-de-trabajo), empezando por [poner los modelos en el mapa](#7-poner-todo-en-el-mapa) |
+| Pendiente | Los modelos sin responsable de la sección 6 |
+| En curso | [Construir el juego](juego.md#orden-de-trabajo). La [partida de 4 contra 4](juego.md#cómo-quedó) ya se puede jugar. Falta que Diego la pruebe y ajustarla |
 
-El [diseño del juego](juego.md) dice cómo se juega y en qué orden se construye. También lista las [animaciones, efectos y pantallas que faltan](juego.md#lo-que-hay-y-lo-que-falta). Los [sonidos y la música](planos/index.html#sonido) ya están hechos.
+El [diseño del juego](juego.md) dice cómo se juega y en qué orden se construye. También lista los [efectos y pantallas que faltan](juego.md#lo-que-hay-y-lo-que-falta). Los [sonidos y la música](planos/index.html#sonido) ya están hechos.
 
-Los modelos hechos están en el repositorio, pero el mapa que se juega sigue usando las cajas del prototipo.
+El mapa que se juega ya usa los modelos aprobados, de noche. Lo que falta por modelar sigue en cajas.
 
 ## 1. Menús · [PR #5](https://github.com/diegoagd10/open-combat/pull/5), [PR #10](https://github.com/diegoagd10/open-combat/pull/10) y [PR #11](https://github.com/diegoagd10/open-combat/pull/11)
 
@@ -68,7 +68,7 @@ Los modelos hechos están en el repositorio, pero el mapa que se juega sigue usa
 - [x] Entregar la [comparativa, el giro, el archivo de Blender y ambos GLB](../art/models/monte-de-piedad). El completo tiene 59,953 triángulos y pesa 2.87 MB. El lejano tiene 19,751 y pesa 0.67 MB.
 - [x] Revisar [el relieve, los arcos, los marcos, el estuco y las vigas](../art/models/monte-de-piedad/README.md#revisión-de-cerca). Comprobar los pasos, los 14 peldaños y las 11 coberturas en ambos GLB.
 - [x] [Recorrer los 14 arcos de la planta baja, la escalera y los dos puentes](../art/models/monte-de-piedad/recorrido.jpg) con el personaje y las colisiones del mapa en Chromium.
-- [ ] Obtener la aprobación de Diego antes de integrar el Monte de Piedad y continuar con el Hotel.
+- [x] Obtener la aprobación de Diego antes de integrar el Monte de Piedad y continuar con el Hotel.
 
 ### Los demás edificios, a cargo de Astra
 
@@ -92,8 +92,9 @@ Los modelos hechos están en el repositorio, pero el mapa que se juega sigue usa
 - [x] Los dos personajes pueden usar cualquier arma. En los videos llevan la Colibrí.
 - [x] Animar a Luz y a El Patrón apuntando, disparando y recargando con la Jaguar y la Garza.
 - [x] Diego aprobó los videos con la [Jaguar](planos/index.html#arma-jaguar), la [Garza](planos/index.html#arma-garza) y los [cambios de arma](planos/index.html#portaarmas).
-- [ ] Hacer las [ocho animaciones que pide la partida](juego.md#cómo-se-hace-animaciones): reposo, aparecer al revivir, golpe por la espalda, por la izquierda y por la derecha, caída hacia adelante, victoria y derrota.
-- [ ] Aligerar los archivos de los dos y hacer su versión de lejos.
+- [x] Hacer las [ocho animaciones que pide la partida](juego.md#cómo-se-hace-animaciones): reposo, aparecer al revivir, golpe por la espalda, por la izquierda y por la derecha, caída hacia adelante, victoria y derrota.
+- [x] Diego aprobó los videos de las [ocho animaciones de la partida](planos/index.html#animaciones).
+- [x] Aligerar los archivos de los dos y hacer su versión de lejos. Las copias están en `art/modelos/juego` y pesan 3.7 y 3.3 MB.
 
 ## 4. Armas · [PR #15](https://github.com/diegoagd10/open-combat/pull/15) y [PR #19](https://github.com/diegoagd10/open-combat/pull/19)
 
@@ -122,23 +123,19 @@ Faltan por modelar los puestos, el comercio, la carpa y el escenario; la bandera
 
 ## 7. Poner todo en el mapa
 
-Aquí se sustituyen las cajas del prototipo por los modelos aprobados. Lo que ya se sabe que hay que cuidar:
+Los modelos aprobados sustituyen a las cajas del prototipo en lo que se ve. Las cajas siguen dando las colisiones. El código está en `src/mundo.ts` y `src/modelos.ts`.
 
-- [ ] **Edificios**
-  - Conservar las colisiones del prototipo y cambiar solo lo que se ve.
-  - Catedral: ajustar las colisiones de las torres sobre la cubierta. El modelo es más angosto, y hoy un disparo chocaría sin tocar piedra visible.
-  - Palacio Nacional: retirar la superficie visible de la acera que coincide con la losa del modelo.
-  - Ayuntamiento: retirar también la superficie de la acera bajo su losa, como en la prueba local.
-  - Recorrer cada edificio con el personaje después de colocarlo.
-- [ ] **Vehículos**
-  - Dejar los espejos fuera de las colisiones. Si cuentan, se cierran cinco pasos.
-  - Mover o cambiar dos camiones de lona de la calle este y un auto junto al Palacio, porque los modelos no caben donde están.
-  - Dar al auto una caja para el cofre y otra para la cabina, para poder disparar por encima y subirse.
-  - Revisar los tres camiones cercanos a un segundo piso. El techo del camión de caja sube de 3 a 3.8 m y podría abrir un atajo.
-  - Usar la versión de lejos a distancia. Con la de cerca, los 44 vehículos suman unos 620,000 triángulos.
-- [ ] **Objetos**
-  - La calavera cúbica mide 1.86 m de ancho y el bloque que sustituye mide 2.4 m. El cubo queda en el aire alrededor de la mandíbula, así que necesita flores o una base debajo.
-- [ ] **Personajes**
-  - Cambiar las velocidades del mapa, de 5 y 8.5 m/s, a las de las animaciones, para que los pies no resbalen.
+- [x] **Edificios:** Catedral, Palacio Nacional, Ayuntamiento y Portales.
+  - Las colisiones de las torres de la Catedral se angostaron sobre la cubierta para seguir al modelo.
+  - Las aceras ya no pasan por debajo de los edificios con modelo.
+  - De lejos se usa la versión ligera de cada uno.
+- [x] **Vehículos:** los 44.
+  - Las colisiones no cuentan los espejos. El auto y los camiones tienen una caja para el cofre y otra para el resto.
+  - Se movieron cinco que no cabían con sus medidas reales.
+- [x] **Objetos:** generadores, baterías, carretes, básculas y calaveras en los puestos y la plaza. La calavera cúbica descansa sobre una base.
+- [ ] Decidir si se cierran tres atajos. Desde el techo de los camiones en `15, 90`, `31, 134` y `165, 37` se puede saltar a un segundo piso o a un puente. Los bots no los usan.
+- [ ] Medir los cuadros por segundo en una computadora con tarjeta de video.
+- [ ] Poner el Monte de Piedad, el Hotel, el Edificio gemelo, el Sagrario y las Ruinas conforme se aprueben.
+- [x] **Personajes:** el recorrido libre usa a Luz o a El Patrón, con las velocidades de sus animaciones.
 
 Las mecánicas de combate están en el [diseño del juego](juego.md).

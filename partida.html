@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Combat · Partida</title>
+</head>
+<body>
+  <div id="view"></div>
+  <div id="scope" hidden></div>
+  <div id="damage" aria-hidden="true"></div>
+  <div id="names" aria-hidden="true"></div>
+  <div id="hud" hidden>
+    <div id="aim"></div>
+    <p id="covered" hidden>Tiro tapado</p>
+    <div id="teams"></div>
+    <ol id="feed"></ol>
+    <div id="life"><span id="lives"></span><meter id="health" min="0" max="100" low="30" value="100"></meter><output id="points">100</output></div>
+    <div id="gun"><small id="stored"></small><b id="held"></b><output id="ammo"></output><p id="reload" hidden>R para recargar</p></div>
+    <p id="notice" role="status"></p>
+    <div id="wait" hidden><small id="fallen"></small><p id="watching"></p><output id="count"></output><p id="left"></p></div>
+  </div>
+  <canvas id="plan" hidden></canvas>
+  <div id="score" hidden></div>
+  <main id="panel">
+    <small id="kicker">PARTIDA 4 CONTRA 4</small>
+    <h1 id="title">Zócalo</h1>
+    <p id="text">Cargando…</p>
+    <progress id="progress" max="1" value="0"></progress>
+    <div id="results" hidden></div>
+    <button id="go" type="button" hidden>Comenzar</button>
+    <a href="./#principal">Volver al menú</a>
+    <p class="touch">Se juega con teclado y ratón. Todavía no hay controles para pantallas táctiles.</p>
+    <p id="help"><span id="layout">WASD</span> moverte · Shift correr · Espacio saltar · C agacharte · doble toque a un lado para esquivar · clic izquierdo disparar · clic derecho apuntar · R recargar · rueda, 1 o 2 cambiar de arma · Tab marcador · M plano · Esc pausa</p>
+  </main>
+  <script type="module" src="/src/partida/main.ts"></script>
+</body>
+</html>

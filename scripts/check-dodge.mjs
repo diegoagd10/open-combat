@@ -3,17 +3,22 @@ import { createServer } from 'vite';
 
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
 try {
-  const { DODGE, Dodge } = await server.ssrLoadModule('/src/dodge.ts');
+  const { DODGE, Dodge, DoubleTap } = await server.ssrLoadModule('/src/dodge.ts');
   const { move, PLAYER_RADIUS } = await server.ssrLoadModule('/src/physics.ts');
   const { buildZocalo, SPAWN } = await server.ssrLoadModule('/src/zocalo.ts');
   const box = (x, y, z, width, height, depth) => ({ x, y, z, width, height, depth, yaw: 0, solid: true });
   const floor = box(0, -0.5, 0, 100, 1, 100);
   const start = () => ({ x: 0, y: 0, z: 0, verticalSpeed: 0, grounded: true });
 
+  const taps = new DoubleTap();
+  const tap = (dodge, side, seconds, heading, body) => {
+    if (taps.tap(side, seconds)) dodge.start(side, heading, body);
+  };
+
   function run(body, solids, fps, side, heading = 0) {
     const dodge = new Dodge();
-    dodge.tap(side, 1, heading, body);
-    dodge.tap(side, 1 + DODGE.tapWindow * 0.8, heading, body);
+    tap(dodge, side, 1, heading, body);
+    tap(dodge, side, 1 + DODGE.tapWindow * 0.8, heading, body);
     assert(dodge.active);
     let highest = body.y;
     let time = 0;
@@ -41,27 +46,28 @@ try {
 
   const body = start();
   const dodge = new Dodge();
-  dodge.tap(1, 1, 0, body);
-  dodge.tap(1, 1 + DODGE.tapWindow + 0.05, 0, body);
+  tap(dodge, 1, 1, 0, body);
+  tap(dodge, 1, 1 + DODGE.tapWindow + 0.05, 0, body);
   assert(!dodge.active);
-  dodge.forgetTap();
-  dodge.tap(1, 2, 0, body);
-  dodge.tap(-1, 2.1, 0, body);
+  taps.forget();
+  tap(dodge, 1, 2, 0, body);
+  tap(dodge, -1, 2.1, 0, body);
   assert(!dodge.active);
   dodge.reset();
-  dodge.tap(1, 2, 0, { ...body, grounded: false });
-  dodge.tap(1, 2.1, 0, { ...body, grounded: false });
+  taps.forget();
+  tap(dodge, 1, 2, 0, { ...body, grounded: false });
+  tap(dodge, 1, 2.1, 0, { ...body, grounded: false });
   assert(!dodge.active);
 
   const { dodge: used } = run(start(), [floor], 60, 1);
   used.rest(DODGE.cooldown - 0.1);
-  used.tap(1, 5, 0, body);
-  used.tap(1, 5.1, 0, body);
+  tap(used, 1, 5, 0, body);
+  tap(used, 1, 5.1, 0, body);
   assert(!used.active);
   used.rest(0.11);
-  used.forgetTap();
-  used.tap(1, 6, 0, body);
-  used.tap(1, 6.1, 0, body);
+  taps.forget();
+  tap(used, 1, 6, 0, body);
+  tap(used, 1, 6.1, 0, body);
   assert(used.active);
 
   const solids = buildZocalo().filter((item) => item.solid);

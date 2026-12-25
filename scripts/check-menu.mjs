@@ -67,8 +67,21 @@ try {
   assert.equal(await page.locator('#volume').inputValue(), '61');
   await press('Enter');
   await press('Enter');
-  await page.locator('#partida a').click();
+  await page.locator('#first').selectOption('garza');
+  await page.locator('#second').selectOption('garza');
+  assert.equal(await page.locator('#first').inputValue(), 'jaguar');
+  await page.locator('#team').selectOption('serpiente');
+  await page.locator('#partida a').last().click();
   await page.waitForURL('**/mapa.html');
+  await page.goBack();
+  await page.goto(new URL('#principal', server.resolvedUrls.local[0]).href);
+  await page.reload();
+  await page.locator('[data-to="partida"]').click();
+  assert.equal(await page.locator('#team').inputValue(), 'serpiente');
+  await press('Enter');
+  await page.waitForURL('**/partida.html');
+  // La partida dibuja sin parar y le quitaría tiempo a los videos que siguen.
+  await page.goto('about:blank');
 
   const openWithoutPreload = async () => {
     const context = await browser.newContext({ reducedMotion: 'no-preference' });

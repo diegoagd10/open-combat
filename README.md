@@ -3,18 +3,26 @@
 Shooter en tercera persona, de código abierto, que corre en el navegador.
 Hecho con TypeScript, Three.js y Vite.
 
-Por ahora se puede recorrer el primer mapa, el Zócalo, hecho con cajas en blanco y negro.
-Todavía no hay disparos ni bots.
+Ya se puede jugar una partida de 4 contra 4 con bots en el Zócalo, de noche, o recorrer el mapa sin rivales. Los edificios, vehículos y objetos terminados ya tienen su modelo, y lo demás sigue en cajas.
+Cada persona tiene dos vidas y gana el equipo que sobreviva.
 
 | Tecla | Acción |
 | --- | --- |
-| WASD o flechas | Caminar |
+| WASD o flechas | Moverse |
+| Ratón | Mirar |
+| Clic izquierdo | Disparar |
+| Clic derecho | Apuntar |
+| R | Recargar |
+| Rueda, 1 o 2 | Cambiar de arma |
 | Shift | Correr |
+| C | Agacharse |
 | Espacio | Saltar |
 | Doble toque a la izquierda o a la derecha | Esquivar hacia ese lado |
-| V | Cambiar entre primera y tercera persona |
-| M | Vista aérea, sin techos |
-| R | Volver al inicio |
+| Tab | Marcador |
+| M | Plano |
+| Esc | Pausa |
+
+En el recorrido libre, V cambia entre primera y tercera persona, M muestra la vista aérea y R vuelve al inicio.
 
 ## Cómo correrlo
 
@@ -25,7 +33,7 @@ npm install
 npm run dev
 ```
 
-Consulta el [plan de entregas](docs/plan.md) y el [diseño del juego](docs/juego.md). Para abrir el mapa directamente usa `/mapa.html`.
+Consulta el [plan de entregas](docs/plan.md) y el [diseño del juego](docs/juego.md). Para abrir la partida directamente usa `/partida.html`, y para el recorrido libre `/mapa.html`.
 
 Abre la dirección que aparece en la terminal, normalmente http://localhost:5173.
 

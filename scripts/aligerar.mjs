@@ -1,0 +1,70 @@
+// Saca de los modelos de Blender las copias ligeras que usa la partida.
+// Volver a correrlo cuando cambien luz.glb, patron.glb o las armas: node scripts/aligerar.mjs
+import fs from 'node:fs';
+import { NodeIO } from '@gltf-transform/core';
+import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
+import { dedup, flatten, join, meshopt, prune, resample, simplifyPrimitive, textureCompress, weld } from '@gltf-transform/functions';
+import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
+import sharp from 'sharp';
+
+const FROM = 'art/modelos';
+const TO = `${FROM}/juego`;
+const FAR_BODY = 6000;
+const FAR_WEAPON = 3000;
+const PROPS = ['Boca', 'Colibri', 'Gatillo', 'Tambor', 'TamborRepuesto1', 'TamborRepuesto2'];
+
+await Promise.all([MeshoptDecoder.ready, MeshoptEncoder.ready, MeshoptSimplifier.ready]);
+const io = new NodeIO()
+  .registerExtensions(ALL_EXTENSIONS)
+  .registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder });
+fs.mkdirSync(TO, { recursive: true });
+
+const triangles = (mesh) => mesh.listPrimitives().reduce((sum, item) => sum + item.getIndices().getCount() / 3, 0);
+const pack = (size) => [
+  textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [size, size], quality: 82 }),
+  meshopt({ encoder: MeshoptEncoder, level: 'medium', quantizePosition: 16, quantizeNormal: 10 }),
+];
+
+for (const name of ['luz', 'patron']) {
+  const document = await io.read(`${FROM}/${name}.glb`);
+  const root = document.getRoot();
+  for (const node of root.listNodes()) if (PROPS.includes(node.getName())) node.setMesh(null);
+  await document.transform(prune({ keepLeaves: true }), dedup(), weld());
+  const body = root.listNodes().find((node) => node.getSkin() && node.getMesh());
+  const far = document.createMesh('Lejos');
+  const ratio = FAR_BODY / triangles(body.getMesh());
+  for (const primitive of body.getMesh().listPrimitives()) {
+    const copy = primitive.clone();
+    simplifyPrimitive(copy, { simplifier: MeshoptSimplifier, ratio, error: 0.05 });
+    far.addPrimitive(copy);
+  }
+  const twin = document.createNode('Lejos').setMesh(far).setSkin(body.getSkin()).setMatrix(body.getMatrix());
+  const parent = body.getParentNode();
+  if (parent) parent.addChild(twin);
+  else root.listScenes()[0].addChild(twin);
+  await document.transform(resample(), prune({ keepLeaves: true }), ...pack(2048));
+  await io.write(`${TO}/${name}.glb`, document);
+  report(name, triangles(far));
+}
+
+for (const name of ['colibri', 'jaguar', 'garza']) {
+  const document = await io.read(`${FROM}/${name}.glb`);
+  const root = document.getRoot();
+  for (const animation of root.listAnimations()) animation.dispose();
+  await document.transform(prune(), flatten(), join(), weld());
+  const meshes = root.listMeshes();
+  const total = meshes.reduce((sum, mesh) => sum + triangles(mesh), 0);
+  for (const mesh of meshes) {
+    for (const primitive of mesh.listPrimitives()) {
+      simplifyPrimitive(primitive, { simplifier: MeshoptSimplifier, ratio: FAR_WEAPON / total, error: 0.05 });
+    }
+  }
+  await document.transform(prune(), ...pack(512));
+  await io.write(`${TO}/${name}-lejos.glb`, document);
+  report(`${name}-lejos`, meshes.reduce((sum, mesh) => sum + triangles(mesh), 0));
+}
+
+function report(name, far) {
+  const size = fs.statSync(`${TO}/${name}.glb`).size / 1e6;
+  console.log(`${name}: ${size.toFixed(2)} MB, ${Math.round(far)} triángulos de lejos`);
+}

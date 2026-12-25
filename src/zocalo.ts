@@ -2,6 +2,7 @@ import {
   BLACK, DARK, DECK, EAVES, GROUND, LIGHT, MIDDLE, UPPER, WHITE, createBuilder, type Opening, type Span,
 } from './builder';
 import type { Box, Rect } from './geometry';
+import { FOOTPRINTS, type BuildingName, type Placement } from './modelos';
 
 const WIDTH = 200;
 const DEPTH = 170;
@@ -51,9 +52,17 @@ export const ZONES: readonly { name: string; area: Rect; underground?: boolean }
   { name: 'Avenida sur', area: [88, 142, 104, 170] },
 ];
 
-export function buildZocalo(): Box[] {
+export interface ZocaloMap {
+  boxes: Box[];
+  vehicles: Placement[];
+  props: Placement[];
+}
+
+export const buildZocalo = (): Box[] => buildMap().boxes;
+
+export function buildMap(): ZocaloMap {
   const {
-    boxes, at, block, turnedBlock, slab, walls, partition, steps, facadeWindows, building, bridge,
+    boxes, vehicles, props, at, part, prop, block, turnedBlock, slab, walls, partition, steps, facadeWindows, building, bridge,
     tree, crates, furniture, planter, vehicle, kiosk, stall,
   } = createBuilder();
 
@@ -64,7 +73,13 @@ export function buildZocalo(): Box[] {
       [0, 0, 38, 39], [0, 45, 38, 85], [0, 91, 38, 131], [0, 137, 38, 170], [50, 0, 136, 47],
       [50, 144, 90, 170], [102, 144, 134, 170], [148, 0, 200, 35], [146, 39, 200, 170],
     ];
-    for (const area of sidewalks) slab(area, GROUND_HOLES, 0, GROUND, 0.7, flat);
+    const covered = Object.values(FOOTPRINTS).flat();
+    for (const area of sidewalks) slab(area, [...GROUND_HOLES, ...covered], 0, GROUND, 0.7, flat);
+    for (const [name, areas] of Object.entries(FOOTPRINTS)) {
+      part(name as BuildingName, () => {
+        for (const area of areas) block(area, 0, GROUND, 0.7, flat);
+      });
+    }
     slab(PLAZA, GROUND_HOLES, 0, GROUND, 0.82, flat);
     const limits: Rect[] = [
       [-1, -1, WIDTH + 1, 0], [-1, DEPTH, WIDTH + 1, DEPTH + 1], [-1, 0, 0, DEPTH], [WIDTH, 0, WIDTH + 1, DEPTH],
@@ -224,7 +239,7 @@ export function buildZocalo(): Box[] {
     crates('upper', [[68, 9], [68, 26], [108.5, 9], [108.5, 27], [88.3, 29]]);
 
     at(18, 1.5, () => {
-      const top = 24;
+      const top = 17;
       const lookout = GROUND + 6;
       const sill = lookout + 0.9;
       const head = lookout + 2.9;
@@ -240,10 +255,14 @@ export function buildZocalo(): Box[] {
       block([49.6, 33.2, 54.4, 33.35], lookout, lookout + 1, DARK);
       block([49.6, 33.35, 49.75, 35.7], lookout, lookout + 1, DARK);
       block(westTower, top, top + 0.4, LIGHT, upper);
-      block([49, 32.05, 53.4, 36.45], top + 0.4, top + 4, WHITE, upper);
     });
-    block([104.8, 32, 112.8, 39.5], 0, 24.4, WHITE);
-    block([106.6, 33.55, 111, 37.95], 24.4, 28, WHITE);
+    block([104.8, 32, 112.8, 39.5], 0, 17.4, WHITE);
+    // El campanario es más angosto que el fuste. Las cajas siguen el contorno del modelo.
+    for (const x of [65.6, 105.2]) {
+      block([x, 32.4, x + 7.2, 39.1], 17.4, 26, WHITE, upper);
+      block([x + 1.2, 33.5, x + 6, 38], 26, 32, WHITE, upper);
+      block([x + 2.6, 34.7, x + 4.6, 36.8], 32, 35, WHITE, upper);
+    }
   }
 
   function sagrario() {
@@ -405,6 +424,11 @@ export function buildZocalo(): Box[] {
     bridge('x', 36, 66, [20, 23], [44, 55]);
   }
 
+  function generator(x: number, z: number) {
+    prop('generador', x, GROUND, z, 0);
+    part('vehiculos', () => block([x - 0.28, z - 0.48, x + 0.28, z + 0.48], GROUND, GROUND + 0.85, DARK, { surface: 'metal' }));
+  }
+
   function stage() {
     const floor = GROUND + 1.2;
     block([81, 52, 96, 60.5], 0, floor, MIDDLE);
@@ -415,6 +439,7 @@ export function buildZocalo(): Box[] {
     for (const x of [81.2, 95.4]) block([x, 58, x + 0.4, 58.4], floor, 5.4, BLACK);
     steps({ axis: 'z', start: 62.1, end: 60.5, across: [86, 91] }, GROUND, 1.2, 4, LIGHT);
     for (const x of [80.6, 94.2]) block([x, 60.8, x + 2.2, 62.8], GROUND, GROUND + 3.2, BLACK);
+    generator(97.2, 55);
   }
 
   function tent() {
@@ -426,15 +451,16 @@ export function buildZocalo(): Box[] {
     block([48.5, 73.5, 58.5, 80.5], GROUND + 3.3, GROUND + 4.1, WHITE, { roof: true });
     furniture('lower', 1.2, [[48.2, 74, 51, 75.2], [55.4, 74, 59, 75.2], [50.2, 78.8, 54.4, 80]]);
     furniture('lower', 1.9, [[56.4, 77.2, 57.6, 79.6]]);
+    generator(45.2, 80);
   }
 
   function offering() {
     block([82, 75, 94, 85], GROUND, GROUND + 1.6, MIDDLE);
     block([83.6, 76.3, 92.4, 83.7], GROUND + 1.6, GROUND + 2.9, LIGHT);
     block([85.1, 77.5, 90.9, 82.5], GROUND + 2.9, GROUND + 4.1, MIDDLE);
-    block([86.8, 78.8, 89.2, 81.2], GROUND + 4.1, GROUND + 6.2, WHITE);
-    for (const x of [87.1, 88.3]) block([x, 81.2, x + 0.6, 81.26], GROUND + 5, GROUND + 5.6, BLACK, { solid: false });
-    block([87.5, 81.2, 88.5, 81.26], GROUND + 4.4, GROUND + 4.6, BLACK, { solid: false });
+    block([87, 79, 89, 81], GROUND + 4.1, GROUND + 4.6, DARK);
+    part('ofrenda', () => block([87.07, 79.07, 88.93, 80.93], GROUND + 4.6, GROUND + 6.7, WHITE));
+    prop('calavera-cubica', 88, GROUND + 4.6, 80, -Math.PI / 2);
   }
 
   function flagpole() {
@@ -488,15 +514,15 @@ export function buildZocalo(): Box[] {
 
   function streets() {
     const vehicles: Rect[] = [
-      [38, 1.5, 11, 2.6], [45.5, 26, 2.6, 9], [40, 50, 2.6, 10], [47, 74, 2, 4.4], [40, 86.7, 8, 2.6], [46.5, 103, 2.4, 8],
+      [38, 1.5, 11, 2.6], [45.5, 26, 2.6, 9], [40, 48.5, 2.6, 10], [47, 74, 2, 4.4], [40, 86.7, 8, 2.6], [46.5, 103, 2.4, 8],
       [40, 120, 2, 4.4], [42, 136, 8, 2.6], [39, 145, 2.6, 9], [39, 166.5, 11, 2.6],
-      [137, 1.5, 11, 2.6], [138, 21, 2.6, 9], [142, 41, 2, 4.4], [136, 56, 2.6, 10], [142.5, 74, 2.4, 8], [136, 88, 2, 4.4],
-      [137, 106, 8, 2.6], [142.5, 122, 2.6, 9], [136, 136, 2.6, 8], [138, 166.5, 11, 2.6],
+      [137, 1.5, 11, 2.6], [138, 21, 2.6, 9], [142, 41, 2, 4.4], [136, 52.5, 2.6, 8], [142.5, 74, 2.4, 8], [136, 88, 2, 4.4],
+      [137, 106, 8, 2.6], [142.5, 122, 2.6, 8], [136, 136, 2.6, 8], [138, 166.5, 11, 2.6],
       [60, 134, 9, 2.6], [78, 138, 4.4, 2], [106, 137.5, 9, 2.6], [122, 133.5, 4.4, 2],
-      [57, 49, 9, 2.6], [80, 52, 4.4, 2], [104, 49, 9, 2.6], [124, 52, 4.4, 2],
+      [57, 49, 9, 2.6], [78.4, 52, 4.4, 2], [104, 49, 9, 2.6], [124, 52, 4.4, 2],
       [90.5, 158, 2, 4.4], [100, 157, 2, 4.4], [89.5, 166.8, 13, 2.6],
       [28, 41, 4.4, 2], [2, 40, 2.6, 5], [10, 88.6, 8, 2.4], [26, 133, 8, 2.4], [8, 132, 4.4, 2],
-      [160, 36.2, 8, 2.4], [190, 36.2, 2.4, 3],
+      [160, 36.2, 8, 2.4], [189.4, 37.8, 4.4, 2],
     ];
     for (const [x, z, width, depth] of vehicles) vehicle(x, z, width, depth);
     for (const [x, z] of [
@@ -578,20 +604,22 @@ export function buildZocalo(): Box[] {
 
   ground();
   monteDePiedad();
-  portales(46, [['N', 22, 25], ['S', 16, 19]]);
-  portales(92, [['N', 16, 19], ['S', 24, 27]]);
+  part('portales', () => {
+    portales(46, [['N', 22, 25], ['S', 16, 19]]);
+    portales(92, [['N', 16, 19], ['S', 24, 27]]);
+  });
   hotel();
-  ayuntamiento();
+  part('ayuntamiento', ayuntamiento);
   twinBuilding();
-  cathedral();
+  part('catedral', cathedral);
   sagrario();
   atrium();
   at(...RUINS_ORIGIN, ruins);
-  palace();
+  part('palacio-nacional', palace);
   closedBlocks();
   bridges();
   plaza();
   streets();
   tunnel();
-  return boxes;
+  return { boxes, vehicles, props };
 }

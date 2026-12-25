@@ -1,0 +1,351 @@
+import type { Surface } from '../geometry';
+import { PLAYER_HEIGHT, move } from '../physics';
+import { Brain } from './bots';
+import { Fighter, type FighterEvent } from './combatiente';
+import {
+  HITBOX, LOADOUTS, RETURNS, RETURN_DISTANCE, RULES, SENSES, SKILLS, STARTS, TEAMS,
+  type Difficulty, type TeamName, type WeaponName,
+} from './datos';
+import { PathFinder, type Routes } from './rutas';
+import type { Point, Solids } from './solidos';
+
+export const TICK = 1 / 60;
+const PATH_WORK = 4000;
+const RADIANS = Math.PI / 180;
+const PERSONAL_SPACE = 0.7;
+const REACH = 250;
+
+export interface Impact {
+  point: Point;
+  normal: Point;
+  surface: Surface | 'body' | null;
+}
+
+export type MatchEvent =
+  | { type: 'start' }
+  | { type: 'shot'; shooter: Fighter; weapon: WeaponName; muzzle: Point; impacts: Impact[] }
+  | { type: 'hurt'; victim: Fighter; shooter: Fighter; damage: number; angle: number; head: boolean; down: boolean }
+  | { type: 'down'; victim: Fighter; shooter: Fighter; weapon: WeaponName; head: boolean }
+  | { type: 'respawn'; fighter: Fighter }
+  | { type: 'lastStand'; fighter: Fighter }
+  | { type: 'reveal'; fighter: Fighter }
+  | { type: 'over'; winner: TeamName | null }
+  | { type: FighterEvent; fighter: Fighter };
+
+export interface Setup {
+  team: TeamName;
+  weapons: readonly [WeaponName, WeaponName];
+  difficulty: Difficulty;
+  south: boolean;
+  human: boolean;
+  random?: () => number;
+}
+
+export type Phase = 'countdown' | 'playing' | 'over';
+
+export const rival = (team: TeamName): TeamName => (team === 'red' ? 'serpiente' : 'red');
+
+export class Match {
+  readonly fighters: Fighter[] = [];
+  readonly player: Fighter;
+  readonly paths: PathFinder;
+  readonly random: () => number;
+  readonly skill;
+  // Último momento en que cada equipo vio u oyó a un rival.
+  readonly contact: Record<TeamName, number> = { red: 0, serpiente: 0 };
+  events: MatchEvent[] = [];
+  phase: Phase = 'countdown';
+  time = -RULES.countdown;
+  winner: TeamName | null = null;
+  aimFrom: { origin: Point; direction: Point } | null = null;
+  private readonly brains = new Map<Fighter, Brain>();
+  private readonly attackers = new Set<Fighter>();
+  private readonly noticed: Record<TeamName, number> = { red: -Infinity, serpiente: -Infinity };
+
+  constructor(
+    readonly solids: Solids,
+    readonly routes: Routes,
+    readonly setup: Setup,
+  ) {
+    this.random = setup.random ?? Math.random;
+    this.skill = SKILLS[setup.difficulty];
+    this.paths = new PathFinder(routes);
+    const own = setup.south ? 1 : 0;
+    for (const team of [setup.team, rival(setup.team)]) {
+      const side = team === setup.team ? own : 1 - own;
+      for (let i = 0; i < RULES.size; i++) {
+        const mine = team === setup.team && i === 0;
+        const fighter = new Fighter(this.fighters.length, team, mine && setup.human ? 'Tú' : TEAMS[team].names[i], mine ? setup.weapons : LOADOUTS[i]);
+        const [x, z] = STARTS[side][i];
+        fighter.place(x, this.floor(x, z), z, side ? 0 : Math.PI);
+        fighter.heard = (type) => this.events.push({ type, fighter });
+        this.fighters.push(fighter);
+        if (!mine || !setup.human) this.brains.set(fighter, new Brain(fighter, this, i));
+      }
+    }
+    this.player = this.fighters[0];
+  }
+
+  private floor(x: number, z: number): number {
+    const node = this.routes.nearest(x, 0.15, z);
+    return node < 0 ? 0.15 : this.routes.y[node];
+  }
+
+  team(name: TeamName): Fighter[] {
+    return this.fighters.filter(({ team }) => team === name);
+  }
+
+  step(): void {
+    this.time += TICK;
+    if (this.phase === 'countdown') {
+      if (this.time < 0) return;
+      this.phase = 'playing';
+      this.time = 0;
+      this.events.push({ type: 'start' });
+    }
+    const playing = this.phase === 'playing';
+    this.paths.work(PATH_WORK);
+    for (const fighter of this.fighters) {
+      if (playing && fighter.alive) this.brains.get(fighter)?.think(TICK);
+      else if (!playing) fighter.intent = { ...fighter.intent, forward: 0, right: 0, fire: false, jump: false, dodge: 0, sprint: false, aim: false };
+    }
+    const fired: Fighter[] = [];
+    for (const fighter of this.fighters) {
+      const { x, z } = fighter.body;
+      if (fighter.step(TICK, this.solids.near(x, z, 2.5))) fired.push(fighter);
+      if (fighter.body.y < -20) this.rescue(fighter);
+    }
+    this.separate();
+    // Todos los tiros de este paso salen antes de contar quién cayó. Así puede haber empate.
+    const standing = new Set(this.fighters.filter(({ alive }) => alive));
+    for (const fighter of fired) this.shoot(fighter, standing);
+    if (playing) this.referee();
+  }
+
+  private rescue(fighter: Fighter): void {
+    const [x, y, z] = this.returnPoint(fighter);
+    fighter.place(x, y, z, fighter.look.yaw);
+  }
+
+  private separate(): void {
+    const { fighters } = this;
+    for (let i = 0; i < fighters.length; i++) {
+      for (let j = i + 1; j < fighters.length; j++) {
+        const a = fighters[i];
+        const b = fighters[j];
+        if (!a.alive || !b.alive || Math.abs(a.body.y - b.body.y) > 1.2) continue;
+        const dx = b.body.x - a.body.x;
+        const dz = b.body.z - a.body.z;
+        const distance = Math.hypot(dx, dz);
+        if (distance >= PERSONAL_SPACE) continue;
+        const push = (PERSONAL_SPACE - distance) / 2 / TICK * 0.3;
+        const [x, z] = distance > 0.01 ? [(dx / distance) * push, (dz / distance) * push] : [push, 0];
+        for (const [fighter, way] of [[a, -1], [b, 1]] as const) {
+          if (fighter.body.grounded) move(fighter.body, x * way, z * way, TICK, this.solids.near(fighter.body.x, fighter.body.z, 2.5));
+        }
+      }
+    }
+  }
+
+  private shoot(shooter: Fighter, standing: Set<Fighter>): void {
+    const { weapon, held } = shooter;
+    const view = shooter === this.player && this.aimFrom ? this.aimFrom : { origin: shooter.eye, direction: shooter.direction };
+    const chest = shooter.chest;
+    let muzzle = shooter.muzzle;
+    // Si el cañón queda del otro lado de un muro, el tiro sale desde el pecho.
+    if (!this.solids.clear(chest, muzzle)) muzzle = chest;
+    const impacts: Impact[] = [];
+    const damage = new Map<Fighter, { total: number; head: boolean }>();
+    for (let i = 0; i < weapon.pellets; i++) {
+      const direction = this.scatter(view.direction, shooter.spread);
+      // La cámara va detrás: lo que quede entre ella y el personaje no cuenta.
+      const skip = Math.max(0, along(view.origin, shooter.eye, direction)) + 0.3;
+      const origin = ahead(view.origin, direction, skip);
+      const seen = this.trace(shooter, origin, direction, REACH, standing);
+      const target = seen.fighter || seen.surface ? seen.point : ahead(origin, direction, REACH);
+      const reach = Math.hypot(target[0] - muzzle[0], target[1] - muzzle[1], target[2] - muzzle[2]);
+      const straight: Point = [(target[0] - muzzle[0]) / reach, (target[1] - muzzle[1]) / reach, (target[2] - muzzle[2]) / reach];
+      const hit = this.trace(shooter, muzzle, straight, reach + 0.1, standing);
+      impacts.push({ point: hit.point, normal: hit.normal, surface: hit.fighter ? 'body' : hit.surface });
+      if (!hit.fighter || hit.fighter.team === shooter.team || hit.fighter.protection > 0) continue;
+      const { body } = shooter;
+      const distance = Math.hypot(hit.point[0] - body.x, hit.point[1] - body.y, hit.point[2] - body.z);
+      const sum = damage.get(hit.fighter) ?? { total: 0, head: false };
+      sum.total += falloff(hit.head ? weapon.head : weapon.body, distance);
+      sum.head ||= hit.head;
+      damage.set(hit.fighter, sum);
+    }
+    shooter.recoil(this.random);
+    this.events.push({ type: 'shot', shooter, weapon: held, muzzle, impacts });
+    this.noise(shooter, SENSES.shots);
+    for (const [victim, { total, head }] of damage) {
+      if (!victim.alive) continue;
+      const angle = Math.atan2(-(shooter.body.x - victim.body.x), -(shooter.body.z - victim.body.z));
+      const down = victim.hurt(total, angle);
+      this.events.push({ type: 'hurt', victim, shooter, damage: total, angle, head, down });
+      this.brains.get(victim)?.attacked(shooter);
+      if (!down) continue;
+      shooter.downs++;
+      this.release(victim);
+      this.events.push({ type: 'down', victim, shooter, weapon: held, head });
+    }
+  }
+
+  // Primer choque de un tiro con el mapa o con alguien.
+  trace(shooter: Fighter, origin: Point, direction: Point, limit: number, standing?: Set<Fighter>) {
+    const wall = this.solids.ray(...origin, ...direction, limit);
+    let distance = wall.distance;
+    let found: Fighter | null = null;
+    let head = false;
+    for (const fighter of this.fighters) {
+      if (fighter === shooter || !(standing ? standing.has(fighter) : fighter.alive)) continue;
+      const top = fighter.head;
+      const neck = fighter.neck;
+      const { x, y, z } = fighter.body;
+      if (alongLine(origin, direction, [x, y + 1, z]) > 1.6) continue;
+      const crown = sphere(origin, direction, top, HITBOX.head);
+      if (crown < distance) {
+        distance = crown;
+        found = fighter;
+        head = true;
+      }
+      const torso = capsule(origin, direction, [x, y + HITBOX.body, z], [neck[0], neck[1] - HITBOX.body * 0.6, neck[2]], HITBOX.body);
+      if (torso < distance) {
+        distance = torso;
+        found = fighter;
+        head = false;
+      }
+    }
+    const point = ahead(origin, direction, distance);
+    const normal: Point = found ? [-direction[0], -direction[1], -direction[2]] : wall.normal;
+    return { point, normal, distance, fighter: found, head, surface: found || !wall.box ? null : (wall.box.surface ?? 'stone') };
+  }
+
+  private scatter([x, y, z]: Point, degrees: number): Point {
+    if (!degrees) return [x, y, z];
+    const radius = Math.tan((degrees / 2) * RADIANS) * Math.sqrt(this.random());
+    const turn = this.random() * Math.PI * 2;
+    const flat = Math.hypot(x, z) || 1;
+    const [rx, rz] = [-z / flat, x / flat];
+    const up: Point = [-rz * y, rz * x - rx * z, rx * y];
+    const a = Math.cos(turn) * radius;
+    const b = Math.sin(turn) * radius;
+    const out: Point = [x + rx * a + up[0] * b, y + up[1] * b, z + rz * a + up[2] * b];
+    const length = Math.hypot(...out);
+    return [out[0] / length, out[1] / length, out[2] / length];
+  }
+
+  noise(source: Fighter, reach: number): void {
+    for (const [fighter, brain] of this.brains) {
+      if (fighter.team === source.team || !fighter.alive) continue;
+      const { x, y, z } = source.body;
+      if (Math.hypot(x - fighter.body.x, y - fighter.body.y, z - fighter.body.z) < reach) brain.hear(source);
+    }
+  }
+
+  // La dificultad limita cuántos bots te disparan a la vez.
+  mayAttack(bot: Fighter, target: Fighter): boolean {
+    if (!this.setup.human || target !== this.player || this.attackers.has(bot)) return true;
+    if (this.attackers.size >= this.skill.attackers) return false;
+    this.attackers.add(bot);
+    return true;
+  }
+
+  release(bot: Fighter): void {
+    this.attackers.delete(bot);
+  }
+
+  private referee(): void {
+    for (const fighter of this.fighters) {
+      if (fighter.dead !== null && fighter.lives > 0 && fighter.dead >= RULES.respawnWait) this.respawn(fighter);
+    }
+    const lost = (['red', 'serpiente'] as const).filter((name) => this.team(name).every(({ out }) => out));
+    if (lost.length) {
+      this.phase = 'over';
+      this.winner = lost.length === 2 ? null : rival(lost[0]);
+      this.events.push({ type: 'over', winner: this.winner });
+      return;
+    }
+    for (const name of ['red', 'serpiente'] as const) {
+      const left = this.team(name).filter(({ out }) => !out);
+      if (left.length !== 1 || left[0].lives !== 1 || !left[0].alive) continue;
+      if (this.noticed[name] === -Infinity) this.events.push({ type: 'lastStand', fighter: left[0] });
+      if (this.time - this.noticed[name] < RULES.lastStandNotice) continue;
+      this.noticed[name] = this.time;
+      this.events.push({ type: 'reveal', fighter: left[0] });
+    }
+  }
+
+  private respawn(fighter: Fighter): void {
+    const [x, y, z] = this.returnPoint(fighter);
+    const enemies = this.team(rival(fighter.team)).filter(({ alive }) => alive);
+    const near = enemies.sort((a, b) => Math.hypot(a.body.x - x, a.body.z - z) - Math.hypot(b.body.x - x, b.body.z - z))[0];
+    const [tx, tz] = near ? [near.body.x, near.body.z] : [96, 90];
+    fighter.revive(x, y, z, Math.atan2(-(tx - x), -(tz - z)));
+    this.brains.get(fighter)?.reset();
+    this.events.push({ type: 'respawn', fighter });
+  }
+
+  private returnPoint(fighter: Fighter): Point {
+    const living = (name: TeamName) => this.team(name).filter((other) => other.alive && other !== fighter);
+    const enemies = living(rival(fighter.team));
+    const friends = living(fighter.team);
+    const nearest = (list: Fighter[], x: number, z: number) =>
+      Math.min(...list.map(({ body }) => Math.hypot(body.x - x, body.z - z)), 400);
+    const spots = RETURNS.map(([x, z]) => {
+      const y = this.floor(x, z);
+      const top: Point = [x, y + PLAYER_HEIGHT * 0.8, z];
+      const danger = nearest(enemies, x, z);
+      const taken = nearest([...friends, ...enemies], x, z) < 2;
+      const hidden = danger > RETURN_DISTANCE && !taken && enemies.every((enemy) => !this.solids.clear(enemy.eye, top));
+      return { point: [x, y, z] as Point, danger, hidden, company: friends.length ? nearest(friends, x, z) : -danger };
+    });
+    const safe = spots.filter(({ hidden }) => hidden);
+    if (safe.length) return safe.reduce((a, b) => (b.company < a.company ? b : a)).point;
+    return spots.reduce((a, b) => (b.danger > a.danger ? b : a)).point;
+  }
+}
+
+const ahead = ([x, y, z]: Point, [dx, dy, dz]: Point, distance: number): Point => [x + dx * distance, y + dy * distance, z + dz * distance];
+
+const along = (from: Point, to: Point, [dx, dy, dz]: Point) => (to[0] - from[0]) * dx + (to[1] - from[1]) * dy + (to[2] - from[2]) * dz;
+
+function alongLine(origin: Point, direction: Point, point: Point): number {
+  const near = ahead(origin, direction, Math.max(0, along(origin, point, direction)));
+  return Math.hypot(near[0] - point[0], near[1] - point[1], near[2] - point[2]);
+}
+
+function sphere(origin: Point, direction: Point, center: Point, radius: number): number {
+  const middle = along(origin, center, direction);
+  const gap = (origin[0] - center[0]) ** 2 + (origin[1] - center[1]) ** 2 + (origin[2] - center[2]) ** 2 - middle * middle;
+  if (gap > radius * radius) return Infinity;
+  const enter = middle - Math.sqrt(radius * radius - gap);
+  return enter >= 0 ? enter : Infinity;
+}
+
+// Cápsula: el punto más cercano entre el tiro y el eje del cuerpo.
+function capsule(origin: Point, direction: Point, from: Point, to: Point, radius: number): number {
+  const axis: Point = [to[0] - from[0], to[1] - from[1], to[2] - from[2]];
+  const offset: Point = [origin[0] - from[0], origin[1] - from[1], origin[2] - from[2]];
+  const dot = (a: Point, b: Point) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const a = dot(axis, axis);
+  const b = dot(axis, direction);
+  const c = dot(axis, offset);
+  const d = dot(direction, offset);
+  const scale = a - b * b;
+  let share = scale > 1e-9 ? (c - b * d) / scale : 0;
+  share = Math.min(1, Math.max(0, share));
+  return sphere(origin, direction, ahead(from, axis, share), radius);
+}
+
+export function falloff(table: readonly (readonly [number, number])[], distance: number): number {
+  for (let i = 0; i < table.length; i++) {
+    const [far, low] = table[i];
+    if (distance > far) continue;
+    if (i === 0) return low;
+    const [near, high] = table[i - 1];
+    return high + ((low - high) * (distance - near)) / (far - near);
+  }
+  return table[table.length - 1][1];
+}
+

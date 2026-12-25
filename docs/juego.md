@@ -73,7 +73,7 @@ Los bandos cambian de lado en cada partida. Los puntos se revisan otra vez al po
 
 ### Aro rojo
 
-Un resplandor rojo rodea el borde de la pantalla, sin tapar el centro.
+Un resplandor rojo rodea el borde de la pantalla, sin tapar el centro. **Decidido**, como se ve en la [demostración](#cómo-se-hace-efectos-y-pantalla).
 
 - Aparece en 0.1 s con cada disparo recibido y se apaga en 0.8 s.
 - Brilla más del lado de donde vino el disparo y según el daño.
@@ -221,7 +221,7 @@ El [banco](planos/index.html#sonido) cubre la música, el ambiente, los disparos
 
 ## Lo que hay y lo que falta
 
-Este es el recorrido completo de una partida. Después de la tabla se explica cómo se hace cada cosa. Todavía no se hace nada de la última columna.
+Este es el recorrido completo de una partida. Después de la tabla se explica cómo se hace cada cosa. De la última columna, el aro rojo, las marcas de acierto y de derribo y las chispas en el cuerpo ya están hechos en la [demostración](#cómo-se-hace-efectos-y-pantalla), y solo falta llevarlos al juego. Lo demás está por hacer.
 
 | Momento | Ya existe | Falta |
 |---|---|---|

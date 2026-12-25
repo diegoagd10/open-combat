@@ -1,3 +1,5 @@
+import * as THREE from 'three';
+import { MeshoptSimplifier } from 'meshoptimizer/simplifier';
 import type { Part, Rect } from './geometry';
 
 export type VehicleName = 'auto' | 'taxi' | 'camion-caja' | 'camion-lona';
@@ -43,3 +45,157 @@ export const FOOTPRINTS: Record<BuildingName, readonly Rect[]> = {
   'edificio-gemelo': [[104, 146, 132, 170]],
   portales: [[0, 46, 36, 84], [0, 92, 36, 130]],
 };
+
+type Tile = { x: number; y: number; width: number; height: number };
+type StaticMesh = THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>;
+
+// Pack repeated colour maps once per building. The border wraps each tile, so
+// small mip levels can filter across the UV seam without picking up a neighbour.
+function atlasFor(meshes: StaticMesh[]) {
+  const images = [...new Set(meshes.flatMap(({ material }) => material.map ? [material.map.image as ImageBitmap] : []))];
+  images.sort((a, b) => b.height - a.height);
+  const border = 12;
+  const area = images.reduce((n, im) => n + (im.width + 2 * border) * (im.height + 2 * border), 0);
+  const width = Math.max(1, ...images.map((im) => im.width + 2 * border), Math.ceil(Math.sqrt(area)));
+  const tiles = new Map<ImageBitmap, Tile>();
+  let x = 0;
+  let y = 0;
+  let row = 0;
+  for (const im of images) {
+    if (x + im.width + 2 * border > width) {
+      x = 0;
+      y += row;
+      row = 0;
+    }
+    tiles.set(im, { x: x + border, y: y + border, width: im.width, height: im.height });
+    x += im.width + 2 * border;
+    row = Math.max(row, im.height + 2 * border);
+  }
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = Math.max(1, y + row);
+  const paint = canvas.getContext('2d')!;
+  for (const [image, tile] of tiles) {
+    const { x, y, width: w, height: h } = tile;
+    paint.save();
+    paint.beginPath();
+    paint.rect(x - border, y - border, w + border * 2, h + border * 2);
+    paint.clip();
+    for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) paint.drawImage(image, x + dx, y + dy);
+    paint.restore();
+  }
+  const map = new THREE.CanvasTexture(canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.flipY = false;
+  return { map, tiles };
+}
+
+function atlasMaterial(map: THREE.Texture, side: THREE.Side) {
+  const material = new THREE.MeshStandardMaterial({ map, vertexColors: true, side });
+  material.onBeforeCompile = (shader) => {
+    const varyings = 'varying vec4 vTile; varying vec4 vGlow; varying vec3 vFinish;\n';
+    shader.vertexShader = varyings + 'attribute vec4 tile; attribute vec4 glow; attribute vec3 finish;\n' +
+      shader.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\nvTile = tile; vGlow = glow; vFinish = finish;');
+    shader.fragmentShader = varyings + shader.fragmentShader
+      .replace('#include <map_fragment>', `
+        vec2 pixel = 8.0 / vec2(textureSize(map, 0));
+        vec2 uv = vTile.xy + fract(vMapUv) * vTile.zw;
+        vec2 dx = clamp(dFdx(vMapUv) * vTile.zw, -pixel, pixel);
+        vec2 dy = clamp(dFdy(vMapUv) * vTile.zw, -pixel, pixel);
+        vec4 sampleColor = vTile.z > 0.0 ? textureGrad(map, uv, dx, dy) : vec4(1.);
+        if (sampleColor.a < vFinish.z) discard;
+        diffuseColor.rgb *= sampleColor.rgb;`)
+      .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance = vGlow.rgb * mix(vec3(1.), sampleColor.rgb, vGlow.a);')
+      .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vFinish.x;')
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vFinish.y;');
+  };
+  return material;
+}
+
+// Join static surfaces, preserving the glTF transform, tiled UVs, vertex tint
+// and per-surface PBR values. Transparent and normal-mapped surfaces keep
+// their original material, tangents and sorting.
+export function batchBuilding(model: THREE.Group): void {
+  const meshes: StaticMesh[] = [];
+  model.updateMatrixWorld(true);
+  model.traverse((node) => {
+    if (!(node instanceof THREE.Mesh) || !(node.material instanceof THREE.MeshStandardMaterial)) return;
+    const m = node.material;
+    if (m.normalMap || m.transparent || m.metalnessMap || m.roughnessMap || m.aoMap || m.alphaMap) return;
+    if (m.emissiveMap && m.emissiveMap.image !== m.map?.image) return;
+    meshes.push(node);
+  });
+  if (meshes.length < 2) return;
+  const { tiles, map } = atlasFor(meshes);
+  const v = new THREE.Vector3();
+  const uv = new THREE.Vector2();
+  for (const [side, batch] of Map.groupBy(meshes, (m) => m.material.side)) {
+    const total = batch.reduce((n, m) => n + m.geometry.attributes.position.count, 0);
+    const g = new THREE.BufferGeometry();
+    function attribute(name: string, size: number) {
+      const buffer = new THREE.BufferAttribute(new Float32Array(total * size), size);
+      g.setAttribute(name, buffer);
+      return buffer;
+    }
+    const positions = attribute('position', 3);
+    const normals = attribute('normal', 3);
+    const coords = attribute('uv', 2);
+    const colors = attribute('color', 3);
+    const tilesUV = attribute('tile', 4);
+    const surface = attribute('finish', 3);
+    const glow = attribute('glow', 4);
+    const indices: number[] = [];
+    let offset = 0;
+    for (const mesh of batch) {
+      const { geometry, material: m, matrixWorld } = mesh;
+      const { position, normal, color, uv: tex } = geometry.attributes;
+      const normalMatrix = new THREE.Matrix3().getNormalMatrix(matrixWorld);
+      const region = m.map && tiles.get(m.map.image as ImageBitmap);
+      const light = m.emissive.clone().multiplyScalar(m.emissiveIntensity);
+      m.map?.updateMatrix();
+      for (let i = 0; i < position.count; i++) {
+        const at = i + offset;
+        v.fromBufferAttribute(position, i).applyMatrix4(matrixWorld);
+        positions.setXYZ(at, v.x, v.y, v.z);
+        v.fromBufferAttribute(normal, i).applyNormalMatrix(normalMatrix);
+        normals.setXYZ(at, v.x, v.y, v.z);
+        if (region && tex) {
+          uv.set(tex.getX(i), tex.getY(i)).applyMatrix3(m.map!.matrix);
+          coords.setXY(at, uv.x, uv.y);
+          const { width, height } = map.image;
+          tilesUV.setXYZW(at, region.x / width, region.y / height, region.width / width, region.height / height);
+        }
+        colors.setXYZ(at, m.color.r * (color?.getX(i) ?? 1), m.color.g * (color?.getY(i) ?? 1), m.color.b * (color?.getZ(i) ?? 1));
+        surface.setXYZ(at, m.metalness, m.roughness, m.alphaTest);
+        glow.setXYZW(at, light.r, light.g, light.b, m.emissiveMap ? 1 : 0);
+      }
+      const count = geometry.index?.count ?? position.count;
+      for (let i = 0; i < count; i++) indices.push(offset + (geometry.index?.getX(i) ?? i));
+      offset += position.count;
+      mesh.removeFromParent();
+    }
+    g.setIndex(indices);
+    const combined = new THREE.Mesh(g, atlasMaterial(map, side));
+    combined.receiveShadow = true;
+    model.add(combined);
+  }
+}
+
+// Small props have no separate distant file. Keep their source UV seams and
+// use a shorter index buffer into the very same vertices and textures.
+export async function distantGeometry(geometry: THREE.BufferGeometry, fraction: number): Promise<THREE.BufferGeometry> {
+  const { position } = geometry.attributes;
+  if (!MeshoptSimplifier.supported || !geometry.index) return geometry;
+  await MeshoptSimplifier.ready;
+  const points = new Float32Array(position.count * 3);
+  for (let i = 0; i < position.count; i++) {
+    points[i * 3] = position.getX(i);
+    points[i * 3 + 1] = position.getY(i);
+    points[i * 3 + 2] = position.getZ(i);
+  }
+  const faces = new Uint32Array(geometry.index.array);
+  const [reduced] = MeshoptSimplifier.simplify(faces, points, 3, Math.floor(faces.length * fraction / 3) * 3, 0.035);
+  const lite = new THREE.BufferGeometry();
+  for (const [name, attribute] of Object.entries(geometry.attributes)) lite.setAttribute(name, attribute);
+  return lite.setIndex(new THREE.BufferAttribute(reduced, 1));
+}

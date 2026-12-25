@@ -54,3 +54,53 @@ export function toWorldDirection(box: Box, x: number, z: number): [number, numbe
   const sin = Math.sin(box.yaw);
   return [x * cos + z * sin, -x * sin + z * cos];
 }
+
+// Solid, uninterrupted wall and slab faces. Only reject a whole object if the
+// projection of its bounding box fits *inside one face*, including its depth.
+type Bounds = { min: { x: number; y: number; z: number }; max: { x: number; y: number; z: number } };
+type Axis = 'x' | 'y' | 'z';
+type Barrier = { axis: Axis; u: Axis; v: Axis; plane: number; lo: number; hi: number; bottom: number; top: number };
+
+export class Occlusion {
+  private readonly barriers: Barrier[] = [];
+  private readonly eye = { x: 0, y: 0, z: 0 };
+  private nearby: Barrier[] = [];
+
+  constructor(boxes: readonly Box[]) {
+    for (const b of boxes) {
+      if (!b.solid || b.yaw || !b.part || b.part === 'vehiculos') continue;
+      const face = (axis: Axis, u: Axis, v: Axis, width: number, height: number) => {
+        const w = width / 2 - 0.12;
+        const h = height / 2 - 0.12;
+        this.barriers.push({ axis, u, v, plane: b[axis], lo: b[u] - w, hi: b[u] + w, bottom: b[v] - h, top: b[v] + h });
+      };
+      if (b.height >= 2.6 && b.width <= 1 && b.depth >= 3) face('x', 'z', 'y', b.depth, b.height);
+      if (b.height >= 2.6 && b.depth <= 1 && b.width >= 3) face('z', 'x', 'y', b.width, b.height);
+      if (b.height <= 0.5 && b.width >= 4 && b.depth >= 4) face('y', 'x', 'z', b.width, b.depth);
+    }
+  }
+
+  update(eye: Bounds['min']): void {
+    const { x, y, z } = eye;
+    Object.assign(this.eye, { x, y, z });
+    this.nearby = this.barriers.filter(({ axis, u, v, plane, lo, hi, bottom, top }) =>
+      Math.abs(eye[axis] - plane) < 28 && eye[u] > lo - 24 && eye[u] < hi + 24 && eye[v] > bottom - 24 && eye[v] < top + 24);
+  }
+
+  hidden({ min, max }: Bounds): boolean {
+    const eye = this.eye;
+    for (const { axis, u, v, plane, lo, hi, bottom, top } of this.nearby) {
+      const delta = plane - eye[axis];
+      if (Math.abs(delta) < 0.1 || (delta > 0 ? min[axis] <= plane : max[axis] >= plane)) continue;
+      const a = delta / (min[axis] - eye[axis]);
+      const b = delta / (max[axis] - eye[axis]);
+      if (inside(eye[u], min[u], max[u], a, b, lo, hi) && inside(eye[v], min[v], max[v], a, b, bottom, top)) return true;
+    }
+    return false;
+  }
+}
+
+function inside(eye: number, min: number, max: number, a: number, b: number, lo: number, hi: number): boolean {
+  return eye + Math.min((min - eye) * a, (min - eye) * b) > lo &&
+    eye + Math.max((max - eye) * a, (max - eye) * b) < hi;
+}

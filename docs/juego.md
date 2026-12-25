@@ -43,14 +43,14 @@ La historia ya está en el documento: tras el apagón, La Red de Luz y La Serpie
 | Fuego amigo | No hace daño. **Decidido** |
 
 - **Cómo se inicia:** en «Nueva partida» eliges bando, dos de las tres armas y dificultad. El recorrido libre se conserva como opción aparte.
-- **Salidas:** hoy el mapa tiene un solo punto de inicio, en la avenida sur. Hay que crear los de cada equipo, a unos 120 m uno del otro, con estas [coordenadas](#puntos-de-salida-y-regreso).
-- **Revivir:** se usa un punto a más de 30 m de cualquier rival y fuera de su vista, de preferencia cerca de un compañero. Si ninguno cumple, el más lejano a los rivales. Todavía no existen: hay que crear los 16 de la [lista](#puntos-de-salida-y-regreso).
+- **Salidas:** cada equipo tiene las suyas, a unos 120 m de las del otro, en estas [coordenadas](#puntos-de-salida-y-regreso).
+- **Revivir:** se usa un punto a más de 30 m de cualquier rival y fuera de su vista, de preferencia cerca de un compañero. Si ninguno cumple, el más lejano a los rivales. Los 16 están en la [lista](#puntos-de-salida-y-regreso).
 - **Para que la partida no se detenga:** los bots siempre [salen a buscar](#bots) al otro equipo. Además, cuando a un equipo solo le queda una persona y ninguna vida por usar, la pantalla dice en qué zona está cada 15 s.
 - **Al terminar:** quién ganó, derribos y vidas de cada uno, con «Jugar otra vez» y «Volver al menú».
 
 ### Puntos de salida y regreso
 
-Son coordenadas del mapa en metros, `x, z`. Se comprobó que cada punto tiene espacio alrededor y que se llega a pie desde el inicio actual.
+Son coordenadas del mapa en metros, `x, z`. Se comprobó que cada punto tiene espacio alrededor y que se llega a pie desde la avenida sur.
 
 | Uso | Puntos |
 |---|---|
@@ -224,14 +224,14 @@ El [banco](planos/index.html#sonido) tiene la música, el ambiente, las armas, l
 - Disparos, pasos e impactos suenan desde su lugar. Los disparos se oyen hasta 80 m y los pasos hasta 20 m.
 - Opciones separa el volumen en música y efectos.
 
-## Lo que hay y lo que falta
+## Una partida de inicio a fin
 
-Este es el recorrido completo de una partida. Después de la tabla se explica cómo se hace cada cosa. De la última columna, el aro rojo, las marcas de acierto y de derribo y las chispas en el cuerpo ya están hechos en la [demostración](#cómo-se-hace-efectos-y-pantalla), y solo falta llevarlos al juego. Lo demás está por hacer.
+Este es el recorrido completo de una partida. Todo ya está en el juego. Después de la tabla se explica cómo se hizo cada cosa.
 
-| Momento | Ya existe | Falta |
+| Momento | Animaciones y sonido | Efectos y pantalla |
 |---|---|---|
 | Inicio | `Reposo`, 4 s que se repiten, música «Después del apagón», 9.8 s, y señal de inicio | **Pantalla:** los dos equipos y cuenta de 3 s |
-| Te disparan | `GolpeEspalda`, `GolpeIzquierda` y `GolpeDerecha`, 0.4 s. De frente se usa el inicio de `RecibirDano`. Sonido de golpe, quejidos y latido con poca vida | **Efecto:** chispa en el cuerpo. **Pantalla:** aro rojo |
+| Te disparan | El torso se sacude en código, como se explica en [Cómo quedó](#cómo-quedó). Sonido de golpe, quejidos y latido con poca vida | **Efecto:** chispa en el cuerpo. **Pantalla:** aro rojo |
 | Le das a un rival | Sonidos de golpe, de acierto y de derribo | **Pantalla:** marca de acierto y de derribo |
 | Caes | `Morir`, 2.9 s, cayendo de espaldas, y `CaerAdelante`, 2.4 s, para disparos por la espalda. En las dos se suelta la Colibrí. Su sonido y el aviso para tus compañeros | **Efecto:** la Jaguar y la Garza también se sueltan. **Pantalla:** quién te derribó |
 | Esperas y ves a tu equipo | Música de espera, 30 s, y pulso de los últimos 5 s | **Pantalla:** cámara de compañero, su nombre y vida, y cuenta de 30 s. **Sonido:** entorno apagado |
@@ -246,7 +246,7 @@ El empate solo pasa si caen a la vez los dos últimos.
 
 ### Sonido y música: ya están hechos
 
-Los hizo Astra, en el [PR #21](https://github.com/diegoagd10/open-combat/pull/21). Se escuchan en el [banco de sonido](planos/index.html#sonido), y la [guía de audio](../art/audio/README.md#audio-de-partida) dice cuándo suena cada uno. Falta llevarlos al juego.
+Los hizo Astra, en el [PR #21](https://github.com/diegoagd10/open-combat/pull/21). Se escuchan en el [banco de sonido](planos/index.html#sonido), y la [guía de audio](../art/audio/README.md#audio-de-partida) dice cuándo suena cada uno. Ya suenan en el juego.
 
 - El aviso de última vida también sirve cuando queda uno en un equipo.
 - Mientras esperas, el sonido de la partida se oye apagado con un filtro en código.
@@ -255,7 +255,7 @@ Los hizo Astra, en el [PR #21](https://github.com/diegoagd10/open-combat/pull/21
 
 Todo se hace en código, con Three.js para lo que está en el mapa y HTML y CSS para la pantalla.
 
-Ya hay una demostración del aro rojo, las marcas de acierto y derribo, el fogonazo y el trazo de cada arma, las chispas, el polvo y las marcas en piedra, madera y metal. Diego aprobó cómo se ven. **Decidido.** Se abre con `npm run dev` en `/efectos.html`, y el código está en `src/efectos`, listo para usarse en el mapa. No forma parte del juego que se compila.
+Ya hay una demostración del aro rojo, las marcas de acierto y derribo, el fogonazo y el trazo de cada arma, las chispas, el polvo y las marcas en piedra, madera y metal. Diego aprobó cómo se ven. **Decidido.** Se abre con `npm run dev` en `/efectos.html`, y el código está en `src/efectos`. El juego usa ese mismo código, pero la página de la demostración no se compila con él.
 
 | Pieza | Cómo |
 |---|---|
@@ -280,7 +280,7 @@ Las animaciones se hacen en Blender, con capturas de movimiento de licencia libr
 | Caída hacia adelante | Captura de una persona que se levanta, al revés: cae de rodillas y luego de frente. El arma se suelta a los 0.33 s |
 | Victoria y derrota | Blender, con el balanceo de la captura de reposo. Luz alza el arma y el puño, y al perder baja la cabeza. El Patrón se echa el arma al hombro, llama con la mano y la lleva al pecho, y al perder se hinca apoyado en el arma |
 
-Están hechas con la Colibrí. Con la Jaguar o la Garza, el juego conserva en los brazos la postura de esa arma en reposo y en los golpes. Aparecer, caer, ganar y perder con ellas se ajusta al integrarlas.
+Están hechas con la Colibrí. Con la Jaguar o la Garza, el juego conserva en los brazos la postura de esa arma en reposo y en los golpes. Aparecer se ve completa solo con la Colibrí.
 
 Trotar de lado y hacia atrás se hace solo si disparar sin apuntar se siente lento.
 
@@ -301,14 +301,15 @@ Meta: 60 cuadros por segundo a 1080p en calidad Media, en una computadora con ta
 | Media | 1 | 2048 | 30 m |
 | Alta | 2 | 4096 | 50 m |
 
-La escala ya funciona así en el mapa de prueba. Ya se sabe que hace falta:
+Para llegar a esos límites, el juego ya hace esto:
 
-- **Aligerar a los personajes.** `luz.glb` y `patron.glb` pesan unos 21 y 19 MB. La meta es bajar a unos 5 MB cada uno, con texturas de 2048.
-- **Hacer versiones de lejos** de los personajes, de unos 6,000 triángulos, y de las armas, de unos 3,000. Con las armas ligeras, ocho personajes con dos armas cada uno suman unos 520,000 triángulos.
-- **Quitar el arma integrada.** `luz.glb` y `patron.glb` traen la Colibrí detallada y sus tambores de repuesto, unos 220,000 de los 257,000 y 256,000 triángulos de cada archivo. Con ocho personajes serían unos 2 millones. Hay que sustituirla por `colibri.glb`.
-- **Repetir modelos con instancias**, sobre todo los 44 vehículos.
-- **Cuidar las luces.** Una luz de luna con sombra y pocas luces cercanas sin sombra. Los faroles y neones brillan con su propio material.
-- **Cargar por partes** los edificios y los sonidos, con una barra de avance.
+- **Personajes ligeros.** `luz.glb` y `patron.glb` pesan unos 21 y 19 MB. La partida usa copias de 3.7 y 3.3 MB, sin el arma integrada.
+- **Versiones de lejos** de personajes, armas, edificios y vehículos.
+- **Instancias** para los modelos que se repiten, como los 44 vehículos.
+- **Pocas luces.** Una luz de luna con sombra y las cinco luces más cercanas, sin sombra. Los faroles y neones brillan con su propio material.
+- **Barra de avance** mientras se cargan los modelos y los sonidos.
+
+Falta medir los cuadros por segundo en una computadora con tarjeta de video.
 
 ## Bases técnicas
 
@@ -330,7 +331,7 @@ Los pasos 1 a 7 ya están construidos. Falta que Diego los pruebe y hacer el aju
 | 4 | Jaguar, Garza y cambio de arma | Las tres cumplen sus tablas, en la mano y guardadas |
 | 5 | Puntos de salida y regreso, y un bot que camina, busca, ataca y se cubre | Llega a todas las zonas y pelea sin ver a través de muros |
 | 6 | Partida de equipos: dos vidas, aro rojo, ver a tus compañeros, revivir, ganar o perder, pantalla y menú | Se juega una partida completa, de inicio a resultado |
-| 7 | Animaciones, efectos y pantallas que faltan, todos los sonidos y luz de noche | Cada acción se ve y se oye |
+| 7 | Las demás animaciones, efectos y pantallas, todos los sonidos y luz de noche | Cada acción se ve y se oye |
 | 8 | Ajuste de dificultad, armas y rendimiento | Diego la juega y la aprueba |
 
 Los edificios que faltan entran al mapa conforme se aprueben. Mientras tanto se usan sus cajas, y eso no detiene los demás pasos.

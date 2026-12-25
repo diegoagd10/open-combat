@@ -4,7 +4,8 @@ import { readChoice, readSettings } from './menu/settings';
 import { QUALITY, ModelLoader, World, createRenderer, type Quality } from './mundo';
 import { Armory } from './partida/armas';
 import { Fighter } from './partida/combatiente';
-import { CROUCH_DROP, TEAMS } from './partida/datos';
+import { ShoulderCamera } from './partida/camara';
+import { TEAMS, VIEW } from './partida/datos';
 import { Controls } from './partida/entrada';
 import { Figure, Kit } from './partida/figura';
 import { TICK } from './partida/partida';
@@ -13,11 +14,7 @@ import { MAP_SIZE, SPAWN, ZONES, buildMap } from './zocalo';
 
 type View = 'third' | 'first' | 'aerial';
 
-const EYE_HEIGHT = 1.65;
-const CAMERA_DISTANCE = 3.6;
-const SHOULDER = 0.6;
-const WALL = 0.25;
-const WALKING_LENS = { fov: 70, near: 0.05, far: 600 };
+const WALKING_LENS = { fov: VIEW.walk.lens, near: 0.05, far: 600 };
 const AERIAL_LENS = { fov: 12, near: 100, far: 2500 };
 const FALL_LIMIT = -20;
 const INTERACTION_RANGE = 2.5;
@@ -54,7 +51,6 @@ let view: View = 'third';
 let walkingView: View = 'third';
 let running = false;
 let rest = 0;
-let crouchView = 0;
 
 const intro = get('intro');
 const start = get<HTMLButtonElement>('start');
@@ -71,6 +67,7 @@ function setView(next: View): void {
 
 function respawn(): void {
   walker.place(SPAWN.x, SPAWN.y, SPAWN.z, 0);
+  shoulder.cut();
   controls.face(0);
 }
 
@@ -103,11 +100,7 @@ function step(): void {
   if (walker.body.y < FALL_LIMIT) respawn();
 }
 
-const eye = new THREE.Vector3();
-
-function clearDistance(way: THREE.Vector3, limit: number): number {
-  return Math.max(0, solids.ray(eye.x, eye.y, eye.z, way.x, way.y, way.z, limit + WALL).distance - WALL);
-}
+const shoulder = new ShoulderCamera(camera, solids);
 
 function placeCamera(seconds: number): void {
   if (view === 'aerial') {
@@ -119,20 +112,20 @@ function placeCamera(seconds: number): void {
     marker.rotation.y = walker.facing;
     return;
   }
-  crouchView = THREE.MathUtils.damp(crouchView, walker.crouched ? CROUCH_DROP : 0, 14, seconds);
-  const { x, y, z } = figure?.root.position ?? walker.body;
-  camera.rotation.set(controls.pitch, controls.yaw, 0, 'YXZ');
-  eye.set(x, y + EYE_HEIGHT - crouchView, z);
-  let distance = 0;
-  if (view === 'third') {
-    const side = new THREE.Vector3(Math.cos(controls.yaw), 0, -Math.sin(controls.yaw));
-    eye.addScaledVector(side, clearDistance(side, SHOULDER));
-    const back = camera.getWorldDirection(new THREE.Vector3()).negate();
-    distance = clearDistance(back, CAMERA_DISTANCE);
-    eye.addScaledVector(back, distance);
+  const place = figure?.root.position ?? new THREE.Vector3(walker.body.x, walker.body.y, walker.body.z);
+  shoulder.look(place, controls.yaw, controls.pitch, walker.crouched, seconds);
+  if (view === 'first') {
+    camera.position.copy(shoulder.eye);
+    if (figure) figure.root.visible = false;
+    return;
   }
-  camera.position.copy(eye);
-  if (figure) figure.root.visible = distance > 0.7;
+  const stance = shoulder.stance(walker.sprinting, 0, VIEW.aim, seconds);
+  const hidden = shoulder.follow(stance, seconds);
+  if (figure) figure.root.visible = !hidden;
+  if (Math.abs(camera.fov - stance.lens) > 0.01) {
+    camera.fov = stance.lens;
+    camera.updateProjectionMatrix();
+  }
 }
 
 function showZone(): void {

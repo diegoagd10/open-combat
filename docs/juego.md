@@ -143,13 +143,19 @@ Las velocidades son las de las animaciones, también en el recorrido libre.
 
 ### Cámara
 
-| Vista | Distancia | Campo de visión |
-|---|---|---|
-| Normal | 3.6 m, sobre el hombro derecho | 70° |
-| Apuntar con la Colibrí o la Jaguar | 1.8 m | 50° |
-| Apuntar con la Garza | Mira telescópica de 4 aumentos | 20° |
+Va cerca del hombro derecho, como la de Leon en Resident Evil Requiem. **Pedido por Diego.** Las medidas son nuestras y se ajustan en `VIEW`, dentro de [`src/partida/datos.ts`](../src/partida/datos.ts).
 
-La cámara se acerca si hay un muro detrás, como hoy.
+| Vista | Distancia | Al lado del hombro | Campo de visión |
+|---|---|---|---|
+| Caminar o estar quieto | 1.75 m | 0.5 m | 60° |
+| Correr | 2.1 m | 0.5 m | 64° |
+| Apuntar con la Colibrí o la Jaguar | 1.15 m | 0.42 m | 45° |
+| Apuntar con la Garza | Mira telescópica de 4 aumentos | | 20° |
+| Ver a un compañero | 2.6 m | 0.5 m | 60° |
+
+- Mira desde 1.62 m de alto, y baja 0.35 m al agacharse.
+- Si hay un muro detrás, se acerca de inmediato y luego se aleja poco a poco. Si no queda espacio, el personaje deja de verse.
+- Con un muro pegado a la derecha, pasa al hombro izquierdo para que la espalda no tape la mira.
 
 ## Controles
 

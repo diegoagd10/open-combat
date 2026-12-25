@@ -21,7 +21,8 @@ export interface Weapon {
   // Ancho total del cono de tiro, en grados.
   spread: { hip: number; aim: number; crouch: number };
   recoil: { up: number; side: number; recover: number };
-  zoom: { distance: number; lens: number; scope: boolean };
+  // Con mira telescópica, la vista pasa a `lens` grados cuando el arma ya está arriba.
+  scope: { lens: number } | null;
   range: readonly [best: number, longest: number];
 }
 
@@ -39,7 +40,7 @@ export const WEAPONS: Record<WeaponName, Weapon> = {
     head: [[15, 30], [35, 18]],
     spread: { hip: 3, aim: 0.8, crouch: 0.6 },
     recoil: { up: 0.45, side: 1.2, recover: 0.3 },
-    zoom: { distance: 1.8, lens: 50, scope: false },
+    scope: null,
     range: [18, 45],
   },
   jaguar: {
@@ -55,7 +56,7 @@ export const WEAPONS: Record<WeaponName, Weapon> = {
     head: [[6, 13], [10, 10], [18, 4]],
     spread: { hip: 5, aim: 3, crouch: 2.5 },
     recoil: { up: 3, side: 0.5, recover: 0.45 },
-    zoom: { distance: 1.8, lens: 50, scope: false },
+    scope: null,
     range: [7, 16],
   },
   garza: {
@@ -71,7 +72,7 @@ export const WEAPONS: Record<WeaponName, Weapon> = {
     head: [[0, 170]],
     spread: { hip: 6, aim: 0, crouch: 0 },
     recoil: { up: 2.8, side: 0.3, recover: 0.6 },
-    zoom: { distance: 1.8, lens: 20, scope: true },
+    scope: { lens: 20 },
     range: [38, 60],
   },
 };
@@ -94,6 +95,16 @@ export const RULES = {
 
 export const SPEEDS = { jog: 4.3, sprint: 7.5, aimForward: 1.7, aimSide: 1.2, crouch: 1, busy: 1.7 };
 export const CROUCH_DROP = 0.35;
+
+// Cámara sobre el hombro, en metros. `lens` es el campo de visión vertical, en grados.
+export const VIEW = {
+  height: 1.62,
+  walk: { distance: 1.75, shoulder: 0.5, lens: 60 },
+  sprint: { distance: 2.1, shoulder: 0.5, lens: 64 },
+  aim: { distance: 1.15, shoulder: 0.42, lens: 45 },
+  watch: { distance: 2.6, shoulder: 0.5, lens: 60 },
+  fall: { distance: 3.4, shoulder: 0, lens: 60 },
+};
 
 export const HITBOX = { head: 0.14, body: 0.28 };
 

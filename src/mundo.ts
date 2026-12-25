@@ -3,11 +3,11 @@ import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { Occlusion, type Part, type Rect } from './geometry';
 import { buildGraybox } from './graybox';
-import { FOOTPRINTS, batchBuilding, distantGeometry, type BuildingName, type Placement } from './modelos';
+import { FOOTPRINTS, batchBuilding, distantGeometry, type Placement } from './modelos';
 import type { ZocaloMap } from './zocalo';
 
 const FILES = {
-  ...import.meta.glob<string>('../art/models/*/{monte-de-piedad,hotel,catedral,sagrario,palacio-nacional,ayuntamiento,edificio-gemelo,portales}{,-lejos}.glb', {
+  ...import.meta.glob<string>('../art/models/*/{monte-de-piedad,hotel,catedral,sagrario,palacio-nacional,ayuntamiento,edificio-gemelo,portales,ruinas}{,-lejos}.glb', {
     query: '?url',
     import: 'default',
     eager: true,
@@ -68,7 +68,12 @@ const LAMPS: readonly (readonly [x: number, y: number, z: number, color?: number
   [176, 3.4, 78], [176, 3.4, 121], [176, 7.6, 78], [176, 7.6, 121], [176, 3.4, 48], [176, 3.4, 151],
   [151, 4.6, 67], [151, 4.6, 100], [151, 4.6, 133],
   [62, 3.4, 70], [74, 3.4, 76], [66, 3.4, 82], [64, 2.9, 119], [121, 4.4, 66], [121, 6.4, 119], [93, 4.5, 93],
-  [96, 4, 48], [96, 4, 134], [46, 4, 90], [140, 4, 90], [140, 4, 130], [44, 4, 140], [98, 4, 158], [168, 4.2, 12],
+  [96, 4, 48], [96, 4, 134], [46, 4, 90], [140, 4, 90], [140, 4, 130], [44, 4, 140], [98, 4, 158], [166.66, -0.12, 10.5], [166.66, -0.12, 21.5],
+  [168.66, 1.88, 10.5], [168.66, 1.88, 21.5], [170.66, 3.88, 10.5], [170.66, 3.88, 21.5],
+  [158.35, 2.74, 13.51, CYAN], [158.35, 2.74, 18.48, MAGENTA], [172.51, 2.74, 33.64, CYAN], [178.48, 2.74, 33.64, MAGENTA],
+  [187.64, 2.74, 15.97], [175.52, 2.74, 2.35], [173.98, 6.9, 14.52, CYAN], [173.98, 6.9, 17.48, MAGENTA],
+  ...[133.88, 142.88, 151.88, 160.88, 169.88].map((x) => [x, 5.99, 14.75, MAGENTA] as const),
+  ...[138.38, 147.38, 156.38, 165.38].map((x) => [x, 5.99, 17.25, CYAN] as const),
 ];
 
 // Reduce las texturas grandes antes de mandarlas a la tarjeta de video.
@@ -101,6 +106,14 @@ export class ModelLoader extends GLTFLoader {
   }
 }
 
+// The pit already cuts a hole in the ground. The span over the road is only
+// a detail range, so it must not cut another hole through the pavement.
+const LANDMARKS = {
+  ...FOOTPRINTS,
+  ruinas: [[158, 2, 188, 34], [130, 14.45, 171, 17.55]],
+} satisfies Partial<Record<Part, readonly Rect[]>>;
+type BuildingName = keyof typeof LANDMARKS;
+
 interface Building {
   near?: THREE.Group;
   far: THREE.Group;
@@ -126,7 +139,8 @@ function nightSky(): THREE.Texture {
   const canvas = document.createElement('canvas');
   canvas.width = 2048;
   canvas.height = 1024;
-  const paint = canvas.getContext('2d')!;
+  // The first WebGL upload can race GPU canvas initialization on a cold start.
+  const paint = canvas.getContext('2d', { willReadFrequently: true })!;
   const glow = paint.createLinearGradient(0, 0, 0, 1024);
   glow.addColorStop(0, '#050914');
   glow.addColorStop(0.36, '#0b1630');
@@ -209,7 +223,7 @@ export class World {
       const first = far ?? await read('');
       done();
       if (!first) return;
-      const target: Building = { far: first, areas: FOOTPRINTS[name], bounds: new THREE.Box3().setFromObject(first) };
+      const target: Building = { far: first, areas: LANDMARKS[name], bounds: new THREE.Box3().setFromObject(first) };
       if (far) target.request = async () => {
         target.near = await read('');
         if (target.near) target.bounds.expandByObject(target.near);
@@ -252,7 +266,7 @@ export class World {
     const named = (list: Placement[]) => Map.groupBy(list, ({ name }) => name);
     const [cars, , skull] = await Promise.all([
       Promise.all([...named(vehicles)].map(([name, places]) => flock(name, places, true))),
-      Promise.all((Object.keys(FOOTPRINTS) as BuildingName[]).map(building)),
+      Promise.all((Object.keys(LANDMARKS) as BuildingName[]).map(building)),
       flock('calavera-cubica', props.filter(({ name }) => name === 'calavera-cubica'), false),
       ...[...named(props.filter(({ name }) => name !== 'calavera-cubica'))].map(([name, places]) => flock(name, places, false)),
     ]);
@@ -265,7 +279,7 @@ export class World {
 
   static fileCount({ vehicles, props }: ZocaloMap): number {
     const kinds = (list: Placement[]) => new Set(list.map(({ name }) => name)).size;
-    return Object.keys(FOOTPRINTS).length + kinds(vehicles) * 2 + kinds(props);
+    return Object.keys(LANDMARKS).length + kinds(vehicles) * 2 + kinds(props);
   }
 
   setAerial(aerial: boolean): void {

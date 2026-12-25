@@ -419,7 +419,7 @@ export function buildMap(): ZocaloMap {
     bridge('x', 132, 149.3, [147.4, 149.9], [141]);
     block([149.3, 147.25, 150, 150.05], DECK, UPPER, WHITE);
     bridge('z', 22, 40, [171.3, 173.8], [33.6]);
-    bridge('x', 130, 171, [14.6, 17.4], [136.5, 147, 157.5]);
+    part('ruinas', () => bridge('x', 130, 171, [14.6, 17.4], [136.5, 147, 157.5]));
     bridge('x', 112, 114, [20, 23]);
     bridge('x', 36, 66, [20, 23], [44, 55]);
   }
@@ -614,7 +614,7 @@ export function buildMap(): ZocaloMap {
   part('catedral', cathedral);
   part('sagrario', sagrario);
   atrium();
-  at(...RUINS_ORIGIN, ruins);
+  part('ruinas', () => at(...RUINS_ORIGIN, ruins));
   part('palacio-nacional', palace);
   closedBlocks();
   bridges();

@@ -74,7 +74,7 @@ function atlasFor(meshes: StaticMesh[]) {
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = Math.max(1, y + row);
-  const paint = canvas.getContext('2d')!;
+  const paint = canvas.getContext('2d', { willReadFrequently: true })!;
   for (const [image, tile] of tiles) {
     const { x, y, width: w, height: h } = tile;
     paint.save();

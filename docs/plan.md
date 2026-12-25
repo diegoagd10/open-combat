@@ -47,9 +47,14 @@
 
 ## 4. Vehículos
 
-- [x] Modelar el camión de caja, el camión de lona y el auto a partir del [arte](../art/concept/zocalo/noche/kit-vehiculos.png), con una versión ligera y otra detallada. Un intento por modelo en Tripo, unos 135 créditos en total según la tarifa publicada.
+- [x] Modelar el camión de caja, el camión de lona y el auto a partir del [arte](../art/concept/zocalo/noche/kit-vehiculos.png), con una versión de cerca, otra de lejos y otra detallada. Un intento por modelo en Tripo, unos 135 créditos en total según la tarifa publicada.
 - [ ] Obtener la aprobación de Diego. [Ver los modelos junto al arte](planos/index.html#modelo-vehiculos).
 - [ ] Hacer la versión ligera del taxi.
-- [ ] Sustituir los vehículos de cajas del mapa y ajustar sus colisiones en una entrega posterior.
+- [ ] Sustituir los vehículos de cajas del mapa en una entrega posterior, con estos cuidados:
+  - Dejar los espejos fuera de las colisiones. Si cuentan, se cierran cinco pasos.
+  - Mover o cambiar dos camiones de lona de la calle este y un auto junto al Palacio, porque los modelos no caben donde están.
+  - Dar al auto una caja para el cofre y otra para la cabina, para poder disparar por encima y subirse.
+  - Revisar los tres camiones cercanos a un segundo piso. El techo del camión de caja sube de 3 a 3.8 m y podría abrir un atajo.
+  - Usar la versión de lejos a distancia. Con la de cerca, los 44 vehículos suman unos 620,000 triángulos.
 
 Quedan fuera de estas entregas las mecánicas de combate y la sustitución del graybox en el juego.

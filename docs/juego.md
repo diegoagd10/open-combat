@@ -18,6 +18,7 @@ Todo lo que no diga «decidido» es propuesta.
 - Las balas de tus compañeros no te hacen daño.
 - Los bandos se distinguen por el personaje: los narcos son El Patrón y los buenos son Luz.
 - Por ahora no hay objetos que recoger, ni botiquines.
+- El cargador se vacía y hay que recargar, pero la reserva de munición no se acaba.
 - Cuando te disparan, aparece un aro rojo en el borde de la pantalla.
 - Tercera persona.
 - Saltar y esquivar de lado con doble toque: 3 m, con 1 s de espera. No se rueda.
@@ -137,7 +138,7 @@ Las velocidades son las de las animaciones. El mapa de prueba usa hoy 5 y 8.5 m/
 - Esquivar sirve porque los bots calculan hacia dónde vas, pero notan tarde los cambios de dirección. Si trotas en línea recta te pueden dar. Si esquivas, siguen apuntando a donde ibas hasta que reaccionan.
 - Las balas no atraviesan muros, vehículos ni puestos.
 - Al cambiar de arma, la nueva dispara a los 1.5 s.
-- El cargador se vacía y hay que recargar, pero la reserva no se acaba. Como no hay objetos que recoger ni límite de tiempo, los últimos en pie podrían quedarse sin balas y la partida no terminaría. Las tablas de las armas conservan su reserva, por si después hay objetos.
+- La reserva no se acaba. **Decidido.** Como no hay objetos que recoger ni límite de tiempo, los últimos en pie podrían quedarse sin balas y la partida no terminaría.
 - Cada vida empieza con los cargadores llenos.
 
 ### Cámara
@@ -267,7 +268,7 @@ La música de inicio, exploración y combate ya está. Mientras esperas, el soni
 
 Todo se hace en código, con Three.js para lo que está en el mapa y HTML y CSS para la pantalla.
 
-Ya hay una demostración del aro rojo, las marcas de acierto y derribo, el fogonazo y el trazo de cada arma, las chispas, el polvo y las marcas en piedra, madera y metal. Falta que Diego la apruebe. Se abre con `npm run dev` en `/efectos.html`, y el código está en `src/efectos`, listo para usarse en el mapa. No forma parte del juego que se compila.
+Ya hay una demostración del aro rojo, las marcas de acierto y derribo, el fogonazo y el trazo de cada arma, las chispas, el polvo y las marcas en piedra, madera y metal. Diego aprobó cómo se ven. **Decidido.** Se abre con `npm run dev` en `/efectos.html`, y el código está en `src/efectos`, listo para usarse en el mapa. No forma parte del juego que se compila.
 
 | Pieza | Cómo |
 |---|---|

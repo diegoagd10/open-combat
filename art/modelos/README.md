@@ -19,6 +19,8 @@ Todos los derechos reservados. Lee la [licencia](LICENSE.md) antes de usarlos. P
 | `camion-caja-lejos.glb`, `camion-lona-lejos.glb`, `auto-lejos.glb` | Los mismos vehículos para verse a distancia: 4,000 triángulos cada camión y 1,200 el auto. |
 | `camion-caja-detallado.glb`, `camion-lona-detallado.glb`, `auto-detallado.glb` | Los mismos vehículos en alta resolución. |
 | `bateria.glb`, `carrete.glb`, `bascula.glb`, `calavera-cubica.glb` | Objetos para el juego hechos en Blender, en metros, con el origen en el piso y el frente hacia +X. |
+| `bateria.blend`, `carrete.blend`, `bascula.blend` | Los originales editables, con las piezas separadas y los materiales de Blender. |
+| `calavera-cubica.blend` | El original editable, en una sola malla y con la pintura incluida. |
 | `generador.glb`, `calavera.glb` | Objetos para el juego generados en Tripo, también en metros y con el frente hacia +X. |
 | `generador-detallado.glb`, `calavera-detallada.glb` | Los mismos dos objetos en alta resolución. |
 

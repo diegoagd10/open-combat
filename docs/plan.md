@@ -79,7 +79,7 @@ El mapa que se juega ya usa los modelos aprobados, de noche. Lo que falta por mo
 - [x] [Recorrer las dos plantas y los puentes a los Portales y al Ayuntamiento](../art/models/hotel/recorrido.jpg) con Luz y las colisiones del mapa en Chromium.
 - [x] Obtener la aprobación de Diego antes de integrar el Hotel y continuar con el Edificio gemelo.
 
-### Edificio gemelo
+### Edificio gemelo · [PR #38](https://github.com/diegoagd10/open-combat/pull/38)
 
 - [x] Modelar en Blender las dos plantas de 28 × 24 m, las torres con antenas y el patio de 12 × 9 m. Se usaron 0 créditos de Tripo.
 - [x] Entregar la [comparativa con el arte, el giro, el archivo de Blender y ambos GLB](../art/models/edificio-gemelo). El completo tiene 59,470 triángulos y pesa 2.79 MB. El lejano tiene 19,870 y pesa 0.70 MB.

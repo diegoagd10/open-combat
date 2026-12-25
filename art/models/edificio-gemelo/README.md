@@ -1,6 +1,6 @@
 # Edificio gemelo del Zócalo
 
-[Comparar con el arte](comparacion.jpg) · [Giro de 360°](giro.mp4) · [Recorrido con Luz](paseo.mp4) · [Ver el trayecto completo](recorrido.jpg) · [Abrir en Blender 5.3](edificio-gemelo.blend)
+[PR #38](https://github.com/diegoagd10/open-combat/pull/38) · [Comparar con el arte](comparacion.jpg) · [Giro de 360°](giro.mp4) · [Recorrido con Luz](paseo.mp4) · [Ver el trayecto completo](recorrido.jpg) · [Abrir en Blender 5.3](edificio-gemelo.blend)
 
 ![El Edificio gemelo desde la plaza, con dos torres, balizas rojas y nueve arcos de cantera](esquina.jpg)
 

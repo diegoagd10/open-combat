@@ -114,7 +114,7 @@ section a{color:inherit;text-underline-offset:3px}
     <a href="#armas">Armas</a><a href="#objetos">Objetos y arquitectura</a>
     <a href="#entregas">Menú y música de inicio</a><a href="#sonido">Música y efectos</a><a href="../../art/assets.json">Inventario JSON</a>
   </nav>
-  <nav aria-label="Modelos 3D"><a href="#modelo-luz">Luz en 3D</a><a href="#animaciones">Animaciones de Luz</a><a href="#modelo-patron">El Patrón en 3D</a><a href="#animaciones-patron">Animaciones de El Patrón</a><a href="#modelo-colibri">Colibrí en 3D</a><a href="#mecanicas">Mecánicas</a><a href="#modelo-taxi">Taxi en 3D</a><a href="#revisar">Qué revisar</a><a href="#estado">Estado de los assets</a></nav>
+  <nav aria-label="Modelos 3D"><a href="#modelo-luz">Luz en 3D</a><a href="#animaciones">Animaciones de Luz</a><a href="#modelo-patron">El Patrón en 3D</a><a href="#animaciones-patron">Animaciones de El Patrón</a><a href="#modelo-colibri">Colibrí en 3D</a><a href="#mecanicas">Mecánicas de la Colibrí</a><a href="#modelo-jaguar">Jaguar en 3D</a><a href="#modelo-garza">Garza en 3D</a><a href="#portaarmas">Portaarmas</a><a href="#modelo-taxi">Taxi en 3D</a><a href="#revisar">Qué revisar</a><a href="#estado">Estado de los assets</a></nav>
   <section id="entregas">
     <div class="head">
       <div><h2>Menú del Zócalo</h2><p>Iniciar → Nueva partida → Jugar abre el mapa de prueba en gris.</p></div>
@@ -382,7 +382,7 @@ section a{color:inherit;text-underline-offset:3px}
   <div id="modelos">
   <section id="modelo-luz">
     <h2>Luz en 3D</h2>
-    <p>Luz, El Patrón, la Colibrí y el taxi son los primeros personajes y objetos, completos para revisar el estilo. Los <a href="../../art/modelos/README.md">archivos editables</a> tienen <a href="../../art/modelos/LICENSE.md">todos los derechos reservados</a>: puedes verlos y usarlos para jugar y desarrollar open-combat, no para otros proyectos ni para entrenar IA.</p>
+    <p>Luz, El Patrón, la Colibrí, la Jaguar, la Garza y el taxi son los primeros personajes y objetos, completos para revisar el estilo. Los <a href="../../art/modelos/README.md">archivos editables</a> tienen <a href="../../art/modelos/LICENSE.md">todos los derechos reservados</a>: puedes verlos y usarlos para jugar y desarrollar open-combat, no para otros proyectos ni para entrenar IA.</p>
     <div class="pair">
       <figure><video data-v="giro-luz" controls></video><figcaption><strong>Modelo 3D</strong> Versión detallada, en pose de T.</figcaption></figure>
       <figure><img src="../../art/concept/zocalo/noche/luz-frente.png" alt="Arte conceptual de Luz de frente" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
@@ -428,7 +428,7 @@ section a{color:inherit;text-underline-offset:3px}
   </section>
   <section id="animaciones-patron">
     <h2>Animaciones de El Patrón</h2>
-    <p>Son las mismas 17 de Luz, con las mismas velocidades y <a href="#animaciones">las mismas fuentes</a>, adaptadas a su cuerpo. Aquí lleva la Colibrí, pero los dos personajes podrán usar cualquier arma. Apuntar, disparar y recargar con la Jaguar y la Garza se anima cuando esas armas estén modeladas.</p>
+    <p>Son las mismas 17 de Luz, con las mismas velocidades y <a href="#animaciones">las mismas fuentes</a>, adaptadas a su cuerpo. Aquí lleva la Colibrí, pero los dos personajes podrán usar cualquier arma. La <a href="#modelo-jaguar">Jaguar</a> y la <a href="#modelo-garza">Garza</a> ya están modeladas. Falta animar a los dos disparando y recargando con ellas.</p>
     <div class="clips" id="clips-patron"></div>
   </section>
   <section id="modelo-colibri">
@@ -482,6 +482,117 @@ section a{color:inherit;text-underline-offset:3px}
       <div><h3>Patrón de 20 disparos</h3><svg id="patron" viewBox="0 0 420 300" role="img" aria-label="La mira sube 8.6 grados en 20 disparos y se mueve hasta 1.2 grados a cada lado"></svg></div>
     </div>
   </section>
+  <section id="modelo-jaguar">
+    <h2>Jaguar en 3D</h2>
+    <p>Escopeta de bombeo para pelear pegado al rival. Suelta nueve cargas magenta a la vez y hay que bombear la corredera entre disparos.</p>
+    <div class="pair">
+      <figure><video data-v="giro-jaguar" controls></video><figcaption><strong>Modelo 3D</strong> 152,528 triángulos en 5 piezas y texturas de 2048 × 2048. La versión ligera tiene 21,150 triángulos. Mide 0.86 m.</figcaption></figure>
+      <figure><img src="../../art/concept/zocalo/noche/arma-escopeta.png" alt="Lámina de arte conceptual de la Jaguar" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+    </div>
+    <h3>Cómo funciona</h3>
+    <div class="clips" id="arma-jaguar"></div>
+    <div class="cols">
+      <div><h3>Piezas que se mueven</h3><table><tbody>
+        <tr><td>Corredera de madera</td><td>Va hacia atrás y vuelve después de cada disparo.</td></tr>
+        <tr><td>Cartucho</td><td>Sale hacia abajo al recargar. Su luz baja con cada disparo.</td></tr>
+        <tr><td>Gatillo</td><td>Gira hacia atrás al disparar.</td></tr>
+        <tr><td>Boca doble</td><td>Es una pieza aparte, por si se cambia más adelante.</td></tr>
+        <tr><td>Cuerpo</td><td>Retrocede y levanta la punta más que las otras dos armas.</td></tr>
+      </tbody></table></div>
+      <div><h3>Recarga paso a paso</h3><ol class="steps" id="recarga-jaguar"></ol><p>La carga cuenta desde que el cartucho conecta, a los 2 s. Después puedes cortar el final de la animación sin perderla.</p></div>
+    </div>
+    <h3>Mecánicas propuestas</h3>
+    <p>Valores iniciales para una vida de 100 puntos. Los videos ya usan esta cadencia y este tiempo de recarga.</p>
+    <div class="cols">
+      <div><h3>Disparo y munición</h3><table class="num"><tbody>
+        <tr><td>Modo</td><td>Un disparo por clic, con bombeo</td></tr>
+        <tr><td>Cadencia</td><td>60 disparos por minuto</td></tr>
+        <tr><td>Cartucho</td><td>6 disparos</td></tr>
+        <tr><td>Reserva</td><td>4 cartuchos, 24 disparos</td></tr>
+        <tr><td>Recarga completa</td><td>3 s</td></tr>
+        <tr><td>Tiempo para apuntar</td><td>0.35 s</td></tr>
+      </tbody></table></div>
+      <div><h3>Daño</h3><table class="num"><tbody>
+        <tr><td>Cargas por disparo</td><td>9</td></tr>
+        <tr><td>Cada carga, hasta 6 m</td><td>13, máximo 117</td></tr>
+        <tr><td>Cada carga, a 10 m</td><td>10, máximo 90</td></tr>
+        <tr><td>Cada carga, desde 18 m</td><td>4, máximo 36</td></tr>
+        <tr><td>Derribar hasta 6 m</td><td>1 disparo, si dan 8 de las 9 cargas</td></tr>
+        <tr><td>Derribar a 10 m</td><td>2 disparos, 1 s</td></tr>
+        <tr><td>Derribar desde 18 m</td><td>3 disparos, 2 s, si dan todas</td></tr>
+      </tbody></table></div>
+      <div><h3>Retroceso</h3><table class="num"><tbody>
+        <tr><td>Sube por disparo</td><td>3°</td></tr>
+        <tr><td>Se va a los lados</td><td>hasta 0.5°</td></tr>
+        <tr><td>Vuelve al centro</td><td>0.45 s</td></tr>
+        <tr><td>Dispersión desde la cadera</td><td>5°</td></tr>
+        <tr><td>Dispersión al apuntar</td><td>3°</td></tr>
+        <tr><td>Dispersión al apuntar agachado</td><td>2.5°</td></tr>
+      </tbody></table></div>
+    </div>
+  </section>
+  <section id="modelo-garza">
+    <h2>Garza en 3D</h2>
+    <p>Rifle de precisión para cruzar la plaza de un disparo. Entre tiros, las dos perillas giran y la luz ámbar vuelve a subir.</p>
+    <div class="pair">
+      <figure><video data-v="giro-garza" controls></video><figcaption><strong>Modelo 3D</strong> 152,548 triángulos en 6 piezas y texturas de 2048 × 2048. La versión ligera tiene 20,706 triángulos. Mide 1.15 m.</figcaption></figure>
+      <figure><img src="../../art/concept/zocalo/noche/arma-rifle.png" alt="Lámina de arte conceptual de la Garza" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+    </div>
+    <h3>Cómo funciona</h3>
+    <div class="clips" id="arma-garza"></div>
+    <div class="cols">
+      <div><h3>Piezas que se mueven</h3><table><tbody>
+        <tr><td>Boca del cañón</td><td>Se hunde con el disparo y vuelve despacio.</td></tr>
+        <tr><td>Perillas</td><td>Giran media vuelta para cargar el siguiente tiro.</td></tr>
+        <tr><td>Luz ámbar</td><td>Se apaga al disparar y avisa cuando el arma está lista.</td></tr>
+        <tr><td>Batería</td><td>Sale hacia abajo al recargar.</td></tr>
+        <tr><td>Gatillo</td><td>Gira hacia atrás al disparar.</td></tr>
+      </tbody></table></div>
+      <div><h3>Recarga paso a paso</h3><ol class="steps" id="recarga-garza"></ol><p>La carga cuenta desde que la batería conecta, a los 2.4 s. Después puedes cortar el final de la animación sin perderla.</p></div>
+    </div>
+    <h3>Mecánicas propuestas</h3>
+    <p>Valores iniciales para una vida de 100 puntos. Los videos ya usan esta cadencia y este tiempo de recarga.</p>
+    <div class="cols">
+      <div><h3>Disparo y munición</h3><table class="num"><tbody>
+        <tr><td>Modo</td><td>Un disparo por clic</td></tr>
+        <tr><td>Espera entre disparos</td><td>1.9 s</td></tr>
+        <tr><td>Batería</td><td>5 disparos</td></tr>
+        <tr><td>Reserva</td><td>4 baterías, 20 disparos</td></tr>
+        <tr><td>Recarga completa</td><td>3.4 s</td></tr>
+        <tr><td>Tiempo para apuntar</td><td>0.45 s</td></tr>
+        <tr><td>Mira</td><td>4 aumentos</td></tr>
+      </tbody></table></div>
+      <div><h3>Daño</h3><table class="num"><tbody>
+        <tr><td>Cuerpo, a cualquier distancia</td><td>85</td></tr>
+        <tr><td>Cabeza, a cualquier distancia</td><td>170</td></tr>
+        <tr><td>Derribar al cuerpo</td><td>2 disparos, 1.9 s</td></tr>
+        <tr><td>Derribar a la cabeza</td><td>1 disparo</td></tr>
+      </tbody></table></div>
+      <div><h3>Retroceso</h3><table class="num"><tbody>
+        <tr><td>Sube por disparo</td><td>2.8°</td></tr>
+        <tr><td>Se va a los lados</td><td>hasta 0.3°</td></tr>
+        <tr><td>Vuelve al centro</td><td>0.6 s</td></tr>
+        <tr><td>Dispersión desde la cadera</td><td>6°</td></tr>
+        <tr><td>Dispersión al apuntar</td><td>0°</td></tr>
+        <tr><td>Dispersión al apuntar agachado</td><td>0°</td></tr>
+      </tbody></table></div>
+    </div>
+  </section>
+  <section id="portaarmas">
+    <h2>Portaarmas</h2>
+    <p>Reemplaza al bloque gris. Es una pala de cuero con una herradura de latón en cada lado del cinturón. Las tres armas tienen una pieza redonda del mismo tamaño a los costados, y esa pieza encaja en la herradura. Por eso cualquiera puede ir en la mano o en la cadera, con Luz y con El Patrón.</p>
+    <div class="clips" id="porta"></div>
+    <figure style="margin-top:32px"><img style="width:100%;height:auto;object-fit:contain" src="modelos/portaarmas-combinaciones.jpg" alt="Luz y El Patrón con la Jaguar, la Garza y la Colibrí guardadas en la cadera derecha" loading="lazy"><figcaption><strong>Las tres armas guardadas</strong> Jaguar, Garza y Colibrí, en Luz y en El Patrón.</figcaption></figure>
+    <div class="cols">
+      <div><h3>Cambio paso a paso</h3><ol class="steps" id="pasos-porta"></ol><p>Usa la animación <code>CambiarArma</code> sin modificarla. Las manos se ajustan encima para llegar a cada arma.</p></div>
+      <div><h3>Reglas para el juego</h3><ul>
+        <li>La mano derecha siempre saca de la cadera derecha. El arma que se guarda entra por la izquierda y un imán la pasa por la espalda, así queda lista para el siguiente cambio.</li>
+        <li>La Jaguar y la Colibrí cuelgan casi rectas. La Garza cuelga con la punta hacia atrás, porque es larga.</li>
+        <li>La herradura gira para que la punta quede siempre a 8 cm del piso o más. Hace falta al agacharse con cualquiera de las tres, al saltar o ir en sigilo con la Garza y la Colibrí, y al esquivar con la Garza.</li>
+        <li>En <code>Morir</code> el arma guardada se suelta y cae aparte.</li>
+      </ul></div>
+    </div>
+  </section>
   <section id="modelo-taxi">
     <h2>Taxi en 3D</h2>
     <p>Sirve de cobertura en las calles. No se maneja ni tiene animaciones por ahora.</p>
@@ -502,10 +613,13 @@ section a{color:inherit;text-underline-offset:3px}
         <li>Intensidad de las luces turquesa</li>
         <li>Cadencia, tambor y tiempo de recarga</li>
         <li>Cómo se siente el esquive en el mapa de prueba: doble toque de la tecla de lado, 3 m y 1 s de espera</li>
+        <li>Daño y ritmo de la Jaguar y la Garza</li>
+        <li>El arma guardada pasa por la espalda con un imán</li>
       </ul></div>
       <div><h3>Detalles por corregir</h3><ul>
         <li>La placa trasera del taxi salió inventada e ilegible.</li>
-        <li>El arma gris del cambio de arma es un bloque temporal. Aparece de la nada y flota junto a la cadera. Al generar la Jaguar o la Garza llevará correa o funda, y se verá guardada en todas las animaciones.</li>
+        <li>Los videos de Luz y El Patrón de arriba todavía muestran el bloque gris al cambiar de arma. El <a href="#portaarmas">portaarmas</a> lo reemplaza al integrarlo en sus archivos.</li>
+        <li>Tripo inventó un tubo de cobre a cada lado de la Jaguar. Se quitó en Blender.</li>
         <li>Caer según el terreno y el golpe se resuelve en el juego. Este video muestra una sola caída.</li>
         <li>El fogonazo es una forma sencilla. El efecto final se hace en el juego.</li>
         <li>Los sonidos de recarga y cambio de arma son provisionales y no están en el banco. Falta el de disparo sin munición.</li>
@@ -515,7 +629,7 @@ section a{color:inherit;text-underline-offset:3px}
   </section>
   <section id="estado">
     <h2>Estado de los assets</h2>
-    <p>Van unos 460 créditos de Tripo, calculados con sus precios de referencia. La conexión no muestra el cobro real.</p>
+    <p>Van unos 570 créditos de Tripo, calculados con sus precios de referencia. La conexión no muestra el cobro real.</p>
     <table><thead><tr><th>Asset</th><th>Se hace en</th><th>Estado</th></tr></thead>
       <tbody>
         <tr><td><a href="#entregas">Menú y fondo de Luz</a></td><td>Vite y Blender</td><td class="done">Prototipo navegable</td></tr>
@@ -714,16 +828,22 @@ rows('recarga',[['Inclina el arma',.1,.4],['Saca el tambor vacío y lo suelta',.
 ([n,a,b])=>`<li><span>${n}</span><i style="background-size:${(b-a)/2.8*100}% 100%;background-position:${a/(2.8-b+a)*100}% 0"></i><b>${a.toFixed(1)} a ${b.toFixed(1)} s</b></li>`);
 const pts=[...Array(20)].map((_,i)=>[1.2*Math.sin(i*.55)*Math.min(1,i/5),i*.45]),X=x=>210+x*30,Y=y=>272-y*28;
 $('patron').innerHTML=[0,3,6,9].map(y=>`<path d="M70 ${Y(y)}H350" stroke="light-dark(#d8d8d4,#3b3b39)"/><text x="62" y="${Y(y)+4}" text-anchor="end">${y}°</text>`).join('')+`<path d="M${pts.map(([x,y])=>X(x)+' '+Y(y)).join('L')}" fill="none" stroke="var(--soft)"/>`+pts.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="4.5" fill="var(--ink)"/>`).join('')+`<text x="${X(0)+12}" y="${Y(0)+18}">Primer disparo</text>`;
+for(const [i,d] of [['jaguar',[['Corredera, cartucho, gatillo y boca se mueven por su cuenta.'],['Tres disparos, uno por segundo, con bombeo. Con sonido.'],['3 s. El cartucho conecta a los 2 s.']]],['garza',[['Boca, batería, gatillo y las dos perillas se mueven por su cuenta.'],['Dos disparos con 1.9 s de espera. Con sonido.'],['3.4 s. La batería conecta a los 2.4 s.']]]])rows('arma-'+i,['Piezas separadas','Disparo','Recarga'].map((t,k)=>[i+'-'+['piezas','disparo','recarga'][k],t,d[k][0]]),fig);
+const steps=(id,T,a)=>rows(id,a,([n,a,b])=>`<li><span>${n}</span><i style="background-size:${(b-a)/T*100}% 100%;background-position:${a/(T-b+a)*100}% 0"></i><b>${a.toFixed(1)} a ${b.toFixed(1)} s</b></li>`);
+steps('recarga-jaguar',3,[['Inclina el arma',.1,.5],['Suelta el cartucho vacío',.6,1.1],['Sube el nuevo',1.4,1.8],['Lo conecta',1.8,2],['Bombea la corredera',2.2,2.5],['Vuelve a apuntar',2.4,2.9]]);
+steps('recarga-garza',3.4,[['Inclina el arma',.1,.5],['Suelta la batería vacía',.6,1.1],['Sube la nueva',1.8,2.2],['La conecta',2.2,2.4],['Giran las perillas y sube la luz',2.4,3],['Vuelve a apuntar',2.8,3.3]]);
+steps('pasos-porta',2.5,[['Baja el arma con la izquierda',.2,.5],['Toma la otra con la derecha',.1,.5],['La guardada encaja y se balancea',.5,1],['Sube la nueva y apunta',.6,1.5],['La guardada pasa a la derecha',1.4,2]]);
+rows('porta',[['portaarmas-luz','Luz: Colibrí y Jaguar','Cambia a la Jaguar y luego vuelve a la Colibrí.'],['portaarmas-patron','El Patrón: Colibrí y Garza','Cambia a la Garza y luego vuelve a la Colibrí.']],fig);
 rows('lista',[
 ['Luz','Tripo, Blender y capturas','Aprobada, con 17 animaciones',1],['Colibrí','Tripo y Blender','Lista para revisar; falta versión ligera',1],['Taxi','Tripo y Blender','Listo para revisar; falta versión ligera',1],
 ['Banco de sonido, 18 audios','Sound','Listo; recarga y cambio de arma provisionales, aparte',1],
-['El Patrón','Tripo, Blender y capturas','Aprobado, con las mismas 17 animaciones que Luz',1],['Garza, rifle','Tripo y Blender','Pendiente'],['Jaguar, escopeta','Tripo y Blender','Pendiente'],
+['El Patrón','Tripo, Blender y capturas','Aprobado, con las mismas 17 animaciones que Luz',1],['Garza, rifle','Tripo y Blender','Lista para revisar, con versión ligera',1],['Jaguar, escopeta','Tripo y Blender','Lista para revisar, con versión ligera',1],['Portaarmas','Blender','Listo para revisar; falta integrarlo en los personajes',1],
 ['Camión de caja, camión de lona y auto','Tripo y Blender','Pendiente'],['Batería con la X, generador y carrete','Tripo','Pendiente'],['Calavera y calavera cúbica','Tripo','Pendiente'],['Catedral, portada y retablo','Tripo y Blender','Corregida y aprobada, con dos niveles de detalle; falta integrarla en el mapa',1],['Báscula','Tripo','Pendiente'],
 ['Puestos, comercio, carpa y escenario','Blender','Pendiente'],['Bandera, ofrenda y objetos de calle','Blender','Pendiente'],['Muros, puentes, Metro y fachadas','Blender','Pendiente'],['Palacio y ruinas','Blender','Pendiente'],['Caja eléctrica, lámpara y neones','Blender','Pendiente']],
 ([a,b,c,d])=>`<tr><td>${a}</td><td>${b}</td><td${d?' class="done"':''}>${c}</td></tr>`);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const seen=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){if(!v.src)v.src='modelos/'+v.dataset.v+'.mp4';if(!still&&!v.ended)v.play().catch(()=>{})}else v.pause()}},{rootMargin:'120px'});
-for(const v of document.querySelectorAll('#modelos video')){v.muted=v.playsInline=true;v.loop=/giro|piezas|caminar|retroceder|lado|trotar|esprintar|sigilo/.test(v.dataset.v);v.preload='none';v.poster='modelos/'+v.dataset.v+'.jpg';if(still)v.controls=true;seen.observe(v)}
+for(const v of document.querySelectorAll('#modelos video')){v.muted=v.playsInline=true;v.loop=/giro|piezas|portaarmas|caminar|retroceder|lado|trotar|esprintar|sigilo/.test(v.dataset.v);v.preload='none';v.poster='modelos/'+v.dataset.v+'.jpg';if(still)v.controls=true;seen.observe(v)}
 }</script>
 </body>
 </html>

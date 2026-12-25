@@ -36,6 +36,15 @@
 - [x] Animar a El Patrón con las mismas 17 animaciones.
 - [x] Diego aprobó a El Patrón.
 - [x] Los dos personajes pueden usar cualquier arma. En los videos llevan la Colibrí.
-- [ ] Animar a Luz y a El Patrón apuntando, disparando y recargando con la Jaguar y la Garza, cuando esas armas estén modeladas.
+- [ ] Animar a Luz y a El Patrón apuntando, disparando y recargando con la Jaguar y la Garza, que ya están modeladas.
+
+## 4. Armas
+
+- [x] Modelar la Jaguar y la Garza, con sus piezas móviles separadas y una versión ligera.
+- [x] Mostrar en video cómo giran, disparan y recargan.
+- [x] Diseñar el portaarmas y probar las tres armas, en la mano y en la cadera, con Luz y con El Patrón.
+- [ ] Diego revisa los modelos, los videos y el [portaarmas](planos/index.html#portaarmas).
+- [ ] Diego revisa las mecánicas propuestas de la [Jaguar](planos/index.html#modelo-jaguar) y la [Garza](planos/index.html#modelo-garza).
+- [ ] Poner el portaarmas en los archivos de Luz y El Patrón, en lugar de `ArmaTemporal`.
 
 Quedan fuera de estas entregas las mecánicas de combate y la sustitución del graybox en el juego.

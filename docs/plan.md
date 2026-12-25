@@ -18,7 +18,7 @@
 - [x] Verificar puertas, mirador, escaleras, galerías y conexiones de ambos puentes.
 - [x] Presentar GLB, fuente de Blender, giro y triángulos en un PR separado. La versión de cerca tiene 140,909 triángulos y la de distancia tiene 33,642.
 - [x] Diego autorizó la integración de la Catedral en el repositorio.
-- [x] Corregir la bóveda, las torres, la portada y el retablo. La versión de cerca tiene ahora 168,848 triángulos y la de distancia 37,726.
+- [x] Corregir la bóveda, las torres, la portada y el retablo. La versión de cerca tiene ahora 168,266 triángulos y la de distancia 37,727.
 - [ ] Diego revisa la corrección de la Catedral.
 - [ ] Probar el recorrido tras sustituir la geometría visible del mapa en una entrega posterior.
 

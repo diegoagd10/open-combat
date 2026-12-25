@@ -16,12 +16,12 @@ Propuesta para revisión de estilo. El exterior toma como referencia [la plaza](
 
 | Uso | Triángulos | Materiales | Bytes |
 | --- | ---: | ---: | ---: |
-| [Edificio completo](catedral.glb) | 168,848 | 16 | 13,002,656 |
-| [Exterior a distancia](catedral-lejos.glb) | 37,726 | 13 | 2,364,292 |
+| [Edificio completo](catedral.glb) | 168,266 | 16 | 5,938,776 |
+| [Exterior a distancia](catedral-lejos.glb) | 37,727 | 13 | 1,157,172 |
 
 El modelo de distancia conserva el contorno de los campanarios, las campanas, la cúpula, las portadas y los vitrales. Simplifica la talla, los remates y la vegetación. Para acercarse o recorrer la nave se necesita el modelo completo. Ambos comparten origen y escala.
 
-La fuente incluye módulos enlazados de bancas, pilares y campanarios. Las texturas originales están empaquetadas en Blender y en los GLB. La cantera y el pavimento del modelo completo tienen mapas de normales. La portada y el retablo usan color a 2048 px y normales a 1024 px. Las demás imágenes llegan a 1024 px por lado en la versión completa, y todas a 256 px en la lejana. Ambas usan colores de vértice y `KHR_mesh_quantization`, compatible con `GLTFLoader`.
+La fuente incluye módulos enlazados de bancas, pilares y campanarios. Las texturas originales están empaquetadas en Blender y en los GLB. La cantera y el pavimento del modelo completo tienen mapas de normales. La portada y el retablo usan color a 2048 px y normales a 1024 px. Las demás imágenes llegan a 1024 px por lado en la versión completa, y todas a 256 px en la lejana. Las imágenes son WebP. Ambas versiones usan colores de vértice, `KHR_mesh_quantization` y `EXT_meshopt_compression`. Para cargarlas, `GLTFLoader` necesita `setMeshoptDecoder` con el `MeshoptDecoder` que incluye Three.js. Los GLB y el archivo de Blender llevan dentro la nota de origen y derechos.
 
 Las imágenes fijas se renderizaron en Cycles. La colección de presentación guarda la peana, las luces y las cámaras. Los GLB incluyen materiales emisivos en vitrales, tubos, faroles y llamas. Las luces que iluminan el entorno y la peana se añaden solo en las vistas de revisión. El vídeo muestra el GLB completo en Three.js a 24 fotogramas por segundo.
 
@@ -29,7 +29,7 @@ Las imágenes fijas se renderizaron en Cycles. La colección de presentación gu
 
 - **Bóveda:** cada tramo entre pilares tiene ahora una bóveda de arista con nervaduras y clave. Se quitaron los picos sueltos sobre los pilares y el borde que colgaba.
 - **Torres:** el campanario es más angosto a partir de Y 16.2 y tiene un segundo cuerpo. La cruz llega a Y 35.9. El fuste, el mirador y la entrada no cambian.
-- **Portada y retablo:** se generaron en Tripo (HD v3.5) a partir del [kit](../../concept/zocalo/noche/kit-catedral.png) y se redujeron en Blender de 379,986 a 18,500 triángulos y de 392,538 a 16,500. El detalle perdido se conserva en los mapas de normales. Las portadas laterales y los santos junto a los rosetones reutilizan partes de esas dos piezas.
+- **Portada y retablo:** se generaron en Tripo (HD v3.5) a partir del [kit](../../concept/zocalo/noche/kit-catedral.png) y se redujeron en Blender de 379,986 a 18,500 triángulos y de 392,538 a 16,500. El detalle perdido se conserva en los mapas de normales. Lo que quedaba detrás del muro se recortó para que no asomara en los arcos. Las portadas laterales y los santos junto a los rosetones reutilizan partes de esas dos piezas.
 
 ## Encaje con el mapa
 

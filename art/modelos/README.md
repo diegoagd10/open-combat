@@ -18,6 +18,11 @@ Todos los derechos reservados. Lee la [licencia](LICENSE.md) antes de usarlos. P
 | `camion-caja.glb`, `camion-lona.glb`, `auto.glb` | Vehículos para el juego, en metros, con el origen en el piso y el frente hacia +X. |
 | `camion-caja-lejos.glb`, `camion-lona-lejos.glb`, `auto-lejos.glb` | Los mismos vehículos para verse a distancia: 4,000 triángulos cada camión y 1,200 el auto. |
 | `camion-caja-detallado.glb`, `camion-lona-detallado.glb`, `auto-detallado.glb` | Los mismos vehículos en alta resolución. |
+| `bateria.glb`, `carrete.glb`, `bascula.glb`, `calavera-cubica.glb` | Objetos para el juego hechos en Blender, en metros, con el origen en el piso y el frente hacia +X. |
+| `bateria.blend`, `carrete.blend`, `bascula.blend` | Los originales editables, con las piezas separadas y los materiales de Blender. |
+| `calavera-cubica.blend` | El original editable, en una sola malla y con la pintura incluida. |
+| `generador.glb`, `calavera.glb` | Objetos para el juego generados en Tripo, también en metros y con el frente hacia +X. |
+| `generador-detallado.glb`, `calavera-detallada.glb` | Los mismos dos objetos en alta resolución. |
 
 ## Animaciones de Luz y El Patrón
 
@@ -68,6 +73,7 @@ En los videos, los brazos de `CambiarArma` se ajustan para alcanzar cada arma. E
 | Parte | De dónde sale |
 |---|---|
 | Mallas, texturas y esqueleto | Tripo, plan de pago |
+| Batería, carrete, báscula y calavera cúbica | Modelados y pintados en Blender a partir del arte del proyecto |
 | Piernas y cuerpo de `Caminar`, `Sigilo`, `Retroceder`, `CaminarIzquierda` y `CaminarDerecha` | Captura de movimiento de [100STYLE](https://zenodo.org/records/8127870), de Ian Mason, Sebastian Starke y Taku Komura, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Postura de pie y balanceo de `Apuntar`, `Disparar`, `Recargar`, `Agacharse` y `CambiarArma`, y postura inicial de `Morir` | Captura de movimiento de 100STYLE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Postura de pie y torso de `Saltar`, `EsquivarIzquierda` y `EsquivarDerecha` | Captura de movimiento de 100STYLE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Las piernas y la trayectoria se hicieron en Blender |

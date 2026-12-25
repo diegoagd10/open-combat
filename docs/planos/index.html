@@ -115,7 +115,7 @@ section a{color:inherit;text-underline-offset:3px}
     <a href="#armas">Armas</a><a href="#objetos">Objetos y arquitectura</a>
     <a href="#entregas">Menú y música de inicio</a><a href="#sonido">Música y efectos</a><a href="../../art/assets.json">Inventario JSON</a>
   </nav>
-  <nav aria-label="Modelos 3D"><a href="#modelo-luz">Luz en 3D</a><a href="#animaciones">Animaciones de Luz</a><a href="#modelo-patron">El Patrón en 3D</a><a href="#animaciones-patron">Animaciones de El Patrón</a><a href="#modelo-colibri">Colibrí en 3D</a><a href="#mecanicas">Mecánicas de la Colibrí</a><a href="#modelo-jaguar">Jaguar en 3D</a><a href="#modelo-garza">Garza en 3D</a><a href="#portaarmas">Portaarmas</a><a href="#modelo-taxi">Taxi en 3D</a><a href="#modelo-vehiculos">Camiones y auto en 3D</a><a href="#revisar">Qué revisar</a><a href="#estado">Estado de los assets</a></nav>
+  <nav aria-label="Modelos 3D"><a href="#modelo-luz">Luz en 3D</a><a href="#animaciones">Animaciones de Luz</a><a href="#modelo-patron">El Patrón en 3D</a><a href="#animaciones-patron">Animaciones de El Patrón</a><a href="#modelo-colibri">Colibrí en 3D</a><a href="#mecanicas">Mecánicas de la Colibrí</a><a href="#modelo-jaguar">Jaguar en 3D</a><a href="#modelo-garza">Garza en 3D</a><a href="#portaarmas">Portaarmas</a><a href="#modelo-taxi">Taxi en 3D</a><a href="#modelo-vehiculos">Camiones y auto en 3D</a><a href="#modelo-objetos">Objetos en 3D</a><a href="#revisar">Qué revisar</a><a href="#estado">Estado de los assets</a></nav>
   <section id="entregas">
     <div class="head">
       <div><h2>Menú del Zócalo</h2><p>Iniciar → Nueva partida → Jugar abre el mapa de prueba en gris.</p></div>
@@ -629,6 +629,44 @@ section a{color:inherit;text-underline-offset:3px}
     </tbody></table>
     <p>El ancho incluye los espejos. El mapa no cambia. Cada vehículo conserva sus proporciones y tendrá su propia caja de colisión, como el taxi.</p>
   </section>
+  <section id="modelo-objetos">
+    <h2>Objetos en 3D</h2>
+    <p>El generador y la calavera se generaron en Tripo. Los otros cuatro se modelaron en Blender. Los videos muestran la versión para el juego. El arte no enseña la parte de atrás, así que en todos es una propuesta.</p>
+    <div class="pair">
+      <figure><video data-v="giro-bateria" controls></video><figcaption><strong>Batería con la X</strong> 9,000 triángulos. La X, el medidor y los cables están encendidos.</figcaption></figure>
+      <figure><img src="modelos/arte-bateria.jpg" alt="Arte conceptual de la batería con la X" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+    </div>
+    <div class="pair">
+      <figure><video data-v="giro-generador" controls></video><figcaption><strong>Generador</strong> 12,000 triángulos. El foco del tablero está encendido.</figcaption></figure>
+      <figure><img src="modelos/arte-generador.jpg" alt="Arte conceptual del generador" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+    </div>
+    <div class="pair">
+      <figure><video data-v="giro-carrete" controls></video><figcaption><strong>Carrete</strong> 10,000 triángulos.</figcaption></figure>
+      <figure><img src="modelos/arte-carrete.jpg" alt="Arte conceptual del carrete de cable" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+    </div>
+    <div class="pair">
+      <figure><video data-v="giro-bascula" controls></video><figcaption><strong>Báscula</strong> 6,660 triángulos. Los números de la carátula, ilegibles en el arte, ahora van del 0 al 11.</figcaption></figure>
+      <figure><img src="modelos/arte-bascula.jpg" alt="Arte conceptual de la báscula" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+    </div>
+    <div class="pair">
+      <figure><video data-v="giro-calavera" controls></video><figcaption><strong>Calavera</strong> 6,000 triángulos.</figcaption></figure>
+      <figure><img src="modelos/arte-calavera.jpg" alt="Arte conceptual de la calavera pintada" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+    </div>
+    <div class="pair">
+      <figure><video data-v="giro-calavera-cubica" controls></video><figcaption><strong>Calavera cúbica</strong> 1,560 triángulos. Corona la Ofrenda. La pintura se dibujó de nuevo.</figcaption></figure>
+      <figure><img src="modelos/arte-calavera-cubica.jpg" alt="Arte conceptual de la calavera cúbica" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+    </div>
+    <h3>Medidas propuestas</h3>
+    <table><thead><tr><th>Modelo</th><th>Largo × ancho × alto</th></tr></thead><tbody>
+      <tr><td>Batería con la X</td><td>0.21 × 0.40 × 0.48 m</td></tr>
+      <tr><td>Generador</td><td>0.56 × 1.00 × 0.96 m</td></tr>
+      <tr><td>Carrete</td><td>0.41 × 0.44 × 0.51 m</td></tr>
+      <tr><td>Báscula</td><td>0.28 × 0.28 × 0.38 m</td></tr>
+      <tr><td>Calavera</td><td>0.40 × 0.31 × 0.35 m</td></tr>
+      <tr><td>Calavera cúbica</td><td>1.86 × 1.86 × 2.10 m</td></tr>
+    </tbody></table>
+    <p>En el mapa, la calavera cúbica es un bloque de 2.4 × 2.4 × 2.1 m. El modelo tiene la misma altura y es más angosto, para conservar las proporciones del arte.</p>
+  </section>
   <section id="revisar">
     <h2>Qué revisar</h2>
     <p>Lo que cambies aquí se aplica a los demás assets antes de generarlos.</p>
@@ -644,6 +682,8 @@ section a{color:inherit;text-underline-offset:3px}
       <div><h3>Detalles por corregir</h3><ul>
         <li>La placa trasera del taxi salió inventada e ilegible.</li>
         <li>El camión de lona salió un poco más corto que en el arte.</li>
+        <li>La luz turquesa de la batería se ve más pálida que en el arte.</li>
+        <li>La báscula tiene menos óxido que en el arte.</li>
         <li>Los videos de Luz y El Patrón de arriba todavía muestran el bloque gris al cambiar de arma. El <a href="#portaarmas">portaarmas</a> lo reemplaza al integrarlo en sus archivos.</li>
         <li>Tripo inventó un tubo de cobre a cada lado de la Jaguar. Se quitó en Blender.</li>
         <li>Caer según el terreno y el golpe se resuelve en el juego. Este video muestra una sola caída.</li>
@@ -655,7 +695,7 @@ section a{color:inherit;text-underline-offset:3px}
   </section>
   <section id="estado">
     <h2>Estado de los assets</h2>
-    <p>Van unos 745 créditos de Tripo, calculados con sus precios de referencia. La conexión no muestra el cobro real.</p>
+    <p>Van unos 835 créditos de Tripo, calculados con sus precios de referencia. La conexión no muestra el cobro real.</p>
     <table><thead><tr><th>Asset</th><th>Se hace en</th><th>Estado</th></tr></thead>
       <tbody>
         <tr><td><a href="#entregas">Menú y fondo de Luz</a></td><td>Vite y Blender</td><td class="done">Prototipo navegable</td></tr>
@@ -863,9 +903,9 @@ rows('porta',[['portaarmas-luz','Luz: Colibrí y Jaguar','Vista desde atrás y d
 rows('lista',[
 ['Luz','Tripo, Blender y capturas','Aprobada, con 17 animaciones',1],['Colibrí','Tripo y Blender','Lista para revisar; falta versión ligera',1],['Taxi','Tripo y Blender','Listo para revisar; falta versión ligera',1],
 ['Banco de sonido, 18 audios','Sound','Listo; recarga y cambio de arma provisionales, aparte',1],
-['El Patrón','Tripo, Blender y capturas','Aprobado, con las mismas 17 animaciones que Luz',1],['Garza, rifle','Tripo y Blender','Lista para revisar, con versión ligera',1],['Jaguar, escopeta','Tripo y Blender','Lista para revisar, con versión ligera',1],['Portaarmas','Blender','Listo para revisar; falta integrarlo en los personajes',1],
-['Camión de caja, camión de lona y auto','Tripo y Blender','Listos, con versión de lejos',1],['Batería con la X, generador y carrete','Tripo','Pendiente'],['Calavera y calavera cúbica','Tripo','Pendiente'],['Catedral, portada y retablo','Tripo y Blender','Corregida y aprobada, con dos niveles de detalle; falta integrarla en el mapa',1],['Báscula','Tripo','Pendiente'],
-['Puestos, comercio, carpa y escenario','Blender','Pendiente'],['Bandera, ofrenda y objetos de calle','Blender','Pendiente'],['Muros, puentes, Metro y fachadas','Blender','Pendiente'],['Palacio Nacional','Tripo y Blender','Aprobado; falta integrarlo en el mapa',1],['Ayuntamiento','Blender y campana de Tripo del Palacio','Listo para revisar',1],['Ruinas','Blender','Pendiente'],['Caja eléctrica, lámpara y neones','Blender','Pendiente']],
+['El Patrón','Tripo, Blender y capturas','Aprobado, con las mismas 17 animaciones que Luz',1],['Garza, rifle','Tripo y Blender','Aprobada, con versión ligera',1],['Jaguar, escopeta','Tripo y Blender','Aprobada, con versión ligera',1],['Portaarmas','Blender','Aprobado; falta integrarlo en los personajes',1],
+['Camión de caja, camión de lona y auto','Tripo y Blender','Listos, con versión de lejos',1],['Batería con la X y carrete','Blender','Listos y aprobados',1],['Generador','Tripo y Blender','Listo y aprobado',1],['Calavera','Tripo y Blender','Lista y aprobada',1],['Calavera cúbica','Blender','Lista y aprobada',1],['Catedral, portada y retablo','Tripo y Blender','Corregida y aprobada, con dos niveles de detalle; falta integrarla en el mapa',1],['Báscula','Blender','Lista y aprobada',1],
+['Puestos, comercio, carpa y escenario','Blender','Pendiente'],['Bandera, ofrenda y objetos de calle','Blender','Pendiente'],['Muros, puentes, Metro y fachadas','Blender','Pendiente'],['Palacio Nacional','Tripo y Blender','Aprobado; falta integrarlo en el mapa',1],['Ayuntamiento','Blender y campana de Tripo del Palacio','Aprobado; falta integrarlo en el mapa',1],['Ruinas','Blender','Pendiente'],['Caja eléctrica, lámpara y neones','Blender','Pendiente']],
 ([a,b,c,d])=>`<tr><td>${a}</td><td>${b}</td><td${d?' class="done"':''}>${c}</td></tr>`);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const seen=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){if(!v.src)v.src='modelos/'+v.dataset.v+'.mp4';if(!still&&!v.ended)v.play().catch(()=>{})}else v.pause()}},{rootMargin:'120px'});

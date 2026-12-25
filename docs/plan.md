@@ -37,7 +37,7 @@
 - [x] Revisar [el relieve, los arcos y los marcos](../art/models/ayuntamiento/README.md#portada-y-balcones) de frente y desde abajo. Comprobar los 22 vanos y los 14 peldaños en ambos GLB.
 - [x] Enderezar la campana, unificar el estuco de la planta baja y dar apoyo a las vigas en ambos modelos. [Ver los acercamientos y la comparativa](../art/models/ayuntamiento/README.md#correcciones-del-modelo).
 - [x] [Recorrer el patio, la escalera y ambos puentes con el personaje](../art/models/ayuntamiento/recorrido.jpg) en una prueba local del modelo sobre las colisiones del mapa.
-- [ ] Obtener la aprobación de Diego antes de integrar el Ayuntamiento y continuar con Portales.
+- [x] Obtener la aprobación de Diego antes de integrar el Ayuntamiento y continuar con Portales.
 
 ## 3. Personajes · [PR #7](https://github.com/diegoagd10/open-combat/pull/7), [PR #8](https://github.com/diegoagd10/open-combat/pull/8) y [PR #12](https://github.com/diegoagd10/open-combat/pull/12)
 
@@ -59,8 +59,8 @@
 - [x] Modelar la Jaguar y la Garza, con sus piezas móviles separadas y una versión ligera.
 - [x] Mostrar en video cómo giran, disparan y recargan.
 - [x] Diseñar el portaarmas y probar las tres armas, en la mano y guardadas, con Luz y con El Patrón.
-- [ ] Diego revisa los modelos, los videos y el [portaarmas](planos/index.html#portaarmas).
-- [ ] Diego revisa las mecánicas propuestas de la [Jaguar](planos/index.html#modelo-jaguar) y la [Garza](planos/index.html#modelo-garza).
+- [x] Diego aprobó los modelos, los videos y el [portaarmas](planos/index.html#portaarmas).
+- [x] Diego aprobó las mecánicas propuestas de la [Jaguar](planos/index.html#modelo-jaguar) y la [Garza](planos/index.html#modelo-garza).
 - [ ] Poner el portaarmas en los archivos de Luz y El Patrón, en lugar de `ArmaTemporal`.
 - [ ] Pasar a `CambiarArma` los ajustes de manos que hoy solo están en los videos. Con la animación original, el brazo izquierdo de El Patrón entra unos 7 cm en la Jaguar y en la Garza al soltarlas.
 
@@ -75,5 +75,12 @@
   - Dar al auto una caja para el cofre y otra para la cabina, para poder disparar por encima y subirse.
   - Revisar los tres camiones cercanos a un segundo piso. El techo del camión de caja sube de 3 a 3.8 m y podría abrir un atajo.
   - Usar la versión de lejos a distancia. Con la de cerca, los 44 vehículos suman unos 620,000 triángulos.
+
+## 6. Objetos · [PR #18](https://github.com/diegoagd10/open-combat/pull/18)
+
+- [x] Modelar la batería con la X, el carrete, la báscula y la calavera cúbica en Blender.
+- [x] Generar el generador y la calavera en Tripo, un intento cada uno, unos 90 créditos en total según la tarifa publicada.
+- [x] Diego aprobó los seis modelos. [Verlos junto al arte](planos/index.html#modelo-objetos).
+- [ ] Ponerlos en el mapa en una entrega posterior. La calavera cúbica mide 1.86 m de ancho y el bloque que sustituye mide 2.4 m. El cubo queda en el aire alrededor de la mandíbula, así que necesita flores o una base debajo.
 
 Quedan fuera de estas entregas las mecánicas de combate y la sustitución del graybox en el juego.

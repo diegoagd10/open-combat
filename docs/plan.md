@@ -13,21 +13,24 @@
 - [x] Diego autorizó la integración del menú.
 - [x] Rehacer el intro: vuelve la luz al Zócalo y Luz toma guardia frente a la Catedral. Diego aprobó la secuencia.
 
-## 2. Edificios · [PR #6](https://github.com/diegoagd10/open-combat/pull/6)
+## 2. Edificios · [PR #6](https://github.com/diegoagd10/open-combat/pull/6) y [PR #9](https://github.com/diegoagd10/open-combat/pull/9)
 
 - [x] Modelar solo la Catedral con el kit nocturno y las cotas de `src/zocalo.ts`.
 - [x] Verificar puertas, mirador, escaleras, galerías y conexiones de ambos puentes.
 - [x] Presentar GLB, fuente de Blender, giro y triángulos en un PR separado. La versión de cerca tiene 140,909 triángulos y la de distancia tiene 33,642.
 - [x] Diego autorizó la integración de la Catedral en el repositorio.
-- [ ] Corregir la Catedral según la revisión de Diego.
-- [ ] Probar el recorrido tras sustituir la geometría visible del mapa en una entrega posterior.
+- [x] Corregir la bóveda y las torres en Blender, y rehacer la portada y el retablo con Tripo. La versión de cerca tiene ahora 168,266 triángulos y 5.94 MB, y la de distancia 37,727 y 1.16 MB.
+- [x] Diego aprobó la corrección de la Catedral.
+- [ ] Probar el recorrido tras sustituir la geometría visible del mapa en una entrega posterior. Ajustar entonces las colisiones de las torres sobre la cubierta, porque ahora son más angostas.
 
-## 3. Personajes · [PR #7](https://github.com/diegoagd10/open-combat/pull/7)
+## 3. Personajes · [PR #7](https://github.com/diegoagd10/open-combat/pull/7) y [PR #8](https://github.com/diegoagd10/open-combat/pull/8)
 
 - [x] La cámara principal es en tercera persona.
 - [x] Los personajes pueden saltar y esquivar con un brinco a la izquierda o a la derecha. No ruedan.
-- [x] Animar a Luz con las 14 animaciones.
-- [ ] Decidir si se agrega caminar de lado y hacia atrás mientras apunta.
-- [ ] Hacer a El Patrón con las mismas 14 animaciones.
+- [x] Animar a Luz con las 17 animaciones, incluidas caminar de lado y hacia atrás mientras apunta.
+- [x] Diego aprobó las animaciones de Luz.
+- [ ] Decidir la tecla del esquive y la espera entre esquives. La propuesta es doble toque de la tecla de lado y 1 s de espera.
+- [ ] Modelar a El Patrón y mostrarlo a Diego antes de animarlo.
+- [ ] Animar a El Patrón con las mismas 17 animaciones.
 
 Quedan fuera de estas entregas las mecánicas de combate y la sustitución del graybox en el juego.

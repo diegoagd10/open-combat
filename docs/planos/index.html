@@ -363,12 +363,13 @@ section a{color:inherit;text-underline-offset:3px}
         <figcaption><strong>Interior</strong>Vista de Blender con iluminación de presentación.</figcaption>
       </figure>
     </div>
-    <p>Se comprobaron los once huecos, las plataformas y los peldaños. Falta integrar el modelo en el juego y recorrerlo.</p>
+    <p>La versión corregida tiene bóvedas de arista, torres más esbeltas, y portada y retablo de Tripo, por unos 90 créditos según sus precios de referencia. Se comprobó que los pasos siguen libres. <a href="../../art/models/catedral/antes-y-despues.jpg">Comparar con el concepto y la versión anterior</a>. Falta integrar el modelo en el juego y recorrerlo.</p>
+    <p>Esta cantidad de triángulos vale solo para la Catedral, por ser el edificio principal. Para los demás edificios con interior se proponen de 40 a 60 mil triángulos y de 2 a 3 MB.</p>
     <table>
       <thead><tr><th>Modelo</th><th>Triángulos</th><th>Peso</th></tr></thead>
       <tbody>
-        <tr><td><a download href="../../art/models/catedral/catedral.glb">GLB completo</a></td><td>140,909</td><td>10.06 MB</td></tr>
-        <tr><td><a download href="../../art/models/catedral/catedral-lejos.glb">GLB de lejos</a></td><td>33,642</td><td>1.94 MB</td></tr>
+        <tr><td><a download href="../../art/models/catedral/catedral.glb">GLB completo</a></td><td>168,266</td><td>5.94 MB</td></tr>
+        <tr><td><a download href="../../art/models/catedral/catedral-lejos.glb">GLB de lejos</a></td><td>37,727</td><td>1.16 MB</td></tr>
       </tbody>
     </table>
     <p><a download href="../../art/models/catedral/catedral.blend">Fuente de Blender</a> · <a href="../../art/models/catedral/README.md">Medidas y comprobaciones</a> · <a href="../../art/modelos/LICENSE.md">Todos los derechos reservados</a></p>
@@ -397,6 +398,7 @@ section a{color:inherit;text-underline-offset:3px}
       <div><h3>Movimiento</h3><table class="num"><tbody>
         <tr><td>Sigilo</td><td>1 m/s</td></tr>
         <tr><td>Caminar</td><td>1.7 m/s</td></tr>
+        <tr><td>Caminar de lado o hacia atrás, apuntando</td><td>1.2 m/s</td></tr>
         <tr><td>Trotar</td><td>4.3 m/s</td></tr>
         <tr><td>Esprintar</td><td>7.5 m/s</td></tr>
         <tr><td>Baja al agacharse</td><td>0.35 m</td></tr>
@@ -405,8 +407,8 @@ section a{color:inherit;text-underline-offset:3px}
   </section>
   <section id="animaciones">
     <h2>Animaciones de Luz</h2>
-    <p>Son 14, y todos los personajes llevarán las mismas. Cada video muestra dos ángulos a la vez. Los de movimiento se repiten solos. Los demás se detienen al terminar y se repiten con el botón de reproducir. Empiezan sin sonido. Actívalo en los marcados «con sonido».</p>
-    <p>Caminar, sigilo y trotar parten del movimiento capturado de personas reales. La postura de apuntar, disparar, recargar, agacharse y cambiar de arma también. En saltar y esquivar, la captura mueve el torso, y las piernas se animaron para el alto y la distancia del juego. Los brazos, las manos y el arma se animaron aparte. Capturas: <a href="https://zenodo.org/records/8127870">100STYLE</a>, de Ian Mason, Sebastian Starke y Taku Komura (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), y <a href="https://accad.osu.edu/research/motion-lab/mocap-system-and-data">Open Motion Project</a>, de ACCAD, The Ohio State University (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), <a href="../../art/modelos/README.md#capturas-usadas">adaptadas a Luz</a>.</p>
+    <p>Son 17, y todos los personajes llevarán las mismas. Cada video muestra dos ángulos a la vez. Los de movimiento se repiten solos. Los demás se detienen al terminar y se repiten con el botón de reproducir. Empiezan sin sonido. Actívalo en los marcados «con sonido».</p>
+    <p>Caminar en todas las direcciones, sigilo y trotar parten del movimiento capturado de personas reales. La postura de apuntar, disparar, recargar, agacharse y cambiar de arma también. En cambiar de arma, el brazo derecho y el torso siguen a una persona que saca un arma. Morir usa una animación completa hecha para juegos, con brazos y manos incluidos. En saltar y esquivar, la captura mueve el torso, y las piernas se animaron para el alto y la distancia del juego. En las demás, los brazos, las manos y el arma se animaron aparte. Fuentes: <a href="https://zenodo.org/records/8127870">100STYLE</a>, de Ian Mason, Sebastian Starke y Taku Komura (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); <a href="https://accad.osu.edu/research/motion-lab/mocap-system-and-data">Open Motion Project</a>, de ACCAD, The Ohio State University (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>); <a href="http://mocap.cs.cmu.edu/">mocap.cs.cmu.edu</a>, de Carnegie Mellon University, creada con fondos de NSF EIA-0196217 (se permite en juegos; no se permite revender los datos), y <a href="https://quaternius.com/packs/universalanimationlibrary.html">Universal Animation Library</a>, de Quaternius (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). Todas están <a href="../../art/modelos/README.md#capturas-usadas">adaptadas a Luz</a>.</p>
     <div class="clips" id="clips"></div>
   </section>
   <section id="modelo-colibri">
@@ -476,17 +478,14 @@ section a{color:inherit;text-underline-offset:3px}
     <p>Lo que cambies aquí se aplica a los demás assets antes de generarlos.</p>
     <div class="cols">
       <div><h3>Decisiones de estilo</h3><ul>
-        <li>Proporciones y cara de Luz</li>
         <li>Nivel de desgaste y color de la Colibrí</li>
         <li>Intensidad de las luces turquesa</li>
-        <li>Peso y velocidad de las animaciones</li>
         <li>Cadencia, tambor y tiempo de recarga</li>
-        <li>Distancia del esquive: 1.8 m</li>
-        <li>Propuesta: caminar de lado y hacia atrás mientras apunta. En tercera persona se nota si faltan. Aún no están hechas.</li>
+        <li>Propuesta: esquivar con doble toque de la tecla de lado, con 1 s de espera entre esquives. Así no hace falta otra tecla.</li>
       </ul></div>
       <div><h3>Detalles por corregir</h3><ul>
         <li>La placa trasera del taxi salió inventada e ilegible.</li>
-        <li>El arma gris del cambio de arma es un bloque temporal. Se reemplaza al generar la Jaguar o la Garza.</li>
+        <li>El arma gris del cambio de arma es un bloque temporal. Aparece de la nada y flota junto a la cadera. Al generar la Jaguar o la Garza llevará correa o funda, y se verá guardada en todas las animaciones.</li>
         <li>Caer según el terreno y el golpe se resuelve en el juego. Este video muestra una sola caída.</li>
         <li>El fogonazo es una forma sencilla. El efecto final se hace en el juego.</li>
         <li>Los sonidos de recarga y cambio de arma son provisionales y no están en el banco. Falta el de disparo sin munición.</li>
@@ -670,18 +669,21 @@ const fig=([v,t,d])=>`<figure><video data-v="${v}" controls aria-label="${t}"></
 rows('clips',[
 ['luz-sigilo','Sigilo','1 m/s. Agachada y encorvada, sin dejar de apuntar. Con sonido, y con los pasos más suaves.'],
 ['luz-caminar','Caminar','1.7 m/s. Encorvada, con el arma lista. Con sonido.'],
+['luz-retroceder','Caminar hacia atrás','1.2 m/s, sin dejar de apuntar. Con sonido.'],
+['luz-ladoizq','Caminar a la izquierda','1.2 m/s, sin dejar de apuntar. Con sonido.'],
+['luz-ladoder','Caminar a la derecha','1.2 m/s, sin dejar de apuntar. Con sonido.'],
 ['luz-trotar','Trotar','4.3 m/s, con el arma cruzada. Con sonido.'],
 ['luz-esprintar','Esprintar','7.5 m/s, con zancada más larga y el torso inclinado. Con sonido.'],
-['luz-saltar','Saltar','Sube 1 m y dura 0.67 s en el aire, igual que en el mapa. Con sonido.'],
-['luz-esquivarizq','Esquivar a la izquierda','Brinco de 1.8 m para evitar las balas. Baja un poco el arma y vuelve a apuntar. Con sonido.'],
+['luz-saltar','Saltar','Despega en 0.12 s, sube 1 m y dura 0.67 s en el aire, igual que en el mapa. Con sonido.'],
+['luz-esquivarizq','Esquivar a la izquierda','Brinco de 3 m en 0.6 s para evitar las balas. Baja un poco el arma y vuelve a apuntar. Con sonido.'],
 ['luz-esquivarder','Esquivar a la derecha','El mismo brinco hacia el otro lado. Con sonido.'],
 ['luz-apuntar','Apuntar','Sube el arma en 0.3 s, con la mira a la altura del ojo, y la vuelve a bajar.'],
 ['luz-disparar','Disparar','Ráfaga de 9 disparos con el dedo en el gatillo. La luz del tambor baja. Con sonido.'],
 ['luz-recargar','Recargar','2.8 s. Suelta el tambor vacío y toma otro del cinturón. Con sonido provisional.'],
 ['luz-agacharse','Agacharse','Baja en 0.55 s con un pie atrás, sin dejar de apuntar, y se levanta.'],
-['luz-cambiar','Cambiar de arma','2.6 s. Guarda la Colibrí en la cadera y saca la otra por el costado. Con sonido provisional.'],
+['luz-cambiar','Cambiar de arma','2.1 s. La mano izquierda baja la Colibrí a su costado y la derecha saca la otra de la cadera. Con sonido provisional.'],
 ['luz-dano','Recibir daño','1.7 s. El golpe le mueve hombros, torso y cadera, sin soltar el arma. Con sonido.'],
-['luz-morir','Morir','3.2 s. Cae de rodillas, suelta el arma y termina boca abajo. Con sonido.']],fig);
+['luz-morir','Morir','2.9 s. Recula, suelta el arma, cae de espaldas y queda tendida con los brazos sueltos. Con sonido.']],fig);
 rows('arma',[
 ['colibri-piezas','Piezas separadas','Tambor, gatillo y boca se mueven por su cuenta.'],
 ['colibri-disparo','Disparo','2 s a 600 disparos por minuto. Gasta 20 cargas. Con sonido.'],
@@ -691,15 +693,15 @@ rows('recarga',[['Inclina el arma',.1,.4],['Saca el tambor vacío y lo suelta',.
 const pts=[...Array(20)].map((_,i)=>[1.2*Math.sin(i*.55)*Math.min(1,i/5),i*.45]),X=x=>210+x*30,Y=y=>272-y*28;
 $('patron').innerHTML=[0,3,6,9].map(y=>`<path d="M70 ${Y(y)}H350" stroke="light-dark(#d8d8d4,#3b3b39)"/><text x="62" y="${Y(y)+4}" text-anchor="end">${y}°</text>`).join('')+`<path d="M${pts.map(([x,y])=>X(x)+' '+Y(y)).join('L')}" fill="none" stroke="var(--soft)"/>`+pts.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="4.5" fill="var(--ink)"/>`).join('')+`<text x="${X(0)+12}" y="${Y(0)+18}">Primer disparo</text>`;
 rows('lista',[
-['Luz','Tripo, Blender y capturas','Con movimiento capturado, lista para revisar',1],['Colibrí','Tripo y Blender','Lista para revisar; falta versión ligera',1],['Taxi','Tripo y Blender','Listo para revisar; falta versión ligera',1],
+['Luz','Tripo, Blender y capturas','Aprobada, con 17 animaciones',1],['Colibrí','Tripo y Blender','Lista para revisar; falta versión ligera',1],['Taxi','Tripo y Blender','Listo para revisar; falta versión ligera',1],
 ['Banco de sonido, 18 audios','Sound','Listo; recarga y cambio de arma provisionales, aparte',1],
-['El Patrón','Tripo y Blender','Pendiente; llevará las mismas 14 animaciones que Luz, con el mismo método y las mismas capturas'],['Garza, rifle','Tripo y Blender','Pendiente'],['Jaguar, escopeta','Tripo y Blender','Pendiente'],
-['Camión de caja, camión de lona y auto','Tripo y Blender','Pendiente'],['Batería con la X, generador y carrete','Tripo','Pendiente'],['Calavera y calavera cúbica','Tripo','Pendiente'],['Catedral, portada y retablo','Blender','Dos niveles de detalle listos; faltan correcciones e integrarla en el mapa',1],['Báscula','Tripo','Pendiente'],
+['El Patrón','Tripo y Blender','En proceso; primero el modelo y después las mismas 17 animaciones que Luz'],['Garza, rifle','Tripo y Blender','Pendiente'],['Jaguar, escopeta','Tripo y Blender','Pendiente'],
+['Camión de caja, camión de lona y auto','Tripo y Blender','Pendiente'],['Batería con la X, generador y carrete','Tripo','Pendiente'],['Calavera y calavera cúbica','Tripo','Pendiente'],['Catedral, portada y retablo','Tripo y Blender','Corregida y aprobada, con dos niveles de detalle; falta integrarla en el mapa',1],['Báscula','Tripo','Pendiente'],
 ['Puestos, comercio, carpa y escenario','Blender','Pendiente'],['Bandera, ofrenda y objetos de calle','Blender','Pendiente'],['Muros, puentes, Metro y fachadas','Blender','Pendiente'],['Palacio y ruinas','Blender','Pendiente'],['Caja eléctrica, lámpara y neones','Blender','Pendiente']],
 ([a,b,c,d])=>`<tr><td>${a}</td><td>${b}</td><td${d?' class="done"':''}>${c}</td></tr>`);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const seen=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){if(!v.src)v.src='modelos/'+v.dataset.v+'.mp4';if(!still&&!v.ended)v.play().catch(()=>{})}else v.pause()}},{rootMargin:'120px'});
-for(const v of document.querySelectorAll('#modelos video')){v.muted=v.playsInline=true;v.loop=/giro|piezas|caminar|trotar|esprintar|sigilo/.test(v.dataset.v);v.preload='none';v.poster='modelos/'+v.dataset.v+'.jpg';if(still)v.controls=true;seen.observe(v)}
+for(const v of document.querySelectorAll('#modelos video')){v.muted=v.playsInline=true;v.loop=/giro|piezas|caminar|retroceder|lado|trotar|esprintar|sigilo/.test(v.dataset.v);v.preload='none';v.poster='modelos/'+v.dataset.v+'.jpg';if(still)v.controls=true;seen.observe(v)}
 }</script>
 </body>
 </html>

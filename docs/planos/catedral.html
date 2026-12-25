@@ -109,6 +109,7 @@
   <script type="module">
     import * as T from 'three';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     try {
       const scene = new T.Scene(),
@@ -152,9 +153,9 @@
         scene.add(l);
       }
       const views = [
-        [[105, 18, 92], [89, 11.7, 24], 43],
+        [[106, 18, 100], [89, 15.6, 24], 43],
         [[80, 6, 55], [81, 7.9, 38], 49],
-        [[65, 18, 54], [69, 19.6, 35.75], 43],
+        [[61, 23, 64], [69.4, 25.4, 35.75], 43],
         [[106, 30, 32], [89, 19, 15], 43],
         [[89, 1.75, 22], [89, 5, 3], 64],
         [[90, 3.4, 14.2], [89, 6.9, 2], 65],
@@ -192,7 +193,9 @@
       resize();
       controls.addEventListener('change', draw);
       buttons.forEach((b, i) => (b.onclick = () => select(i)));
-      const model = await new GLTFLoader().loadAsync('../../art/models/catedral/catedral.glb');
+      const model = await new GLTFLoader()
+        .setMeshoptDecoder(MeshoptDecoder)
+        .loadAsync('../../art/models/catedral/catedral.glb');
       scene.add(model.scene);
       draw();
       document.getElementById('stats').textContent =

@@ -54,7 +54,7 @@ Los nombres de los planos, la tabla de superficies y la de puentes se cambian a 
 
 El código usa la licencia [MIT](LICENSE).
 
-Los modelos 3D, incluida la Catedral, y sus videos, incluidos los de Luz en el menú, tienen [todos los derechos reservados](art/modelos/LICENSE.md). Puedes verlos y usarlos para jugar y desarrollar open-combat. No puedes usarlos en otros proyectos ni para entrenar inteligencia artificial. Las capturas de movimiento de 100STYLE y ACCAD que usan algunas animaciones conservan su [licencia CC BY](art/modelos/LICENSE.md#capturas-de-movimiento-de-terceros).
+Los modelos 3D, incluida la Catedral, y sus videos, incluidos los de Luz en el menú, tienen [todos los derechos reservados](art/modelos/LICENSE.md). Puedes verlos y usarlos para jugar y desarrollar open-combat. No puedes usarlos en otros proyectos ni para entrenar inteligencia artificial. Las animaciones y capturas de movimiento de otros autores que usa Luz (100STYLE, ACCAD, CMU y Quaternius) conservan su [propia licencia](art/modelos/LICENSE.md#capturas-de-movimiento-de-terceros).
 
 La música y los efectos, incluido Guardia, el tema del menú, se generaron con ChatGPT. Su [origen y permisos](art/audio/README.md#origen-y-permisos) están documentados.
 

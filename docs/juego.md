@@ -43,14 +43,14 @@ La historia ya está en el documento: tras el apagón, La Red de Luz y La Serpie
 | Fuego amigo | No hace daño. **Decidido** |
 
 - **Cómo se inicia:** en «Nueva partida» eliges bando, dos de las tres armas y dificultad. El recorrido libre se conserva como opción aparte.
-- **Salidas:** hoy el mapa tiene un solo punto de inicio, en la avenida sur. Hay que crear los de cada equipo, a unos 120 m uno del otro, con estas [coordenadas](#puntos-de-salida-y-regreso).
-- **Revivir:** se usa un punto a más de 30 m de cualquier rival y fuera de su vista, de preferencia cerca de un compañero. Si ninguno cumple, el más lejano a los rivales. Todavía no existen: hay que crear los 16 de la [lista](#puntos-de-salida-y-regreso).
+- **Salidas:** cada equipo tiene las suyas, a unos 120 m de las del otro, en estas [coordenadas](#puntos-de-salida-y-regreso).
+- **Revivir:** se usa un punto a más de 30 m de cualquier rival y fuera de su vista, de preferencia cerca de un compañero. Si ninguno cumple, el más lejano a los rivales. Los 16 están en la [lista](#puntos-de-salida-y-regreso).
 - **Para que la partida no se detenga:** los bots siempre [salen a buscar](#bots) al otro equipo. Además, cuando a un equipo solo le queda una persona y ninguna vida por usar, la pantalla dice en qué zona está cada 15 s.
 - **Al terminar:** quién ganó, derribos y vidas de cada uno, con «Jugar otra vez» y «Volver al menú».
 
 ### Puntos de salida y regreso
 
-Son coordenadas del mapa en metros, `x, z`. Se comprobó que cada punto tiene espacio alrededor y que se llega a pie desde el inicio actual.
+Son coordenadas del mapa en metros, `x, z`. Se comprobó que cada punto tiene espacio alrededor y que se llega a pie desde la avenida sur.
 
 | Uso | Puntos |
 |---|---|
@@ -280,7 +280,7 @@ Las animaciones se hacen en Blender, con capturas de movimiento de licencia libr
 | Caída hacia adelante | Captura de una persona que se levanta, al revés: cae de rodillas y luego de frente. El arma se suelta a los 0.33 s |
 | Victoria y derrota | Blender, con el balanceo de la captura de reposo. Luz alza el arma y el puño, y al perder baja la cabeza. El Patrón se echa el arma al hombro, llama con la mano y la lleva al pecho, y al perder se hinca apoyado en el arma |
 
-Están hechas con la Colibrí. Con la Jaguar o la Garza, el juego conserva en los brazos la postura de esa arma en reposo y en los golpes. Aparecer, caer, ganar y perder con ellas se ajusta al integrarlas.
+Están hechas con la Colibrí. Con la Jaguar o la Garza, el juego conserva en los brazos la postura de esa arma en reposo y en los golpes. Aparecer se ve completa solo con la Colibrí.
 
 Trotar de lado y hacia atrás se hace solo si disparar sin apuntar se siente lento.
 
@@ -301,14 +301,15 @@ Meta: 60 cuadros por segundo a 1080p en calidad Media, en una computadora con ta
 | Media | 1 | 2048 | 30 m |
 | Alta | 2 | 4096 | 50 m |
 
-La escala ya funciona así en el mapa de prueba. Ya se sabe que hace falta:
+Para llegar a esos límites, el juego ya hace esto:
 
-- **Aligerar a los personajes.** `luz.glb` y `patron.glb` pesan unos 21 y 19 MB. La meta es bajar a unos 5 MB cada uno, con texturas de 2048.
-- **Hacer versiones de lejos** de los personajes, de unos 6,000 triángulos, y de las armas, de unos 3,000. Con las armas ligeras, ocho personajes con dos armas cada uno suman unos 520,000 triángulos.
-- **Quitar el arma integrada.** `luz.glb` y `patron.glb` traen la Colibrí detallada y sus tambores de repuesto, unos 220,000 de los 257,000 y 256,000 triángulos de cada archivo. Con ocho personajes serían unos 2 millones. Hay que sustituirla por `colibri.glb`.
-- **Repetir modelos con instancias**, sobre todo los 44 vehículos.
-- **Cuidar las luces.** Una luz de luna con sombra y pocas luces cercanas sin sombra. Los faroles y neones brillan con su propio material.
-- **Cargar por partes** los edificios y los sonidos, con una barra de avance.
+- **Personajes ligeros.** `luz.glb` y `patron.glb` pesan unos 21 y 19 MB. La partida usa copias de 3.7 y 3.3 MB, sin el arma integrada.
+- **Versiones de lejos** de personajes, armas, edificios y vehículos.
+- **Instancias** para los modelos que se repiten, como los 44 vehículos.
+- **Pocas luces.** Una luz de luna con sombra y las cinco luces más cercanas, sin sombra. Los faroles y neones brillan con su propio material.
+- **Barra de avance** mientras se cargan los modelos y los sonidos.
+
+Falta medir los cuadros por segundo en una computadora con tarjeta de video.
 
 ## Bases técnicas
 

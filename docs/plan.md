@@ -160,4 +160,22 @@ Los modelos aprobados sustituyen a las cajas del prototipo en lo que se ve. Las 
 - [ ] Poner las Ruinas cuando se aprueben.
 - [x] **Personajes:** el recorrido libre usa a Luz o a El Patrón, con las velocidades de sus animaciones.
 
+## 8. Ultra quality
+
+A fourth option in Graphics quality, above High. Diego saw the prototype and asked to start. The code is in `src/ultra.ts`, and `src/vista.ts` picks how each quality draws. Low, Medium and High draw the same as before.
+
+- [x] Reflections of the map and the characters on wet floors.
+- [x] Glow on lamps, neon lights and shots, and halos around the nearest lamps.
+- [x] Low mist over the ground.
+- [x] Finer shadows, and contact shadows where things meet.
+- [x] Finer stone up close, sharper textures, and detailed models up to 90 m.
+- [x] Keep 60 frames per second at 1080p on an RTX 4060 Ti. It draws about 100.
+- [ ] Diego tries it and approves it.
+
+Waiting for Astra's pull requests of the plaza, the streets and the lights, because it changes the same files (`src/mundo.ts`, `src/modelos.ts`, `src/geometry.ts` and `src/zocalo.ts`):
+
+- [ ] More lamps that light the scene at once. Today there are five, as in the other qualities.
+- [ ] Adjust brightness and reflections to the new floors and lights.
+- [ ] Remove the reflections on the plain boxes once every floor has its model.
+
 Las mecánicas de combate están en el [diseño del juego](juego.md).

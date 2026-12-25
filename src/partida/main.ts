@@ -6,6 +6,7 @@ import { Particles, type Surface } from '../efectos/particulas';
 import { connectToMenu } from '../frame';
 import { readChoice, readSettings, saveChoice } from '../menu/settings';
 import { QUALITY, ModelLoader, World, createRenderer, type Quality } from '../mundo';
+import { createView } from '../vista';
 import { MAP_SIZE, ZONES, buildMap } from '../zocalo';
 import { Armory } from './armas';
 import type { Fighter } from './combatiente';
@@ -43,6 +44,7 @@ const world = new World(map, quality);
 const { scene } = world;
 const renderer = createRenderer(quality);
 connectToMenu(renderer);
+const view = createView(renderer, scene, map.boxes, quality === 'Ultra');
 get('view').append(renderer.domElement);
 const camera = new THREE.PerspectiveCamera(LENS, 1, 0.05, 400);
 const controls = new Controls(renderer.domElement, settings);
@@ -466,6 +468,7 @@ function resize(): void {
   camera.updateProjectionMatrix();
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, QUALITY[quality].ratio));
   renderer.setSize(window.innerWidth, window.innerHeight);
+  view.resize();
 }
 window.addEventListener('resize', resize);
 resize();
@@ -496,6 +499,7 @@ async function load(): Promise<void> {
   camera.lookAt(89, 8, 20);
   world.update(camera.position);
   await renderer.compileAsync(scene, camera);
+  view.ready();
   progress.hidden = true;
   const { team, difficulty, weapons } = choice;
   const pair = weapons.map((name) => WEAPONS[name].label).join(' and ');
@@ -511,7 +515,7 @@ renderer.setAnimationLoop((time) => {
   timer.update(time);
   if (!automatic) return;
   frame(Math.min(timer.getDelta(), 0.1));
-  renderer.render(scene, camera);
+  view.draw(camera);
 });
 
 load().catch((error) => {
@@ -532,7 +536,7 @@ if (new URLSearchParams(location.search).has('prueba')) {
       figures: () => figures,
       manual: () => (automatic = false),
       frame,
-      draw: () => renderer.render(scene, camera),
+      draw: () => view.draw(camera),
     },
   });
 }

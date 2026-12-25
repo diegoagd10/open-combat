@@ -11,6 +11,7 @@ import { Controls } from './partida/entrada';
 import { Figure, Kit } from './partida/figura';
 import { TICK } from './partida/partida';
 import { Solids } from './partida/solidos';
+import { createView } from './vista';
 import { MAP_SIZE, SPAWN, ZONES, buildMap } from './zocalo';
 
 type View = 'third' | 'first' | 'aerial';
@@ -45,6 +46,7 @@ scene.add(marker);
 const camera = new THREE.PerspectiveCamera();
 const renderer = createRenderer(quality);
 connectToMenu(renderer);
+const screen = createView(renderer, scene, map.boxes, quality === 'Ultra');
 document.body.prepend(renderer.domElement);
 const controls = new Controls(renderer.domElement, settings);
 
@@ -145,6 +147,7 @@ function resize(): void {
   camera.updateProjectionMatrix();
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, QUALITY[quality].ratio));
   renderer.setSize(window.innerWidth, window.innerHeight);
+  screen.resize();
 }
 window.addEventListener('resize', resize);
 resize();
@@ -162,6 +165,7 @@ const armory = new Armory();
 void Promise.all([Kit.load(skins, TEAMS[team].character, done), armory.load(loader, done), world.load(loader, done)]).then(([kit]) => {
   figure = new Figure(kit, armory, walker);
   scene.add(figure.root);
+  screen.ready();
   progress.remove();
   document.body.dataset.ready = 'true';
 });
@@ -175,5 +179,5 @@ renderer.setAnimationLoop((time) => {
   placeCamera(seconds);
   showZone();
   world.update(camera.position);
-  renderer.render(scene, camera);
+  screen.draw(camera);
 });

@@ -7,8 +7,7 @@
 | Status | What |
 |---|---|
 | Done | Menus and intro, dodge, Luz and El Patrón with their 36 animations, the three weapons and the weapon holster, vehicles, six objects, [effects demo](juego.md#how-it-is-made-effects-and-screen), Catedral, Palacio Nacional, Ayuntamiento, Portales, Monte de Piedad, Hotel, Edificio gemelo and Sagrario |
-| Awaiting Diego’s approval | [Ruinas and west bridge](../art/models/ruinas) · [Festival plaza](../art/models/plaza) · [Streets, bridges and subway](../art/models/calle) · [Fixtures and night lighting](../art/models/luces) |
-| Ready for review | [Map performance](../art/models/rendimiento) |
+| In the map | [Ruinas and west bridge](../art/models/ruinas) · [Festival plaza](../art/models/plaza) · [Streets, bridges and subway](../art/models/calle) · [Fixtures and night lighting](../art/models/luces) · [Map performance](../art/models/rendimiento). Diego approved merging them on 2026-12-25 |
 | In progress | [Building the game](juego.md#work-order). The [4 vs 4 match](juego.md#how-it-turned-out) can already be played. Diego still has to try it, and it has to be tuned |
 
 The [game design](juego.md) says how the game is played and in what order it is built. It also describes [a match from start to finish](juego.md#a-match-from-start-to-finish). The effects, the screens, the [sounds and the music](planos/index.html#sonido) are already in the game.
@@ -100,7 +99,7 @@ The night map uses the approved buildings, Ruinas and the new plaza and street m
 - [x] Build the excavation, three terraces, twin shrines and 41 m west bridge in Blender using project materials. No Tripo credits were spent.
 - [x] Deliver [the Blender source, both pairs of GLBs, concept comparison and turntable](../art/models/ruinas). Ruinas and the bridge switch detail independently. They total 56,130 triangles and 2.65 MB up close, or 11,478 triangles and 0.42 MB at a distance.
 - [x] [Walk both stairs, the pit, both gates and both upper connections](../art/models/ruinas/recorrido.jpg) with the original collisions. Check 2,969 floor and clearance samples in each of the four detail combinations.
-- [ ] Get Diego’s approval.
+- [x] Diego approved merging it on 2026-12-25.
 
 ## 3. Characters · [PR #7](https://github.com/diegoagd10/open-combat/pull/7), [PR #8](https://github.com/diegoagd10/open-combat/pull/8), [PR #12](https://github.com/diegoagd10/open-combat/pull/12) and [PR #14](https://github.com/diegoagd10/open-combat/pull/14)
 
@@ -148,19 +147,19 @@ The night map uses the approved buildings, Ruinas and the new plaza and street m
 
 - [x] Model the [Tianguis and plaza](../art/models/plaza/comparacion.jpg) in Blender. The ten source meshes cover 93 placements, including the newsstands, freight crates, tent, stage, flag, Ofrenda and paving.
 - [x] Export [near and far versions](../art/models/plaza/distancias.jpg) with 39,656 and 6,636 triangles. The files weigh 1.49 MB and 0.37 MB. Tripo usage was 0 credits.
-- [ ] Get Diego’s approval for the plaza.
+- [x] Diego approved merging it on 2026-12-25.
 
 ### Streets, bridges and subway · [PR #48](https://github.com/diegoagd10/open-combat/pull/48)
 
 - [x] Model the [streets, walls and nine remaining bridges](../art/models/calle/comparacion.jpg) and the [two stairways, concourses and tunnel](../art/models/calle/metro.jpg).
 - [x] Export [near and far versions](../art/models/calle/distancias.jpg) with 49,566 and 11,228 triangles. The files weigh 2.08 MB and 0.52 MB. Tripo usage was 0 credits.
-- [ ] Get Diego’s approval for the streets, bridges and subway.
+- [x] Diego approved merging it on 2026-12-25.
 
 ### Fixtures and night lighting · [PR #49](https://github.com/diegoagd10/open-combat/pull/49)
 
 - [x] Model the [connection box, caged lantern, neon tubes and serpent sign](../art/models/luces/comparacion.jpg) in Blender. Five meshes cover 96 placements.
 - [x] Export [near and far versions](../art/models/luces/distancias.jpg) with 8,126 and 1,874 triangles. The files weigh 0.32 MB and 0.07 MB. Tripo usage was 0 credits.
-- [ ] Get Diego’s approval for the fixtures and lighting.
+- [x] Diego approved merging it on 2026-12-25.
 
 <a id="7-poner-todo-en-el-mapa"></a>
 
@@ -186,7 +185,8 @@ The approved models replace the prototype's boxes in what is seen. The boxes sti
 - [x] Prepare the Catedral and Monte de Piedad during loading. Compile shaders and upload textures before switching each remaining building to full detail. [Check the first turn](../art/models/rendimiento/README.md#first-turn-at-each-spawn) at both spawns with seven active bots. The longest Medium frame at the north spawn fell from 88.82 ms to 19.86 ms.
 - [x] Time the [first walk on High](../art/models/rendimiento/README.md#first-walk-on-high) at 1080p. The peak fell from 76.87 ms on [PR #49](https://github.com/diegoagd10/open-combat/pull/49) to 18.69 ms on the 1,040.43 m match route. Including free roam and the integration check with main, five fresh starts produced 162,795 frames with a maximum of 20.955 ms. None exceeded 25 ms.
 - [ ] Review [pathfinding spikes above 2 ms](../art/models/rendimiento/README.md#bot-time) with Claude.
-- [ ] Check Low on integrated laptop graphics and get Diego’s approval.
+- [x] Diego approved merging the [performance work](https://github.com/diegoagd10/open-combat/pull/53) on 2026-12-25.
+- [ ] Check Low on integrated laptop graphics.
 - [x] **Characters:** free roam uses Luz or El Patrón, at the speeds of their animations.
 
 ## 8. Ultra quality

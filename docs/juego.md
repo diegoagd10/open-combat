@@ -298,7 +298,7 @@ Meta: 60 cuadros por segundo a 1080p en calidad Media, en una computadora con ta
 | Calidad | Escala máxima | Sombras | Cambio a versión de lejos |
 |---|---|---|---|
 | Baja | 0.75 | No | 15 m |
-| Media | 1 | 2048 | 30 m |
+| Media | 1 | 2048 | 26 m |
 | Alta | 2 | 4096 | 50 m |
 
 Para llegar a esos límites, el juego ya hace esto:

@@ -1,6 +1,6 @@
 export type Rect = readonly [x0: number, z0: number, x1: number, z1: number];
 
-export type KitName = 'plaza';
+export type KitName = 'plaza' | 'calle';
 export type Part = KitName | 'monte-de-piedad' | 'hotel' | 'catedral' | 'sagrario' | 'palacio-nacional' | 'ayuntamiento' | 'edificio-gemelo' | 'portales' | 'vehiculos' | 'ofrenda' | 'ruinas';
 
 export type Surface = 'stone' | 'wood' | 'metal';
@@ -67,7 +67,7 @@ export class Occlusion {
   private readonly eye = { x: 0, y: 0, z: 0 };
   private nearby: Barrier[] = [];
 
-  constructor(boxes: readonly Box[]) {
+  constructor(boxes: readonly Box[], private readonly openings: readonly Rect[]) {
     for (const b of boxes) {
       if (!b.solid || b.yaw || !b.part || b.part === 'vehiculos') continue;
       const face = (axis: Axis, u: Axis, v: Axis, width: number, height: number) => {
@@ -90,6 +90,19 @@ export class Occlusion {
 
   hidden({ min, max }: Bounds): boolean {
     const eye = this.eye;
+    // The street slab is continuous at y = −0.2 except at the excavation
+    // and the two stairwells. Keep any projection that touches an opening.
+    const floor = -0.2;
+    if ((eye.y > 0 && max.y < floor) || (eye.y < -0.4 && min.y > floor)) {
+      const a = (floor - eye.y) / (min.y - eye.y);
+      const b = (floor - eye.y) / (max.y - eye.y);
+      const left = eye.x + Math.min((min.x - eye.x) * a, (min.x - eye.x) * b);
+      const right = eye.x + Math.max((max.x - eye.x) * a, (max.x - eye.x) * b);
+      const north = eye.z + Math.min((min.z - eye.z) * a, (min.z - eye.z) * b);
+      const south = eye.z + Math.max((max.z - eye.z) * a, (max.z - eye.z) * b);
+      if (!this.openings.some(([x0, z0, x1, z1]) =>
+        right >= x0 - 0.1 && left <= x1 + 0.1 && south >= z0 - 0.1 && north <= z1 + 0.1)) return true;
+    }
     for (const { axis, u, v, plane, lo, hi, bottom, top } of this.nearby) {
       const delta = plane - eye[axis];
       if (Math.abs(delta) < 0.1 || (delta > 0 ? min[axis] <= plane : max[axis] >= plane)) continue;

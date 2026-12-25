@@ -7,23 +7,62 @@ import back from '../../art/audio/zocalo/menu-volver.wav';
 const settings = readSettings();
 const music = document.querySelector<HTMLAudioElement>('#theme')!;
 const scene = document.querySelector<HTMLVideoElement>('#scene')!;
+const entrance = document.querySelector<HTMLVideoElement>('#entrance')!;
 const motion = document.querySelector<HTMLButtonElement>('#motion')!;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-function updateMotionLabel() {
-  motion.textContent = scene.paused ? 'Animar fondo' : 'Pausar fondo';
-}
+const entranceKey = 'open-combat-entrada';
+let background = scene;
+let moving = false;
+let entranceReady = false;
 
 function setMotion(enabled: boolean) {
-  if (enabled) void scene.play().catch(updateMotionLabel);
-  else scene.pause();
-  updateMotionLabel();
+  moving = enabled;
+  motion.textContent = enabled ? 'Pausar fondo' : 'Animar fondo';
+  if (enabled && background === entrance && !entranceReady) entrance.preload = 'auto';
+  else if (enabled) void background.play().catch(() => { if (background.paused) setMotion(false); });
+  else background.pause();
 }
 
-motion.onclick = () => setMotion(scene.paused);
-scene.onplay = scene.onpause = updateMotionLabel;
+function finishEntrance() {
+  if (background === scene) return;
+  background = scene;
+  sessionStorage.setItem(entranceKey, 'vista');
+  scene.addEventListener('playing', () => { entrance.hidden = true; }, { once: true });
+  setMotion(moving);
+  if (!moving) entrance.hidden = true;
+}
+
+if (reduced.matches || sessionStorage.getItem(entranceKey)) entrance.hidden = true;
+else {
+  background = entrance;
+  const startEntrance = () => {
+    if (entranceReady) return;
+    entranceReady = true;
+    if (background === entrance) setMotion(moving);
+  };
+  entrance.addEventListener('canplaythrough', startEntrance, { once: true });
+  setTimeout(startEntrance, 8000);
+  entrance.onprogress = entrance.ontimeupdate = () => {
+    const { buffered, duration } = entrance;
+    if (buffered.length && buffered.end(buffered.length - 1) >= duration - 0.1) scene.preload = 'auto';
+  };
+  entrance.onended = finishEntrance;
+  entrance.querySelector('source')!.onerror = finishEntrance;
+}
+
+motion.onclick = () => {
+  entranceReady = true;
+  setMotion(!moving);
+};
 scene.querySelector('source')!.onerror = () => { motion.hidden = true; };
-reduced.onchange = () => setMotion(!reduced.matches);
+reduced.onchange = () => {
+  if (reduced.matches) {
+    moving = false;
+    finishEntrance();
+  }
+  setMotion(!reduced.matches);
+};
 setMotion(!reduced.matches);
 
 // El navegador permite iniciar el audio tras la primera interacción.

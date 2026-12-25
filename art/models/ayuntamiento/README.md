@@ -1,15 +1,25 @@
 # Ayuntamiento del Zócalo
 
-[PR #17](https://github.com/diegoagd10/open-combat/pull/17) · [Comparar con el arte](comparacion.jpg) · [Giro de 360°](giro.mp4) · [Recorrido con el personaje](recorrido.jpg) · [Acercamientos](#portada-y-balcones) · [Abrir en Blender 5.3](ayuntamiento.blend)
+[PR #17](https://github.com/diegoagd10/open-combat/pull/17) · [Antes y después](correcciones.jpg) · [Comparar con el arte](comparacion.jpg) · [Giro de 360°](giro.mp4) · [Recorrido con el personaje](recorrido.jpg) · [Abrir en Blender 5.3](ayuntamiento.blend)
 
 ![Fachada norte con sus nueve arcos, la espadaña y la bandera](frente.jpg)
 
 | Modelo para Three.js | Triángulos | Tamaño | Materiales | Bytes |
 | --- | ---: | ---: | ---: | ---: |
-| [Recorrido](ayuntamiento.glb) | 59,816 | 2.90 MB | 19 | 2,901,268 |
-| [A distancia](ayuntamiento-lejos.glb) | 19,450 | 0.55 MB | 17 | 549,900 |
+| [Recorrido](ayuntamiento.glb) | 59,936 | 2.90 MB | 19 | 2,903,280 |
+| [A distancia](ayuntamiento-lejos.glb) | 19,914 | 0.56 MB | 17 | 559,700 |
 
-Los dos modelos usan metros y las coordenadas del mapa. Se colocan en el origen sin rotar ni cambiar la escala, con Y hacia arriba y la fachada principal hacia el norte (−Z). La [comparativa en Three.js](distancias.jpg) muestra la misma vista de los dos GLB. El lejano conserva el patio, los accesos, el relieve, los balcones y la campana. Reduce el detalle de las molduras y prescinde de los tabiques, las cajas y parte de la iluminación. Hay que cambiar al completo antes de entrar.
+Los dos modelos usan metros y las coordenadas del mapa. Se colocan en el origen sin rotar ni cambiar la escala, con Y hacia arriba y la fachada principal hacia el norte (−Z). La [comparativa en Three.js](distancias.jpg) muestra la misma vista de los dos GLB. El lejano conserva el patio, los accesos, el relieve, los balcones, la campana y las vigas de ambas plantas. Reduce el detalle de las molduras y prescinde de los tabiques, las cajas y parte de la iluminación. Hay que cambiar al completo antes de entrar.
+
+## Correcciones del modelo
+
+La comparación con los dos GLB anteriores confirma que se conservaron las medidas, los pasos, los peldaños, [los arcos, los marcos y el águila](#portada-y-balcones).
+
+- La corona de la [campana](campana-detalle.jpg) encaja en el herraje negro y la boca queda horizontal. La lámina muestra el frente, la parte posterior, los perfiles y la unión vista desde abajo. Solo en las dos vistas de perfil se ocultó la piedra para mostrar la suspensión.
+- El [estuco de la planta baja](muros.jpg) se aclara gradualmente desde el piso. La misma textura continúa sobre las ventanas pequeñas, en las esquinas de ambos costados y en los muros interiores.
+- Las [vigas de las dos plantas](vigas.jpg) llegan a un muro, un pilar u otra viga. Se verificó el apoyo de los 192 extremos de vigas y travesaños del modelo completo y los 108 del lejano. El hueco de la escalera queda libre.
+
+![Antes y después de enderezar la campana, unificar el estuco y apoyar las vigas](correcciones.jpg)
 
 ## Portada y balcones
 

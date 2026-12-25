@@ -44,10 +44,10 @@ export const ZONES: readonly { name: string; area: Rect; underground?: boolean }
   { name: 'Patio de Honor', area: [166, 128, 186, 146] },
   { name: 'Palacio Nacional', area: [148.6, 40, 200, 160] },
   { name: 'Tent', area: [57, 113.5, 72, 124.5] },
-  { name: 'Street Market', area: [54, 59, 82, 84] },
+  { name: 'Tianguis', area: [54, 59, 82, 84] },
   { name: 'Stage', area: [113, 61, 130, 73] },
   { name: 'Flagpole', area: [86, 86, 100, 100] },
-  { name: 'Altar', area: [114, 111, 128, 123] },
+  { name: 'Ofrenda', area: [114, 111, 128, 123] },
   { name: 'Plaza', area: PLAZA },
   { name: 'South Avenue', area: [88, 142, 104, 170] },
 ];

@@ -65,10 +65,10 @@
       "loop": true
     },
     "player.dodge": {
-      "title": "Esquivar",
-      "wav": "art/audio/zocalo/rodar.wav",
-      "mp3": "art/audio/zocalo/rodar.mp3",
-      "seconds": 1.05,
+      "title": "Esquive lateral",
+      "wav": "art/audio/zocalo/esquive-lateral.wav",
+      "mp3": "art/audio/zocalo/esquive-lateral.mp3",
+      "seconds": 0.6,
       "loop": false
     },
     "player.death": {
@@ -125,6 +125,188 @@
       "wav": "art/audio/zocalo/impacto-metal.wav",
       "mp3": "art/audio/zocalo/impacto-metal.mp3",
       "seconds": 1.28,
+      "loop": false
+    },
+    "player.roll": {
+      "title": "Rodar (anterior)",
+      "wav": "art/audio/zocalo/rodar.wav",
+      "mp3": "art/audio/zocalo/rodar.mp3",
+      "seconds": 1.05,
+      "loop": false
+    },
+    "weapon.colibri.reload": {
+      "title": "Recarga de la Colibrí",
+      "wav": "art/audio/zocalo/recarga-colibri.wav",
+      "mp3": "art/audio/zocalo/recarga-colibri.mp3",
+      "seconds": 2.8,
+      "loop": false
+    },
+    "weapon.jaguar.reload": {
+      "title": "Recarga de la Jaguar",
+      "wav": "art/audio/zocalo/recarga-jaguar.wav",
+      "mp3": "art/audio/zocalo/recarga-jaguar.mp3",
+      "seconds": 3.0,
+      "loop": false
+    },
+    "weapon.garza.reload": {
+      "title": "Recarga de la Garza",
+      "wav": "art/audio/zocalo/recarga-garza.wav",
+      "mp3": "art/audio/zocalo/recarga-garza.mp3",
+      "seconds": 3.4,
+      "loop": false
+    },
+    "weapon.holster": {
+      "title": "Guardar en el riel",
+      "wav": "art/audio/zocalo/guardar.wav",
+      "mp3": "art/audio/zocalo/guardar.mp3",
+      "seconds": 0.53,
+      "loop": false
+    },
+    "weapon.draw": {
+      "title": "Sacar del riel",
+      "wav": "art/audio/zocalo/sacar.wav",
+      "mp3": "art/audio/zocalo/sacar.mp3",
+      "seconds": 0.42,
+      "loop": false
+    },
+    "weapon.empty": {
+      "title": "Gatillo en vacío",
+      "wav": "art/audio/zocalo/gatillo.wav",
+      "mp3": "art/audio/zocalo/gatillo.mp3",
+      "seconds": 0.18,
+      "loop": false
+    },
+    "player.jump": {
+      "title": "Salto",
+      "wav": "art/audio/zocalo/salto.wav",
+      "mp3": "art/audio/zocalo/salto.mp3",
+      "seconds": 0.42,
+      "loop": false
+    },
+    "player.land": {
+      "title": "Aterrizaje",
+      "wav": "art/audio/zocalo/caida.wav",
+      "mp3": "art/audio/zocalo/caida.mp3",
+      "seconds": 0.64,
+      "loop": false
+    },
+    "player.heartbeat": {
+      "title": "Poca vida",
+      "wav": "art/audio/zocalo/latido.wav",
+      "mp3": "art/audio/zocalo/latido.mp3",
+      "seconds": 3.96,
+      "loop": true
+    },
+    "player.hurt.female.1": {
+      "title": "Daño de mujer 1",
+      "wav": "art/audio/zocalo/dano-mujer-1.wav",
+      "mp3": "art/audio/zocalo/dano-mujer-1.mp3",
+      "seconds": 0.27,
+      "loop": false
+    },
+    "player.hurt.female.2": {
+      "title": "Daño de mujer 2",
+      "wav": "art/audio/zocalo/dano-mujer-2.wav",
+      "mp3": "art/audio/zocalo/dano-mujer-2.mp3",
+      "seconds": 0.3,
+      "loop": false
+    },
+    "player.hurt.female.3": {
+      "title": "Daño de mujer 3",
+      "wav": "art/audio/zocalo/dano-mujer-3.wav",
+      "mp3": "art/audio/zocalo/dano-mujer-3.mp3",
+      "seconds": 0.48,
+      "loop": false
+    },
+    "player.hurt.male.1": {
+      "title": "Daño de hombre 1",
+      "wav": "art/audio/zocalo/dano-hombre-1.wav",
+      "mp3": "art/audio/zocalo/dano-hombre-1.mp3",
+      "seconds": 0.3,
+      "loop": false
+    },
+    "player.hurt.male.2": {
+      "title": "Daño de hombre 2",
+      "wav": "art/audio/zocalo/dano-hombre-2.wav",
+      "mp3": "art/audio/zocalo/dano-hombre-2.mp3",
+      "seconds": 0.28,
+      "loop": false
+    },
+    "player.hurt.male.3": {
+      "title": "Daño de hombre 3",
+      "wav": "art/audio/zocalo/dano-hombre-3.wav",
+      "mp3": "art/audio/zocalo/dano-hombre-3.mp3",
+      "seconds": 0.4,
+      "loop": false
+    },
+    "match.hit": {
+      "title": "Acierto",
+      "wav": "art/audio/zocalo/acierto.wav",
+      "mp3": "art/audio/zocalo/acierto.mp3",
+      "seconds": 0.14,
+      "loop": false
+    },
+    "match.elimination": {
+      "title": "Eliminación",
+      "wav": "art/audio/zocalo/baja.wav",
+      "mp3": "art/audio/zocalo/baja.mp3",
+      "seconds": 0.46,
+      "loop": false
+    },
+    "match.teammateDown": {
+      "title": "Compañero caído",
+      "wav": "art/audio/zocalo/aliado.wav",
+      "mp3": "art/audio/zocalo/aliado.mp3",
+      "seconds": 0.78,
+      "loop": false
+    },
+    "match.respawnTick": {
+      "title": "Pulso de reaparición",
+      "wav": "art/audio/zocalo/pulso.wav",
+      "mp3": "art/audio/zocalo/pulso.mp3",
+      "seconds": 0.32,
+      "loop": false
+    },
+    "match.respawn": {
+      "title": "De vuelta",
+      "wav": "art/audio/zocalo/regreso.wav",
+      "mp3": "art/audio/zocalo/regreso.mp3",
+      "seconds": 0.9,
+      "loop": false
+    },
+    "match.lastLife": {
+      "title": "Última vida",
+      "wav": "art/audio/zocalo/ultima.wav",
+      "mp3": "art/audio/zocalo/ultima.mp3",
+      "seconds": 0.75,
+      "loop": false
+    },
+    "match.start": {
+      "title": "Inicio de partida",
+      "wav": "art/audio/zocalo/inicio.wav",
+      "mp3": "art/audio/zocalo/inicio.mp3",
+      "seconds": 0.68,
+      "loop": false
+    },
+    "music.spectate": {
+      "title": "Treinta segundos en la plaza",
+      "wav": "art/audio/zocalo/espera.wav",
+      "mp3": "art/audio/zocalo/espera.mp3",
+      "seconds": 30.0,
+      "loop": false
+    },
+    "match.victory": {
+      "title": "Victoria",
+      "wav": "art/audio/zocalo/victoria.wav",
+      "mp3": "art/audio/zocalo/victoria.mp3",
+      "seconds": 7.75,
+      "loop": false
+    },
+    "match.defeat": {
+      "title": "Derrota",
+      "wav": "art/audio/zocalo/derrota.wav",
+      "mp3": "art/audio/zocalo/derrota.mp3",
+      "seconds": 7.59,
       "loop": false
     }
   },

@@ -30,6 +30,14 @@
 - [x] Verificar puertas, balcones, escaleras, patios, coberturas y accesos a los dos puentes.
 - [ ] Obtener la aprobación de Diego antes de integrar el Palacio y continuar con el Ayuntamiento.
 
+### Ayuntamiento
+
+- [x] Modelar el edificio de 36 × 24 m y el águila en relieve en Blender. Se reutilizó la campana del Palacio Nacional sin gastar créditos adicionales de Tripo.
+- [x] Entregar la [comparativa, el giro, el archivo de Blender y los dos GLB](../art/models/ayuntamiento). El completo tiene 59,816 triángulos y pesa 2.90 MB. El lejano tiene 19,450 y pesa 0.55 MB.
+- [x] Revisar [el relieve, los arcos y los marcos](../art/models/ayuntamiento/README.md#portada-y-balcones) de frente y desde abajo. Comprobar los 22 vanos y los 14 peldaños en ambos GLB.
+- [x] [Recorrer el patio, la escalera y ambos puentes con el personaje](../art/models/ayuntamiento/recorrido.jpg) en una prueba local del modelo sobre las colisiones del mapa.
+- [ ] Obtener la aprobación de Diego antes de integrar el Ayuntamiento y continuar con Portales.
+
 ## 3. Personajes · [PR #7](https://github.com/diegoagd10/open-combat/pull/7), [PR #8](https://github.com/diegoagd10/open-combat/pull/8) y [PR #12](https://github.com/diegoagd10/open-combat/pull/12)
 
 - [x] La cámara principal es en tercera persona.

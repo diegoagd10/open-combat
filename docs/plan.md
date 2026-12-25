@@ -23,6 +23,13 @@
 - [x] Diego aprobó la corrección de la Catedral.
 - [ ] Probar el recorrido tras sustituir la geometría visible del mapa en una entrega posterior. Ajustar entonces las colisiones de las torres sobre la cubierta, porque ahora son más angostas.
 
+### Palacio Nacional · [PR #13](https://github.com/diegoagd10/open-combat/pull/13)
+
+- [x] Modelar el Palacio según las cotas del mapa y preparar la [comparativa, el giro, la fuente de Blender y los dos GLB](../art/models/palacio-nacional). El modelo completo tiene 59,961 triángulos y 2.91 MB. El lejano tiene 19,936 y 0.52 MB. La campana se generó una vez en Tripo por 40 créditos según la tarifa confirmada.
+- [x] Tallar el águila en Blender, corregir las tres portadas y los balcones y ajustar el bronce de la campana en ambos modelos. [Ver los acercamientos de frente y desde abajo](../art/models/palacio-nacional/README.md#portada-central).
+- [x] Verificar puertas, balcones, escaleras, patios, coberturas y accesos a los dos puentes.
+- [ ] Obtener la aprobación de Diego antes de integrar el Palacio y continuar con el Ayuntamiento.
+
 ## 3. Personajes · [PR #7](https://github.com/diegoagd10/open-combat/pull/7), [PR #8](https://github.com/diegoagd10/open-combat/pull/8) y [PR #12](https://github.com/diegoagd10/open-combat/pull/12)
 
 - [x] La cámara principal es en tercera persona.
@@ -42,7 +49,7 @@
 
 - [x] Modelar la Jaguar y la Garza, con sus piezas móviles separadas y una versión ligera.
 - [x] Mostrar en video cómo giran, disparan y recargan.
-- [x] Diseñar el portaarmas y probar las tres armas, en la mano y en la cadera, con Luz y con El Patrón.
+- [x] Diseñar el portaarmas y probar las tres armas, en la mano y guardadas, con Luz y con El Patrón.
 - [ ] Diego revisa los modelos, los videos y el [portaarmas](planos/index.html#portaarmas).
 - [ ] Diego revisa las mecánicas propuestas de la [Jaguar](planos/index.html#modelo-jaguar) y la [Garza](planos/index.html#modelo-garza).
 - [ ] Poner el portaarmas en los archivos de Luz y El Patrón, en lugar de `ArmaTemporal`.

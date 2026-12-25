@@ -514,6 +514,7 @@ section a{color:inherit;text-underline-offset:3px}
       </tbody></table></div>
       <div><h3>Daño</h3><table class="num"><tbody>
         <tr><td>Cargas por disparo</td><td>9</td></tr>
+        <tr><td>Cabeza</td><td>Igual que al cuerpo</td></tr>
         <tr><td>Cada carga, hasta 6 m</td><td>13, máximo 117</td></tr>
         <tr><td>Cada carga, a 10 m</td><td>10, máximo 90</td></tr>
         <tr><td>Cada carga, desde 18 m</td><td>4, máximo 36</td></tr>
@@ -580,15 +581,15 @@ section a{color:inherit;text-underline-offset:3px}
   </section>
   <section id="portaarmas">
     <h2>Portaarmas</h2>
-    <p>Reemplaza al bloque gris. Es una pala de cuero con una herradura de latón en cada lado del cinturón. Las tres armas tienen una pieza redonda del mismo tamaño a los costados, y esa pieza encaja en la herradura. Por eso cualquiera puede ir en la mano o en la cadera, con Luz y con El Patrón.</p>
+    <p>Reemplaza al bloque gris. Es un cinturón de cuero con un riel de latón y un soporte en la espalda baja, donde descansa la segunda arma. Las tres armas tienen a los costados una pieza redonda del mismo tamaño, y esa pieza encaja en el soporte. Por eso cualquiera puede ir en la mano o guardada, con Luz y con El Patrón.</p>
     <div class="clips" id="porta"></div>
-    <figure style="margin-top:32px"><img style="width:100%;height:auto;object-fit:contain" src="modelos/portaarmas-combinaciones.jpg" alt="Luz y El Patrón con la Jaguar, la Garza y la Colibrí guardadas en la cadera derecha" loading="lazy"><figcaption><strong>Las tres armas guardadas</strong> Jaguar, Garza y Colibrí, en Luz y en El Patrón.</figcaption></figure>
+    <figure style="margin-top:32px"><img style="width:100%;height:auto;object-fit:contain" src="modelos/portaarmas-combinaciones.jpg" alt="Luz y El Patrón, vistos desde atrás, con la Jaguar, la Garza y la Colibrí guardadas en la espalda baja" loading="lazy"><figcaption><strong>Las tres armas guardadas</strong> Jaguar, Garza y Colibrí, en Luz y en El Patrón.</figcaption></figure>
     <div class="cols">
       <div><h3>Cambio paso a paso</h3><ol class="steps" id="pasos-porta"></ol><p>Usa la animación <code>CambiarArma</code> sin modificarla. Las manos se ajustan encima para llegar a cada arma.</p></div>
       <div><h3>Reglas para el juego</h3><ul>
-        <li>La mano derecha siempre saca de la cadera derecha. El arma que se guarda entra por la izquierda y un imán la pasa por la espalda, así queda lista para el siguiente cambio.</li>
-        <li>La Jaguar y la Colibrí cuelgan casi rectas. La Garza cuelga con la punta hacia atrás, porque es larga.</li>
-        <li>La herradura gira para que la punta quede siempre a 8 cm del piso o más. Hace falta al agacharse con cualquiera de las tres, al saltar o ir en sigilo con la Garza y la Colibrí, y al esquivar con la Garza.</li>
+        <li>La mano derecha siempre saca de la espalda baja. La izquierda suelta la otra arma a su costado, y el cinturón la lleva pegada al cuerpo hasta el soporte vacío. Así queda lista para el siguiente cambio.</li>
+        <li>La Jaguar y la Garza descansan inclinadas, con la punta hacia abajo y a la derecha. La Colibrí va acostada, con la empuñadura a la derecha.</li>
+        <li>El arma guardada se mueve con la cadera y conserva siempre la misma inclinación.</li>
         <li>En <code>Morir</code> el arma guardada se suelta y cae aparte.</li>
       </ul></div>
     </div>
@@ -614,7 +615,7 @@ section a{color:inherit;text-underline-offset:3px}
         <li>Cadencia, tambor y tiempo de recarga</li>
         <li>Cómo se siente el esquive en el mapa de prueba: doble toque de la tecla de lado, 3 m y 1 s de espera</li>
         <li>Daño y ritmo de la Jaguar y la Garza</li>
-        <li>El arma guardada pasa por la espalda con un imán</li>
+        <li>El arma guardada se desliza por el cinturón hasta la espalda baja</li>
       </ul></div>
       <div><h3>Detalles por corregir</h3><ul>
         <li>La placa trasera del taxi salió inventada e ilegible.</li>
@@ -629,7 +630,7 @@ section a{color:inherit;text-underline-offset:3px}
   </section>
   <section id="estado">
     <h2>Estado de los assets</h2>
-    <p>Van unos 570 créditos de Tripo, calculados con sus precios de referencia. La conexión no muestra el cobro real.</p>
+    <p>Van unos 610 créditos de Tripo, calculados con sus precios de referencia. La conexión no muestra el cobro real.</p>
     <table><thead><tr><th>Asset</th><th>Se hace en</th><th>Estado</th></tr></thead>
       <tbody>
         <tr><td><a href="#entregas">Menú y fondo de Luz</a></td><td>Vite y Blender</td><td class="done">Prototipo navegable</td></tr>
@@ -832,14 +833,14 @@ for(const [i,d] of [['jaguar',[['Corredera, cartucho, gatillo y boca se mueven p
 const steps=(id,T,a)=>rows(id,a,([n,a,b])=>`<li><span>${n}</span><i style="background-size:${(b-a)/T*100}% 100%;background-position:${a/(T-b+a)*100}% 0"></i><b>${a.toFixed(1)} a ${b.toFixed(1)} s</b></li>`);
 steps('recarga-jaguar',3,[['Inclina el arma',.1,.5],['Suelta el cartucho vacío',.6,1.1],['Sube el nuevo',1.4,1.8],['Lo conecta',1.8,2],['Bombea la corredera',2.2,2.5],['Vuelve a apuntar',2.4,2.9]]);
 steps('recarga-garza',3.4,[['Inclina el arma',.1,.5],['Suelta la batería vacía',.6,1.1],['Sube la nueva',1.8,2.2],['La conecta',2.2,2.4],['Giran las perillas y sube la luz',2.4,3],['Vuelve a apuntar',2.8,3.3]]);
-steps('pasos-porta',2.5,[['Baja el arma con la izquierda',.2,.5],['Toma la otra con la derecha',.1,.5],['La guardada encaja y se balancea',.5,1],['Sube la nueva y apunta',.6,1.5],['La guardada pasa a la derecha',1.4,2]]);
-rows('porta',[['portaarmas-luz','Luz: Colibrí y Jaguar','Cambia a la Jaguar y luego vuelve a la Colibrí.'],['portaarmas-patron','El Patrón: Colibrí y Garza','Cambia a la Garza y luego vuelve a la Colibrí.']],fig);
+steps('pasos-porta',2.5,[['Baja el arma con la izquierda',.2,.5],['Toma la otra con la derecha',.1,.5],['La suelta en el cinturón',.5,.6],['Sube la nueva y apunta',.6,1.5],['El cinturón lleva la guardada a la espalda',.6,1.4]]);
+rows('porta',[['portaarmas-luz','Luz: Colibrí y Jaguar','Vista desde atrás y desde la izquierda. Cambia a la Jaguar y luego vuelve a la Colibrí.'],['portaarmas-patron','El Patrón: Colibrí y Garza','Vista desde atrás y desde la izquierda. Cambia a la Garza y luego vuelve a la Colibrí.']],fig);
 rows('lista',[
 ['Luz','Tripo, Blender y capturas','Aprobada, con 17 animaciones',1],['Colibrí','Tripo y Blender','Lista para revisar; falta versión ligera',1],['Taxi','Tripo y Blender','Listo para revisar; falta versión ligera',1],
 ['Banco de sonido, 18 audios','Sound','Listo; recarga y cambio de arma provisionales, aparte',1],
 ['El Patrón','Tripo, Blender y capturas','Aprobado, con las mismas 17 animaciones que Luz',1],['Garza, rifle','Tripo y Blender','Lista para revisar, con versión ligera',1],['Jaguar, escopeta','Tripo y Blender','Lista para revisar, con versión ligera',1],['Portaarmas','Blender','Listo para revisar; falta integrarlo en los personajes',1],
 ['Camión de caja, camión de lona y auto','Tripo y Blender','Pendiente'],['Batería con la X, generador y carrete','Tripo','Pendiente'],['Calavera y calavera cúbica','Tripo','Pendiente'],['Catedral, portada y retablo','Tripo y Blender','Corregida y aprobada, con dos niveles de detalle; falta integrarla en el mapa',1],['Báscula','Tripo','Pendiente'],
-['Puestos, comercio, carpa y escenario','Blender','Pendiente'],['Bandera, ofrenda y objetos de calle','Blender','Pendiente'],['Muros, puentes, Metro y fachadas','Blender','Pendiente'],['Palacio y ruinas','Blender','Pendiente'],['Caja eléctrica, lámpara y neones','Blender','Pendiente']],
+['Puestos, comercio, carpa y escenario','Blender','Pendiente'],['Bandera, ofrenda y objetos de calle','Blender','Pendiente'],['Muros, puentes, Metro y fachadas','Blender','Pendiente'],['Palacio Nacional','Tripo y Blender','Listo para revisar',1],['Ruinas','Blender','Pendiente'],['Caja eléctrica, lámpara y neones','Blender','Pendiente']],
 ([a,b,c,d])=>`<tr><td>${a}</td><td>${b}</td><td${d?' class="done"':''}>${c}</td></tr>`);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const seen=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){if(!v.src)v.src='modelos/'+v.dataset.v+'.mp4';if(!still&&!v.ended)v.play().catch(()=>{})}else v.pause()}},{rootMargin:'120px'});

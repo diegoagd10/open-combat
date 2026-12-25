@@ -13,7 +13,7 @@ Todos los derechos reservados. Lee la [licencia](LICENSE.md) antes de usarlos. P
 | `colibri.blend` | La Colibrí con cuerpo, tambor, gatillo y boca separados. |
 | `jaguar.blend`, `garza.blend` | La escopeta y el rifle en alta resolución, con las piezas móviles separadas y los puntos de agarre. |
 | `jaguar.glb`, `garza.glb` | Lo mismo en versión ligera, de unos 21,000 triángulos, para Three.js. |
-| `portaarmas.blend`, `portaarmas.glb` | Los soportes de cadera, izquierdo y derecho, para Luz y para El Patrón. |
+| `portaarmas.blend`, `portaarmas.glb` | El cinturón con riel y soporte para la segunda arma, uno para Luz y otro para El Patrón, con el recorrido de cada arma al guardarse. |
 | `taxi.glb` | El taxi, sin animaciones. |
 
 ## Animaciones de Luz y El Patrón
@@ -44,7 +44,7 @@ Están en metros, con la punta hacia +X y la parte de arriba hacia +Z en Blender
 | Punto | Para qué sirve |
 |---|---|
 | `ManoDerechaLuz`, `ManoIzquierdaLuz`, `ManoDerechaPatron`, `ManoIzquierdaPatron` | Posición y giro de los huesos `RightHand` y `LeftHand` al empuñarla |
-| `Enganche` | Centro de la pieza redonda que encaja en la herradura |
+| `Enganche` | Centro de la pieza redonda que encaja en el soporte del portaarmas. `colibri.blend` también lo trae |
 | `SalidaDisparo`, `Mira`, `Hombro` | Punta del cañón, ojo al apuntar y culata |
 
 | Arma | Piezas móviles |
@@ -54,7 +54,7 @@ Están en metros, con la punta hacia +X y la parte de arriba hacia +Z en Blender
 
 La luz de `Cartucho` y `Bateria` tiene su propio material, para bajarla sin apagar el resto del arma. El movimiento de las armas solo está en los videos.
 
-El origen de cada soporte es el centro de la herradura. Su propiedad `cadera` guarda la matriz, en metros, respecto al hueso `Hips`.
+El origen de cada portaarmas es el hueso `Hips`, con el frente del personaje hacia +X. En el juego sigue la posición y el giro horizontal de la cadera, sin inclinarse. Cada uno lleva tres puntos vacíos, `GuardarJaguar`, `GuardarGarza` y `GuardarColibri`, con su animación: el arma se coloca haciendo coincidir su `Enganche` con ese punto. El recorrido dura lo mismo que `CambiarArma`; la mano izquierda suelta el arma a los 0.53 s y el último cuadro es la posición guardada.
 
 ## Origen
 

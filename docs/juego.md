@@ -138,7 +138,7 @@ Las velocidades son las de las animaciones. El mapa de prueba usa hoy 5 y 8.5 m/
 - Esquivar sirve porque los bots calculan hacia dónde vas, pero notan tarde los cambios de dirección. Si trotas en línea recta te pueden dar. Si esquivas, siguen apuntando a donde ibas hasta que reaccionan.
 - Las balas no atraviesan muros, vehículos ni puestos.
 - Al cambiar de arma, la nueva dispara a los 1.5 s.
-- La reserva no se acaba. **Decidido.** Como no hay objetos que recoger ni límite de tiempo, los últimos en pie podrían quedarse sin balas y la partida no terminaría.
+- La reserva no se acaba. **Decidido.** Si se acabara, los últimos en pie podrían quedarse sin balas y la partida no terminaría, porque no hay objetos que recoger ni límite de tiempo.
 - Cada vida empieza con los cargadores llenos.
 
 ### Cámara

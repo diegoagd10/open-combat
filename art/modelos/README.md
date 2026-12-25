@@ -12,6 +12,9 @@ Todos los derechos reservados. Lee la [licencia](LICENSE.md) antes de usarlos. P
 | `patron-detallado.glb` | El Patrón en alta resolución, sin esqueleto. |
 | `colibri.blend` | La Colibrí con cuerpo, tambor, gatillo y boca separados. |
 | `taxi.glb` | El taxi, sin animaciones. |
+| `camion-caja.glb`, `camion-lona.glb`, `auto.glb` | Vehículos para el juego, en metros, con el origen en el piso y el frente hacia +X. |
+| `camion-caja-lejos.glb`, `camion-lona-lejos.glb`, `auto-lejos.glb` | Los mismos vehículos para verse a distancia: 4,000 triángulos cada camión y 1,200 el auto. |
+| `camion-caja-detallado.glb`, `camion-lona-detallado.glb`, `auto-detallado.glb` | Los mismos vehículos en alta resolución. |
 
 ## Animaciones de Luz y El Patrón
 

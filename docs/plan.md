@@ -2,7 +2,7 @@
 
 [Ver el menú en los planos](planos/index.html#entregas) · [Ver la Catedral](planos/index.html#catedral)
 
-## 1. Menús · [PR #5](https://github.com/diegoagd10/open-combat/pull/5)
+## 1. Menús · [PR #5](https://github.com/diegoagd10/open-combat/pull/5) y [PR #10](https://github.com/diegoagd10/open-combat/pull/10)
 
 - [x] Inicio, menú principal, opciones y nueva partida con ratón y teclado.
 - [x] Guardar volumen, sensibilidad, calidad y controles en el navegador.
@@ -11,6 +11,7 @@
 - [x] Sustituir la plaza estática por una animación de Luz en reposo, con pausa y modo de movimiento reducido.
 - [x] Mantener el tema instrumental Guardia en bucle al navegar entre pantallas.
 - [x] Diego autorizó la integración del menú.
+- [x] Rehacer el intro: vuelve la luz al Zócalo y Luz toma guardia frente a la Catedral. Diego aprobó la secuencia.
 
 ## 2. Edificios · [PR #6](https://github.com/diegoagd10/open-combat/pull/6) y [PR #9](https://github.com/diegoagd10/open-combat/pull/9)
 
@@ -28,14 +29,17 @@
 - [x] Verificar puertas, balcones, escaleras, patios, coberturas y accesos a los dos puentes.
 - [ ] Obtener la aprobación de Diego antes de integrar el Palacio y continuar con el Ayuntamiento.
 
-## 3. Personajes · [PR #7](https://github.com/diegoagd10/open-combat/pull/7) y [PR #8](https://github.com/diegoagd10/open-combat/pull/8)
+## 3. Personajes · [PR #7](https://github.com/diegoagd10/open-combat/pull/7), [PR #8](https://github.com/diegoagd10/open-combat/pull/8) y [PR #12](https://github.com/diegoagd10/open-combat/pull/12)
 
 - [x] La cámara principal es en tercera persona.
 - [x] Los personajes pueden saltar y esquivar con un brinco a la izquierda o a la derecha. No ruedan.
 - [x] Animar a Luz con las 17 animaciones, incluidas caminar de lado y hacia atrás mientras apunta.
 - [x] Diego aprobó las animaciones de Luz.
 - [ ] Decidir la tecla del esquive y la espera entre esquives. La propuesta es doble toque de la tecla de lado y 1 s de espera.
-- [ ] Modelar a El Patrón y mostrarlo a Diego antes de animarlo.
-- [ ] Animar a El Patrón con las mismas 17 animaciones.
+- [x] Modelar a El Patrón y mostrarlo a Diego antes de animarlo. Diego pidió el cuello un poco más delgado y ya está corregido.
+- [x] Animar a El Patrón con las mismas 17 animaciones.
+- [x] Diego aprobó a El Patrón.
+- [x] Los dos personajes pueden usar cualquier arma. En los videos llevan la Colibrí.
+- [ ] Animar a Luz y a El Patrón apuntando, disparando y recargando con la Jaguar y la Garza, cuando esas armas estén modeladas.
 
 Quedan fuera de estas entregas las mecánicas de combate y la sustitución del graybox en el juego.

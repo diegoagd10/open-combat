@@ -7,12 +7,15 @@ Todos los derechos reservados. Lee la [licencia](LICENSE.md) antes de usarlos. P
 | `luz.blend` | Luz para el juego, con esqueleto, Colibrí en las manos y 17 animaciones. Editable en Blender 5.3. |
 | `luz.glb` | Lo mismo, listo para Three.js. |
 | `luz-detallada.glb` | Luz en alta resolución, sin esqueleto. |
+| `patron.blend` | El Patrón para el juego, con esqueleto, Colibrí en las manos y las mismas 17 animaciones. |
+| `patron.glb` | Lo mismo, listo para Three.js. |
+| `patron-detallado.glb` | El Patrón en alta resolución, sin esqueleto. |
 | `colibri.blend` | La Colibrí con cuerpo, tambor, gatillo y boca separados. |
 | `taxi.glb` | El taxi, sin animaciones. |
 
-## Animaciones de Luz
+## Animaciones de Luz y El Patrón
 
-Van a 30 cuadros por segundo. Luz mide casi 1 unidad de alto; escálala por 1.73 para obtener metros.
+Los dos tienen las mismas, a 30 cuadros por segundo. Cada modelo mide casi 1 unidad de alto. Para obtener metros, escala a Luz por 1.73 y a El Patrón por 1.80.
 
 | Nombre | Se repite | Velocidad |
 |---|---|---|
@@ -42,8 +45,8 @@ El encendido y apagado del tambor y el fogonazo se ven en los videos, pero no va
 | Piernas y cuerpo de `Trotar` | Captura de movimiento de [Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data), de ACCAD, The Ohio State University, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | Brazo derecho y torso de `CambiarArma` | Captura de movimiento de [CMU Graphics Lab](http://mocap.cs.cmu.edu/), Carnegie Mellon University. Se permite en juegos, también comerciales. No se permite revender los datos, ni convertidos. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. |
 | Cuerpo completo de `Morir`, con brazos y manos | Animación `Death01` de [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html), de Quaternius, [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| Pies y cadera de `Esprintar` | Animación prediseñada de Tripo, aplicada a Luz y corregida en Blender |
-| Gesto base de `RecibirDano` | Animación prediseñada de Tripo, aplicada a Luz y corregida en Blender |
+| Pies y cadera de `Esprintar` | Animación prediseñada de Tripo, aplicada a Luz, corregida en Blender y adaptada a El Patrón |
+| Gesto base de `RecibirDano` | Animación prediseñada de Tripo, aplicada a Luz, corregida en Blender y adaptada a El Patrón |
 | Lo demás, incluidos los otros brazos, las manos y el arma | Hecho en Blender para este proyecto |
 
 No hay material de Mixamo. Los huesos usan los nombres `mixamorig` por compatibilidad.
@@ -65,4 +68,4 @@ No hay material de Mixamo. Los huesos usan los nombres `mixamorig` por compatibi
 | `EsquivarIzquierda` | 100STYLE, `Swat_ID.bvh` y `TwoFootJump_SR.bvh` | Desde el 700 y 1657 a 1675 |
 | `EsquivarDerecha` | 100STYLE, `Swat_ID.bvh` y `TwoFootJump_SR.bvh` | Desde el 700 y 387 a 405 |
 
-Cambios sobre las capturas: se adaptaron a las proporciones de Luz, se cerraron los ciclos y se ajustaron el apoyo de los pies, la altura de la cadera, el torso y la mirada. Salvo en `Morir` y en el brazo derecho de `CambiarArma`, los brazos, las manos y el arma se animaron aparte.
+Cambios sobre las capturas: se adaptaron a las proporciones de Luz y de El Patrón, se cerraron los ciclos y se ajustaron el apoyo de los pies, la altura de la cadera, el torso y la mirada. Salvo en `Morir` y en el brazo derecho de `CambiarArma`, los brazos, las manos y el arma se animaron aparte.

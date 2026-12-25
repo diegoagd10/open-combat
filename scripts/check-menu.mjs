@@ -16,8 +16,19 @@ try {
   await page.goto(server.resolvedUrls.local[0]);
   const music = page.locator('#theme');
   const scene = page.locator('#scene');
+  const entrance = page.locator('#entrance');
   const press = key => page.keyboard.press(key);
+  await page.waitForFunction(() => document.querySelector('#entrance').currentTime > 0);
+  assert(await scene.evaluate(video => video.paused));
+  await page.locator('#motion').click();
+  assert(await entrance.evaluate(video => video.paused));
+  await page.locator('#motion').click();
+  await entrance.evaluate(video => { video.currentTime = video.duration - 0.3; });
+  await entrance.waitFor({ state: 'hidden' });
   await page.waitForFunction(() => document.querySelector('#scene').currentTime > 0);
+  await page.reload();
+  await page.waitForFunction(() => document.querySelector('#scene').currentTime > 0);
+  assert(await entrance.isHidden());
   assert(await music.evaluate(audio => audio.paused));
   await press('Enter');
   await page.waitForFunction(() => document.querySelector('#theme').currentTime > 0.5);
@@ -42,6 +53,9 @@ try {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.reload();
   assert(await scene.evaluate(video => video.paused));
+  await page.evaluate(() => sessionStorage.clear());
+  await page.reload();
+  assert(await entrance.isHidden());
   for (const [width, height] of [[320, 640], [390, 844], [844, 390], [1280, 720], [1920, 1080]]) {
     await page.setViewportSize({ width, height });
     for (const target of ['principal', 'opciones', 'principal', 'partida', 'principal', 'inicio']) {
@@ -55,6 +69,31 @@ try {
   await press('Enter');
   await page.locator('#partida a').click();
   await page.waitForURL('**/mapa.html');
+
+  const openWithoutPreload = async () => {
+    const context = await browser.newContext({ reducedMotion: 'no-preference' });
+    await context.addInitScript(() => {
+      Object.defineProperty(HTMLMediaElement.prototype, 'preload', {
+        set() { this.setAttribute('preload', 'metadata'); },
+      });
+      addEventListener('canplaythrough', event => event.stopImmediatePropagation(), true);
+    });
+    const limited = await context.newPage();
+    limited.on('pageerror', error => errors.push(error.message));
+    await limited.goto(server.resolvedUrls.local[0]);
+    return limited;
+  };
+  const entranceStarted = () => document.querySelector('#entrance').currentTime > 0;
+  const withButton = await openWithoutPreload();
+  await withButton.locator('#motion').click();
+  await withButton.locator('#motion').click();
+  await withButton.waitForFunction(entranceStarted, null, { timeout: 3000 });
+  const unattended = await openWithoutPreload();
+  await unattended.waitForTimeout(4000);
+  assert(!await unattended.evaluate(entranceStarted));
+  await unattended.waitForFunction(entranceStarted, null, { timeout: 8000 });
+  await unattended.waitForFunction(() => document.querySelector('#scene').currentTime > 0, null, { timeout: 15000 });
+  assert(await unattended.locator('#entrance').isHidden());
   assert.deepEqual(errors, []);
   console.log('Menú, música, fondo y navegación correctos.');
 } finally {

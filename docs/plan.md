@@ -67,7 +67,7 @@
   - Revisar los tres camiones cercanos a un segundo piso. El techo del camión de caja sube de 3 a 3.8 m y podría abrir un atajo.
   - Usar la versión de lejos a distancia. Con la de cerca, los 44 vehículos suman unos 620,000 triángulos.
 
-## 6. Objetos
+## 6. Objetos · [PR #18](https://github.com/diegoagd10/open-combat/pull/18)
 
 - [x] Modelar la batería con la X, el carrete, la báscula y la calavera cúbica en Blender.
 - [x] Generar el generador y la calavera en Tripo, un intento cada uno, unos 90 créditos en total según la tarifa publicada.

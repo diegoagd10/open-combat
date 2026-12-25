@@ -22,6 +22,12 @@
 - [x] Diego aprobó la corrección de la Catedral.
 - [ ] Probar el recorrido tras sustituir la geometría visible del mapa en una entrega posterior. Ajustar entonces las colisiones de las torres sobre la cubierta, porque ahora son más angostas.
 
+### Palacio Nacional
+
+- [x] Modelar el Palacio según las cotas del mapa y preparar la [comparativa, el giro, la fuente de Blender y los dos GLB](../art/models/palacio-nacional). El modelo completo tiene 59.589 triángulos y 2,90 MB. El lejano tiene 18.804 y 0,49 MB. La campana se generó una vez en Tripo por 40 créditos según la tarifa confirmada.
+- [x] Verificar puertas, balcones, escaleras, patios, coberturas y accesos a los dos puentes.
+- [ ] Obtener la aprobación de Diego antes de integrar el Palacio y continuar con el Ayuntamiento.
+
 ## 3. Personajes · [PR #7](https://github.com/diegoagd10/open-combat/pull/7) y [PR #8](https://github.com/diegoagd10/open-combat/pull/8)
 
 - [x] La cámara principal es en tercera persona.

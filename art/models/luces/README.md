@@ -24,15 +24,15 @@ The kit includes six review cameras, packed textures and the [panoramic sky](cie
 
 The moon casts shadows. A pool of five local lights follows the camera. Each light fades as its distance approaches that of the sixth source. The glass and the light it casts on nearby surfaces remain visible when the dynamic light fades.
 
-At load time the game builds a 400 × 340 × 16 volume of colored light. It covers the map at 50 cm horizontally and 1 m vertically. The RGB channels store diffuse light, including the candles, column tubes and porch lights visible in the [cathedral study](../../concept/zocalo/noche/02-catedral.png). The alpha channel stores a tighter highlight for wet pavement. The pavement shader samples it along the reflected view direction. The parked vehicles mask these highlights. The effect approximates wet surfaces in the same draw pass.
+At load time the game builds a 400 × 340 × 16 volume of colored light. It covers the map at 50 cm horizontally and 1 m vertically. The RGB channels store diffuse light, including the candles, column tubes and porch lights visible in the [Catedral study](../../concept/zocalo/noche/02-catedral.png). The alpha channel stores a tighter highlight for wet pavement. The pavement shader samples it along the reflected view direction. The parked vehicles mask these highlights. The effect approximates wet surfaces in the same draw pass.
 
 ## Visibility
 
-The [comparison](visibilidad.jpg) uses the game camera at 1920 × 1080 on Medium. At 38 locations, each team faced an opponent with the same pose and camera before and after the night pass. Locations include the subway, temple pit, upper bridge, nave, arcade, market, tent and south road.
+The [comparison](visibilidad.jpg) uses the game camera at 1920 × 1080 on Medium. At 38 locations, each team faced an opponent with the same pose and camera before and after the night pass. The test covers the subway, the excavation at Ruinas, the upper bridge, the nave of the Catedral, Portales, the Tianguis, the tent and the south road.
 
 For each of the 76 pairs the test isolated the visible opponent using a separate silhouette mask. It compared each pixel with the same view after hiding that opponent. The score is the median absolute difference in displayed luma, using 0.2126 R + 0.7152 G + 0.0722 B on a 0–255 scale. It measures contrast in these views. It cannot establish visibility from every possible angle.
 
-| Per-view luma separation | [Before](https://github.com/diegoagd10/open-combat/pull/48) | After |
+| Per-view luma separation | [Before](https://github.com/diegoagd10/open-combat/pull/48) | [After](https://github.com/diegoagd10/open-combat/pull/49) |
 |---|---:|---:|
 | Median across 76 views | 40.1 | 48.7 |
 | Lowest across 76 views | 12.9 | 20.9 |
@@ -52,7 +52,7 @@ For each of the 76 pairs the test isolated the visible opponent using a separate
 
 The three settings each cover 20 positions, eight directions and two arrangements of eight characters. Peak triangle counts include shadows. Draw calls exclude shadows. The last column measures a separate cold start through the first spawn.
 
-| Quality | Plaza | Cathedral forecourt | Chapel | All locations | Draw calls | Through spawn |
+| Quality | Plaza | Catedral forecourt | Sagrario | All locations | Draw calls | Through spawn |
 |---|---:|---:|---:|---:|---:|---:|
 | Low | 626,042 | 792,511 | 839,264 | 942,610 | 216 | 49.94 MB |
 | Medium | 1,022,962 | 1,192,553 | 1,229,556 | 1,229,556 | 275 | 49.94 MB |

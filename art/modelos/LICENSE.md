@@ -59,9 +59,9 @@ This license covers the models in `art/modelos/` and `art/models/` with their ac
 
 You may view and download the models, use them to play open-combat, and use and modify them to develop open-combat, including in a fork meant to contribute to this project. Without written permission you may not use them in any other game, product or project, sell, sublicense or redistribute them outside open-combat, or use them to train, fine-tune or evaluate artificial intelligence models or include them in datasets for that purpose.
 
-The models are provided as is, without warranty of any kind. Luz, El Patrón, the Colibrí, the Jaguar, the Garza, the taxi, the two trucks, the car, the generator and the skull were generated with AI in Tripo under a paid subscription and edited in Blender. The cathedral was modeled in Blender, except its portal and altarpiece, which were generated in Tripo in the same way and edited in Blender. The National Palace (Palacio Nacional), including the eagle relief, was modeled in Blender. The bell was generated in Tripo from the Palace concept art and edited in Blender. The weapon holster, the battery, the cable reel, the scale and the cube skull were modeled in Blender. Do not remove the identifiers that disclose that origin.
+The models are provided as is, without warranty of any kind. Luz, El Patrón, the Colibrí, the Jaguar, the Garza, the taxi, the two trucks, the car, the generator and the skull were generated with AI in Tripo under a paid subscription and edited in Blender. The Catedral was modeled in Blender, except its portal and altarpiece, which were generated in Tripo in the same way and edited in Blender. Palacio Nacional, including the eagle relief, was modeled in Blender. The bell was generated in Tripo from the Palacio Nacional concept art and edited in Blender. The weapon holster, the battery, the cable reel, the scale and the cube skull were modeled in Blender. Do not remove the identifiers that disclose that origin.
 
-The City Hall (Ayuntamiento) and its eagle relief were modeled in Blender. Its bell gable reuses the Tripo bell from the National Palace.
+Ayuntamiento and its eagle relief were modeled in Blender. Its bell gable reuses the Tripo bell from Palacio Nacional.
 
 Both Portales buildings, including their arcades, display cases and furnishings, were modeled in Blender using the project's own textures.
 
@@ -71,11 +71,11 @@ The Hotel, including the curved bay, awnings and reception furniture, was modele
 
 The Edificio gemelo, including its towers, courtyard arcades and archive, was modeled in Blender using the project's own textures.
 
-The Sagrario was modeled in Blender using the project’s own materials. Its entrance incorporates an adaptation of the Cathedral relief, originally generated with AI in Tripo and edited in Blender.
+The Sagrario was modeled in Blender using the project’s own materials. Its entrance incorporates an adaptation of the Catedral relief, originally generated with AI in Tripo and edited in Blender.
 
-The temple ruins and their 41 m western bridge were modeled in Blender. The stone, pigment, diamond plate and torn mesh textures are original work for Open Combat. The other materials come from this project.
+Ruinas and the 41 m bridge to the Sagrario were modeled in Blender. The stone, pigment, diamond plate and torn mesh textures are original work for Open Combat. The other materials come from this project.
 
-The market stalls, newsstands, crates, service tent, stage, flag, offering and plaza paving were modeled in Blender. They use original Open Combat artwork and materials.
+The Tianguis stalls, newsstands, crates, service tent, stage, flag, Ofrenda and plaza paving were modeled in Blender. They use original Open Combat artwork and materials.
 
 The street furniture, trees, planters, roads, walls, nine additional bridges and subway were modeled in Blender with original Open Combat textures and parts.
 

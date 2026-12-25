@@ -3,7 +3,7 @@
 An open source third-person shooter that runs in the browser.
 Built with TypeScript, Three.js and Vite.
 
-You can already play a 4 vs 4 match with bots in the Zócalo at night, or roam the map without rivals. The finished buildings, vehicles and objects already have their models, and everything else is still boxes.
+You can already play a 4 vs 4 match with bots in the Zócalo at night, or roam the map without rivals. The [map](art/models/rendimiento) includes the festival plaza, Ruinas, elevated crossings and subway.
 Everyone has two lives, and the surviving team wins.
 
 | Key | Action |

@@ -345,7 +345,7 @@ Steps 1 to 7 are already built. Diego still has to try them, and the tuning in s
 | 7 | The remaining animations, effects and screens, all the sounds, and night lighting | Every action is seen and heard |
 | 8 | Tuning of difficulty, weapons and performance | Diego plays it and approves it |
 
-The missing buildings go into the map as they are approved. Meanwhile their boxes are used, and that does not hold up the other steps.
+The [complete night map](../art/models/rendimiento/comparacion.jpg) uses the original collision boxes. A missing model falls back to its boxes.
 
 <a id="cómo-quedó"></a>
 
@@ -359,8 +359,10 @@ The match lives in `src/partida` and is opened from the menu, in “New match”
 - **Bots:** they prefer their main weapon and switch when the distance does not suit it. If something stops them, they follow the route point by point.
 - **Teammates:** the bots go around you at 1.2 m, and nobody passes through anyone. If you bump into one, it moves out of the way. If a teammate ends up between the camera and your character, it is not drawn at that moment.
 - **Music and effects** have separate volumes in Options.
-- **Triangles:** with all eight in the plaza, in Medium, about 880,000 are in view in 248 draw calls. With the shadow pass it is 1.33 million and 363. The shadows of characters and weapons come from their light version.
-- **Textures:** they are reduced on loading, to 1024 wide, or 512 in Low. The characters keep 2048 in High and 1024 otherwise. They take up about 550 MB of video memory in Medium.
+- The [night map benchmark](../scripts/medir-mapa.mjs) measures a different workload from the [44-second match](https://github.com/diegoagd10/open-combat/pull/50). It times close-range combat with all eight characters on screen across six runs per location. On Medium at 1080p, the RTX 4060 Ti reached 116.4 FPS in the plaza, 112.0 at the Catedral and 116.2 at the Sagrario. [Full results and bot timing](../art/models/rendimiento/README.md#combat-at-1080p).
+- [Scene budget](../art/models/rendimiento/README.md#scene-check) with all eight characters on Medium. The plaza peaked at 987,170 triangles with shadows. Across 20 locations, the peaks were 1,113,039 triangles with shadows and 250 draw calls excluding shadows. A [separate search over 986 camera positions](../art/models/rendimiento/camaras.csv) found a peak of 1,184,120 triangles. Characters and weapons use their light models for shadows. The map casts shadows from solid volumes inside the moon’s view.
+- **Textures** are resized on load. Scenery textures are limited to 1,024 pixels on the longest edge at Medium and High, or 512 on Low. Character textures keep up to 2,048 pixels on High and 1,024 on Medium and Low. On Medium, WebGL allocated about 651 MB for textures at the north spawn and 1.07 GB after visiting all buildings, including mipmaps and the shadow map.
+- **First visits** use the distant model while the game prepares the detailed version. Two buildings load before play. The others share a queue that spreads decoding, mesh preparation and texture uploads over multiple frames. [Check the first walk on High](../art/models/rendimiento/README.md#first-walk-on-high).
 - **Mouse:** the view does not move until the browser captures it. If it refuses, the next click asks again.
 - **Phone:** the initial quality is Medium, and a notice says that touch controls are not available yet.
 
@@ -372,7 +374,8 @@ The match lives in `src/partida` and is opened from the menu, in “New match”
 
 ### Still missing
 
-- Measuring frames per second on a computer with a graphics card.
+- Checking the 30 FPS goal on a laptop with integrated graphics.
+- Keeping bot time below 2 ms even when pathfinding peaks.
 - Tuning the difficulty and the weapons by playing.
 
 ## Ideas for later

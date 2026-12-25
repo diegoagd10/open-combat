@@ -32,7 +32,8 @@
 - [ ] Decidir la tecla del esquive y la espera entre esquives. La propuesta es doble toque de la tecla de lado y 1 s de espera.
 - [x] Modelar a El Patrón y mostrarlo a Diego antes de animarlo. Diego pidió el cuello un poco más delgado y ya está corregido.
 - [x] Animar a El Patrón con las mismas 17 animaciones.
-- [ ] Diego revisa las animaciones de El Patrón.
-- [ ] Decidir qué arma lleva El Patrón. En los videos usa la Colibrí.
+- [x] Diego aprobó a El Patrón.
+- [x] Los dos personajes pueden usar cualquier arma. En los videos llevan la Colibrí.
+- [ ] Animar a Luz y a El Patrón apuntando, disparando y recargando con la Jaguar y la Garza, cuando esas armas estén modeladas.
 
 Quedan fuera de estas entregas las mecánicas de combate y la sustitución del graybox en el juego.

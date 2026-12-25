@@ -27,9 +27,6 @@ export function saveSettings(settings: typeof defaults) {
   }
 }
 
-// Marca que en esta pestaña ya se pasó por la entrada.
-export const VISITED = 'open-combat-entrada';
-
 export interface Choice {
   team: TeamName;
   weapons: [WeaponName, WeaponName];

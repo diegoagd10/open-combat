@@ -33,7 +33,7 @@ npm install
 npm run dev
 ```
 
-See the [delivery plan](docs/plan.md) and the [game design](docs/juego.md). To open the match directly use `/partida.html`, and for free roam `/mapa.html`.
+See the [delivery plan](docs/plan.md) and the [game design](docs/juego.md). The whole game opens at `/`, from the intro to the match. The menu loads `partida.html` and `mapa.html` in a frame, so the address stays the same, and `/partida.html` on its own goes to `/`. For tests, `/partida.html?prueba` opens the match directly.
 
 Open the address shown in the terminal, usually http://localhost:5173.
 

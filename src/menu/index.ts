@@ -1,6 +1,7 @@
 import './style.css';
 import { SKILLS, WEAPONS, type Difficulty, type TeamName, type WeaponName } from '../partida/datos';
-import { VISITED, readChoice, readSettings, saveChoice, saveSettings } from './settings';
+import { LEAVE } from '../frame';
+import { readChoice, readSettings, saveChoice, saveSettings } from './settings';
 import move from '../../art/audio/zocalo/menu-mover.wav';
 import accept from '../../art/audio/zocalo/menu-aceptar.wav';
 import back from '../../art/audio/zocalo/menu-volver.wav';
@@ -16,12 +17,13 @@ const gate = document.querySelector<HTMLButtonElement>('#gate')!;
 const skip = document.querySelector<HTMLElement>('#skip')!;
 const menu = [...document.querySelectorAll<HTMLElement>('header,main,footer')];
 let moving = !reduced.matches;
+let game: HTMLIFrameElement | null = null;
 let stage: 'gate' | 'entrance' | 'menu' = location.hash === '#principal' ? 'menu' : 'gate';
 
 function setMotion(enabled: boolean) {
   moving = enabled;
   motion.textContent = enabled ? 'Pause background' : 'Play background';
-  if (stage !== 'menu') return;
+  if (stage !== 'menu' || game) return;
   if (enabled) void scene.play().catch(() => { if (scene.paused) setMotion(false); });
   else scene.pause();
 }
@@ -49,7 +51,6 @@ function advance() {
   startMusic();
   if (stage === 'entrance') openMenu();
   if (stage !== 'gate') return;
-  sessionStorage.setItem(VISITED, 'sí');
   if (!moving) {
     openMenu();
     return;
@@ -77,7 +78,6 @@ function press(event: KeyboardEvent) {
 
 if (stage === 'menu') {
   entrance.hidden = gate.hidden = true;
-  sessionStorage.setItem(VISITED, 'sí');
   startMusic();
 } else {
   document.body.classList.add('entering');
@@ -165,6 +165,54 @@ if (location.hash === '#principal') {
   current.hidden = false;
   history.replaceState(null, '', location.pathname + location.search);
 }
+
+// Only the frame loads the match, so its models wait until someone plays.
+function openGame(address: string) {
+  if (game || stage !== 'menu') return;
+  game = document.createElement('iframe');
+  game.id = 'game';
+  game.title = 'Game';
+  game.allow = 'autoplay';
+  game.src = address;
+  music.pause();
+  scene.pause();
+  document.body.classList.add('playing');
+  document.body.append(game);
+  game.focus();
+}
+
+function closeGame() {
+  if (!game) return;
+  game.remove();
+  game = null;
+  document.body.classList.remove('playing');
+  // The match saves who starts on each side.
+  Object.assign(choice, readChoice());
+  if (current.id === 'principal') items()[0].focus();
+  else show('principal');
+  startMusic();
+  setMotion(moving);
+}
+
+// The browser's back button also leaves the game.
+history.replaceState(null, '');
+for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-game]')) {
+  link.onclick = (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const address = link.getAttribute('href')!;
+    history.pushState({ game: address }, '');
+    openGame(address);
+  };
+}
+window.addEventListener('popstate', ({ state }) => {
+  if (state?.game) openGame(state.game);
+  else closeGame();
+});
+window.addEventListener('message', ({ data, origin, source }) => {
+  if (data === LEAVE && origin === location.origin && source === game?.contentWindow) history.back();
+});
+
 const items = () => [...current.querySelectorAll<HTMLElement>('button,a,input,select')];
 function show(id: string) {
   const previous = current.id;

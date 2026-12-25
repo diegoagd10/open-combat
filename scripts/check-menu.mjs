@@ -99,14 +99,19 @@ try {
   assert.equal(await page.locator('#first').inputValue(), 'jaguar');
   await page.locator('#team').selectOption('serpiente');
   await page.locator('#partida a').last().click();
-  await page.waitForURL('**/mapa.html');
+  const root = server.resolvedUrls.local[0];
+  await page.frameLocator('#game').locator('#start').waitFor();
+  assert.equal(page.url(), root);
   await page.goBack();
+  await page.locator('#principal').waitFor();
+  assert.equal(await page.locator('#game').count(), 0);
   await page.goto(new URL('#principal', server.resolvedUrls.local[0]).href);
   await page.reload();
   await page.locator('[data-to="partida"]').click();
   assert.equal(await page.locator('#team').inputValue(), 'serpiente');
   await press('Enter');
-  await page.waitForURL('**/partida.html');
+  await page.frameLocator('#game').locator('#panel').waitFor();
+  assert.equal(page.url(), root);
   // La partida dibuja sin parar y le quitaría tiempo a los videos que siguen.
   await page.goto('about:blank');
 
@@ -115,6 +120,7 @@ try {
   const direct = await phone.newPage();
   direct.on('pageerror', error => errors.push(error.message));
   await direct.goto(new URL('partida.html', server.resolvedUrls.local[0]).href);
+  await direct.waitForURL(root);
   await direct.locator('#gate').tap();
   await direct.waitForFunction(() => document.querySelector('#entrance').currentTime > 0 && !document.querySelector('#theme').paused);
   await direct.touchscreen.tap(200, 400);

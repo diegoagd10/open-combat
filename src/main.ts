@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import './style.css';
+import { connectToMenu } from './frame';
 import { readChoice, readSettings } from './menu/settings';
 import { QUALITY, ModelLoader, World, createRenderer, type Quality } from './mundo';
 import { Armory } from './partida/armas';
@@ -43,6 +44,7 @@ scene.add(marker);
 
 const camera = new THREE.PerspectiveCamera();
 const renderer = createRenderer(quality);
+connectToMenu(renderer);
 document.body.prepend(renderer.domElement);
 const controls = new Controls(renderer.domElement, settings);
 

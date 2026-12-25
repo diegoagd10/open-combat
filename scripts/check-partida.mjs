@@ -265,6 +265,7 @@ async function play() {
     prueba.match.player.place(96, 0.15, 126, 0);
     prueba.controls.face(0);
   });
+  await advance(1);
 
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Continuar' }).waitFor();

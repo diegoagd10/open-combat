@@ -7,7 +7,7 @@
 | Estado | Qué |
 |---|---|
 | Hecho | Menús e intro, esquive, Luz y El Patrón con sus 36 animaciones, las tres armas y el portaarmas, vehículos, seis objetos, [demostración de los efectos](juego.md#cómo-se-hace-efectos-y-pantalla), Catedral, Palacio Nacional, Ayuntamiento, Portales, Monte de Piedad, Hotel, Edificio gemelo y Sagrario |
-| Pendiente, a cargo de Astra | Ruinas |
+| Ready for review | [Temple ruins and west bridge](../art/models/ruinas) |
 | Pendiente | Los modelos sin responsable de la sección 6 |
 | En curso | [Construir el juego](juego.md#orden-de-trabajo). La [partida de 4 contra 4](juego.md#cómo-quedó) ya se puede jugar. Falta que Diego la pruebe y ajustarla |
 
@@ -95,9 +95,12 @@ El mapa que se juega ya usa los modelos aprobados, de noche. Lo que falta por mo
 - [x] [Recorrer las dos plantas, el callejón y los dos puentes](../art/models/sagrario/recorrido.jpg) con Luz y las colisiones del mapa en Chromium.
 - [x] Obtener la aprobación de Diego antes de integrar el Sagrario y continuar con las Ruinas.
 
-### Los demás edificios, a cargo de Astra
+### Temple ruins
 
-- [ ] Ruinas.
+- [x] Build the excavation, three terraces, twin shrines and 41 m west bridge in Blender using project materials. No Tripo credits were spent.
+- [x] Deliver [the source, both GLBs, concept comparison and turntable](../art/models/ruinas). The near model has 56,130 triangles and weighs 2.51 MB. The far model has 11,478 triangles and weighs 0.40 MB.
+- [x] [Walk both stairs, the pit, both gates and both upper connections](../art/models/ruinas/recorrido.jpg) with the original collisions. Check 2,969 floor and clearance samples in each exported mesh.
+- [ ] Get Diego’s approval.
 
 ## 3. Personajes · [PR #7](https://github.com/diegoagd10/open-combat/pull/7), [PR #8](https://github.com/diegoagd10/open-combat/pull/8), [PR #12](https://github.com/diegoagd10/open-combat/pull/12) y [PR #14](https://github.com/diegoagd10/open-combat/pull/14)
 
@@ -157,7 +160,7 @@ Los modelos aprobados sustituyen a las cajas del prototipo en lo que se ve. Las 
 - [x] **Objetos:** generadores, baterías, carretes, básculas y calaveras en los puestos y la plaza. La calavera cúbica descansa sobre una base.
 - [ ] Decidir si se cierran tres atajos. Desde el techo de los camiones en `15, 90`, `31, 134` y `165, 37` se puede saltar a un segundo piso o a un puente. Los bots no los usan.
 - [ ] Medir los cuadros por segundo en una computadora con tarjeta de video.
-- [ ] Poner las Ruinas cuando se aprueben.
+- [x] Add the [temple ruins at night](../art/models/ruinas/noche.jpg), including the west bridge. With eight characters and shadows, the [scene check](../art/models/ruinas/README.md#scene-check) peaked at 1,150,580 triangles on Medium.
 - [x] **Personajes:** el recorrido libre usa a Luz o a El Patrón, con las velocidades de sus animaciones.
 
 Las mecánicas de combate están en el [diseño del juego](juego.md).

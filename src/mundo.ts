@@ -3,11 +3,12 @@ import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { Occlusion, type KitName, type Part, type Rect } from './geometry';
 import { buildGraybox } from './graybox';
-import { FOOTPRINTS, batchBuilding, distantGeometry, unpackKit, type Fixture, type Placement } from './modelos';
-import type { ZocaloMap } from './zocalo';
+import { FOOTPRINTS, batchBuilding, distantGeometry, nightMaterial, unpackKit, type Fixture, type Placement } from './modelos';
+import { MAP_SIZE, type ZocaloMap } from './zocalo';
+import sky from '../art/models/luces/cielo.webp';
 
 const FILES = {
-  ...import.meta.glob<string>('../art/models/*/{monte-de-piedad,hotel,catedral,sagrario,palacio-nacional,ayuntamiento,edificio-gemelo,portales,ruinas,plaza,calle}{,-lejos}.glb', {
+  ...import.meta.glob<string>('../art/models/*/{monte-de-piedad,hotel,catedral,sagrario,palacio-nacional,ayuntamiento,edificio-gemelo,portales,ruinas,plaza,calle,luces}{,-lejos}.glb', {
     query: '?url',
     import: 'default',
     eager: true,
@@ -31,16 +32,16 @@ export const QUALITY: Record<Quality, { ratio: number; shadow: number; near: num
   Ultra: { ratio: 2, shadow: 8192, near: 90, detail: 2048, skin: 2048 },
 };
 
-const NIGHT = 0x0b1322;
+const NIGHT = 0x101933;
 const SHADOW_REACH = 42;
 const PROP_REACH = 45;
 const LAMP_REACH = 40;
 const MOON = new THREE.Vector3(-70, 110, 60);
 
 // Faroles que ya se ven en los modelos. Solo los más cercanos alumbran.
-const WARM = 0xffb469;
-const CYAN = 0x35dcff;
-const MAGENTA = 0xff3f9f;
+const WARM = 0xffa451;
+const CYAN = 0x07dcff;
+const MAGENTA = 0xff079d;
 type Lamp = readonly [x: number, y: number, z: number, color?: number, power?: number];
 const LAMPS: readonly Lamp[] = [
   ...[6.7, 32.3].flatMap((z) => [9, 21.7, 30].flatMap((x) => [[x, 3.1, z] as const, [x, 7.5, z] as const])),
@@ -147,27 +148,72 @@ function distanceTo([x0, z0, x1, z1]: Rect, x: number, z: number): number {
   return Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(z0 - z, 0, z - z1));
 }
 
-function nightSky(): THREE.Texture {
-  const canvas = document.createElement('canvas');
-  canvas.width = 2048;
-  canvas.height = 1024;
-  // The first WebGL upload can race GPU canvas initialization on a cold start.
-  const paint = canvas.getContext('2d', { willReadFrequently: true })!;
-  const glow = paint.createLinearGradient(0, 0, 0, 1024);
-  glow.addColorStop(0, '#050914');
-  glow.addColorStop(0.36, '#0b1630');
-  glow.addColorStop(0.5, '#24304c');
-  glow.addColorStop(0.53, '#0b1322');
-  paint.fillStyle = glow;
-  paint.fillRect(0, 0, 2048, 1024);
-  for (let i = 0; i < 700; i++) {
-    paint.fillStyle = `rgb(220 232 255 / ${Math.random() ** 3 * 90}%)`;
-    const size = 0.6 + Math.random() * 1.3;
-    paint.fillRect(Math.random() * 2048, Math.random() ** 0.8 * 440, size, size);
+// These sources contribute to the static colour only. Keep the column
+// tubes, altar candles and porch lamps anchored to their actual meshes.
+const SPILL: readonly Lamp[] = [
+  ...[8.5, 14.5, 20.5, 26.5].flatMap((z) => [77.5, 83.5, 94.5, 100.5].flatMap((x) => [
+    [x - 0.55, 3.5, z, CYAN, 16] as const, [x + 0.55, 4.45, z, MAGENTA, 17] as const,
+    [x, 2.3, z + 0.17, WARM, 7] as const,
+  ])),
+  ...[66.8, 71.6, 74.8, 80.2, 85.3, 92.7, 97.8, 103.2, 106.4, 111.2]
+    .map((x) => [x, 3, 39.6, WARM, 18] as const),
+  ...[85.2, 89, 92.8].map((x) => [x, 2.7, 4.35, 0xff8e28, 49] as const),
+  [89, 5.1, 2.6, WARM, 57], [77.3, 9.8, 38, CYAN, 42], [100.6, 9.8, 38, MAGENTA, 42],
+  [89, 3.9, 35.6, WARM, 48],
+  [163.2, 0.75, 27.7, WARM, 14],
+  [71.9, -1.8, 128.2, MAGENTA, 7],
+];
+
+// Store diffuse spill once, independent of the camera and the five active
+// point lights. Half-metre cells in plan and one metre per vertical slice.
+function bounce(sources: Lamp[], map: ZocaloMap): THREE.Data3DTexture {
+  const width = MAP_SIZE.width * 2, depth = MAP_SIZE.depth * 2, height = 16;
+  const pixels = new Uint8Array(width * depth * height * 4);
+  const tint = new THREE.Color();
+  for (const [x, y, z, color = WARM, power = 26] of sources) {
+    tint.set(color);
+    const radius = Math.min(8, 3 + Math.sqrt(power));
+    const x0 = Math.max(0, Math.floor((x - radius) * 2)), x1 = Math.min(width, Math.ceil((x + radius) * 2));
+    const z0 = Math.max(0, Math.floor((z - radius) * 2)), z1 = Math.min(depth, Math.ceil((z + radius) * 2));
+    for (let k = 0; k < height; k++) {
+      const dy = k - 3.5 - y;
+      // The subway is under a solid deck. The open excavation has no deck.
+      if (x < 134 && z > 52 && z < 134 && (k < 4) !== (y < 0)) continue;
+      if (Math.abs(dy) > radius) continue;
+      for (let j = z0; j < z1; j++) {
+        const d = dy * dy + ((j + 0.5) / 2 - z) ** 2;
+        for (let i = x0; i < x1; i++) {
+          const r2 = d + ((i + 0.5) / 2 - x) ** 2;
+          if (r2 >= radius * radius) continue;
+          const glow = 32 * power * (1 - r2 / (radius * radius)) ** 2 / (1.12 + r2);
+          const p = 4 * ((k * depth + j) * width + i);
+          pixels[p] = Math.min(255, pixels[p] + glow * tint.r);
+          pixels[p + 1] = Math.min(255, pixels[p + 1] + glow * tint.g);
+          pixels[p + 2] = Math.min(255, pixels[p + 2] + glow * tint.b);
+          // A narrower lobe in the alpha channel is reflected by wet paving.
+          const core = Math.max(0, 1 - (r2 - dy * dy * 0.77) / 2.2);
+          pixels[p + 3] = Math.max(pixels[p + 3], core * core * 255);
+        }
+      }
+    }
   }
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.mapping = THREE.EquirectangularReflectionMapping;
-  texture.colorSpace = THREE.SRGBColorSpace;
+  // Do not project reflections from behind the parked trucks onto the road.
+  for (const box of map.boxes) {
+    if (box.part !== 'vehiculos' || !box.solid) continue;
+    const sideways = Math.abs(Math.sin(box.yaw)) > 0.5;
+    const w = (sideways ? box.depth : box.width) + 1;
+    const d = (sideways ? box.width : box.depth) + 1;
+    for (let k = 4; k < 5 + box.y + box.height / 2; k++) {
+      for (let j = Math.max(0, Math.floor(2 * box.z - d)); j < Math.min(depth, 2 * box.z + d); j++) {
+        for (let i = Math.max(0, Math.floor(2 * box.x - w)); i < Math.min(width, 2 * box.x + w); i++) {
+          pixels[4 * ((k * depth + j) * width + i) + 3] = 0;
+        }
+      }
+    }
+  }
+  const texture = new THREE.Data3DTexture(pixels, width, depth, height);
+  texture.minFilter = texture.magFilter = THREE.LinearFilter;
+  texture.needsUpdate = true;
   return texture;
 }
 
@@ -182,9 +228,13 @@ export class World {
   private readonly frustum = new THREE.Frustum();
   private readonly clip = new THREE.Matrix4();
   private readonly instance = new THREE.Matrix4();
-  private readonly moon = new THREE.DirectionalLight(0xb9ccff, 2.3);
+  private readonly moon = new THREE.DirectionalLight(0x9db7ff, 1.85);
   private readonly sources: Lamp[] = [...LAMPS];
   private readonly lamps = Array.from({ length: 5 }, () => new THREE.PointLight(WARM, 0, 17, 1.6));
+  private readonly closest: Lamp[] = [];
+  private readonly distances = new Float64Array(this.lamps.length + 1);
+  private readonly field: THREE.Data3DTexture;
+  private readonly shaded = new WeakSet<THREE.Material>();
   private aerial = false;
   private readonly seen = new THREE.Vector3(Infinity, 0, 0);
 
@@ -204,6 +254,21 @@ export class World {
       const side = name === 'pilar' ? 1 : -1;
       this.sources.push([x + Math.sin(yaw) * side, -1.02, z + Math.cos(yaw) * side, name === 'pilar' ? CYAN : MAGENTA, 10]);
     }
+    for (const { name, x, z, y = 0, yaw = 0, scale = [1, 1, 1] } of map.kits.luces) {
+      const lantern = name === 'farol', box = name === 'caja-electrica';
+      const depth = (lantern ? 0.78 : box ? 0.42 : 0.7) * scale[2];
+      const lift = (lantern ? -0.32 : box ? 0.25 : 0) * scale[1];
+      const color = lantern ? WARM : box || name === 'neon-cian' ? CYAN : MAGENTA;
+      const power = lantern ? 14 : box ? 0.36 : name === 'serpiente' ? 9 : 8;
+      this.sources.push([x + depth * Math.sin(yaw), y + lift, z + depth * Math.cos(yaw), color, power]);
+    }
+    const spill: Lamp[] = [...this.sources, ...SPILL];
+    for (const { name, x, z, yaw = 0 } of map.kits.plaza) {
+      if (name !== 'quiosco') continue;
+      spill.push([x + 1.48 * Math.cos(yaw), 2.55, z - 1.48 * Math.sin(yaw), CYAN, 11],
+        [x - 1.48 * Math.cos(yaw), 2.55, z + 1.48 * Math.sin(yaw), MAGENTA, 11]);
+    }
+    this.field = bounce(spill, map);
     this.occlusion = new Occlusion(map.boxes.filter((b) => b.part && b.part in LANDMARKS), map.openings);
     this.scene.onBeforeRender = (_renderer, _scene, camera) => this.prepare(camera);
     const names = new Set(map.boxes.map(({ part }) => part));
@@ -221,8 +286,13 @@ export class World {
     this.moon.shadow.bias = -0.0004;
     const reach = SHADOW_REACH;
     Object.assign(this.moon.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: 320 });
-    this.scene.background = nightSky();
-    this.scene.add(this.models, this.moon, this.moon.target, new THREE.HemisphereLight(0x8fa8dc, 0x57473a, 1.5), ...this.lamps);
+    this.scene.background = new THREE.Color(NIGHT);
+    new THREE.TextureLoader().load(sky, (texture) => {
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.mapping = THREE.EquirectangularReflectionMapping;
+      this.scene.background = texture;
+    });
+    this.scene.add(this.models, this.moon, this.moon.target, new THREE.HemisphereLight(0x97a9df, 0x76637b, 1.86), ...this.lamps);
     this.setAerial(false);
   }
 
@@ -240,6 +310,9 @@ export class World {
         if (model) {
           model.name = name + suffix;
           batchBuilding(model);
+          model.traverse((item) => {
+            if (item instanceof THREE.Mesh) this.light(item.material);
+          });
           this.models.add(model);
         }
         return model;
@@ -271,6 +344,7 @@ export class World {
           if (item instanceof THREE.Mesh) source ??= item;
         });
         const geometry = source!.geometry;
+        if (vehicle) this.light(source!.material);
         const mesh = new THREE.InstancedMesh(fraction === 1 ? geometry : await distantGeometry(geometry, fraction), source!.material, places.length);
         mesh.name = name + (fraction < 1 ? '-lejos' : '');
         mesh.userData.base = source!.matrixWorld.clone();
@@ -300,7 +374,8 @@ export class World {
       const groups = Map.groupBy(this.map.kits[name], (f) => f.name);
       if (![...groups.keys()].every((key) => high.has(key) && low.has(key))) return;
       for (const [key, list] of groups) this.addFixtures(key, list, high.get(key)!, low.get(key)!);
-      this.parts.get(name)!.replaced = true;
+      const part = this.parts.get(name);
+      if (part) part.replaced = true;
     };
     const { vehicles, props } = this.map;
     const named = (list: Placement[]) => Map.groupBy(list, ({ name }) => name);
@@ -345,22 +420,46 @@ export class World {
       this.moon.position.copy(MOON).add(this.moon.target.position);
     } else this.moon.position.copy(MOON);
 
-    if (eye.distanceToSquared(this.seen) < 1 && zoom === this.zoom) return;
-    this.seen.copy(eye);
     this.zoom = zoom;
-    const nearest = this.sources.map((lamp) => ({ lamp, distance: Math.hypot(lamp[0] - eye.x, (lamp[1] - eye.y) * 2, lamp[2] - eye.z) }))
-      .sort((a, b) => a.distance - b.distance);
+    if (this.aerial || eye.distanceToSquared(this.seen) < 0.0025) return;
+    this.seen.copy(eye);
+
+    // Keep the five nearest lights and the distance to the next one. Fade
+    // each light to zero at that boundary so a swap does not flash on screen.
+    const { distances, closest } = this;
+    const count = this.lamps.length;
+    distances.fill(Infinity);
+    for (const lamp of this.sources) {
+      const d = (lamp[0] - eye.x) ** 2 + 4 * (lamp[1] - eye.y) ** 2 + (lamp[2] - eye.z) ** 2;
+      if (d >= distances[count]) continue;
+      let i = count;
+      while (i > 0 && d < distances[i - 1]) {
+        distances[i] = distances[i - 1];
+        closest[i] = closest[i - 1];
+        i--;
+      }
+      distances[i] = d;
+      closest[i] = lamp;
+    }
+    const limit = Math.sqrt(distances[count]);
     this.lamps.forEach((light, i) => {
-      const { lamp, distance } = nearest[i];
-      const [x, y, z, color = WARM, power = 26] = lamp;
+      const [x, y, z, color = WARM, power = 26] = closest[i];
+      const distance = Math.sqrt(distances[i]);
       light.position.set(x, y, z);
       light.color.set(color);
-      light.intensity = power * Math.max(0, 1 - distance / LAMP_REACH);
+      light.intensity = power * Math.max(0, 1 - distance / LAMP_REACH) * THREE.MathUtils.smoothstep(limit - distance, 0, 1.6);
     });
+  }
+
+  private light(material: THREE.Material | THREE.Material[], wet = false): void {
+    if (!(material instanceof THREE.MeshStandardMaterial) || this.shaded.has(material)) return;
+    this.shaded.add(material);
+    nightMaterial(material, this.field, wet);
   }
 
   private addFixtures(name: string, list: Fixture[], high: THREE.Mesh, low: THREE.Mesh): void {
     const make = (source: THREE.Mesh, suffix: string) => {
+      this.light(source.material, name === 'piso' || name === 'asfalto' || name === 'aceras');
       const mesh = new THREE.InstancedMesh(source.geometry, source.material, list.length);
       mesh.name = name + suffix;
       mesh.userData.base = source.matrixWorld;

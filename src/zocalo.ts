@@ -68,7 +68,7 @@ export function buildMap(): ZocaloMap {
     tree, crates, furniture, planter, vehicle, kiosk: kioskBoxes, stall: stallBoxes,
   } = createBuilder();
 
-  const kits: ZocaloMap['kits'] = { plaza: [], calle: [] };
+  const kits: ZocaloMap['kits'] = { plaza: [], calle: [], luces: [] };
   let stallIndex = 0;
 
   function kiosk(x: number, z: number) {
@@ -672,6 +672,55 @@ export function buildMap(): ZocaloMap {
     }
   }
 
+  // Every bracket sits on an existing solid. Keep the breaker boxes inside
+  // the pier outline and all projecting lights above head height.
+  function fixtures() {
+    const north = Math.PI, east = north / 2, west = -east;
+    const wall = (name: string, x: number, z: number, y: number, yaw: number, size = 1, depth = size) =>
+      kits.luces.push({ name, x, z, y, yaw, scale: [size, size, depth], detail: name === 'serpiente' ? 24 : 12 });
+
+    // The tubes sit on the front lip of the newsstand canopy.
+    for (const { name, x, z, yaw = 0 } of kits.plaza) {
+      if (name !== 'quiosco') continue;
+      const grid = x < 50 || (x < 134 && z < 90);
+      kits.luces.push({
+        name: grid ? 'neon-cian' : 'neon-rosa', yaw,
+        x: x + 1.6 * Math.sin(yaw) - 0.29 * Math.cos(yaw),
+        z: z + 1.6 * Math.cos(yaw) + 0.29 * Math.sin(yaw),
+        y: 2.75, scale: [1, 0.55, 0.74], detail: 12,
+      });
+    }
+
+    // On each pair of bridge piers the service panel faces out into the street.
+    for (const [x, z, side] of [
+      [44, 156.175, -1], [44, 158.825, 1], [96, 152.175, 1], [96, 154.825, -1],
+      [141, 147.575, -1], [141, 149.725, 1], [44, 20.175, 1], [44, 22.825, -1],
+      [55, 20.175, -1], [55, 22.825, 1],
+    ]) {
+      wall('caja-electrica', x + side * 0.349, z, 1.56, side * east, 0.61, 0.23);
+      wall('farol', x + side * 0.349, z, 3.06, side * east, 0.79);
+    }
+
+    // Recessed plaster panels at the ends of the streets.
+    for (const [x, z, yaw, toll] of [
+      [43.83, 0, 0, 0], [55.09, 0, 0, 0], [122.48, 0, 0, 1], [139.25, 0, 0, 1],
+      [0, 40.38, east, 0], [0, 90.08, east, 1], [0, 135.46, east, 1], [200, 37.83, west, 1],
+      [43.94, 170, north, 0], [94.23, 170, north, 1], [100.09, 170, north, 0], [139.35, 170, north, 1],
+    ]) {
+      const dx = Math.sin(yaw), dz = Math.cos(yaw);
+      const lamp = (name: string, along: number, height: number, size = 1, depth = size) =>
+        wall(name, x + along * dz - 0.01 * dx, z - along * dx - 0.01 * dz, height, yaw, size, depth);
+      const narrow = x === 0 || x === WIDTH;
+      if (toll) lamp('serpiente', 0, 4.06, narrow ? 0.98 : 1.14);
+      else lamp('neon-cian', 0, 3.69, 1.47);
+      lamp('farol', narrow ? 1.31 : -1.71, 3.41);
+      if (!narrow) lamp('farol', 1.73, 3.41);
+      if (x === 0 || x === 55.09 || x === 122.48 || x === 100.09) {
+        lamp('caja-electrica', narrow ? 1.31 : 1.73, 1.83, 0.91, 0.34);
+      }
+    }
+  }
+
   part('calle', ground);
   part('monte-de-piedad', monteDePiedad);
   part('portales', () => {
@@ -691,5 +740,6 @@ export function buildMap(): ZocaloMap {
   part('calle', plaza);
   part('calle', streets);
   part('calle', tunnel);
+  fixtures();
   return { boxes, vehicles, props, kits, openings: GROUND_HOLES };
 }

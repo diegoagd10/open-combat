@@ -18,7 +18,8 @@ let moving = false;
 function setMotion(enabled: boolean) {
   moving = enabled;
   motion.textContent = enabled ? 'Pausar fondo' : 'Animar fondo';
-  if (enabled) void background.play().catch(() => { if (background.paused) setMotion(false); });
+  if (enabled && background === entrance && entrance.readyState < HTMLMediaElement.HAVE_ENOUGH_DATA) entrance.preload = 'auto';
+  else if (enabled) void background.play().catch(() => { if (background.paused) setMotion(false); });
   else background.pause();
 }
 
@@ -34,7 +35,13 @@ function finishEntrance() {
 if (reduced.matches || sessionStorage.getItem(entranceKey)) entrance.hidden = true;
 else {
   background = entrance;
-  scene.preload = 'auto';
+  entrance.oncanplaythrough = () => {
+    if (background === entrance) setMotion(moving);
+  };
+  entrance.onprogress = entrance.ontimeupdate = () => {
+    const { buffered, duration } = entrance;
+    if (buffered.length && buffered.end(buffered.length - 1) >= duration - 0.1) scene.preload = 'auto';
+  };
   entrance.onended = finishEntrance;
   entrance.querySelector('source')!.onerror = finishEntrance;
 }

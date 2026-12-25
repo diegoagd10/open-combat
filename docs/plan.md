@@ -2,7 +2,7 @@
 
 [Ver el menú en los planos](planos/index.html#entregas) · [Ver la Catedral](planos/index.html#catedral)
 
-## 1. Menús · [PR #5](https://github.com/diegoagd10/open-combat/pull/5)
+## 1. Menús · [PR #5](https://github.com/diegoagd10/open-combat/pull/5) y [PR #10](https://github.com/diegoagd10/open-combat/pull/10)
 
 - [x] Inicio, menú principal, opciones y nueva partida con ratón y teclado.
 - [x] Guardar volumen, sensibilidad, calidad y controles en el navegador.

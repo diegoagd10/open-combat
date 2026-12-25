@@ -4,7 +4,7 @@
 
 ![Galería y planta alta del bloque norte, con el bloque sur al fondo](fachada-norte.jpg)
 
-Cada archivo contiene **los dos bloques**. Las dos galerías miran al oriente, hacia la plaza. Las seis tiendas abren bajo la arquería. El modelo está listo para revisar y la integración en el mapa queda pendiente.
+Cada archivo contiene **los dos bloques**. Las dos galerías miran al oriente, hacia la plaza. Las seis tiendas abren bajo la arquería. El modelo está aprobado y la integración en el mapa queda pendiente.
 
 | Modelo para Three.js | Triángulos | Tamaño | Materiales | Bytes |
 | --- | ---: | ---: | ---: | ---: |

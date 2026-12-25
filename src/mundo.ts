@@ -21,13 +21,14 @@ const FILES = {
   ),
 };
 
-export type Quality = 'Baja' | 'Media' | 'Alta';
+export type Quality = 'Baja' | 'Media' | 'Alta' | 'Ultra';
 
 // `detail`: ancho máximo de las texturas. `skin`: el de los personajes, que se ven más de cerca.
 export const QUALITY: Record<Quality, { ratio: number; shadow: number; near: number; detail: number; skin: number }> = {
   Baja: { ratio: 0.75, shadow: 0, near: 15, detail: 512, skin: 1024 },
   Media: { ratio: 1, shadow: 2048, near: 26, detail: 1024, skin: 1024 },
   Alta: { ratio: 2, shadow: 4096, near: 50, detail: 1024, skin: 2048 },
+  Ultra: { ratio: 2, shadow: 8192, near: 90, detail: 2048, skin: 2048 },
 };
 
 const NIGHT = 0x0b1322;

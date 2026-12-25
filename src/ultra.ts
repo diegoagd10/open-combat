@@ -1,0 +1,461 @@
+import * as THREE from 'three';
+import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import type { Box } from './geometry';
+import type { View } from './vista';
+
+const CURB = 0.15;
+const MIRROR_SCALE = 0.6;
+const AO_SCALE = 0.5;
+
+const BLACK = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1);
+BLACK.needsUpdate = true;
+
+const shared = {
+  mirrorMap: { value: BLACK as THREE.Texture },
+  mirrorMatrix: { value: new THREE.Matrix4() },
+  mirrorHeight: { value: 0.15 },
+  mirrorPower: { value: 0 },
+};
+
+const NOISE = /* glsl */ `
+float hash21(vec2 p) {
+  uint n = uint(int(floor(p.x + 0.5))) * 1597334673u ^ uint(int(floor(p.y + 0.5))) * 3812015801u;
+  n = (n ^ (n >> 15)) * 2246822519u;
+  n = (n ^ (n >> 13)) * 3266489917u;
+  return float((n ^ (n >> 16)) & 0xffffffu) / 16777215.0;
+}
+float valueNoise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash21(i), hash21(i + vec2(1, 0)), f.x), mix(hash21(i + vec2(0, 1)), hash21(i + vec2(1, 1)), f.x), f.y);
+}
+float cloud(vec2 p) {
+  float sum = 0.0;
+  float size = 0.5;
+  for (int i = 0; i < 4; i++) {
+    sum += valueNoise(p) * size;
+    p = mat2(0.8, -0.6, 0.6, 0.8) * p * 2.03 + 17.1;
+    size *= 0.5;
+  }
+  return sum;
+}`;
+
+const MIRROR = /* glsl */ `
+uniform sampler2D mirrorMap;
+uniform mat4 mirrorMatrix;
+uniform float mirrorHeight;
+uniform float mirrorPower;
+vec3 mirrorLight(vec3 place, vec3 bump, float rough) {
+  vec4 spot = mirrorMatrix * vec4(place, 1.0);
+  vec2 uv = spot.xy / spot.w + bump.xz * vec2(0.05, 0.1);
+  float level = rough * 7.0;
+  float reach = 0.006 + rough * 0.09;
+  vec3 sum = textureLod(mirrorMap, uv, level).rgb * 0.28;
+  sum += textureLod(mirrorMap, uv + vec2(0.0, reach * 0.4), level).rgb * 0.2;
+  sum += textureLod(mirrorMap, uv - vec2(0.0, reach * 0.4), level).rgb * 0.2;
+  sum += textureLod(mirrorMap, uv + vec2(0.0, reach), level + 0.7).rgb * 0.16;
+  sum += textureLod(mirrorMap, uv - vec2(0.0, reach), level + 0.7).rgb * 0.16;
+  float near = 1.0 - smoothstep(0.2, 0.45, abs(place.y - mirrorHeight));
+  return min(sum, vec3(12.0)) * near * mirrorPower;
+}`;
+
+type Patch = { pars?: string; color?: string; bump?: string; light?: string };
+
+function patch(material: THREE.Material, key: string, { pars = '', color = '', bump = '', light = '' }: Patch): void {
+  const compile = material.onBeforeCompile.bind(material);
+  const fullKey = `${material.customProgramCacheKey()}/${key}`;
+  material.customProgramCacheKey = () => fullKey;
+  material.needsUpdate = true;
+  material.onBeforeCompile = (shader, renderer) => {
+    compile(shader, renderer);
+    Object.assign(shader.uniforms, shared);
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', `#include <common>\nvarying vec3 vPlace;`)
+      .replace('#include <project_vertex>', `#include <project_vertex>
+        vec4 placeAt = vec4(transformed, 1.0);
+        #ifdef USE_INSTANCING
+          placeAt = instanceMatrix * placeAt;
+        #endif
+        vPlace = (modelMatrix * placeAt).xyz;`);
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', `#include <common>\nvarying vec3 vPlace;\nfloat wetness = 0.0;\nvec3 bent = vec3(0.0);\n${NOISE}\n${pars}`)
+      .replace('#include <color_fragment>', `#include <color_fragment>\n${color}`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${bump}`)
+      .replace('#include <opaque_fragment>', `${light}\n#include <opaque_fragment>`);
+  };
+}
+
+const REFLECT = /* glsl */ `
+  float grazing = pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), 4.0);
+  #ifdef STANDARD
+    outgoingLight -= reflectedLight.indirectSpecular * wetness * 0.85 * mirrorPower;
+  #endif
+  outgoingLight += mirrorLight(vPlace, bent, roughnessFactor) * mix(0.32, 1.15, grazing) * wetness;`;
+
+const done = new WeakSet<THREE.Material>();
+const FLOOR = /Losa|Mármol|Agua/;
+const PAVING = /^(piso|asfalto|aceras)/;
+const STONE = /Cantera|Caliza|Estuco|Tezontle|Portada|Azotea/;
+
+const WET = /* glsl */ `
+  float pool = smoothstep(0.45, 0.62, cloud(vPlace.xz * 0.3 + 2.0));
+  vec3 facing = inverseTransformDirection(normal, viewMatrix);
+  bent = (facing - vec3(0, 1, 0)) * mix(0.5, 0.12, pool);
+  wetness = smoothstep(0.7, 0.9, facing.y) * mix(0.6, 1.0, pool);
+  roughnessFactor = mix(roughnessFactor, mix(min(roughnessFactor, 0.34), 0.08, pool), wetness);`;
+
+function wetBoxes(material: THREE.MeshLambertMaterial): void {
+  if (done.has(material)) return;
+  done.add(material);
+  patch(material, 'ultra-boxes', {
+    pars: MIRROR,
+    bump: `float roughnessFactor = 0.4;\n${WET}\nwetness *= 1.0 - smoothstep(0.2, 0.45, abs(vPlace.y - mirrorHeight));\ndiffuseColor.rgb *= 1.0 - 0.7 * wetness * mirrorPower;`,
+    light: REFLECT,
+  });
+}
+
+function refineMaterial(material: THREE.Material, anisotropy: number, paving: boolean): void {
+  if (done.has(material) || !(material instanceof THREE.MeshStandardMaterial)) return;
+  done.add(material);
+  for (const map of [material.map, material.normalMap, material.roughnessMap]) {
+    if (!map) continue;
+    map.anisotropy = anisotropy;
+    map.needsUpdate = true;
+  }
+  if (material.emissive.r + material.emissive.g + material.emissive.b > 0) material.emissiveIntensity *= 1.7;
+  if (paving || FLOOR.test(material.name)) {
+    patch(material, 'ultra-floor', { pars: MIRROR, bump: WET, light: REFLECT });
+  } else if (STONE.test(material.name)) {
+    patch(material, 'ultra-stone', {
+      pars: /* glsl */ `
+        float grit(vec2 p) { return cloud(p * 14.0) * 0.012 + cloud(p * 47.0) * 0.004; }`,
+      color: /* glsl */ `
+        vec3 plain = normalize(cross(dFdx(vPlace), dFdy(vPlace)));
+        vec3 side = abs(plain);
+        vec2 flatAt = side.y > 0.6 ? vPlace.xz : side.x > side.z ? vPlace.zy : vPlace.xy;
+        diffuseColor.rgb *= 0.78 + 0.45 * cloud(flatAt * 1.3);
+        float damp = 1.0 - smoothstep(0.1, 1.4, vPlace.y - 0.15 + cloud(flatAt) * 0.7);
+        diffuseColor.rgb *= 1.0 - 0.35 * damp;`,
+      bump: /* glsl */ `
+        {
+          float gap = max(0.004, max(fwidth(flatAt.x), fwidth(flatAt.y)));
+          float distant = 1.0 - smoothstep(0.01, 0.06, gap);
+          if (distant > 0.0) {
+            vec3 across = side.y > 0.6 ? vec3(1, 0, 0) : side.x > side.z ? vec3(0, 0, 1) : vec3(1, 0, 0);
+            vec3 along = side.y > 0.6 ? vec3(0, 0, 1) : vec3(0, 1, 0);
+            float base = grit(flatAt);
+            float dx = (grit(flatAt + vec2(gap, 0.0)) - base) / gap;
+            float dy = (grit(flatAt + vec2(0.0, gap)) - base) / gap;
+            normal = normalize(normal - (viewMatrix * vec4(across * dx + along * dy, 0.0)).xyz * distant);
+          }
+          roughnessFactor = clamp(roughnessFactor - 0.3 * damp, 0.1, 1.0);
+        }`,
+    });
+  }
+  material.needsUpdate = true;
+}
+
+const FULL = /* glsl */ `
+varying vec2 vUv;
+void main() {
+  vUv = uv;
+  gl_Position = vec4(position.xy, 1.0, 1.0);
+}`;
+
+const DEPTH = /* glsl */ `
+uniform sampler2D depthMap;
+uniform mat4 unproject;
+vec3 viewAt(vec2 uv) {
+  ivec2 size = textureSize(depthMap, 0);
+  ivec2 texel = clamp(ivec2(floor(uv * vec2(size) + 0.25)), ivec2(0), size - 1);
+  vec2 center = (vec2(texel) + 0.5) / vec2(size);
+  vec4 spot = unproject * vec4(vec3(center, texelFetch(depthMap, texel, 0).r) * 2.0 - 1.0, 1.0);
+  return spot.xyz / spot.w;
+}`;
+
+const quad = (uniforms: Record<string, THREE.IUniform>, fragmentShader: string, toneMapped = false) =>
+  new FullScreenQuad(new THREE.ShaderMaterial({ uniforms, vertexShader: FULL, fragmentShader, depthTest: false, depthWrite: false, toneMapped }));
+
+export class UltraView implements View {
+  private readonly picture: THREE.WebGLRenderTarget;
+  private readonly lit: THREE.WebGLRenderTarget;
+  private readonly mirror: THREE.WebGLRenderTarget;
+  private readonly shade: THREE.WebGLRenderTarget;
+  private readonly soft: THREE.WebGLRenderTarget;
+  private readonly floors: readonly Box[];
+  private readonly lamps: readonly THREE.PointLight[];
+  private readonly tints: readonly THREE.Color[];
+  private readonly bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.34, 0.5, 1.1);
+  private readonly mirrorCamera = new THREE.PerspectiveCamera();
+  private readonly occlusion;
+  private readonly smooth;
+  private readonly copy;
+  private readonly finish;
+  private readonly unproject = new THREE.Matrix4();
+  private readonly toWorld = new THREE.Matrix4();
+
+  constructor(
+    private readonly renderer: THREE.WebGLRenderer,
+    private readonly scene: THREE.Scene,
+    boxes: readonly Box[],
+  ) {
+    this.floors = boxes.filter(({ outlined, solid, y, height }) => !outlined && solid && Math.abs(y + height / 2 - CURB) < 0.1);
+    this.lamps = scene.children.filter((item) => item instanceof THREE.PointLight);
+    this.tints = this.lamps.map(() => new THREE.Color(0));
+    this.light();
+    const half = { type: THREE.HalfFloatType };
+    this.picture = new THREE.WebGLRenderTarget(1, 1, { ...half, samples: 4, depthTexture: new THREE.DepthTexture(1, 1, THREE.FloatType) });
+    this.lit = new THREE.WebGLRenderTarget(1, 1, { ...half, depthBuffer: false });
+    this.mirror = new THREE.WebGLRenderTarget(1, 1, { ...half, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+    this.shade = new THREE.WebGLRenderTarget(1, 1, { depthBuffer: false });
+    this.soft = new THREE.WebGLRenderTarget(1, 1, { depthBuffer: false });
+    const depthMap = { value: this.picture.depthTexture };
+    const unproject = { value: this.unproject };
+    this.occlusion = quad({ depthMap, unproject, lens: { value: 1 }, aspect: { value: 1 } }, /* glsl */ `
+      varying vec2 vUv;
+      uniform float lens;
+      uniform float aspect;
+      ${DEPTH}
+      void main() {
+        vec3 at = viewAt(vUv);
+        if (at.z < -90.0) { gl_FragColor = vec4(1.0); return; }
+        vec2 pixel = 1.0 / vec2(textureSize(depthMap, 0));
+        vec3 right = viewAt(vUv + vec2(pixel.x, 0.0)) - at;
+        vec3 left = at - viewAt(vUv - vec2(pixel.x, 0.0));
+        vec3 up = viewAt(vUv + vec2(0.0, pixel.y)) - at;
+        vec3 down = at - viewAt(vUv - vec2(0.0, pixel.y));
+        vec3 face = normalize(cross(abs(right.z) < abs(left.z) ? right : left, abs(up.z) < abs(down.z) ? up : down));
+        float turn = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) * 6.2832;
+        float dark = 0.0;
+        for (int i = 0; i < 20; i++) {
+          float share = (float(i) + 0.5) / 20.0;
+          float angle = float(i) * 2.39996 + turn;
+          float radius = mix(0.05, 0.9, share * share);
+          vec2 step2 = vec2(cos(angle) / aspect, sin(angle)) * min(0.25, radius * lens / -at.z);
+          vec3 gap = viewAt(vUv + step2) - at;
+          float far = dot(gap, gap);
+          float rise = dot(gap, face) / sqrt(far + 1e-5);
+          dark += max(0.0, rise - 0.08) / (1.0 + far * 1.6);
+        }
+        gl_FragColor = vec4(vec3(pow(clamp(1.0 - dark / 20.0 * 2.3, 0.0, 1.0), 1.4)), 1.0);
+      }`);
+    this.smooth = quad({ depthMap, unproject, shadeMap: { value: this.shade.texture } }, /* glsl */ `
+      varying vec2 vUv;
+      uniform sampler2D shadeMap;
+      ${DEPTH}
+      void main() {
+        vec2 pixel = 1.0 / vec2(textureSize(shadeMap, 0));
+        float here = viewAt(vUv).z;
+        float sum = 0.0;
+        float total = 0.0;
+        for (int x = -2; x <= 2; x++) for (int y = -2; y <= 2; y++) {
+          vec2 uv = vUv + vec2(x, y) * pixel;
+          float weight = 1.0 / (0.02 + abs(viewAt(uv).z - here) / max(0.3, -here * 0.05));
+          sum += texture2D(shadeMap, uv).r * weight;
+          total += weight;
+        }
+        gl_FragColor = vec4(vec3(sum / total), 1.0);
+      }`);
+    this.copy = quad({ picture: { value: this.picture.texture } }, `varying vec2 vUv; uniform sampler2D picture; void main() { gl_FragColor = min(texture2D(picture, vUv), vec4(60.0)); }`);
+    this.finish = quad({
+      depthMap, unproject,
+      picture: { value: this.lit.texture },
+      shadeMap: { value: this.soft.texture },
+      toWorld: { value: this.toWorld },
+      eye: { value: new THREE.Vector3() },
+      spots: { value: this.lamps.map(({ position }) => position) },
+      tints: { value: this.tints },
+      seconds: { value: 0 },
+    }, /* glsl */ `
+      varying vec2 vUv;
+      uniform sampler2D picture;
+      uniform sampler2D shadeMap;
+      uniform mat4 toWorld;
+      uniform vec3 eye;
+      uniform float seconds;
+      uniform vec3 spots[${this.lamps.length}];
+      uniform vec3 tints[${this.lamps.length}];
+      ${NOISE}
+      ${DEPTH}
+      void main() {
+        vec3 color = texture2D(picture, vUv).rgb;
+        vec3 place = (toWorld * vec4(viewAt(vUv), 1.0)).xyz;
+        vec3 way = place - eye;
+        float reach = length(way);
+        way /= reach;
+        float away = min(reach, 110.0);
+        color *= mix(texture2D(shadeMap, vUv).r, 1.0, smoothstep(50.0, 90.0, reach));
+        float mist = 0.0;
+        for (int i = 1; i <= 5; i++) {
+          vec3 at = eye + way * away * float(i) / 5.0;
+          mist += exp(-max(at.y, 0.0) * 0.42) * (0.35 + cloud(at.xz * 0.09 + seconds * 0.05));
+        }
+        mist = 1.0 - exp(-mist / 5.0 * away * 0.011);
+        color = mix(color, vec3(0.035, 0.045, 0.085), mist * 0.6);
+        vec3 air = vec3(0.0);
+        for (int i = 0; i < ${this.lamps.length}; i++) {
+          vec3 gap = eye - spots[i];
+          float b = dot(way, gap);
+          float h = sqrt(max(dot(gap, gap) - b * b, 0.2));
+          air += tints[i] * (atan((away + b) / h) - atan(b / h)) / h;
+        }
+        color += air * 0.0007;
+        vec2 rim = vUv - 0.5;
+        color *= 1.0 - dot(rim, rim) * 0.55;
+        gl_FragColor = vec4(color, 1.0);
+        #include <tonemapping_fragment>
+        gl_FragColor.rgb = mix(vec3(dot(gl_FragColor.rgb, vec3(0.2126, 0.7152, 0.0722))), gl_FragColor.rgb, 1.1);
+        #include <colorspace_fragment>
+      }`, true);
+  }
+
+  private light(): void {
+    const { renderer, scene } = this;
+    renderer.toneMappingExposure *= 1.28;
+    scene.environment = nightEnvironment(renderer);
+    scene.environmentIntensity = 0.75;
+    for (const item of scene.children) {
+      if (item instanceof THREE.HemisphereLight) item.intensity *= 0.37;
+      if (!(item instanceof THREE.DirectionalLight)) continue;
+      item.intensity *= 0.83;
+      item.shadow.radius = 2.5;
+      item.shadow.normalBias = 0.03;
+    }
+  }
+
+  ready(): void {
+    const { renderer, scene } = this;
+    const anisotropy = renderer.capabilities.getMaxAnisotropy();
+    const hidden: THREE.Object3D[] = [];
+    scene.traverse((item) => {
+      if (!(item instanceof THREE.Mesh)) return;
+      for (const material of [item.material].flat()) {
+        if (material instanceof THREE.MeshLambertMaterial && item instanceof THREE.InstancedMesh) wetBoxes(material);
+        refineMaterial(material, anisotropy, PAVING.test(item.name));
+      }
+      if (item.visible) return;
+      hidden.push(item);
+      item.visible = true;
+    });
+    const camera = new THREE.PerspectiveCamera(100, 1, 0.1, 500);
+    camera.position.set(100, 60, 85);
+    for (const [x, z] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+      camera.lookAt(100 + x * 80, 0, 85 + z * 80);
+      this.draw(camera);
+    }
+    for (const item of hidden) item.visible = false;
+  }
+
+  resize(): void {
+    const { x: width, y: height } = this.renderer.getDrawingBufferSize(new THREE.Vector2());
+    const size = (target: THREE.WebGLRenderTarget, scale: number) =>
+      target.setSize(Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale)));
+    size(this.picture, 1);
+    size(this.lit, 1);
+    size(this.mirror, MIRROR_SCALE);
+    size(this.shade, AO_SCALE);
+    size(this.soft, AO_SCALE);
+    this.bloom.setSize(width, height);
+  }
+
+  private floorAt({ x, z }: THREE.Vector3): number {
+    return this.floors.some((box) => Math.abs(box.x - x) < box.width / 2 && Math.abs(box.z - z) < box.depth / 2) ? CURB : 0;
+  }
+
+  private reflect(camera: THREE.PerspectiveCamera): void {
+    const { mirrorCamera, renderer, scene } = this;
+    const floor = this.floorAt(camera.position);
+    shared.mirrorPower.value = 0;
+    if (camera.position.y <= floor) return;
+    const flip = new THREE.Matrix4().set(1, 0, 0, 0, 0, -1, 0, 2 * floor, 0, 0, 1, 0, 0, 0, 0, 1);
+    const upright = new THREE.Matrix4().makeScale(1, -1, 1);
+    mirrorCamera.position.copy(camera.position);
+    mirrorCamera.matrixAutoUpdate = false;
+    mirrorCamera.matrixWorldAutoUpdate = false;
+    mirrorCamera.matrixWorld.copy(flip).multiply(camera.matrixWorld).multiply(upright);
+    mirrorCamera.matrixWorldInverse.copy(mirrorCamera.matrixWorld).invert();
+    mirrorCamera.projectionMatrix.copy(camera.projectionMatrix);
+    shared.mirrorMatrix.value.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1)
+      .multiply(mirrorCamera.projectionMatrix).multiply(mirrorCamera.matrixWorldInverse);
+    const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -floor + 0.02).applyMatrix4(mirrorCamera.matrixWorldInverse);
+    const clip = new THREE.Vector4(plane.normal.x, plane.normal.y, plane.normal.z, plane.constant);
+    const { elements } = mirrorCamera.projectionMatrix;
+    const corner = new THREE.Vector4(
+      (Math.sign(clip.x) + elements[8]) / elements[0],
+      (Math.sign(clip.y) + elements[9]) / elements[5],
+      -1,
+      (1 + elements[10]) / elements[14],
+    );
+    clip.multiplyScalar(2 / clip.dot(corner));
+    elements[2] = clip.x;
+    elements[6] = clip.y;
+    elements[10] = clip.z + 1;
+    elements[14] = clip.w;
+    mirrorCamera.projectionMatrixInverse.copy(mirrorCamera.projectionMatrix).invert();
+    shared.mirrorMap.value = BLACK;
+    renderer.setRenderTarget(this.mirror);
+    renderer.clear();
+    renderer.render(scene, mirrorCamera);
+    shared.mirrorMap.value = this.mirror.texture;
+    shared.mirrorPower.value = 1;
+    shared.mirrorHeight.value = floor;
+  }
+
+  draw(camera: THREE.PerspectiveCamera): void {
+    const { renderer, scene } = this;
+    if (!scene.fog) {
+      shared.mirrorPower.value = 0;
+      renderer.render(scene, camera);
+      return;
+    }
+    this.lamps.forEach(({ color, intensity }, i) => this.tints[i].copy(color).multiplyScalar(intensity));
+    camera.updateMatrixWorld();
+    this.reflect(camera);
+    const { autoUpdate } = renderer.shadowMap;
+    renderer.shadowMap.autoUpdate = false;
+    renderer.setRenderTarget(this.picture);
+    renderer.clear();
+    renderer.render(scene, camera);
+    renderer.shadowMap.autoUpdate = autoUpdate;
+
+    this.unproject.copy(camera.projectionMatrixInverse);
+    this.toWorld.copy(camera.matrixWorld);
+    const ao = (this.occlusion.material as THREE.ShaderMaterial).uniforms;
+    ao.lens.value = camera.projectionMatrix.elements[5] / 2;
+    ao.aspect.value = camera.aspect;
+    renderer.setRenderTarget(this.shade);
+    this.occlusion.render(renderer);
+    renderer.setRenderTarget(this.soft);
+    this.smooth.render(renderer);
+    renderer.setRenderTarget(this.lit);
+    this.copy.render(renderer);
+    this.bloom.render(renderer, this.soft, this.lit, 0, false);
+    const { eye, seconds: clock } = (this.finish.material as THREE.ShaderMaterial).uniforms;
+    eye.value.copy(camera.position);
+    clock.value = performance.now() / 1000;
+    renderer.setRenderTarget(null);
+    this.finish.render(renderer);
+  }
+}
+
+function nightEnvironment(renderer: THREE.WebGLRenderer): THREE.Texture {
+  const scene = new THREE.Scene();
+  const add = (color: number, power: number, [x, y, z]: readonly number[], [w, h]: readonly number[]) => {
+    const panel = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(power), side: THREE.DoubleSide }));
+    panel.position.set(x, y, z);
+    panel.lookAt(0, 0, 0);
+    scene.add(panel);
+  };
+  scene.background = new THREE.Color(0x1a2747);
+  add(0x07080c, 1, [0, -6, 0], [60, 60]);
+  add(0xc4d4ff, 7, [-9, 13, 8], [4, 4]);
+  for (const [x, z, color] of [[-12, 0, 0xffa050], [12, 3, 0xff2f95], [2, -12, 0xffa050], [-5, 12, 0x28d8ff], [9, -9, 0x28d8ff], [-9, -8, 0xff2f95]]) {
+    add(color, 2.6, [x, 0.8, z], [7, 0.9]);
+  }
+  const maker = new THREE.PMREMGenerator(renderer);
+  const { texture } = maker.fromScene(scene, 0.03);
+  maker.dispose();
+  return texture;
+}

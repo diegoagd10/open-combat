@@ -292,7 +292,7 @@ Jogging sideways and backward will only be made if firing without aiming feels s
 
 ## Performance
 
-Goal: 60 frames per second at 1080p in Medium quality, on a computer with a mid-range graphics card. On a laptop with integrated graphics, 30 in Low. It still has to be measured on real machines.
+Goal: 60 frames per second at 1080p in Medium quality, on a computer with a mid-range graphics card. On a laptop with integrated graphics, 30 in Low. The laptop still has to be measured.
 
 | Limit | Value |
 |---|---|
@@ -306,6 +306,9 @@ Goal: 60 frames per second at 1080p in Medium quality, on a computer with a mid-
 | Low | 0.75 | No | 15 m |
 | Medium | 1 | 2048 | 26 m |
 | High | 2 | 4096 | 50 m |
+| Ultra | 2 | 8192 | 90 m |
+
+Ultra also adds wet floor reflections, contact shadows, glow, ground mist and finer stone. It is for computers with a good graphics card, so it does not follow the triangle limit: it draws the map a second time for the reflections. [What it has and what is missing](plan.md#8-ultra-quality).
 
 To reach those limits, the game already does this:
 
@@ -315,7 +318,7 @@ To reach those limits, the game already does this:
 - **Few lights.** A moonlight with shadows and the five nearest lights, without shadows. The lamps and neon lights glow with their own material.
 - **Progress bar** while the models and sounds load.
 
-Frames per second still have to be measured on a computer with a graphics card.
+Measured at 1080p on an RTX 4060 Ti, in 44 seconds of a match between bots: about 320 frames per second in Medium, 280 in High and 100 in Ultra. A laptop with integrated graphics still has to be measured.
 
 ## Technical basis
 

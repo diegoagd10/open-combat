@@ -11,7 +11,7 @@ export function readSettings() {
       volume: Number.isInteger(data.volume) && data.volume >= 0 && data.volume <= 100 ? Number(data.volume) : defaults.volume,
       effects: Number.isInteger(data.effects) && data.effects >= 0 && data.effects <= 100 ? Number(data.effects) : defaults.effects,
       speed: Number.isInteger(data.speed) && data.speed >= 10 && data.speed <= 200 ? Number(data.speed) : defaults.speed,
-      quality: ['Baja', 'Media', 'Alta'].includes(data.quality) ? String(data.quality) : defaults.quality,
+      quality: ['Baja', 'Media', 'Alta', 'Ultra'].includes(data.quality) ? String(data.quality) : defaults.quality,
       layout: data.layout === 'ZQSD' ? 'ZQSD' : defaults.layout,
     };
   } catch {

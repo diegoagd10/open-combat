@@ -48,7 +48,7 @@
 ## 4. Vehículos
 
 - [x] Modelar el camión de caja, el camión de lona y el auto a partir del [arte](../art/concept/zocalo/noche/kit-vehiculos.png), con una versión de cerca, otra de lejos y otra detallada. Un intento por modelo en Tripo, unos 135 créditos en total según la tarifa publicada.
-- [ ] Obtener la aprobación de Diego. [Ver los modelos junto al arte](planos/index.html#modelo-vehiculos).
+- [x] Diego aprobó los tres modelos. [Verlos junto al arte](planos/index.html#modelo-vehiculos).
 - [ ] Hacer la versión ligera del taxi.
 - [ ] Sustituir los vehículos de cajas del mapa en una entrega posterior, con estos cuidados:
   - Dejar los espejos fuera de las colisiones. Si cuentan, se cierran cinco pasos.

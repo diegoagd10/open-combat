@@ -4,7 +4,7 @@
 
 ![El Edificio gemelo desde la plaza, con dos torres, balizas rojas y nueve arcos de cantera](esquina.jpg)
 
-El arco central da paso a un patio con galerías en dos plantas. La escalera del fondo sube a los puentes que llevan al Ayuntamiento y al Palacio Nacional. El modelo está listo para que Diego lo revise. La integración en el mapa queda para después de su aprobación.
+El arco central da paso a un patio con galerías en dos plantas. La escalera del fondo sube a los puentes que llevan al Ayuntamiento y al Palacio Nacional. Diego aprobó el modelo y ya está en el mapa que se juega.
 
 | Modelo para Three.js | Triángulos | Tamaño | Materiales | Bytes |
 | --- | ---: | ---: | ---: | ---: |

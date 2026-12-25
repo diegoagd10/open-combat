@@ -30,7 +30,7 @@ export const VEHICLES: Record<VehicleName, readonly Bulk[]> = {
   'camion-lona': [{ from: -5, to: 2.9, half: 1.41, top: 3.3 }, { from: 2.9, to: 5, half: 1.3, top: 2.95 }],
 };
 
-export type BuildingName = Extract<Part, 'monte-de-piedad' | 'hotel' | 'catedral' | 'palacio-nacional' | 'ayuntamiento' | 'portales'>;
+export type BuildingName = Extract<Part, 'monte-de-piedad' | 'hotel' | 'catedral' | 'palacio-nacional' | 'ayuntamiento' | 'edificio-gemelo' | 'portales'>;
 
 // Los modelos traen su propio piso, así que la acera se corta en estas huellas.
 export const FOOTPRINTS: Record<BuildingName, readonly Rect[]> = {
@@ -39,5 +39,6 @@ export const FOOTPRINTS: Record<BuildingName, readonly Rect[]> = {
   catedral: [[66, 0, 112, 38], [65.2, 32, 66, 39.5], [66, 38, 73.2, 39.5], [104.8, 38, 112.8, 39.5], [112, 32, 112.8, 38]],
   'palacio-nacional': [[150, 40, 200, 160]],
   ayuntamiento: [[52, 146, 88, 170]],
+  'edificio-gemelo': [[104, 146, 132, 170]],
   portales: [[0, 46, 36, 84], [0, 92, 36, 130]],
 };

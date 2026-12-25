@@ -267,6 +267,8 @@ La música de inicio, exploración y combate ya está. Mientras esperas, el soni
 
 Todo se hace en código, con Three.js para lo que está en el mapa y HTML y CSS para la pantalla.
 
+Ya hay una demostración del aro rojo, las marcas de acierto y derribo, el fogonazo y el trazo de cada arma, las chispas, el polvo y las marcas en piedra, madera y metal. Falta que Diego la apruebe. Se abre con `npm run dev` en `/efectos.html`, y el código está en `src/efectos`, listo para usarse en el mapa. No forma parte del juego que se compila.
+
 | Pieza | Cómo |
 |---|---|
 | Aro rojo | Un degradado sobre los bordes, en CSS |

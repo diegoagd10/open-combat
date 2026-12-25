@@ -63,6 +63,7 @@ const RECOVERY_WAIT = 30;
 const RECOVERY_SPEED = 25;
 const SLOW = 0.15;
 const LUZ_SCALE = 1.73;
+const GROUND_HEIGHT = 0;
 const RIVAL_HEALTH = 100;
 const RIVAL_RETURN = 1.8;
 
@@ -344,7 +345,7 @@ function shoot(): void {
     if (!found?.normal) continue;
     const { surface, rival, head: onHead } = found.object.userData as { surface: Surface; rival?: Rival; head?: boolean };
     const normal = found.normal.clone().transformDirection(found.object.matrixWorld);
-    particles.impact(surface, found.point, normal, style.color, pellets > 1 ? 0.35 : 1);
+    particles.impact(surface, found.point, normal, style.color, GROUND_HEIGHT, pellets > 1 ? 0.35 : 1);
     heard.add(surface);
     if (!rival) continue;
     if (rival.hurt(onHead ? head : body)) mark = 'down';

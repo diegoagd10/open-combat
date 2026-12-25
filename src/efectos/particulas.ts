@@ -12,6 +12,7 @@ type Particle = {
   size: number;
   growth: number;
   gravity: number;
+  floor: number;
   drag: number;
   alpha: number;
 };
@@ -32,6 +33,7 @@ class Pool {
       tail: null,
       growth: 0,
       gravity: 0,
+      floor: 0,
       drag: 0,
       alpha: 1,
       ...seed,
@@ -48,8 +50,8 @@ class Pool {
       item.velocity.y -= item.gravity * seconds;
       item.velocity.multiplyScalar(Math.exp(-item.drag * seconds));
       item.position.addScaledVector(item.velocity, seconds);
-      if (item.gravity > 0 && item.position.y < 0.01 && item.velocity.y < 0) {
-        item.position.y = 0.01;
+      if (item.gravity > 0 && item.position.y < item.floor && item.velocity.y < 0) {
+        item.position.y = item.floor;
         item.velocity.y *= -0.35;
         item.velocity.x *= 0.6;
         item.velocity.z *= 0.6;
@@ -281,7 +283,8 @@ export class Particles {
     }
   }
 
-  impact(surface: Surface, point: THREE.Vector3, normal: THREE.Vector3, color: number, share = 1): void {
+  impact(surface: Surface, point: THREE.Vector3, normal: THREE.Vector3, color: number, ground: number, share = 1): void {
+    const floor = ground + 0.01;
     const origin = point.clone().addScaledVector(normal, 0.02);
     const repeat = (amount: number, make: () => void) => {
       for (let i = Math.ceil(amount * share); i > 0; i--) make();
@@ -294,6 +297,7 @@ export class Particles {
         life: between(0.15, 0.55),
         size: between(0.006, 0.013),
         gravity: 12,
+        floor,
         drag: 1.4,
       });
     const puff = (paint: number, size: number, alpha: number) =>
@@ -315,6 +319,7 @@ export class Particles {
         life: between(0.4, 0.9),
         size,
         gravity: 14,
+        floor,
       });
 
     spark(color, 0.3, 2);

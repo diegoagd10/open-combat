@@ -275,7 +275,7 @@ Ya hay una demostración del aro rojo, las marcas de acierto y derribo, el fogon
 | Marca de acierto y de derribo, avisos y cuentas | HTML y CSS, con el estilo del menú |
 | Vidas, marcador, victoria, derrota y resultados | HTML y CSS, con el estilo del menú |
 | Cámara de compañero | La cámara actual, que sigue a otro personaje |
-| Fogonazo y trazo del disparo | Formas brillantes de menos de 0.1 s, turquesa, magenta o ámbar según el arma |
+| Fogonazo y trazo del disparo | Formas brillantes. Colibrí: turquesa, unos 0.06 s. Jaguar: magenta, 0.1 s. Garza: ámbar, 0.12 s el fogonazo y 0.28 s el trazo |
 | Chispas, polvo y marcas en piedra, madera y metal | Partículas y calcas que se reutilizan |
 | Destello y brillo al revivir | El material del personaje se enciende con el color del bando |
 | El arma se suelta al caer | El modelo del arma, con la gravedad del mapa |

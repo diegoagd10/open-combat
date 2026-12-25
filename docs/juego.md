@@ -37,7 +37,7 @@ La historia ya está en el documento: tras el apagón, La Red de Luz y La Serpie
 | Victoria | Gana el equipo que sobreviva: el otro ya no tiene a nadie en pie ni vidas por usar. **Decidido** |
 | Espera para revivir | 30 s. **Decidido.** Se propone contarlos desde que caes |
 | Si todo un equipo cae mientras alguien espera | La partida sigue. Quien tenga otra vida revive al terminar su cuenta. El equipo pierde solo cuando nadie está en pie ni puede revivir |
-| Protección al revivir | 1.5 s, o hasta tu primer disparo |
+| Protección al revivir | 2 s, lo que dura `Aparecer`, o hasta tu primer disparo |
 | Límite de tiempo | No hay. **Decidido** |
 | Caen los dos últimos a la vez | Empate |
 | Fuego amigo | No hace daño. **Decidido** |
@@ -264,7 +264,7 @@ Ya hay una demostración del aro rojo, las marcas de acierto y derribo, el fogon
 
 ### Cómo se hace: animaciones
 
-Las animaciones se hacen en Blender, con capturas de movimiento de licencia libre cuando ayudan. No gastan créditos. Las ocho de la partida ya están en los archivos de Luz y El Patrón, y se ven en [el documento](planos/index.html#animaciones). Falta que Diego las apruebe.
+Las animaciones se hacen en Blender, con capturas de movimiento de licencia libre cuando ayudan. No gastan créditos. Las ocho de la partida ya están en los archivos de Luz y El Patrón, y se ven en [el documento](planos/index.html#animaciones). Diego ya las aprobó.
 
 | Animación, para Luz y El Patrón | Cómo se hizo |
 |---|---|
@@ -297,7 +297,7 @@ Meta: 60 cuadros por segundo a 1080p en calidad Media, en una computadora con ta
 
 La escala ya funciona así en el mapa de prueba. Ya se sabe que hace falta:
 
-- **Aligerar a los personajes.** `luz.glb` y `patron.glb` pesan unos 19 y 17 MB. La meta es bajar a unos 5 MB cada uno, con texturas de 2048.
+- **Aligerar a los personajes.** `luz.glb` y `patron.glb` pesan unos 21 y 19 MB. La meta es bajar a unos 5 MB cada uno, con texturas de 2048.
 - **Hacer versiones de lejos** de los personajes, de unos 6,000 triángulos, y de las armas, de unos 3,000. Con las armas ligeras, ocho personajes con dos armas cada uno suman unos 520,000 triángulos.
 - **Quitar el arma integrada.** `luz.glb` y `patron.glb` traen la Colibrí detallada y sus tambores de repuesto, unos 220,000 de los 257,000 y 256,000 triángulos de cada archivo. Con ocho personajes serían unos 2 millones. Hay que sustituirla por `colibri.glb`.
 - **Repetir modelos con instancias**, sobre todo los 44 vehículos.

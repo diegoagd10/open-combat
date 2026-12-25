@@ -65,9 +65,9 @@ def golpe(d):
             z=1 if d=='izq' else -1; cadera((-.004*k,-.02*k*z,-.010*k),0,0,1.5*z*k); tronco(4*k,-11*k*z,12*k*z); gira('Neck',0,2*k*z,-6*k*z+3*k2*z); gira('Head',3*k,3*k*z,-9*k*z+5*k2*z)
         pies(PA); G=mz(GA,pecho()@crA,.8); G=G@R4(0,(6 if d=='atras' else 3)*k2,0); G.translation.z-=.012*k2; brazo('Right',G@GR); brazo('Left',G@GL); yield reg(G)
 def toe(l,m,x): return m
-def pasos(P,t,a,b,al=.045):
+def pasos(P,t,a,b,al=.045,d=.12):
     M={}
-    for l,(t0,t1) in(('Left',(a,b)),('Right',(a+.12,b+.12))):
+    for l,(t0,t1) in(('Left',(a,b)),('Right',(a+d,b+d))):
         u=ph(t,t0,t1); m=mz(P[l],PIE0[l],u); m.translation.z+=al*math.sin(math.pi*u); M[l]=m
     return M
 def pie(): return {l:rig(B(l+'Foot').matrix) for l in PIE0}
@@ -86,7 +86,7 @@ def apoya(l,w):
     a,e,h=B(l+'Arm').head.copy(),B(l+'ForeArm').head.copy(),rig(B(l+'Hand').matrix); z=1 if l=='Left' else -1; p=(e-(a+h.translation)/2).normalized(); d,n=V((.85,-.5*z,-.06)).normalized(),V((0,0,-1)); H=palma(d,n)
     if l=='Right': y=d; zz=(n-y*n.dot(y)).normalized(); H=Matrix((y.cross(zz),y,zz)).transposed().to_4x4()
     H.translation=V((a.x+(.13 if l=='Left' else .17),a.y+z*(.075 if l=='Left' else .11),PISO+.024)); H=mz(h,H,w); q=p.lerp(V((-.25,z,.12)).normalized(),w)
-    for _ in range(3):
+    for _ in range(8):
         cadena(l+'Arm',l+'ForeArm',l+'Hand',H,q); tuerce(l,H,.6*w); m=float(alturas()[MM[l]].min())
         if m>=-.002: break
         H.translation.z-=m
@@ -94,9 +94,9 @@ def aparecer():
     C=Fuente(T,'cmu/140_01.bvh',(None,0),600); n=60; f1=560; C.pon(f1,f1,False); fin=bajo()
     H1=V((B('Hips').head.x,B('Hips').head.y,0)); H=[]
     for i in range(n+1):
-        t=i/30; f=425+(f1-425)*min(1,max(0,(t-.12)/1.05)); C.pon(f,f1,False,(-.0,0)); P=toma(); Pm=pie(); R=rodl(); u=ph(t,.95,1.65); Q=mezcla(P,AP0,u); pon(Q); M=pasos(Pm,t,1.0,1.4); r0=rod0(); piernas(M,{l:R[l].lerp(r0[l],ph(t,1.0,1.5)) for l in R})
+        t=i/30; f=425+(f1-425)*min(1,max(0,(t-.12)/1.05)); C.pon(f,f1,False,(-.0,0)); P=toma(); Pm=pie(); R=rodl(); u=ph(t,.95,1.65); Q=mezcla(P,AP0,u); pon(Q); M=pasos(Pm,t,.98,1.3,.04,.32); r0=rod0(); piernas(M,{l:R[l].lerp(r0[l],ph(t,1.0,1.5)) for l in R})
         if u==0: pon(P)
-        z=bajo()-PISO; h=B('Hips'); m=h.matrix.copy(); m.translation.z-=z*(1-ph(t,1.0,1.5)); h.matrix=m; up()
+        z=bajo()-PISO; h=B('Hips'); m=h.matrix.copy(); m.translation.z-=z; h.matrix=m; up()
         g=1-ph(t,.35,1.35); tronco(0,0,0,10*g*.6,14*g*.6); VV.aplica(0,0); c=pecho(); K1=Matrix.Translation(V(((.17,-.035,-.13) if F=='luz' else (.14,-.045,-.085))))@R4(0,32,38); G=c@mz(K1,CR0,ph(t,.45,1.5)); G=mz(G,G0,ph(t,1.35,1.9)); dedos('Right',AP); dedos('Left',AP); brazo('Right',G@GR); G=sigue(G); brazo('Left',G@GL); yield reg(G)
 def caer():
     C=Fuente(T,'cmu/139_16.bvh',(None,0),440); ts=[0,.18,.5,.85,1.1,1.32,1.6,2.4]; fs=[452,440,362,290,205,150,118,110]; n=72; TP=np.interp; g_=9.81/K; g0=None; ant=0
@@ -111,7 +111,7 @@ def caer():
             w=ph(t,.33,.62); A=[n for n in bones if n.split(':')[1] in('RightArm','RightForeArm','RightHand')]
             for n in A: T.pose.bones[n].matrix_basis=mz(SUE[n],T.pose.bones[n].matrix_basis,w)
             up()
-        if t>.5: [apoya(l,ph(t,.85,1.4)) for l in('Left','Right')]
+        if t>.34: [apoya(l,ph(t,.85,1.4)) for l in('Left','Right')]
         if t<=.34:
             G=mz(GA,pecho()@(CHA.inverted()@GA),.85); w=ph(t,.05,.34); G=G@R4(0,35*w,-10*w); G.translation.z-=.05*w; brazo('Right',G@GR) ; LH=B('Left'+'Hand').matrix.copy(); mano('Left',G@GL,B('LeftHand').head.copy(),ph(t,.1,.32)); g0=(t,G.copy()); SUE=toma()
         else:
@@ -124,7 +124,7 @@ def victoria_luz():
         cadera((.012*b,-.01*b,-.045*a+.02*b-.012*p1),3*a-5*b,0,0); tronco(9*a-9*b+3*p1,8*b,-3*b,4*a-4*b+3*f,6*a-13*b+9*f); pies()
         c=pecho(); AR_=B('RightArm').head; Gc=c@CR0@R4(0,-14,0); up_=V((.035,-.075,.262)); Hh=AR_+up_*(1-.13*f)+V((.03*f,-.03*f,-.05*f)); Gu=Matrix.Translation(V((0,0,0)))@R4(8,-82+8*p1,-12); Gu.translation=Hh-(Gu@GR).translation+Gu.translation+V((0,0,.012*math.sin(p1*3)))
         u=ph(t,.2,.58); G=mz(mz(G0,Gc,ph(t,0,.2)),Gu,u); G.translation+=V((.10,-.03,0))*math.sin(math.pi*u); pr=POL['Right'].lerp(V((.35,-.9,-.1)),u); brazo('Right',G@GR,pr)
-        LA=B('LeftArm').head; q=c.to_quaternion(); pu=LA+q@V((.10,.115,.13-.12*p1)); pf=LA+q@V((.05,.095,-.17)); p=pu.lerp(pf,f); H=palma(q@V((.12,-.22,1)).lerp(V((.75,-.45,-.45)),f),q@V((-.55,-1,0)).lerp(V((-.35,-1,.2)),f)); H.translation=p; posa('Left',G0@GL if t<.2 else (mz(G0,Gc,1)@GL),H,ph(t,.2,.6),q@V((-.15,.75,-.65))); dedos('Left',PUNO,ph(t,.25,.5)); yield reg(G)
+        LA=B('LeftArm').head; q=c.to_quaternion(); pu=LA+q@V((.10,.115,.13-.12*p1)); pf=LA+q@V((.05,.095,-.17)); p=pu.lerp(pf,f); H=palma(q@V((.12,-.22,1)).lerp(V((.75,-.45,-.45)),f),q@V((-.55,-1,0)).lerp(V((-.35,-1,.2)),f)); H.translation=p; posa('Left',mz(G0,Gc,ph(t,0,.2))@GL,H,ph(t,.2,.6),q@V((-.15,.75,-.65))); dedos('Left',PUNO,ph(t,.25,.5)); yield reg(G)
 def victoria_patron():
     for i in range(97):
         t=i/30; pon(AP0); b=ph(t,.1,.7); ab=ph(t,.55,1.0)*(1-ph(t,1.65,2.1)); pe=ph(t,1.75,2.15); g=sum(ph(t,x-.07,x)*(1-ph(t,x,x+.18)) for x in(2.2,2.52)); VV.aplica(i,1)
@@ -155,10 +155,20 @@ def suaviza(L,i0=11,sg=2.2):
             if q[i]@q[i-1]<0: q[i]=-q[i]
         for i in range(i0,len(q)):
             k=np.arange(max(i0-1,i-7),min(len(q),i+8)); g=min(sg,.4+.35*(i-i0)); w=np.exp(-((k-i)/g)**2/2); v=(q[k]*w[:,None]).sum(0); L[i][0][n]=Matrix.LocRotScale(D_[i][0],Quaternion(v/np.linalg.norm(v)),V((1,1,1)))
+def levanta(L):
+    for _ in range(3):
+        for l in('Left','Right'):
+            d=[]
+            for b,o in L: pon(b); d.append(max(0,-float(alturas()[MM[l]].min())))
+            d=np.array(d); d[:11]=0; m=np.array([d[max(0,i-2):i+3].max() for i in range(len(d))]); k=np.exp(-(np.arange(-4,5)/1.6)**2/2); m=np.convolve(np.pad(m,4,mode='edge'),k/k.sum(),'valid')
+            for i,(b,o) in enumerate(L):
+                if m[i]<.0004: continue
+                pon(b); a,e,h=B(l+'Arm').head.copy(),B(l+'ForeArm').head.copy(),rig(B(l+'Hand').matrix); q=(e-(a+h.translation)/2).normalized(); h.translation.z+=m[i]; cadena(l+'Arm',l+'ForeArm',l+'Hand',h,q)
+                for n in(l+'Arm',l+'ForeArm',l+'Hand'): b['mixamorig:'+n]=B(n).matrix_basis.copy()
 FN=dict(Reposo=reposo,GolpeEspalda=lambda:golpe('atras'),GolpeIzquierda=lambda:golpe('izq'),GolpeDerecha=lambda:golpe('der'),Aparecer=aparecer,CaerAdelante=caer,Victoria=dict(luz=victoria_luz,patron=victoria_patron)[F],Derrota=dict(luz=derrota_luz,patron=derrota_patron)[F])
 sel=sys.argv[sys.argv.index('--')+2:] or list(FN)
 for c in sel:
     ERR[0]=0; TOR.clear(); L=[]; zs=[]
     for x in FN[c](): zs.append(bajo()-PISO); L.append(x)
-    if c=='CaerAdelante': suaviza(L)
+    if c=='CaerAdelante': suaviza(L); levanta(L)
     pickle.dump(([({n:[list(r) for r in m] for n,m in b.items()},{n:[list(r) for r in m] for n,m in o.items()}) for b,o in L]),open(D+f'{F}_{c}.pkl','wb')); print('CLIP',F,c,len(L),'alcance',round(ERR[0],3),'piso',round(min(zs),3),round(max(zs),3),flush=True)

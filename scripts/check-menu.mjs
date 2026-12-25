@@ -45,7 +45,7 @@ try {
   await playing('#entrance');
   await press('Enter');
   await playing('#scene');
-  assert(await entrance.isHidden());
+  await entrance.waitFor({ state: 'hidden' });
   assert(await page.locator('#inicio').isVisible());
   await press('Enter');
   await page.waitForFunction(() => document.querySelector('#theme').currentTime > 0.5);
@@ -83,7 +83,16 @@ try {
     }
   }
   assert.equal(await page.locator('#volume').inputValue(), '61');
+  // Un ratón quieto sobre otro botón no cambia lo que eligió el teclado.
   await press('Enter');
+  const { x, y } = await page.locator('#principal [data-to="opciones"]').boundingBox();
+  await press('Escape');
+  await page.mouse.move(x + 10, y + 10);
+  await page.waitForTimeout(300);
+  await page.locator('#inicio [data-to]').focus();
+  await press('Enter');
+  await page.waitForTimeout(300);
+  assert.equal(await page.evaluate(() => document.activeElement.dataset.to), 'partida');
   await press('Enter');
   await page.locator('#first').selectOption('garza');
   await page.locator('#second').selectOption('garza');
@@ -110,7 +119,7 @@ try {
   await direct.waitForFunction(() => document.querySelector('#entrance').currentTime > 0 && !document.querySelector('#theme').paused);
   await direct.touchscreen.tap(200, 400);
   await direct.waitForFunction(() => document.querySelector('#scene').currentTime > 0);
-  assert(await direct.locator('#entrance').isHidden());
+  await direct.locator('#entrance').waitFor({ state: 'hidden' });
 
   // Si el video no carga, el menú aparece de todas formas.
   const broken = await browser.newContext({ reducedMotion: 'no-preference' });

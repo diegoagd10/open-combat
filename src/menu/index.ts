@@ -179,7 +179,8 @@ function show(id: string) {
 
 for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-to]')) {
   button.onclick = () => show(button.dataset.to!);
-  button.onpointerenter = () => {
+  // Al cambiar de pantalla, un ratón quieto queda sobre otro botón y no debe quitarle el lugar al teclado.
+  button.onpointermove = () => {
     if (document.activeElement !== button) {
       button.focus({ preventScroll: true });
       play(tick);

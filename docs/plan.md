@@ -7,7 +7,7 @@
 | Estado | Qué |
 |---|---|
 | Hecho | Menús e intro, esquive, Luz y El Patrón con sus 36 animaciones, las tres armas y el portaarmas, vehículos, seis objetos, [demostración de los efectos](juego.md#cómo-se-hace-efectos-y-pantalla), Catedral, Palacio Nacional, Ayuntamiento, Portales, Monte de Piedad y Hotel |
-| Pendiente, a cargo de Astra | Edificio gemelo, Sagrario y Ruinas |
+| Pendiente, a cargo de Astra | Sagrario y Ruinas |
 | Pendiente | Los modelos sin responsable de la sección 6 |
 | En curso | [Construir el juego](juego.md#orden-de-trabajo). La [partida de 4 contra 4](juego.md#cómo-quedó) ya se puede jugar. Falta que Diego la pruebe y ajustarla |
 
@@ -79,9 +79,16 @@ El mapa que se juega ya usa los modelos aprobados, de noche. Lo que falta por mo
 - [x] [Recorrer las dos plantas y los puentes a los Portales y al Ayuntamiento](../art/models/hotel/recorrido.jpg) con Luz y las colisiones del mapa en Chromium.
 - [x] Obtener la aprobación de Diego antes de integrar el Hotel y continuar con el Edificio gemelo.
 
+### Edificio gemelo · [PR #38](https://github.com/diegoagd10/open-combat/pull/38)
+
+- [x] Modelar en Blender las dos plantas de 28 × 24 m, las torres con antenas y el patio de 12 × 9 m. Se usaron 0 créditos de Tripo.
+- [x] Entregar la [comparativa con el arte, el giro, el archivo de Blender y ambos GLB](../art/models/edificio-gemelo). El completo tiene 59,470 triángulos y pesa 2.79 MB. El lejano tiene 19,870 y pesa 0.70 MB.
+- [x] Revisar [los arcos, los marcos, el estuco y los apoyos de las vigas](../art/models/edificio-gemelo/README.md#revisión-de-cerca). Comprobar las tres entradas, los cuatro pasos interiores, las 11 ventanas abiertas, los 14 peldaños y las nueve coberturas en ambos GLB.
+- [x] [Recorrer los diez arcos del patio en planta baja, la escalera y los puentes al Ayuntamiento y al Palacio Nacional](../art/models/edificio-gemelo/recorrido.jpg) con Luz y las colisiones del mapa en Chromium.
+- [ ] Obtener la aprobación de Diego antes de integrar el Edificio gemelo y continuar con el Sagrario.
+
 ### Los demás edificios, a cargo de Astra
 
-- [ ] Edificio gemelo.
 - [ ] Sagrario.
 - [ ] Ruinas.
 

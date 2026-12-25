@@ -468,7 +468,7 @@ resize();
 
 async function load(): Promise<void> {
   const progress = get<HTMLProgressElement>('progress');
-  progress.max = World.fileCount(map) + Armory.files + Soundscape.files + 3;
+  progress.max = World.fileCount(map) + Armory.files + Soundscape.files + 2;
   const done = () => {
     progress.value++;
   };
@@ -495,11 +495,13 @@ async function load(): Promise<void> {
   const { team, difficulty, weapons } = choice;
   const pair = weapons.map((name) => WEAPONS[name].label).join(' y ');
   panel('PARTIDA 4 CONTRA 4', 'Zócalo', `Juegas con ${TEAMS[team].label}, con ${pair}. Dificultad ${difficulty.toLowerCase()}. Cada persona tiene dos vidas.`, 'Comenzar', true);
+  automatic = true;
   document.body.dataset.ready = 'true';
 }
 
 const timer = new THREE.Timer();
-let automatic = true;
+// No dibuja mientras carga: así la carga tarda menos.
+let automatic = false;
 renderer.setAnimationLoop((time) => {
   timer.update(time);
   if (!automatic) return;

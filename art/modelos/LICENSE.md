@@ -36,6 +36,8 @@ El Hotel, incluidos el mirador, los toldos y el mobiliario de la recepción, se 
 
 El Edificio gemelo, incluidas las torres, la arquería del patio y el archivo, se modeló en Blender con texturas propias del proyecto.
 
+El Sagrario se modeló en Blender con materiales del proyecto. Su portada adapta el relieve de la Catedral, generado con inteligencia artificial en Tripo y editado en Blender.
+
 ## Capturas de movimiento de terceros
 
 Algunas animaciones de `luz.blend`, `luz.glb`, `patron.blend` y `patron.glb`, y los videos del menú, parten de capturas y animaciones publicadas por otros autores. Ese material conserva su propia licencia, y las restricciones de este archivo no se aplican a él:
@@ -68,6 +70,8 @@ The Monte de Piedad, including its reliefs, fountain and furnishings, was modele
 The Hotel, including the curved bay, awnings and reception furniture, was modeled in Blender using the project's own textures.
 
 The Edificio gemelo, including its towers, courtyard arcades and archive, was modeled in Blender using the project's own textures.
+
+The Sagrario was modeled in Blender using the project’s own materials. Its entrance incorporates an adaptation of the Cathedral relief, originally generated with AI in Tripo and edited in Blender.
 
 Some animations in `luz.blend`, `luz.glb`, `patron.blend` and `patron.glb`, and the menu videos, are adapted from third-party motion capture and animation that keeps its own license, and the restrictions above do not apply to that material: [100STYLE](https://zenodo.org/records/8127870) by Ian Mason, Sebastian Starke and Taku Komura ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), the [Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data) by ACCAD, The Ohio State University ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)), the [CMU Graphics Lab Motion Capture Database](http://mocap.cs.cmu.edu/) by Carnegie Mellon University (may be included in products, including commercial ones, but the data may not be resold directly, even in converted form; only an adapted excerpt is included here, free of charge; the data used in this project was obtained from mocap.cs.cmu.edu; the database was created with funding from NSF EIA-0196217) and the [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html) by Quaternius ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). The [README](README.md#capturas-usadas) lists each use and the changes made. The authors do not endorse this project.
 

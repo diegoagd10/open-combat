@@ -7,7 +7,7 @@
 | Estado | Qué |
 |---|---|
 | Hecho | Menús e intro, esquive, Luz y El Patrón con sus 36 animaciones, las tres armas y el portaarmas, vehículos, seis objetos, [demostración de los efectos](juego.md#cómo-se-hace-efectos-y-pantalla), Catedral, Palacio Nacional, Ayuntamiento, Portales, Monte de Piedad, Hotel y Edificio gemelo |
-| Pendiente, a cargo de Astra | Sagrario y Ruinas |
+| Pendiente, a cargo de Astra | Ruinas |
 | Pendiente | Los modelos sin responsable de la sección 6 |
 | En curso | [Construir el juego](juego.md#orden-de-trabajo). La [partida de 4 contra 4](juego.md#cómo-quedó) ya se puede jugar. Falta que Diego la pruebe y ajustarla |
 
@@ -87,9 +87,16 @@ El mapa que se juega ya usa los modelos aprobados, de noche. Lo que falta por mo
 - [x] [Recorrer los diez arcos del patio en planta baja, la escalera y los puentes al Ayuntamiento y al Palacio Nacional](../art/models/edificio-gemelo/recorrido.jpg) con Luz y las colisiones del mapa en Chromium.
 - [x] Obtener la aprobación de Diego antes de integrar el Edificio gemelo y continuar con el Sagrario.
 
+### Sagrario
+
+- [x] Modelar en Blender las dos plantas de 16 × 30 m, la cúpula de Talavera y los retablos. Se adaptó el relieve de la portada de la Catedral con 0 créditos de Tripo adicionales.
+- [x] Entregar la [comparativa con el arte, el giro, el archivo de Blender y ambos GLB](../art/models/sagrario). El completo tiene 59,830 triángulos y pesa 2.82 MB. El lejano tiene 19,424 y pesa 0.67 MB.
+- [x] Revisar [los arcos, los marcos, los muros y las bóvedas](../art/models/sagrario/README.md#revisión-de-cerca). Comprobar en ambos GLB las tres entradas, los dos pasos interiores, las ocho ventanas abiertas, los 14 peldaños, las seis coberturas y [la unión con la Catedral](../art/models/sagrario/catedral.jpg).
+- [x] [Recorrer las dos plantas, el callejón y los dos puentes](../art/models/sagrario/recorrido.jpg) con Luz y las colisiones del mapa en Chromium.
+- [ ] Obtener la aprobación de Diego antes de integrar el Sagrario y continuar con las Ruinas.
+
 ### Los demás edificios, a cargo de Astra
 
-- [ ] Sagrario.
 - [ ] Ruinas.
 
 ## 3. Personajes · [PR #7](https://github.com/diegoagd10/open-combat/pull/7), [PR #8](https://github.com/diegoagd10/open-combat/pull/8), [PR #12](https://github.com/diegoagd10/open-combat/pull/12) y [PR #14](https://github.com/diegoagd10/open-combat/pull/14)

@@ -32,6 +32,7 @@ async function simulate() {
     const match = new Match(solids, routes, { team: 'red', weapons: ['colibri', 'jaguar'], difficulty, south: seed === 1, human: false, random });
     let downs = 0;
     let moved = 0;
+    const stays = match.fighters.map(() => ({ x: 0, z: 0, since: 0 }));
     while (match.phase !== 'over') {
       const before = match.fighters.map(({ body: { x, z }, alive }) => [x, z, alive]);
       match.step();
@@ -39,6 +40,12 @@ async function simulate() {
         const [x, z, was] = before[i];
         if (alive && was && Math.hypot(body.x - x, body.z - z) > 1) moved++;
       });
+      for (const [fighter, { path }] of match.brains) {
+        const stay = stays[fighter.id];
+        const { x, z } = fighter.body;
+        if (!path || !fighter.alive || Math.hypot(x - stay.x, z - stay.z) > 1.5) Object.assign(stay, { x, z, since: match.time });
+        assert(match.time - stay.since < 20, `${difficulty}: un bot camina en el mismo lugar, en ${x.toFixed(1)}, ${z.toFixed(1)}`);
+      }
       downs += match.events.filter(({ type }) => type === 'down').length;
       match.events = [];
       assert(match.time < 900, `${difficulty}: la partida no termina`);
@@ -80,7 +87,30 @@ async function play() {
     for (const key of keys) await page.keyboard.up(key);
   };
   await page.evaluate(() => prueba.manual());
+  // El ratón no mueve la vista hasta que el navegador responde, y si dice que no, el siguiente clic insiste.
+  await page.evaluate(() => {
+    const canvas = document.querySelector('canvas');
+    window.asked = 0;
+    canvas.requestPointerLock = () => new Promise((_, refuse) => {
+      window.asked++;
+      window.refuse = () => refuse(new Error('Sin captura'));
+    });
+  });
+  const view = () => page.evaluate(() => [prueba.controls.yaw, prueba.controls.pitch]);
   await go.click();
+  const first = await view();
+  await page.mouse.move(500, 20);
+  assert.deepEqual(await view(), first, 'La vista se mueve antes de capturar el ratón');
+  await page.evaluate(() => window.refuse());
+  await page.mouse.move(320, 180);
+  assert.notDeepEqual(await view(), first, 'Sin captura no se puede mirar');
+  await page.mouse.down();
+  await page.mouse.up();
+  assert.equal(await page.evaluate(() => window.asked), 2, 'El clic no vuelve a pedir el ratón');
+  await page.evaluate(() => {
+    window.refuse();
+    delete document.querySelector('canvas').requestPointerLock;
+  });
   await hold(['KeyW'], 1);
   assert.equal((await look()).z, 44, 'Se mueve antes de tiempo');
   await advance(2.2);

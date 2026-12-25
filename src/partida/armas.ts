@@ -9,6 +9,32 @@ const FILES = import.meta.glob<string>(
 
 const LOADS: Record<WeaponName, string> = { colibri: 'drum', jaguar: 'Cartucho', garza: 'Bateria' };
 
+// De cerca, la versión ligera no se ve: solo hace la sombra, que así cuesta mucho menos.
+const CASTER = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+
+export class Stand {
+  private readonly meshes: { mesh: THREE.Mesh; material: THREE.Material | THREE.Material[] }[] = [];
+
+  constructor(near: readonly THREE.Object3D[], far: readonly THREE.Object3D[]) {
+    for (const root of near) {
+      root.traverse((item) => {
+        item.receiveShadow = true;
+        item.castShadow = false;
+      });
+    }
+    for (const root of far) {
+      root.traverse((item) => {
+        item.castShadow = item.receiveShadow = true;
+        if (item instanceof THREE.Mesh) this.meshes.push({ mesh: item, material: item.material });
+      });
+    }
+  }
+
+  use(near: boolean): void {
+    for (const { mesh, material } of this.meshes) mesh.material = near ? CASTER : material;
+  }
+}
+
 interface Model {
   near: THREE.Group;
   far: THREE.Group;
@@ -80,6 +106,7 @@ export class Gun {
   readonly exit: THREE.Object3D;
   private readonly near: THREE.Object3D;
   private readonly far: THREE.Object3D;
+  private readonly stand: Stand;
   private readonly rest = new THREE.Matrix4();
   private readonly mixer?: THREE.AnimationMixer;
   private readonly action?: THREE.AnimationAction;
@@ -88,9 +115,7 @@ export class Gun {
     this.near = model.near.clone();
     this.far = model.far.clone();
     this.root.add(this.near, this.far);
-    this.root.traverse((item) => {
-      item.castShadow = item.receiveShadow = true;
-    });
+    this.stand = new Stand([this.near], [this.far]);
     this.load = this.near.getObjectByName(LOADS[name])!;
     this.exit = this.near.getObjectByName('SalidaDisparo')!;
     this.load.updateMatrix();
@@ -108,7 +133,7 @@ export class Gun {
 
   detail(near: boolean): void {
     this.near.visible = near;
-    this.far.visible = !near;
+    this.stand.use(near);
   }
 
   get close(): boolean {

@@ -133,3 +133,7 @@ progress { width: min(420px,84vw); accent-color: var(--cyan) }
 @media (prefers-reduced-motion: reduce) {
   #notice { transition: none }
 }
+.touch { display: none; color: #ffb84d }
+@media (pointer: coarse) {
+  .touch { display: block }
+}

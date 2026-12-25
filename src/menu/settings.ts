@@ -1,7 +1,8 @@
 import { SKILLS, WEAPONS, type Difficulty, type TeamName, type WeaponName } from '../partida/datos';
 
 const key = 'open-combat.settings';
-const defaults = { volume: 60, effects: 80, speed: 100, quality: 'Alta', layout: 'WASD' };
+const touch = matchMedia('(pointer: coarse)').matches;
+const defaults = { volume: 60, effects: 80, speed: 100, quality: touch ? 'Media' : 'Alta', layout: 'WASD' };
 
 export function readSettings() {
   try {

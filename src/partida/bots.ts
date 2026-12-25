@@ -19,6 +19,9 @@ const LOST = 10;
 // Más que un peldaño: junto a una escalera todavía no se ha subido.
 const LEVEL = 0.4;
 const SNAGGED = 0.4;
+// Segundos sin avanzar por la ruta antes de dejar los atajos, y puntos que sigue así.
+const STALLED = 1.5;
+const CAREFUL = 8;
 const HALF_SIGHT = (SENSES.angle / 2) * (Math.PI / 180);
 const RADIANS = Math.PI / 180;
 
@@ -45,6 +48,8 @@ export class Brain {
   private anchor: Point = [0, 0, 0];
   private anchorAge = 0;
   private frozen = 0;
+  private stalled = 0;
+  private careful = 0;
   private swapped = -Infinity;
   private dodgeIn = 0;
   private crouching = false;
@@ -371,7 +376,7 @@ export class Brain {
     match.paths.request(self, match.routes.nearest(x, y, z), goal, (path) => {
       this.pending = false;
       this.path = path && path.nodes.length > 1 ? path : null;
-      this.at = 0;
+      this.stalled = this.careful = this.at = 0;
       this.aimed = -1;
     });
   }
@@ -385,8 +390,11 @@ export class Brain {
     const { x, y, z } = self.body;
     const close = (i: number, reach: number) =>
       Math.hypot(routes.x[nodes[i]] - x, routes.z[nodes[i]] - z) < reach && Math.abs(routes.y[nodes[i]] - y) < LEVEL;
-    // Si algo lo detiene, deja los atajos y va punto por punto.
-    const snagged = this.frozen > SNAGGED;
+    // Si algo lo detiene o va y viene entre dos atajos, los deja y va punto por punto.
+    this.stalled += 1 / 60;
+    if (this.stalled > STALLED && !this.careful) this.careful = CAREFUL;
+    const before = this.at;
+    const snagged = this.frozen > SNAGGED || this.careful > 0;
     while (this.at < nodes.length - 1 && close(this.at, snagged ? 0.12 : 0.45)) this.at++;
     if (this.at === nodes.length - 1 && close(this.at, 0.5)) {
       this.path = null;
@@ -404,6 +412,10 @@ export class Brain {
     }
     const goal = nodes[this.aimed];
     if (this.aimed > this.at && close(this.aimed, 0.6)) this.at = this.aimed;
+    if (this.at > before) {
+      this.stalled = 0;
+      this.careful = Math.max(0, this.careful - (this.at - before));
+    }
     const yaw = Math.atan2(-(routes.x[goal] - x), -(routes.z[goal] - z));
     if (this.state !== 'attack') this.turn(yaw, 0, 1 / 60, 9);
     const off = wrap(yaw - self.look.yaw);

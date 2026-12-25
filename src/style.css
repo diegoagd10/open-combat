@@ -75,3 +75,13 @@ canvas {
   height: 4px;
   accent-color: #50ffe2;
 }
+
+.touch {
+  display: none;
+  color: #ffb84d;
+}
+@media (pointer: coarse) {
+  .touch {
+    display: block;
+  }
+}

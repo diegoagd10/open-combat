@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import './style.css';
 import { readChoice, readSettings } from './menu/settings';
-import { QUALITY, World, createLoader, createRenderer, type Quality } from './mundo';
+import { QUALITY, ModelLoader, World, createRenderer, type Quality } from './mundo';
 import { Armory } from './partida/armas';
 import { Fighter } from './partida/combatiente';
 import { CROUCH_DROP, TEAMS } from './partida/datos';
@@ -161,9 +161,10 @@ progress.max = World.fileCount(map) + Armory.files + 1;
 const done = () => {
   progress.value++;
 };
-const loader = createLoader();
+const loader = new ModelLoader(QUALITY[quality].detail);
+const skins = new ModelLoader(QUALITY[quality].skin);
 const armory = new Armory();
-void Promise.all([Kit.load(loader, TEAMS[team].character, done), armory.load(loader, done), world.load(loader, done)]).then(([kit]) => {
+void Promise.all([Kit.load(skins, TEAMS[team].character, done), armory.load(loader, done), world.load(loader, done)]).then(([kit]) => {
   figure = new Figure(kit, armory, walker);
   scene.add(figure.root);
   progress.remove();

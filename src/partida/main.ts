@@ -4,7 +4,7 @@ import { SHOTS } from '../efectos/estilos';
 import { MuzzleFlash } from '../efectos/fogonazo';
 import { Particles, type Surface } from '../efectos/particulas';
 import { readChoice, readSettings, saveChoice } from '../menu/settings';
-import { QUALITY, World, createLoader, createRenderer, type Quality } from '../mundo';
+import { QUALITY, ModelLoader, World, createRenderer, type Quality } from '../mundo';
 import { MAP_SIZE, ZONES, buildMap } from '../zocalo';
 import { Armory } from './armas';
 import type { Fighter } from './combatiente';
@@ -383,7 +383,7 @@ function frame(seconds: number): void {
     for (const [fighter, figure] of figures) {
       figure.update(seconds, rest / TICK);
       const distance = figure.root.position.distanceTo(camera.position);
-      figure.detail(distance < reach);
+      figure.detail(distance < reach, distance < reach / 3);
       if (fighter.alive || fighter.dead! < 1) sounds.walk(fighter);
     }
     placeCamera(seconds);
@@ -472,11 +472,12 @@ async function load(): Promise<void> {
   const done = () => {
     progress.value++;
   };
-  const loader = createLoader();
+  const loader = new ModelLoader(QUALITY[quality].detail);
+  const skins = new ModelLoader(QUALITY[quality].skin);
   const [data, luz, patron] = await Promise.all([
     fetch(routesUrl).then((response) => response.arrayBuffer()),
-    Kit.load(loader, 'luz', done),
-    Kit.load(loader, 'patron', done),
+    Kit.load(skins, 'luz', done),
+    Kit.load(skins, 'patron', done),
     armory.load(loader, done),
     world.load(loader, done),
     sounds.load(done),

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import type { Part, Rect } from './geometry';
 import { buildGraybox } from './graybox';
@@ -23,10 +23,11 @@ const FILES = {
 
 export type Quality = 'Baja' | 'Media' | 'Alta';
 
-export const QUALITY: Record<Quality, { ratio: number; shadow: number; near: number }> = {
-  Baja: { ratio: 0.75, shadow: 0, near: 15 },
-  Media: { ratio: 1, shadow: 2048, near: 30 },
-  Alta: { ratio: 2, shadow: 4096, near: 50 },
+// `detail`: ancho máximo de las texturas. `skin`: el de los personajes, que se ven más de cerca.
+export const QUALITY: Record<Quality, { ratio: number; shadow: number; near: number; detail: number; skin: number }> = {
+  Baja: { ratio: 0.75, shadow: 0, near: 15, detail: 512, skin: 1024 },
+  Media: { ratio: 1, shadow: 2048, near: 30, detail: 1024, skin: 1024 },
+  Alta: { ratio: 2, shadow: 4096, near: 50, detail: 1024, skin: 2048 },
 };
 
 const NIGHT = 0x0b1322;
@@ -49,7 +50,35 @@ const LAMPS: readonly (readonly [x: number, y: number, z: number])[] = [
   [96, 4, 48], [96, 4, 134], [46, 4, 90], [140, 4, 90], [140, 4, 130], [44, 4, 140], [98, 4, 158], [168, 4.2, 12],
 ];
 
-export const createLoader = () => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+// Reduce las texturas grandes antes de mandarlas a la tarjeta de video.
+export class ModelLoader extends GLTFLoader {
+  constructor(private readonly limit: number) {
+    super();
+    this.setMeshoptDecoder(MeshoptDecoder);
+  }
+
+  override async loadAsync(url: string): Promise<GLTF> {
+    const file = await super.loadAsync(url);
+    const textures = (await file.parser.getDependencies('texture')) as THREE.Texture[];
+    await Promise.all([...new Set(textures.map(({ source }) => source))].map((source) => this.shrink(source)));
+    return file;
+  }
+
+  private async shrink(source: THREE.Texture['source']): Promise<void> {
+    const image = source.data;
+    if (!(image instanceof ImageBitmap)) return;
+    const share = this.limit / Math.max(image.width, image.height);
+    if (share >= 1) return;
+    source.data = await createImageBitmap(image, {
+      resizeWidth: Math.round(image.width * share),
+      resizeHeight: Math.round(image.height * share),
+      resizeQuality: 'high',
+      premultiplyAlpha: 'none',
+      colorSpaceConversion: 'none',
+    });
+    image.close();
+  }
+}
 
 interface Building {
   near?: THREE.Object3D;

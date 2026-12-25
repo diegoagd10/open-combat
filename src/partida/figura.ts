@@ -3,7 +3,7 @@ import type { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { DODGE, dodgeProgress } from '../dodge';
 import { GRAVITY, JUMP_SPEED } from '../physics';
-import type { Armory, Gun } from './armas';
+import { Stand, type Armory, type Gun } from './armas';
 import type { Fighter } from './combatiente';
 import { CHARACTERS, RULES, SPEEDS, TEAMS, type CharacterName, type WeaponName } from './datos';
 import type { Point } from './solidos';
@@ -319,6 +319,7 @@ export class Figure {
   private readonly bones: Record<'hips' | 'spine' | 'spine1' | 'spine2' | 'neck' | 'head' | 'top' | 'hand', THREE.Object3D>;
   private readonly near: THREE.Object3D[] = [];
   private readonly far: THREE.Object3D[] = [];
+  private readonly stand: Stand;
   private readonly glow: THREE.SkinnedMesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
   private readonly loose: Loose[] = [];
   private phase = 0;
@@ -353,13 +354,13 @@ export class Figure {
     let distant: THREE.SkinnedMesh | undefined;
     this.model.traverse((item) => {
       if (!(item instanceof THREE.Mesh)) return;
-      item.castShadow = item.receiveShadow = true;
       item.frustumCulled = false;
       if (item instanceof THREE.SkinnedMesh && item.name === 'Lejos') {
         distant = item;
         this.far.push(item);
       } else this.near.push(item);
     });
+    this.stand = new Stand(this.near, this.far);
     this.glow = new THREE.SkinnedMesh(
       distant!.geometry,
       new THREE.MeshBasicMaterial({
@@ -387,10 +388,11 @@ export class Figure {
     this.detail(true);
   }
 
-  detail(near: boolean): void {
+  // El arma se ve más pequeña que el cuerpo, así que cambia antes a su versión ligera.
+  detail(near: boolean, gunsNear = near): void {
     for (const item of this.near) item.visible = near;
-    for (const item of this.far) item.visible = !near;
-    for (const gun of Object.values(this.guns)) gun.detail(near);
+    this.stand.use(near);
+    for (const gun of Object.values(this.guns)) gun.detail(gunsNear);
   }
 
   finish(won: boolean): void {

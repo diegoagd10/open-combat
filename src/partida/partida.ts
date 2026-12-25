@@ -10,7 +10,7 @@ import { PathFinder, type Routes } from './rutas';
 import type { Point, Solids } from './solidos';
 
 export const TICK = 1 / 60;
-const PATH_WORK = 900;
+const PATH_WORK = 4000;
 const RADIANS = Math.PI / 180;
 const PERSONAL_SPACE = 0.7;
 const REACH = 250;

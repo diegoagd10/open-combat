@@ -14,6 +14,7 @@ export class Controls {
   onPause: () => void = () => undefined;
   private active = false;
   private locked = false;
+  private asking = false;
   private crouch = false;
   private jump = false;
   private reload = false;
@@ -41,6 +42,7 @@ export class Controls {
     window.addEventListener('contextmenu', (event) => this.active && event.preventDefault());
     window.addEventListener('mousedown', ({ button }) => {
       if (!this.active) return;
+      if (!this.locked) this.capture();
       this.buttons.add(button);
       if (button === 0) this.clicked = true;
       if (button !== 1) this.change = button === 0 ? 1 : -1;
@@ -50,7 +52,8 @@ export class Controls {
       if (this.active) this.swap = 'next';
     }, { passive: true });
     window.addEventListener('mousemove', ({ movementX, movementY }) => {
-      if (!this.active) return;
+      // Lo que se mueve el ratón antes de capturarlo no es para mirar.
+      if (!this.active || this.asking) return;
       const speed = this.speed * this.zoom;
       this.yaw -= movementX * speed;
       this.pitch = Math.min(1.4, Math.max(-1.4, this.pitch - movementY * speed));
@@ -60,7 +63,9 @@ export class Controls {
       const locked = document.pointerLockElement === canvas;
       if (this.locked && !locked && this.active) this.onPause();
       this.locked = locked;
+      this.asking = false;
     });
+    document.addEventListener('pointerlockerror', () => (this.asking = false));
   }
 
   get score(): boolean {
@@ -76,12 +81,18 @@ export class Controls {
   start(): void {
     this.release();
     this.active = true;
-    // Si el navegador niega la captura, el ratón sigue moviendo la vista.
-    void Promise.resolve(this.canvas.requestPointerLock()).catch(() => undefined);
+    this.capture();
+  }
+
+  // Si el navegador niega la captura, el ratón sigue moviendo la vista y el siguiente clic la pide otra vez.
+  private capture(): void {
+    if (this.asking) return;
+    this.asking = true;
+    void Promise.resolve(this.canvas.requestPointerLock()).catch(() => (this.asking = false));
   }
 
   stop(): void {
-    this.active = false;
+    this.active = this.asking = false;
     this.release();
   }
 

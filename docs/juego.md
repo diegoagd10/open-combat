@@ -284,8 +284,8 @@ Meta: 60 cuadros por segundo a 1080p en calidad Media, en una computadora con ta
 
 | Límite | Valor |
 |---|---|
-| Triángulos a la vista | 1.5 millones |
-| Llamadas de dibujo | 300 |
+| Triángulos por cuadro, con sombras | 1.5 millones |
+| Llamadas de dibujo, sin contar las sombras | 300 |
 | Descarga para empezar a jugar | 60 MB |
 | Tiempo para los bots | 2 ms por cuadro |
 
@@ -338,7 +338,10 @@ La partida vive en `src/partida` y se abre desde el menú, en «Nueva partida».
 - **Aparecer:** se ve completa si te quedas quieto con la Colibrí. Al moverte, apuntar o disparar se corta, para no quitarte el control.
 - **Bots:** prefieren su arma principal y cambian cuando la distancia no le sirve. Si algo los detiene, siguen la ruta punto por punto.
 - **Música y efectos** tienen volúmenes separados en Opciones.
-- **Triángulos:** al empezar hay unos 860,000 a la vista en 193 llamadas de dibujo. Con la pasada de sombras son 1.7 millones y 357.
+- **Triángulos:** con los ocho en la plaza, en Media, hay unos 880,000 a la vista en 248 llamadas de dibujo. Con la pasada de sombras son 1.33 millones y 363. Las sombras de personajes y armas salen de su versión ligera.
+- **Texturas:** se reducen al cargar, a 1024 de ancho, o a 512 en Baja. Los personajes conservan 2048 en Alta y 1024 en lo demás. Ocupan cerca de 550 MB de memoria de video en Media.
+- **Ratón:** la vista no se mueve hasta que el navegador lo captura. Si lo niega, el siguiente clic lo pide otra vez.
+- **Celular:** la calidad inicial es Media y un aviso dice que faltan los controles táctiles.
 
 | Si cambia | Corre |
 |---|---|

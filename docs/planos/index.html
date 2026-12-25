@@ -78,6 +78,7 @@ section a{color:inherit;text-underline-offset:3px}
 #modelos figcaption strong{display:block;font-size:17px;font-weight:600;color:var(--ink)}
 #modelos .pair{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:20px;align-items:start}
 #modelos .pair img{display:block;width:100%}
+#modelos .pair+.pair{margin-top:28px}
 .clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}
 #clips{grid-template-columns:repeat(2,minmax(0,1fr))}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
@@ -114,7 +115,7 @@ section a{color:inherit;text-underline-offset:3px}
     <a href="#armas">Armas</a><a href="#objetos">Objetos y arquitectura</a>
     <a href="#entregas">Menú y música de inicio</a><a href="#sonido">Música y efectos</a><a href="../../art/assets.json">Inventario JSON</a>
   </nav>
-  <nav aria-label="Modelos 3D"><a href="#modelo-luz">Luz en 3D</a><a href="#animaciones">Animaciones de Luz</a><a href="#modelo-patron">El Patrón en 3D</a><a href="#animaciones-patron">Animaciones de El Patrón</a><a href="#modelo-colibri">Colibrí en 3D</a><a href="#mecanicas">Mecánicas</a><a href="#modelo-taxi">Taxi en 3D</a><a href="#revisar">Qué revisar</a><a href="#estado">Estado de los assets</a></nav>
+  <nav aria-label="Modelos 3D"><a href="#modelo-luz">Luz en 3D</a><a href="#animaciones">Animaciones de Luz</a><a href="#modelo-patron">El Patrón en 3D</a><a href="#animaciones-patron">Animaciones de El Patrón</a><a href="#modelo-colibri">Colibrí en 3D</a><a href="#mecanicas">Mecánicas</a><a href="#modelo-taxi">Taxi en 3D</a><a href="#modelo-vehiculos">Camiones y auto en 3D</a><a href="#revisar">Qué revisar</a><a href="#estado">Estado de los assets</a></nav>
   <section id="entregas">
     <div class="head">
       <div><h2>Menú del Zócalo</h2><p>Iniciar → Nueva partida → Jugar abre el mapa de prueba en gris.</p></div>
@@ -493,6 +494,29 @@ section a{color:inherit;text-underline-offset:3px}
       <tr><td>Largo propuesto</td><td>4 m</td></tr><tr><td>Ancho resultante</td><td>2.3 m</td></tr><tr><td>Alto resultante</td><td>1.9 m</td></tr><tr><td>Auto en el mapa</td><td>4.4 × 2 × 1.5 m</td></tr>
     </tbody></table><p>El mapa no cambia. El taxi conserva sus proporciones y tendrá su propia caja de colisión de 4 × 2.3 × 1.9 m.</p></div></div>
   </section>
+  <section id="modelo-vehiculos">
+    <h2>Camiones y auto en 3D</h2>
+    <p>Sirven de cobertura, como el taxi. No se manejan. Los videos muestran la versión ligera para el juego, con texturas de 2048 × 2048 y faros y calaveras encendidos. Los <a href="../../art/modelos/README.md">archivos</a> incluyen también la versión detallada.</p>
+    <div class="pair">
+      <figure><video data-v="giro-camion-caja" controls></video><figcaption><strong>Camión de caja</strong> 15,000 triángulos.</figcaption></figure>
+      <figure><img src="modelos/arte-camion-caja.jpg" alt="Arte conceptual del camión de caja, de frente y por detrás" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+    </div>
+    <div class="pair">
+      <figure><video data-v="giro-camion-lona" controls></video><figcaption><strong>Camión de lona</strong> 15,000 triángulos. El arte solo lo muestra de lado, así que el frente y la parte trasera son una propuesta.</figcaption></figure>
+      <figure><img src="modelos/arte-camion-lona.jpg" alt="Arte conceptual del camión de lona, de lado" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+    </div>
+    <div class="pair">
+      <figure><video data-v="giro-auto" controls></video><figcaption><strong>Auto</strong> 12,000 triángulos. Conserva el interior y las grietas del parabrisas, pero no tiene vidrios.</figcaption></figure>
+      <figure><img src="modelos/arte-auto.jpg" alt="Arte conceptual del auto" loading="lazy"><figcaption><strong>Arte original</strong></figcaption></figure>
+    </div>
+    <h3>Medidas propuestas</h3>
+    <table><thead><tr><th>Modelo</th><th>Largo × ancho × alto</th><th>En el mapa</th></tr></thead><tbody>
+      <tr><td>Camión de caja</td><td>7 × 3.2 × 3.8 m</td><td>8 × 2.7 × 3 m</td></tr>
+      <tr><td>Camión de lona</td><td>10 × 3.1 × 3.4 m</td><td>8 a 13 × 2.6 × 3 m</td></tr>
+      <tr><td>Auto</td><td>3.5 × 2 × 1.9 m</td><td>4.4 × 2 × 1.5 m</td></tr>
+    </tbody></table>
+    <p>El ancho incluye los espejos. El mapa no cambia. Cada vehículo conserva sus proporciones y tendrá su propia caja de colisión, como el taxi.</p>
+  </section>
   <section id="revisar">
     <h2>Qué revisar</h2>
     <p>Lo que cambies aquí se aplica a los demás assets antes de generarlos.</p>
@@ -501,10 +525,11 @@ section a{color:inherit;text-underline-offset:3px}
         <li>Nivel de desgaste y color de la Colibrí</li>
         <li>Intensidad de las luces turquesa</li>
         <li>Cadencia, tambor y tiempo de recarga</li>
-        <li>Cómo se siente el esquive en el mapa de prueba: doble toque de la tecla de lado, 3 m y 1 s de espera</li>
+        <li>Medidas de los camiones y del auto</li>
       </ul></div>
       <div><h3>Detalles por corregir</h3><ul>
         <li>La placa trasera del taxi salió inventada e ilegible.</li>
+        <li>El camión de lona salió un poco más corto que en el arte.</li>
         <li>El arma gris del cambio de arma es un bloque temporal. Aparece de la nada y flota junto a la cadera. Al generar la Jaguar o la Garza llevará correa o funda, y se verá guardada en todas las animaciones.</li>
         <li>Caer según el terreno y el golpe se resuelve en el juego. Este video muestra una sola caída.</li>
         <li>El fogonazo es una forma sencilla. El efecto final se hace en el juego.</li>
@@ -718,7 +743,7 @@ rows('lista',[
 ['Luz','Tripo, Blender y capturas','Aprobada, con 17 animaciones',1],['Colibrí','Tripo y Blender','Lista para revisar; falta versión ligera',1],['Taxi','Tripo y Blender','Listo para revisar; falta versión ligera',1],
 ['Banco de sonido, 18 audios','Sound','Listo; recarga y cambio de arma provisionales, aparte',1],
 ['El Patrón','Tripo, Blender y capturas','Aprobado, con las mismas 17 animaciones que Luz',1],['Garza, rifle','Tripo y Blender','Pendiente'],['Jaguar, escopeta','Tripo y Blender','Pendiente'],
-['Camión de caja, camión de lona y auto','Tripo y Blender','Pendiente'],['Batería con la X, generador y carrete','Tripo','Pendiente'],['Calavera y calavera cúbica','Tripo','Pendiente'],['Catedral, portada y retablo','Tripo y Blender','Corregida y aprobada, con dos niveles de detalle; falta integrarla en el mapa',1],['Báscula','Tripo','Pendiente'],
+['Camión de caja, camión de lona y auto','Tripo y Blender','Listos para revisar, con versión ligera',1],['Batería con la X, generador y carrete','Tripo','Pendiente'],['Calavera y calavera cúbica','Tripo','Pendiente'],['Catedral, portada y retablo','Tripo y Blender','Corregida y aprobada, con dos niveles de detalle; falta integrarla en el mapa',1],['Báscula','Tripo','Pendiente'],
 ['Puestos, comercio, carpa y escenario','Blender','Pendiente'],['Bandera, ofrenda y objetos de calle','Blender','Pendiente'],['Muros, puentes, Metro y fachadas','Blender','Pendiente'],['Palacio Nacional','Tripo y Blender','Listo para revisar',1],['Ruinas','Blender','Pendiente'],['Caja eléctrica, lámpara y neones','Blender','Pendiente']],
 ([a,b,c,d])=>`<tr><td>${a}</td><td>${b}</td><td${d?' class="done"':''}>${c}</td></tr>`);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;

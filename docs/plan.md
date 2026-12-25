@@ -38,11 +38,18 @@
 - [x] Diego aprobó las animaciones de Luz.
 - [x] Esquivar con doble toque de la tecla de lado, con 1 s de espera entre esquives. Lo decidió Diego.
 - [x] Agregar el esquive al mapa de prueba, con los 3 m y los tiempos de la animación. Los valores están juntos en `src/dodge.ts`.
-- [ ] Diego prueba cómo se siente el esquive.
+- [x] Diego probó el esquive y se siente bien.
 - [x] Modelar a El Patrón y mostrarlo a Diego antes de animarlo. Diego pidió el cuello un poco más delgado y ya está corregido.
 - [x] Animar a El Patrón con las mismas 17 animaciones.
 - [x] Diego aprobó a El Patrón.
 - [x] Los dos personajes pueden usar cualquier arma. En los videos llevan la Colibrí.
 - [ ] Animar a Luz y a El Patrón apuntando, disparando y recargando con la Jaguar y la Garza, cuando esas armas estén modeladas.
+
+## 4. Vehículos
+
+- [x] Modelar el camión de caja, el camión de lona y el auto a partir del [arte](../art/concept/zocalo/noche/kit-vehiculos.png), con una versión ligera y otra detallada. Un intento por modelo en Tripo, unos 135 créditos en total según la tarifa publicada.
+- [ ] Obtener la aprobación de Diego. [Ver los modelos junto al arte](planos/index.html#modelo-vehiculos).
+- [ ] Hacer la versión ligera del taxi.
+- [ ] Sustituir los vehículos de cajas del mapa y ajustar sus colisiones en una entrega posterior.
 
 Quedan fuera de estas entregas las mecánicas de combate y la sustitución del graybox en el juego.

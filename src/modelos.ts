@@ -102,6 +102,55 @@ function atlasFor(meshes: StaticMesh[]) {
   return { map, tiles };
 }
 
+// Inject after the atlas has supplied the original material values. The
+// volume is sampled in world space, also on scaled and rotated instances.
+export function nightMaterial(material: THREE.MeshStandardMaterial, field: THREE.Data3DTexture, wet: boolean): void {
+  const compile = material.onBeforeCompile.bind(material);
+  const key = material.customProgramCacheKey() + (wet ? '/rain' : '/night');
+  material.customProgramCacheKey = () => key;
+  material.onBeforeCompile = (shader, renderer) => {
+    compile(shader, renderer);
+    shader.uniforms.spill = { value: field };
+    shader.fragmentShader = `
+      uniform highp sampler3D spill;
+      vec4 lightAt(vec3 p) {
+        vec3 size = vec3(textureSize(spill, 0));
+        vec3 uv = (p.xzy * vec3(2., 2., 1.) + vec3(0., 0., 4.)) / size;
+        vec2 border = min(p.xz, size.xy * 0.5 - p.xz);
+        return texture(spill, uv) * (1. - smoothstep(0.86, 1., uv.z)) * smoothstep(-0.1, 0.32, min(border.x, border.y));
+      }
+    ` + shader.fragmentShader.replace('#include <opaque_fragment>', `
+      vec3 spot = cameraPosition - (vec4(vViewPosition, 0.) * viewMatrix).xyz;
+      vec3 glow = lightAt(spot).rgb;
+      outgoingLight += vec3(0.005, 0.007, 0.014) + glow * (1.02 * diffuseColor.rgb + 0.028);
+      ${wet ? `
+        // Broken streaks on wet stone. Project the reflected ray through
+        // the main band of shop lights, using the paving normal for ripples.
+        vec3 n = (vec4(normal, 0.) * viewMatrix).xyz;
+        vec3 eyeRay = normalize(spot - cameraPosition);
+        vec3 ray = reflect(eyeRay, normalize(mix(vec3(0., 1., 0.), n, 0.36)));
+        vec3 stepRay = ray / max(0.055, ray.y);
+        vec3 streak = vec3(0.);
+        for (int i = 0; i < 4; i++) {
+          vec4 band = lightAt(spot + stepRay * (1.6 + float(i) * 0.59));
+          streak += band.rgb * (0.026 + band.a);
+        }
+        float water = smoothstep(0.66, 0.98, n.y) * smoothstep(0., 0.15, ray.y);
+        outgoingLight *= 0.72;
+        outgoingLight += streak * water * 0.76;
+      ` : ''}
+      #include <opaque_fragment>
+    `).replace('#include <tonemapping_fragment>', `
+      #include <tonemapping_fragment>
+      // Restore coloured glass where the film curve rolls off to white.
+      float peak = max(totalEmissiveRadiance.r, max(totalEmissiveRadiance.g, totalEmissiveRadiance.b));
+      vec3 hue = totalEmissiveRadiance / max(peak, 0.001);
+      float tube = smoothstep(0.8, 1.6, peak) * (1. - smoothstep(0.02, 0.2, min(hue.r, hue.g)));
+      gl_FragColor.rgb = mix(gl_FragColor.rgb, hue, tube * 0.96);
+    `);
+  };
+}
+
 function atlasMaterial(map: THREE.Texture, side: THREE.Side) {
   const material = new THREE.MeshStandardMaterial({ map, vertexColors: true, side });
   material.onBeforeCompile = (shader) => {

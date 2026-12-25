@@ -7,8 +7,7 @@
 | Estado | Qué |
 |---|---|
 | Hecho | Menús e intro, esquive, Luz y El Patrón con sus 36 animaciones, las tres armas y el portaarmas, vehículos, seis objetos, [demostración de los efectos](juego.md#cómo-se-hace-efectos-y-pantalla), Catedral, Palacio Nacional, Ayuntamiento, Portales, Monte de Piedad, Hotel, Edificio gemelo y Sagrario |
-| Ready for review | [Temple ruins and west bridge](../art/models/ruinas) · [Festival plaza](../art/models/plaza) · [Streets, bridges and subway](../art/models/calle) |
-| Pendiente | Los modelos sin responsable de la sección 6 |
+| Ready for review | [Temple ruins and west bridge](../art/models/ruinas) · [Festival plaza](../art/models/plaza) · [Streets, bridges and subway](../art/models/calle) · [Fixtures and night lighting](../art/models/luces) |
 | En curso | [Construir el juego](juego.md#orden-de-trabajo). La [partida de 4 contra 4](juego.md#cómo-quedó) ya se puede jugar. Falta que Diego la pruebe y ajustarla |
 
 El [diseño del juego](juego.md) dice cómo se juega y en qué orden se construye. También cuenta [una partida de inicio a fin](juego.md#una-partida-de-inicio-a-fin). Los efectos, las pantallas, los [sonidos y la música](planos/index.html#sonido) ya están en el juego.
@@ -156,7 +155,11 @@ El mapa que se juega ya usa los modelos aprobados, de noche. Lo que falta por mo
 - [x] Export [near and far versions](../art/models/calle/distancias.jpg) with 49,566 and 11,228 triangles. The files weigh 2.08 MB and 0.52 MB. Tripo usage was 0 credits.
 - [ ] Get Diego’s approval for the streets, bridges and subway.
 
-The electrical box, lamps and neon signs are pending.
+### Fixtures and night lighting
+
+- [x] Model the [connection box, caged lantern, neon tubes and serpent sign](../art/models/luces/comparacion.jpg) in Blender. Five meshes cover 96 placements.
+- [x] Export [near and far versions](../art/models/luces/distancias.jpg) with 8,126 and 1,874 triangles. The files weigh 0.32 MB and 0.07 MB. Tripo usage was 0 credits.
+- [ ] Get Diego’s approval for the fixtures and lighting.
 
 ## 7. Poner todo en el mapa
 
@@ -175,6 +178,7 @@ Los modelos aprobados sustituyen a las cajas del prototipo en lo que se ve. Las 
 - [x] Add the [temple ruins at night](../art/models/ruinas/noche.jpg), including the west bridge. With eight characters and shadows, the [scene check](../art/models/ruinas/README.md#scene-check) peaked at 1,150,580 triangles on Medium.
 - [x] Add the [plaza at night](../art/models/plaza/noche.jpg) and [walk the six routes](../art/models/plaza/recorrido.jpg). With eight characters and shadows, the [scene check](../art/models/plaza/README.md#scene-check) peaked at 1,181,130 triangles on Medium.
 - [x] Add the [street set](../art/models/calle/noche.jpg) and [walk both subway directions and the nine bridges](../art/models/calle/recorrido.jpg). The [scene check](../art/models/calle/README.md#scene-check) peaked at 1,219,382 triangles on Medium with eight characters and shadows.
+- [x] Add the [night lighting](../art/models/luces/noche.jpg), compare [opponent visibility](../art/models/luces/visibilidad.jpg) in 76 views and [walk the routes](../art/models/luces/recorrido.jpg) at both levels of detail. The [scene check](../art/models/luces/README.md#scene-check) peaked at 1,229,556 triangles on Medium with eight characters and shadows.
 - [x] **Personajes:** el recorrido libre usa a Luz o a El Patrón, con las velocidades de sus animaciones.
 
 Las mecánicas de combate están en el [diseño del juego](juego.md).

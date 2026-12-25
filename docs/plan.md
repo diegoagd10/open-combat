@@ -57,6 +57,7 @@
 ## 4. Armas
 
 - [x] Modelar la Jaguar y la Garza, con sus piezas móviles separadas y una versión ligera.
+- [x] Hacer la versión ligera de la Colibrí, con sus piezas móviles separadas y los puntos de agarre.
 - [x] Mostrar en video cómo giran, disparan y recargan.
 - [x] Diseñar el portaarmas y probar las tres armas, en la mano y guardadas, con Luz y con El Patrón.
 - [x] Diego aprobó los modelos, los videos y el [portaarmas](planos/index.html#portaarmas).
@@ -68,7 +69,7 @@
 
 - [x] Modelar el camión de caja, el camión de lona y el auto a partir del [arte](../art/concept/zocalo/noche/kit-vehiculos.png), con una versión de cerca, otra de lejos y otra detallada. Un intento por modelo en Tripo, unos 135 créditos en total según la tarifa publicada.
 - [x] Diego aprobó los tres modelos. [Verlos junto al arte](planos/index.html#modelo-vehiculos).
-- [ ] Hacer la versión ligera del taxi.
+- [x] Hacer la versión ligera y la de lejos del taxi, en Blender y sin créditos.
 - [ ] Sustituir los vehículos de cajas del mapa en una entrega posterior, con estos cuidados:
   - Dejar los espejos fuera de las colisiones. Si cuentan, se cierran cinco pasos.
   - Mover o cambiar dos camiones de lona de la calle este y un auto junto al Palacio, porque los modelos no caben donde están.

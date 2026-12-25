@@ -9,7 +9,7 @@ import { MAP_SIZE, ZONES, buildMap } from '../zocalo';
 import { Armory } from './armas';
 import type { Fighter } from './combatiente';
 import { ShoulderCamera } from './camara';
-import { RULES, SWAP, TEAMS, VIEW, WEAPONS } from './datos';
+import { RULES, SKILLS, SWAP, TEAMS, VIEW, WEAPONS } from './datos';
 import { Controls } from './entrada';
 import { Figure, Kit } from './figura';
 import { Match, TICK, type MatchEvent } from './partida';
@@ -98,7 +98,7 @@ const zoneOf = ({ body }: Fighter) => {
     ({ area: [x0, z0, x1, z1], underground: below = false }) =>
       below === body.y < -2 && body.x >= x0 && body.x <= x1 && body.z >= z0 && body.z <= z1,
   );
-  return `${place?.name ?? 'Calle'}${body.y > 3.5 ? ', arriba' : ''}`;
+  return `${place?.name ?? 'Street'}${body.y > 3.5 ? ', upper floor' : ''}`;
 };
 
 const HANDLING = {
@@ -138,7 +138,7 @@ function react(event: MatchEvent): void {
   switch (event.type) {
     case 'start':
       sounds.play('inicio');
-      board.now('¡A pelear!', 1.4);
+      board.now('Fight!', 1.4);
       break;
     case 'shot': {
       shot(event);
@@ -190,14 +190,14 @@ function react(event: MatchEvent): void {
     case 'lastStand':
       sounds.play('ultima', 0.8);
       if (event.fighter.team === player.team) {
-        board.notice(event.fighter === player ? 'Solo quedas tú' : `Solo queda ${event.fighter.name}`);
+        board.notice(event.fighter === player ? 'You are the last one standing' : `Only ${event.fighter.name} is left`);
       }
       break;
     case 'reveal':
-      if (event.fighter.team !== player.team) board.notice(`Último rival: ${zoneOf(event.fighter)}`, 4);
+      if (event.fighter.team !== player.team) board.notice(`Last rival: ${zoneOf(event.fighter)}`, 4);
       break;
     case 'over':
-      board.now(event.winner === null ? 'Empate' : event.winner === player.team ? 'Victoria' : 'Derrota', RESULTS_WAIT);
+      board.now(event.winner === null ? 'Draw' : event.winner === player.team ? 'Victory' : 'Defeat', RESULTS_WAIT);
       sounds.heartbeat(false);
       sounds.muffled(false);
       sounds.music(event.winner === player.team ? 'victoria' : 'derrota');
@@ -429,7 +429,7 @@ function pause(): void {
   controls.stop();
   sounds.pause();
   get('results').hidden = get('score').hidden = true;
-  panel('PARTIDA EN PAUSA', 'Pausa', '', 'Continuar', true);
+  panel('MATCH PAUSED', 'Paused', '', 'Resume', true);
 }
 
 function results(): void {
@@ -438,15 +438,15 @@ function results(): void {
   controls.stop();
   document.exitPointerLock?.();
   const minutes = `${Math.floor(time / 60)}:${String(Math.floor(time % 60)).padStart(2, '0')}`;
-  const title = winner === null ? 'Empate' : winner === player.team ? 'Victoria' : 'Derrota';
-  const text = winner === null ? 'Cayeron los dos últimos a la vez.' : `Ganó ${TEAMS[winner].label} en ${minutes}.`;
+  const title = winner === null ? 'Draw' : winner === player.team ? 'Victory' : 'Defeat';
+  const text = winner === null ? 'The last two went down at the same time.' : `${TEAMS[winner].label} won in ${minutes}.`;
   choice.played++;
   saveChoice(choice);
   get('results').replaceChildren(board.table(match!));
   get('results').hidden = false;
   get('hud').hidden = get('score').hidden = true;
   match = null;
-  panel('FIN DE LA PARTIDA', title, text, 'Jugar otra vez', false);
+  panel('MATCH OVER', title, text, 'Play again', false);
 }
 
 get('go').addEventListener('click', () => {
@@ -487,7 +487,7 @@ async function load(): Promise<void> {
   kits = { luz, patron };
   const saved = Routes.decode(data);
   if (import.meta.env.DEV && saved.signature !== mapSignature(solidBoxes)) {
-    console.warn('El mapa cambió. Corre node scripts/rutas.mjs para que los bots lo conozcan.');
+    console.warn('The map changed. Run node scripts/rutas.mjs so the bots know it.');
   }
   routes = saved.routes;
   camera.position.set(96, 9, 118);
@@ -496,8 +496,8 @@ async function load(): Promise<void> {
   await renderer.compileAsync(scene, camera);
   progress.hidden = true;
   const { team, difficulty, weapons } = choice;
-  const pair = weapons.map((name) => WEAPONS[name].label).join(' y ');
-  panel('PARTIDA 4 CONTRA 4', 'Zócalo', `Juegas con ${TEAMS[team].label}, con ${pair}. Dificultad ${difficulty.toLowerCase()}. Cada persona tiene dos vidas.`, 'Comenzar', true);
+  const pair = weapons.map((name) => WEAPONS[name].label).join(' and ');
+  panel('4 VS 4 MATCH', 'Zócalo', `You play for ${TEAMS[team].label} with ${pair}. Difficulty: ${SKILLS[difficulty].label.toLowerCase()}. Everyone has two lives.`, 'Start', true);
   automatic = true;
   document.body.dataset.ready = 'true';
 }
@@ -514,7 +514,7 @@ renderer.setAnimationLoop((time) => {
 
 load().catch((error) => {
   console.error(error);
-  get('text').textContent = 'No se pudo cargar la partida. Recarga la página para intentarlo otra vez.';
+  get('text').textContent = 'The match could not be loaded. Reload the page to try again.';
 });
 
 // Las pruebas avanzan el juego a mano, sin depender de la velocidad del equipo.

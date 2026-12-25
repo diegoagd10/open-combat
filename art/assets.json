@@ -2,77 +2,77 @@
   "base": "repository-root",
   "audio": {
     "music.intro": {
-      "title": "Después del apagón",
+      "title": "After the Blackout",
       "wav": "art/audio/zocalo/intro.wav",
       "mp3": "art/audio/zocalo/intro.mp3",
       "seconds": 9.8,
       "loop": false
     },
     "music.explore": {
-      "title": "La última luz",
+      "title": "The Last Light",
       "wav": "art/audio/zocalo/exploracion.wav",
       "mp3": "art/audio/zocalo/exploracion.mp3",
       "seconds": 32.0,
       "loop": true
     },
     "music.combat": {
-      "title": "Pulso de cobre",
+      "title": "Copper Pulse",
       "wav": "art/audio/zocalo/combate.wav",
       "mp3": "art/audio/zocalo/combate.mp3",
       "seconds": 32.0,
       "loop": true
     },
     "ambience.plaza": {
-      "title": "Zócalo de noche",
+      "title": "Zócalo at Night",
       "wav": "art/audio/zocalo/zocalo.wav",
       "mp3": "art/audio/zocalo/zocalo.mp3",
       "seconds": 17.0,
       "loop": true
     },
     "ui.move": {
-      "title": "Cambiar de opción",
+      "title": "Change option",
       "wav": "art/audio/zocalo/menu-mover.wav",
       "mp3": "art/audio/zocalo/menu-mover.mp3",
       "seconds": 0.2,
       "loop": false
     },
     "ui.confirm": {
-      "title": "Confirmar",
+      "title": "Confirm",
       "wav": "art/audio/zocalo/menu-aceptar.wav",
       "mp3": "art/audio/zocalo/menu-aceptar.mp3",
       "seconds": 1.0,
       "loop": false
     },
     "ui.back": {
-      "title": "Volver",
+      "title": "Back",
       "wav": "art/audio/zocalo/menu-volver.wav",
       "mp3": "art/audio/zocalo/menu-volver.mp3",
       "seconds": 0.65,
       "loop": false
     },
     "player.walk": {
-      "title": "Caminar",
+      "title": "Walk",
       "wav": "art/audio/zocalo/pasos.wav",
       "mp3": "art/audio/zocalo/pasos.mp3",
       "seconds": 4.46,
       "loop": true
     },
     "player.run": {
-      "title": "Correr",
+      "title": "Run",
       "wav": "art/audio/zocalo/correr.wav",
       "mp3": "art/audio/zocalo/correr.mp3",
       "seconds": 3.09,
       "loop": true
     },
     "player.dodge": {
-      "title": "Esquive lateral",
+      "title": "Side dodge",
       "wav": "art/audio/zocalo/esquive-lateral.wav",
       "mp3": "art/audio/zocalo/esquive-lateral.mp3",
       "seconds": 0.6,
       "loop": false
     },
     "player.death": {
-      "title": "Muerte",
+      "title": "Death",
       "wav": "art/audio/zocalo/muerte.wav",
       "mp3": "art/audio/zocalo/muerte.mp3",
       "seconds": 2.4,
@@ -100,21 +100,21 @@
       "loop": false
     },
     "hit.character": {
-      "title": "Personaje",
+      "title": "Character",
       "wav": "art/audio/zocalo/impacto-personaje.wav",
       "mp3": "art/audio/zocalo/impacto-personaje.mp3",
       "seconds": 0.51,
       "loop": false
     },
     "hit.concrete": {
-      "title": "Muro",
+      "title": "Wall",
       "wav": "art/audio/zocalo/impacto-muro.wav",
       "mp3": "art/audio/zocalo/impacto-muro.mp3",
       "seconds": 0.85,
       "loop": false
     },
     "hit.wood": {
-      "title": "Madera",
+      "title": "Wood",
       "wav": "art/audio/zocalo/impacto-madera.wav",
       "mp3": "art/audio/zocalo/impacto-madera.mp3",
       "seconds": 0.76,
@@ -128,182 +128,182 @@
       "loop": false
     },
     "player.roll": {
-      "title": "Rodar (anterior)",
+      "title": "Roll (previous)",
       "wav": "art/audio/zocalo/rodar.wav",
       "mp3": "art/audio/zocalo/rodar.mp3",
       "seconds": 1.05,
       "loop": false
     },
     "weapon.colibri.reload": {
-      "title": "Recarga de la Colibrí",
+      "title": "Colibrí reload",
       "wav": "art/audio/zocalo/recarga-colibri.wav",
       "mp3": "art/audio/zocalo/recarga-colibri.mp3",
       "seconds": 2.8,
       "loop": false
     },
     "weapon.jaguar.reload": {
-      "title": "Recarga de la Jaguar",
+      "title": "Jaguar reload",
       "wav": "art/audio/zocalo/recarga-jaguar.wav",
       "mp3": "art/audio/zocalo/recarga-jaguar.mp3",
       "seconds": 3.0,
       "loop": false
     },
     "weapon.garza.reload": {
-      "title": "Recarga de la Garza",
+      "title": "Garza reload",
       "wav": "art/audio/zocalo/recarga-garza.wav",
       "mp3": "art/audio/zocalo/recarga-garza.mp3",
       "seconds": 3.4,
       "loop": false
     },
     "weapon.holster": {
-      "title": "Guardar en el riel",
+      "title": "Holster on the rail",
       "wav": "art/audio/zocalo/guardar.wav",
       "mp3": "art/audio/zocalo/guardar.mp3",
       "seconds": 0.53,
       "loop": false
     },
     "weapon.draw": {
-      "title": "Sacar del riel",
+      "title": "Draw from the rail",
       "wav": "art/audio/zocalo/sacar.wav",
       "mp3": "art/audio/zocalo/sacar.mp3",
       "seconds": 0.42,
       "loop": false
     },
     "weapon.empty": {
-      "title": "Gatillo en vacío",
+      "title": "Empty trigger",
       "wav": "art/audio/zocalo/gatillo.wav",
       "mp3": "art/audio/zocalo/gatillo.mp3",
       "seconds": 0.18,
       "loop": false
     },
     "player.jump": {
-      "title": "Salto",
+      "title": "Jump",
       "wav": "art/audio/zocalo/salto.wav",
       "mp3": "art/audio/zocalo/salto.mp3",
       "seconds": 0.42,
       "loop": false
     },
     "player.land": {
-      "title": "Aterrizaje",
+      "title": "Landing",
       "wav": "art/audio/zocalo/caida.wav",
       "mp3": "art/audio/zocalo/caida.mp3",
       "seconds": 0.64,
       "loop": false
     },
     "player.heartbeat": {
-      "title": "Poca vida",
+      "title": "Low health",
       "wav": "art/audio/zocalo/latido.wav",
       "mp3": "art/audio/zocalo/latido.mp3",
       "seconds": 3.96,
       "loop": true
     },
     "player.hurt.female.1": {
-      "title": "Daño de mujer 1",
+      "title": "Female hurt 1",
       "wav": "art/audio/zocalo/dano-mujer-1.wav",
       "mp3": "art/audio/zocalo/dano-mujer-1.mp3",
       "seconds": 0.27,
       "loop": false
     },
     "player.hurt.female.2": {
-      "title": "Daño de mujer 2",
+      "title": "Female hurt 2",
       "wav": "art/audio/zocalo/dano-mujer-2.wav",
       "mp3": "art/audio/zocalo/dano-mujer-2.mp3",
       "seconds": 0.3,
       "loop": false
     },
     "player.hurt.female.3": {
-      "title": "Daño de mujer 3",
+      "title": "Female hurt 3",
       "wav": "art/audio/zocalo/dano-mujer-3.wav",
       "mp3": "art/audio/zocalo/dano-mujer-3.mp3",
       "seconds": 0.48,
       "loop": false
     },
     "player.hurt.male.1": {
-      "title": "Daño de hombre 1",
+      "title": "Male hurt 1",
       "wav": "art/audio/zocalo/dano-hombre-1.wav",
       "mp3": "art/audio/zocalo/dano-hombre-1.mp3",
       "seconds": 0.3,
       "loop": false
     },
     "player.hurt.male.2": {
-      "title": "Daño de hombre 2",
+      "title": "Male hurt 2",
       "wav": "art/audio/zocalo/dano-hombre-2.wav",
       "mp3": "art/audio/zocalo/dano-hombre-2.mp3",
       "seconds": 0.28,
       "loop": false
     },
     "player.hurt.male.3": {
-      "title": "Daño de hombre 3",
+      "title": "Male hurt 3",
       "wav": "art/audio/zocalo/dano-hombre-3.wav",
       "mp3": "art/audio/zocalo/dano-hombre-3.mp3",
       "seconds": 0.4,
       "loop": false
     },
     "match.hit": {
-      "title": "Acierto",
+      "title": "Hit",
       "wav": "art/audio/zocalo/acierto.wav",
       "mp3": "art/audio/zocalo/acierto.mp3",
       "seconds": 0.14,
       "loop": false
     },
     "match.elimination": {
-      "title": "Eliminación",
+      "title": "Elimination",
       "wav": "art/audio/zocalo/baja.wav",
       "mp3": "art/audio/zocalo/baja.mp3",
       "seconds": 0.46,
       "loop": false
     },
     "match.teammateDown": {
-      "title": "Compañero caído",
+      "title": "Teammate down",
       "wav": "art/audio/zocalo/aliado.wav",
       "mp3": "art/audio/zocalo/aliado.mp3",
       "seconds": 0.78,
       "loop": false
     },
     "match.respawnTick": {
-      "title": "Pulso de reaparición",
+      "title": "Respawn tick",
       "wav": "art/audio/zocalo/pulso.wav",
       "mp3": "art/audio/zocalo/pulso.mp3",
       "seconds": 0.32,
       "loop": false
     },
     "match.respawn": {
-      "title": "De vuelta",
+      "title": "Back in action",
       "wav": "art/audio/zocalo/regreso.wav",
       "mp3": "art/audio/zocalo/regreso.mp3",
       "seconds": 0.9,
       "loop": false
     },
     "match.lastLife": {
-      "title": "Última vida",
+      "title": "Last life",
       "wav": "art/audio/zocalo/ultima.wav",
       "mp3": "art/audio/zocalo/ultima.mp3",
       "seconds": 0.75,
       "loop": false
     },
     "match.start": {
-      "title": "Inicio de partida",
+      "title": "Match start",
       "wav": "art/audio/zocalo/inicio.wav",
       "mp3": "art/audio/zocalo/inicio.mp3",
       "seconds": 0.68,
       "loop": false
     },
     "music.spectate": {
-      "title": "Treinta segundos en la plaza",
+      "title": "Thirty Seconds in the Plaza",
       "wav": "art/audio/zocalo/espera.wav",
       "mp3": "art/audio/zocalo/espera.mp3",
       "seconds": 30.0,
       "loop": false
     },
     "match.victory": {
-      "title": "Victoria",
+      "title": "Victory",
       "wav": "art/audio/zocalo/victoria.wav",
       "mp3": "art/audio/zocalo/victoria.mp3",
       "seconds": 7.75,
       "loop": false
     },
     "match.defeat": {
-      "title": "Derrota",
+      "title": "Defeat",
       "wav": "art/audio/zocalo/derrota.wav",
       "mp3": "art/audio/zocalo/derrota.mp3",
       "seconds": 7.59,
@@ -312,11 +312,11 @@
   },
   "images": [
     {
-      "name": "El Zócalo de noche",
+      "name": "The Zócalo at Night",
       "path": "art/concept/zocalo/noche/07-plaza.png"
     },
     {
-      "name": "Tianguis",
+      "name": "Street Market",
       "path": "art/concept/zocalo/noche/01-tianguis.png"
     },
     {
@@ -324,7 +324,7 @@
       "path": "art/concept/zocalo/noche/02-catedral.png"
     },
     {
-      "name": "Calle alta",
+      "name": "High Street",
       "path": "art/concept/zocalo/noche/03-calle-alta.png"
     },
     {
@@ -332,7 +332,7 @@
       "path": "art/concept/zocalo/noche/04-monte-de-piedad.png"
     },
     {
-      "name": "Asta bandera",
+      "name": "Flagpole",
       "path": "art/concept/zocalo/noche/05-asta-bandera.png"
     },
     {
@@ -340,35 +340,35 @@
       "path": "art/concept/zocalo/noche/06-palacio-nacional.png"
     },
     {
-      "name": "Luz y El Patrón",
+      "name": "Luz and El Patrón",
       "path": "art/concept/zocalo/noche/08-personajes.png"
     },
     {
-      "name": "Luz · Frente",
+      "name": "Luz · Front",
       "path": "art/concept/zocalo/noche/luz-frente.png"
     },
     {
-      "name": "Luz · Espalda",
+      "name": "Luz · Back",
       "path": "art/concept/zocalo/noche/luz-espalda.png"
     },
     {
-      "name": "Luz · Perfil",
+      "name": "Luz · Side",
       "path": "art/concept/zocalo/noche/luz-perfil.png"
     },
     {
-      "name": "El Patrón · Frente",
+      "name": "El Patrón · Front",
       "path": "art/concept/zocalo/noche/patron-frente.png"
     },
     {
-      "name": "El Patrón · Espalda",
+      "name": "El Patrón · Back",
       "path": "art/concept/zocalo/noche/patron-espalda.png"
     },
     {
-      "name": "El Patrón · Perfil",
+      "name": "El Patrón · Side",
       "path": "art/concept/zocalo/noche/patron-perfil.png"
     },
     {
-      "name": "Metralleta · Colibrí",
+      "name": "Submachine gun · Colibrí",
       "path": "art/concept/zocalo/noche/arma-metralleta.png"
     },
     {
@@ -376,43 +376,43 @@
       "path": "art/concept/zocalo/noche/arma-rifle.png"
     },
     {
-      "name": "Escopeta · Jaguar",
+      "name": "Shotgun · Jaguar",
       "path": "art/concept/zocalo/noche/arma-escopeta.png"
     },
     {
-      "name": "Tianguis y quioscos",
+      "name": "Market stalls and kiosks",
       "path": "art/concept/zocalo/noche/kit-puestos.png"
     },
     {
-      "name": "Tiendas y mobiliario",
+      "name": "Shops and furniture",
       "path": "art/concept/zocalo/noche/kit-comercio.png"
     },
     {
-      "name": "Camiones y autos",
+      "name": "Trucks and cars",
       "path": "art/concept/zocalo/noche/kit-vehiculos.png"
     },
     {
-      "name": "Bandera y asta",
+      "name": "Flag and flagpole",
       "path": "art/concept/zocalo/noche/kit-bandera.png"
     },
     {
-      "name": "Carpa y escenario",
+      "name": "Tent and stage",
       "path": "art/concept/zocalo/noche/kit-carpa.png"
     },
     {
-      "name": "Ofrenda",
+      "name": "Altar",
       "path": "art/concept/zocalo/noche/kit-ofrenda.png"
     },
     {
-      "name": "Paredes, vanos y suelos",
+      "name": "Walls, openings and floors",
       "path": "art/concept/zocalo/noche/kit-muros.png"
     },
     {
-      "name": "Puentes y escaleras",
+      "name": "Bridges and stairs",
       "path": "art/concept/zocalo/noche/kit-puentes.png"
     },
     {
-      "name": "Barreras y vegetación",
+      "name": "Barriers and plants",
       "path": "art/concept/zocalo/noche/kit-calle.png"
     },
     {
@@ -420,7 +420,7 @@
       "path": "art/concept/zocalo/noche/kit-metro.png"
     },
     {
-      "name": "Catedral y Sagrario",
+      "name": "Catedral and Sagrario",
       "path": "art/concept/zocalo/noche/kit-catedral.png"
     },
     {
@@ -432,11 +432,11 @@
       "path": "art/concept/zocalo/noche/kit-ruinas.png"
     },
     {
-      "name": "Edificios del perímetro",
+      "name": "Perimeter buildings",
       "path": "art/concept/zocalo/noche/kit-fachadas.png"
     },
     {
-      "name": "Energía y señalización",
+      "name": "Power and signage",
       "path": "art/concept/zocalo/noche/kit-energia.png"
     }
   ]

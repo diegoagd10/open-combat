@@ -1,47 +1,47 @@
-# Zócalo · Después del apagón
+# Zócalo · After the Blackout
 
-El [documento de planos](../../../../docs/planos/index.html#arte) reúne la serie completa con las medidas del prototipo.
+The [plans document](../../../../docs/planos/index.html#arte) gathers the full series with the prototype's dimensions.
 
-| Personaje | Frente | Espalda | Perfil |
+| Character | Front | Back | Side |
 | --- | --- | --- | --- |
-| Luz | [Frente](luz-frente.png) | [Espalda](luz-espalda.png) | [Perfil](luz-perfil.png) |
-| El Patrón | [Frente](patron-frente.png) | [Espalda](patron-espalda.png) | [Perfil](patron-perfil.png) |
+| Luz | [Front](luz-frente.png) | [Back](luz-espalda.png) | [Side](luz-perfil.png) |
+| El Patrón | [Front](patron-frente.png) | [Back](patron-espalda.png) | [Side](patron-perfil.png) |
 
-Las láminas de [Colibrí](arma-metralleta.png), [Garza](arma-rifle.png) y [Jaguar](arma-escopeta.png) reúnen las cuatro vistas de cada arma.
-Las imágenes con prefijo `kit-` agrupan objetos y módulos por familia.
+The [Colibrí](arma-metralleta.png), [Garza](arma-rifle.png) and [Jaguar](arma-escopeta.png) sheets show the four views of each weapon.
+The images prefixed with `kit-` group objects and modules by family.
 
-## Historia
+## Story
 
-El último transformador del Centro Histórico sigue funcionando. El Patrón, un narcotraficante que controla los generadores de la plaza, cobra por cada hora de energía. Luz y sus vecinos tienen hasta el amanecer para conectar el transformador a los refugios del Metro.
+The last transformer in the Historic Center is still running. El Patrón, a drug lord who controls the plaza's generators, charges for every hour of power. Luz and her neighbors have until dawn to connect the transformer to the Metro shelters.
 
-## Dos bandos
+## Two factions
 
-**La Red** reúne a electricistas, comerciantes del tianguis y repartidores. Luz carga una batería hecha con piezas recuperadas. La X de la mochila se repite en las cajas de conexión y señala las rutas que los vecinos han recuperado.
+**The Grid** brings together electricians, street market vendors and couriers. Luz carries a battery made of salvaged parts. The X on her backpack also appears on the connection boxes and marks the routes the neighbors have taken back.
 
-**La Serpiente** controla la distribución de combustible. El Patrón lleva el emblema del grupo bordado en la espalda. Sus puestos de cobro se reconocen por los tubos magenta y el motivo de serpiente.
+**The Serpent** controls fuel distribution. El Patrón wears the group's emblem embroidered on his back. Its toll posts are recognized by their magenta tubes and the serpent motif.
 
-![Luz y El Patrón de frente y de espaldas](08-personajes.png)
+![Luz and El Patrón from the front and from behind](08-personajes.png)
 
-## La plaza
+## The plaza
 
-![Vista aérea del Zócalo](07-plaza.png)
+![Aerial view of the Zócalo](07-plaza.png)
 
-## Recorrido de Luz
+## Luz's route
 
-| Tianguis | Catedral | Monte de Piedad |
+| Street Market | Catedral | Monte de Piedad |
 | --- | --- | --- |
-| [![Tianguis](01-tianguis.png)](01-tianguis.png) | [![Catedral](02-catedral.png)](02-catedral.png) | [![Monte de Piedad](04-monte-de-piedad.png)](04-monte-de-piedad.png) |
-| Recuperar cable entre los puestos. | Encender el refugio de la nave central. | Reactivar el enlace desde la galería superior. |
+| [![Street Market](01-tianguis.png)](01-tianguis.png) | [![Catedral](02-catedral.png)](02-catedral.png) | [![Monte de Piedad](04-monte-de-piedad.png)](04-monte-de-piedad.png) |
+| Recover cable among the stalls. | Power up the shelter in the central nave. | Reactivate the link from the upper gallery. |
 
-## Recorrido de El Patrón
+## El Patrón's route
 
-| Calle alta | Asta bandera | Palacio Nacional |
+| High Street | Flagpole | Palacio Nacional |
 | --- | --- | --- |
-| [![Calle alta](03-calle-alta.png)](03-calle-alta.png) | [![Asta bandera](05-asta-bandera.png)](05-asta-bandera.png) | [![Palacio Nacional](06-palacio-nacional.png)](06-palacio-nacional.png) |
-| Vigilar los toldos desde la pasarela. | Llegar al centro de la red eléctrica. | Observar desde el balcón qué sectores siguen bajo su control. |
+| [![High Street](03-calle-alta.png)](03-calle-alta.png) | [![Flagpole](05-asta-bandera.png)](05-asta-bandera.png) | [![Palacio Nacional](06-palacio-nacional.png)](06-palacio-nacional.png) |
+| Watch over the awnings from the walkway. | Reach the center of the power grid. | See from the balcony which sectors are still under his control. |
 
-## Dirección visual
+## Visual direction
 
-Mantener las siluetas contra fondos azul oscuro. Reservar el cian para las conexiones vecinales y el magenta para los puntos de control. Usar veladoras y cempasúchil como acentos cálidos en lugares de reunión. Dejar las rutas transitables despejadas y concentrar cables, vegetación y escombros junto a los bordes.
+Keep silhouettes against dark blue backgrounds. Reserve cyan for the neighbors' connections and magenta for control points. Use candles and marigolds as warm accents in gathering places. Keep walkable routes clear, and gather cables, plants and rubble along the edges.
 
-Propuesta de arte 2D generada con GPT Image a partir del prototipo de Three.js en `1196b9d`. Los recorridos son ideas de diseño. Para modelado y colisiones, usar las medidas de [zocalo.ts](../../../../src/zocalo.ts).
+2D art proposal generated with GPT Image from the Three.js prototype at `1196b9d`. The routes are design ideas. For modeling and collisions, use the measurements in [zocalo.ts](../../../../src/zocalo.ts).

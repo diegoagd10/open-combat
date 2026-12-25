@@ -25,7 +25,7 @@ try {
   await page.waitForTimeout(500);
   assert(!still.equals(await page.screenshot()), 'El personaje no avanza');
   await press('Escape');
-  await page.getByRole('button', { name: 'Continuar' }).waitFor();
+  await page.getByRole('button', { name: 'Resume' }).waitFor();
   await press('Enter');
   await start.waitFor({ state: 'hidden' });
   await press('Escape');
@@ -36,7 +36,7 @@ try {
   assert(await page.locator('#principal button').first().evaluate(button => button === document.activeElement));
   await page.goto(new URL('mapa.html', server.resolvedUrls.local[0]).href);
   // También se puede salir antes de entrar al mapa.
-  await page.getByRole('link', { name: 'Volver al menú principal' }).click();
+  await page.getByRole('link', { name: 'Back to main menu' }).click();
   await page.locator('#principal').waitFor();
   // Si el navegador deniega la captura, Esc sigue abriendo la pausa.
   await page.addInitScript(() => {
@@ -46,7 +46,7 @@ try {
   await start.click();
   await start.waitFor({ state: 'hidden' });
   await press('Escape');
-  await page.getByRole('link', { name: 'Volver al menú principal' }).click();
+  await page.getByRole('link', { name: 'Back to main menu' }).click();
   await page.locator('#principal').waitFor();
   assert.deepEqual(errors, []);
   console.log('Pausa, reanudación y regreso al menú correctos.');

@@ -75,7 +75,7 @@ export class Match {
       const side = team === setup.team ? own : 1 - own;
       for (let i = 0; i < RULES.size; i++) {
         const mine = team === setup.team && i === 0;
-        const fighter = new Fighter(this.fighters.length, team, mine && setup.human ? 'Tú' : TEAMS[team].names[i], mine ? setup.weapons : LOADOUTS[i]);
+        const fighter = new Fighter(this.fighters.length, team, mine && setup.human ? 'You' : TEAMS[team].names[i], mine ? setup.weapons : LOADOUTS[i]);
         const [x, z] = STARTS[side][i];
         fighter.place(x, this.floor(x, z), z, side ? 0 : Math.PI);
         fighter.heard = (type) => this.events.push({ type, fighter });

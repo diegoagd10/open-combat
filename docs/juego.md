@@ -1,371 +1,381 @@
-# Diseño del juego
+# Game design
 
-Este documento dice cómo se juega la primera versión y en qué orden se construye. El avance de los modelos está en el [plan de entregas](plan.md).
+This document describes how the first version is played and the order in which it is built. The progress of the models is in the [delivery plan](plan.md).
 
-- **Decidido** es lo que Diego ya aprobó o pidió.
-- **Propuesta** es una recomendación con valores iniciales. Se puede cambiar antes de construirla o al probarla.
+- **Decided** is what Diego has already approved or asked for.
+- **Proposal** is a recommendation with initial values. It can change before it is built or when it is tested.
 
-Todo lo que no diga «decidido» es propuesta.
+Everything that does not say “decided” is a proposal.
 
-## Lo decidido
+## What is decided
 
-- Combate de equipo contra equipo en el Zócalo, con bots: los narcos de El Patrón contra los buenos de Luz. El multijugador queda para después.
-- 4 contra 4. En la primera versión son tú y tres bots contra cuatro bots.
-- Cada uno tiene dos vidas. Gana el equipo que sobreviva.
-- Al morir ves a tus compañeros durante 30 s, y luego revives.
-- La vida se recupera sola después de 30 s sin recibir daño.
-- No hay límite de tiempo. La partida termina cuando un equipo queda eliminado.
-- Las balas de tus compañeros no te hacen daño.
-- Los bandos se distinguen por el personaje: los narcos son El Patrón y los buenos son Luz.
-- Por ahora no hay objetos que recoger, ni botiquines.
-- El cargador se vacía y hay que recargar, pero la reserva de munición no se acaba.
-- Cuando te disparan, aparece un aro rojo en el borde de la pantalla.
-- Tercera persona.
-- Saltar y esquivar de lado con doble toque: 3 m, con 1 s de espera. No se rueda.
-- Los dos personajes usan cualquier arma y llevan una en la mano y otra guardada.
-- Daño, cadencia, munición y retroceso de la [Jaguar](planos/index.html#modelo-jaguar) y la [Garza](planos/index.html#modelo-garza). Los de la [Colibrí](planos/index.html#mecanicas) son valores iniciales. Los tres se ajustan al jugar.
+- Team versus team combat in the Zócalo, with bots: El Patrón's narcos against Luz's good guys. Multiplayer is left for later.
+- 4 vs 4. In the first version it is you and three bots against four bots.
+- Everyone has two lives. The surviving team wins.
+- When you die you watch your teammates for 30 s, and then respawn.
+- Health recovers on its own after 30 s without taking damage.
+- There is no time limit. The match ends when one team is eliminated.
+- Your teammates' bullets do not hurt you.
+- The teams are told apart by their character: the narcos are El Patrón and the good guys are Luz.
+- For now there are no pickups or medkits.
+- The magazine runs empty and you have to reload, but reserve ammo never runs out.
+- When you are shot, a red ring appears at the edge of the screen.
+- Third person.
+- Jumping, and dodging sideways with a double tap: 3 m, with a 1 s wait. There is no roll.
+- Both characters can use any weapon, and carry one in hand and another holstered.
+- Damage, fire rate, ammo and recoil of the [Jaguar](planos/index.html#modelo-jaguar) and the [Garza](planos/index.html#modelo-garza). Those of the [Colibrí](planos/index.html#mecanicas) are initial values. All three are tuned by playing.
 
-## Partida
+## Match
 
-La historia ya está en el documento: tras el apagón, La Red de Luz y La Serpiente de El Patrón se disputan la luz del Centro.
+The story is already in the document: after the blackout, Luz's faction, The Grid, and El Patrón's, The Serpent, fight over the city center's power.
 
-| Regla | Valor |
+| Rule | Value |
 |---|---|
-| Equipos | La Red, con Luz, contra La Serpiente, con El Patrón. **Decidido** |
-| Jugadores | 4 contra 4: tú y tres bots contra cuatro bots. **Decidido** |
-| Vidas | 2 por persona. **Decidido** |
-| Victoria | Gana el equipo que sobreviva: el otro ya no tiene a nadie en pie ni vidas por usar. **Decidido** |
-| Espera para revivir | 30 s. **Decidido.** Se propone contarlos desde que caes |
-| Si todo un equipo cae mientras alguien espera | La partida sigue. Quien tenga otra vida revive al terminar su cuenta. El equipo pierde solo cuando nadie está en pie ni puede revivir |
-| Protección al revivir | 2 s, lo que dura `Aparecer`, o hasta tu primer disparo |
-| Límite de tiempo | No hay. **Decidido** |
-| Caen los dos últimos a la vez | Empate |
-| Fuego amigo | No hace daño. **Decidido** |
+| Teams | The Grid, with Luz, against The Serpent, with El Patrón. **Decided** |
+| Players | 4 vs 4: you and three bots against four bots. **Decided** |
+| Lives | 2 per person. **Decided** |
+| Victory | The surviving team wins: the other one has nobody standing and no lives left to use. **Decided** |
+| Wait to respawn | 30 s. **Decided.** The proposal is to count them from the moment you go down |
+| If a whole team goes down while someone is waiting | The match goes on. Whoever has another life respawns when their countdown ends. The team only loses when nobody is standing or able to respawn |
+| Protection on respawning | 2 s, the length of `Aparecer`, or until your first shot |
+| Time limit | None. **Decided** |
+| The last two go down at the same time | Draw |
+| Friendly fire | Does no damage. **Decided** |
 
-- **Cómo se inicia:** en «Nueva partida» eliges bando, dos de las tres armas y dificultad. El recorrido libre se conserva como opción aparte.
-- **Salidas:** cada equipo tiene las suyas, a unos 120 m de las del otro, en estas [coordenadas](#puntos-de-salida-y-regreso).
-- **Revivir:** se usa un punto a más de 30 m de cualquier rival y fuera de su vista, de preferencia cerca de un compañero. Si ninguno cumple, el más lejano a los rivales. Los 16 están en la [lista](#puntos-de-salida-y-regreso).
-- **Para que la partida no se detenga:** los bots siempre [salen a buscar](#bots) al otro equipo. Además, cuando a un equipo solo le queda una persona y ninguna vida por usar, la pantalla dice en qué zona está cada 15 s.
-- **Al terminar:** quién ganó, derribos y vidas de cada uno, con «Jugar otra vez» y «Volver al menú».
+- **How it starts:** in “New match” you choose a team, two of the three weapons and a difficulty. Free roam is kept as a separate option.
+- **Starting points:** each team has its own, about 120 m from the other's, at these [coordinates](#start-and-respawn-points).
+- **Respawning:** a point more than 30 m from any rival and out of their sight is used, preferably near a teammate. If none qualifies, the one farthest from the rivals. All 16 are in the [list](#start-and-respawn-points).
+- **So the match does not stall:** the bots always [go looking](#bots) for the other team. Also, when a team has only one person left and no lives to use, the screen shows which zone they are in every 15 s.
+- **At the end:** who won, and everyone's takedowns and lives, with “Play again” and “Back to menu”.
 
-### Puntos de salida y regreso
+### Start and respawn points
 
-Son coordenadas del mapa en metros, `x, z`. Se comprobó que cada punto tiene espacio alrededor y que se llega a pie desde la avenida sur.
+They are map coordinates in meters, `x, z`. Each point was checked to have space around it and to be reachable on foot from South Avenue.
 
-| Uso | Puntos |
+| Use | Points |
 |---|---|
-| Salida de La Red, en el atrio | 92, 44 · 96, 44 · 99, 44 · 104, 44 |
-| Salida de La Serpiente, en la avenida sur | 92, 164 · 95, 163 · 98, 163 · 101, 163 |
-| Regreso, al norte | 44, 18 · 60, 42 · 128, 42 · 144, 20 · 167, 16 |
-| Regreso, al oeste | 42, 65 · 33, 88 · 44, 108 · 44, 154 |
-| Regreso, al sur | 71, 135 · 120, 135 · 139, 150 |
-| Regreso, al este | 142, 65 · 142, 110 · 171, 63 · 171, 137 |
+| The Grid's start, in the forecourt | 92, 44 · 96, 44 · 99, 44 · 104, 44 |
+| The Serpent's start, on South Avenue | 92, 164 · 95, 163 · 98, 163 · 101, 163 |
+| Respawn, north | 44, 18 · 60, 42 · 128, 42 · 144, 20 · 167, 16 |
+| Respawn, west | 42, 65 · 33, 88 · 44, 108 · 44, 154 |
+| Respawn, south | 71, 135 · 120, 135 · 139, 150 |
+| Respawn, east | 142, 65 · 142, 110 · 171, 63 · 171, 137 |
 
-Los bandos cambian de lado en cada partida. Los puntos se revisan otra vez al poner los modelos en el mapa.
+The teams switch sides every match. The points are checked again when the models are placed in the map.
 
-### Mientras esperas
+### While you wait
 
-1. Caes y la cámara se queda contigo hasta que termina `Morir`, 2.9 s.
-2. Pasa a la espalda de un compañero en pie. Con clic izquierdo o derecho cambias a otro. Ves su nombre y su vida, pero no lo controlas.
-3. Una cuenta regresiva dice cuánto falta para revivir y cuántas vidas te quedan.
-4. Si no hay compañeros en pie, la cámara se queda donde caíste y muestra quién revive primero.
-5. Sin vidas, sigues viendo a tus compañeros hasta el final. También puedes salir al menú.
+1. You go down and the camera stays with you until `Morir` ends, 2.9 s.
+2. It moves behind a teammate who is standing. Left or right click switches to another one. You see their name and health, but you do not control them.
+3. A countdown shows how long is left until you respawn and how many lives you have left.
+4. If no teammates are standing, the camera stays where you went down and shows who respawns first.
+5. With no lives left, you keep watching your teammates until the end. You can also leave for the menu.
 
-### Aro rojo
+### Red ring
 
-Un resplandor rojo rodea el borde de la pantalla, sin tapar el centro. **Decidido**, como se ve en la [demostración](#cómo-se-hace-efectos-y-pantalla).
+A red glow surrounds the edge of the screen without covering the center. **Decided**, as seen in the [demo](#how-it-is-made-effects-and-screen).
 
-- Aparece en 0.1 s con cada disparo recibido y se apaga en 0.8 s.
-- Brilla más del lado de donde vino el disparo y según el daño.
-- Con menos de 30 de vida se queda encendido, tenue.
-- Si el jugador pidió menos movimiento, no late: solo aparece y se apaga.
+- It appears in 0.1 s with each shot received and fades out in 0.8 s.
+- It is brighter on the side the shot came from, and according to the damage.
+- Below 30 health it stays on, faintly.
+- If the player asked for reduced motion, it does not pulse: it only appears and fades out.
 
-## Personaje
+## Character
 
-### Vida y daño
+### Health and damage
 
-| Regla | Valor |
+| Rule | Value |
 |---|---|
-| Vida | 100 |
-| Recuperación | Empieza después de 30 s sin daño. **Decidido.** Se propone que suba 25 por segundo |
-| Cabeza | Usa el valor de cada arma |
-| Cuerpo | Todo lo demás, con brazos y piernas |
-| Entre dos distancias de la tabla | El daño baja de forma pareja |
-| Caídas | No hacen daño |
+| Health | 100 |
+| Recovery | Starts after 30 s without damage. **Decided.** The proposal is 25 per second |
+| Head | Uses each weapon's value |
+| Body | Everything else, including arms and legs |
+| Between two distances in the table | Damage decreases evenly |
+| Falls | Do no damage |
 
-`RecibirDano` dura 1.7 s y no puede repetirse con cada bala. En el juego se usa solo su inicio, en el torso, una vez por segundo como máximo, y nunca quita el control. En `Morir` el arma se suelta, y el cuerpo se queda hasta que esa persona revive o pasan 10 s.
+`RecibirDano` lasts 1.7 s and cannot repeat with every bullet. The game uses only its beginning, on the torso, once per second at most, and it never takes away control. In `Morir` the weapon drops, and the body stays until that person respawns or 10 s pass.
 
-### Zonas de impacto
+### Hit zones
 
-Hoy el personaje es un solo cilindro de 0.35 m de radio y 1.8 m de alto. Ese se queda para chocar con los muros. Para los disparos se agregan dos zonas que siguen a los huesos, así que también bajan al agacharse y se inclinan al esquivar.
+Today the character is a single cylinder 0.35 m in radius and 1.8 m tall. That one stays, for colliding with walls. Two zones that follow the bones are added for shots, so they also go down when crouching and lean when dodging.
 
-| Zona | De pie | Agachado |
+| Zone | Standing | Crouched |
 |---|---|---|
-| Cabeza | Esfera de 0.14 m de radio, unida al hueso de la cabeza | La misma |
-| Cuerpo | Cápsula de 0.28 m de radio, de los pies al cuello | La misma, más corta: sigue la cadera y el cuello |
+| Head | Sphere 0.14 m in radius, attached to the head bone | The same |
+| Body | Capsule 0.28 m in radius, from the feet to the neck | The same, shorter: it follows the hips and the neck |
 
-Las medidas se ajustan a Luz y a El Patrón. Las dos deben dar casi el mismo blanco, para que elegir bando no dé ventaja.
+The sizes are adjusted to Luz and El Patrón. Both must offer nearly the same target, so that choosing a team gives no advantage.
 
-### Movimiento
+### Movement
 
-Las velocidades son las de las animaciones, también en el recorrido libre.
+The speeds are those of the animations, also in free roam.
 
-| Acción | Velocidad |
+| Action | Speed |
 |---|---|
-| Avanzar | 4.3 m/s |
-| Esprintar, solo hacia adelante | 7.5 m/s |
-| Apuntar y avanzar | 1.7 m/s |
-| Apuntar y moverse de lado o hacia atrás | 1.2 m/s |
-| Agacharse y avanzar | 1 m/s |
-| Recargar o cambiar de arma | 1.7 m/s, o 1 m/s agachado |
+| Moving forward | 4.3 m/s |
+| Sprinting, forward only | 7.5 m/s |
+| Aiming and moving forward | 1.7 m/s |
+| Aiming and moving sideways or backward | 1.2 m/s |
+| Crouching and moving forward | 1 m/s |
+| Reloading or switching weapons | 1.7 m/s, or 1 m/s crouched |
 
-- Sin apuntar, el cuerpo gira hacia donde camina. Al apuntar o disparar, voltea hacia donde ve la cámara.
-- Al disparar sin apuntar se usan las velocidades de apuntar, porque no hay animaciones para trotar de lado ni hacia atrás. Si se siente lento, hay que hacerlas.
-- No se dispara al esprintar, esquivar ni cambiar de arma. Esprintar cancela la recarga si el cargador todavía no conecta.
-- Agachado, la cabeza baja 0.35 m. No se puede levantar si hay un techo encima.
+- When not aiming, the body turns toward where it is walking. When aiming or firing, it turns toward where the camera is looking.
+- Firing without aiming uses the aiming speeds, because there are no animations for jogging sideways or backward. If it feels slow, they have to be made.
+- You cannot fire while sprinting, dodging or switching weapons. Sprinting cancels the reload if the magazine has not connected yet.
+- When crouched, the head goes down 0.35 m. You cannot stand up if there is a ceiling above.
 
-### Torso y piernas
+### Torso and legs
 
-- **Se mezclan por partes.** Las piernas y la cadera usan la animación de caminar, trotar o agacharse. Del torso hacia arriba se usa apuntar, disparar, recargar o cambiar de arma. El cambio tarda 0.15 s.
-- **Agachado** se puede apuntar, disparar y recargar con la misma mezcla. Hay que revisar que las manos no se separen del arma.
-- **Al saltar** se puede disparar. Al esquivar, esprintar o caer, todo el cuerpo usa su propia animación.
-- **Apuntar arriba y abajo:** el torso se inclina en código hasta 50° hacia arriba y 40° hacia abajo, repartidos entre los tres huesos de la columna. El arma y las manos siguen el mismo giro. Hace falta porque se pelea entre la plaza y los segundos pisos.
-- Si el rival está más arriba o más abajo de ese límite, la bala va a donde apunta la cámara y el torso se queda en su tope.
+- **They are blended by parts.** The legs and hips use the walking, jogging or crouching animation. From the torso up, aiming, firing, reloading or switching weapons is used. The change takes 0.15 s.
+- **When crouched** you can aim, fire and reload with the same blend. The hands must be checked so they do not separate from the weapon.
+- **When jumping** you can fire. When dodging, sprinting or falling, the whole body uses its own animation.
+- **Aiming up and down:** the torso tilts in code up to 50° upward and 40° downward, spread over the three spine bones. The weapon and the hands follow the same rotation. This is needed because fights happen between the plaza and the second floors.
+- If the rival is above or below that limit, the bullet goes where the camera points and the torso stays at its limit.
 
-### Disparo
+### Firing
 
-- La bala llega al instante. Primero se busca el punto al que apunta el centro de la pantalla. Después se traza el tiro desde `SalidaDisparo` hasta ese punto. Si algo estorba, pega ahí y la mira lo avisa.
-- Esquivar sirve porque los bots calculan hacia dónde vas, pero notan tarde los cambios de dirección. Si trotas en línea recta te pueden dar. Si esquivas, siguen apuntando a donde ibas hasta que reaccionan.
-- Las balas no atraviesan muros, vehículos ni puestos.
-- Al cambiar de arma, la nueva dispara a los 1.5 s.
-- La reserva no se acaba. **Decidido.** Si se acabara, los últimos en pie podrían quedarse sin balas y la partida no terminaría, porque no hay objetos que recoger ni límite de tiempo.
-- Cada vida empieza con los cargadores llenos.
+- The bullet arrives instantly. First, the point under the center of the screen is found. Then the shot is traced from `SalidaDisparo` to that point. If something is in the way, it hits there and the sight warns you.
+- Dodging works because the bots predict where you are going, but notice changes of direction late. If you jog in a straight line they can hit you. If you dodge, they keep aiming where you were going until they react.
+- Bullets do not go through walls, vehicles or stalls.
+- When switching weapons, the new one fires after 1.5 s.
+- The reserve never runs out. **Decided.** If it did, the last ones standing could be left without bullets and the match would not end, because there are no pickups and no time limit.
+- Each life starts with full magazines.
 
-### Cámara
+### Camera
 
-Va cerca del hombro derecho, como la de Leon en Resident Evil Requiem. **Pedido por Diego.** Las medidas son nuestras y se ajustan en `VIEW`, dentro de [`src/partida/datos.ts`](../src/partida/datos.ts).
+It stays close to the right shoulder, like Leon's in Resident Evil Requiem. **Requested by Diego.** The measurements are ours and are adjusted in `VIEW`, inside [`src/partida/datos.ts`](../src/partida/datos.ts).
 
-| Vista | Distancia | Al lado del hombro | Campo de visión |
+| View | Distance | To the side of the shoulder | Field of view |
 |---|---|---|---|
-| Caminar o estar quieto | 1.75 m | 0.5 m | 60° |
-| Correr | 2.1 m | 0.5 m | 64° |
-| Apuntar con la Colibrí o la Jaguar | 1.15 m | 0.42 m | 45° |
-| Apuntar con la Garza | Mira telescópica de 4 aumentos | | 20° |
-| Ver a un compañero | 2.6 m | 0.5 m | 60° |
+| Walking or standing still | 1.75 m | 0.5 m | 60° |
+| Sprinting | 2.1 m | 0.5 m | 64° |
+| Aiming with the Colibrí or the Jaguar | 1.15 m | 0.42 m | 45° |
+| Aiming with the Garza | 4× telescopic sight | | 20° |
+| Watching a teammate | 2.6 m | 0.5 m | 60° |
 
-- Mira desde 1.62 m de alto, y baja 0.35 m al agacharse.
-- Si hay un muro detrás, se acerca de inmediato y luego se aleja poco a poco. Si no queda espacio, el personaje deja de verse.
-- Con un muro pegado a la derecha, pasa al hombro izquierdo para que la espalda no tape la mira. Regresa al derecho después de 1 s con espacio libre, para no brincar en cada columna.
+- It looks from 1.62 m high, and goes down 0.35 m when crouching.
+- If there is a wall behind, it moves in immediately and then moves away little by little. If there is no space left, the character is hidden.
+- With a wall right next to the right side, it moves to the left shoulder so that the back does not cover the sight. It returns to the right after 1 s with free space, so it does not jump at every column.
 
-## Controles
+## Controls
 
-| Acción | Tecla | En el mapa de prueba |
+| Action | Key | On the test map |
 |---|---|---|
-| Moverse | WASD, ZQSD o flechas | Igual |
-| Mirar | Ratón | Igual |
-| Disparar | Clic izquierdo | No existe |
-| Apuntar | Clic derecho, sostenido | No existe |
-| Recargar | R | R regresa al inicio |
-| Cambiar de arma | Rueda, 1 o 2 | No existe |
-| Esprintar | Shift | Igual |
-| Agacharse | C, alterna | No existe |
-| Saltar | Espacio | Igual |
-| Esquivar | Doble toque a un lado | Igual |
-| Cambiar de compañero al esperar | Clic izquierdo o derecho | No existe |
-| Marcador | Tab | No existe |
-| Plano del mapa | M | Vista aérea sin techos |
-| Pausa | Esc | Igual |
+| Move | WASD, ZQSD or arrow keys | Same |
+| Look | Mouse | Same |
+| Fire | Left click | Not available |
+| Aim | Right click, held | Not available |
+| Reload | R | R goes back to the start |
+| Switch weapons | Wheel, 1 or 2 | Wheel, 1 or 2 |
+| Sprint | Shift | Same |
+| Crouch | C, toggles | Same |
+| Jump | Space | Same |
+| Dodge | Double tap to one side | Same |
+| Switch teammate while waiting | Left or right click | Not available |
+| Scoreboard | Tab | Not available |
+| Map | M | Aerial view without roofs |
+| Pause | Esc | Same |
 
-Ctrl no se usa porque Ctrl + W cierra la pestaña. La primera persona y la vista aérea se quedan solo en el recorrido libre, porque la partida es en tercera persona y desde arriba se verían los rivales. El plano de la partida muestra tu posición y la de tus compañeros.
+Ctrl is not used because Ctrl + W closes the tab. First person and the aerial view stay only in free roam, because the match is in third person and rivals would be visible from above. The match map shows your position and that of your teammates.
 
 ## Bots
 
-Los bots siguen las mismas reglas que tú: vida, velocidad, daño, munición y tiempo de recarga. Tampoco ven a través de los muros.
+The bots follow the same rules as you: health, speed, damage, ammo and reload time. They cannot see through walls either.
 
-| Estado | Qué hace | Cuándo cambia |
+| State | What it does | When it changes |
 |---|---|---|
-| Patrullar | Va a una zona del mapa. Cada bot del equipo toma una distinta | Ve u oye a un rival |
-| Buscar | Va al último lugar donde lo vio u oyó | Lo ve, o pasan 8 s |
-| Atacar | Apunta, dispara y se mueve de lado o esquiva | Lo pierde de vista. También si baja de 40 de vida o vacía el cargador, cuando ya puede cubrirse otra vez |
-| Cubrirse | Va a la cobertura más cercana y recarga | Tiene el cargador lleno, o pasan 6 s. Luego vuelve a buscar, aunque le falte vida |
+| Patrol | Goes to a zone of the map. Each bot on the team takes a different one | It sees or hears a rival |
+| Search | Goes to the last place where it saw or heard them | It sees them, or 8 s pass |
+| Attack | Aims, fires and moves sideways or dodges | It loses sight of them. Also if it drops below 40 health or empties the magazine, when it can take cover again |
+| Take cover | Goes to the nearest cover and reloads | Its magazine is full, or 6 s pass. Then it goes back to searching, even if its health is low |
 
-- **Nunca se quedan escondidos.** La vida tarda 30 s en empezar a recuperarse, así que un bot herido no espera a sanar. Solo se cubre una vez cada 20 s. Entre una y otra, si vacía el cargador, recarga mientras se mueve de lado.
-- **Siempre buscan pelea.** Si un equipo pasa 30 s sin ver ni oír a un rival, sus bots van hacia la zona donde hay uno. Con eso la partida no se detiene aunque no haya límite de tiempo.
-- **Apuntar:** siguen tu velocidad y se adelantan. Un cambio de dirección lo notan después de su tiempo de reacción.
-- **Ver:** hasta 60 m, en un ángulo de 120°, si no hay nada en medio.
-- **Oír:** disparos hasta 40 m y carreras hasta 15 m. Agachado no te oyen.
-- **Armas:** cada equipo lleva al menos una Colibrí, una Jaguar y una Garza. Cada bot busca la distancia de su arma: hasta 8 m con la Jaguar, de 10 a 25 m con la Colibrí y más de 30 m con la Garza.
-- **Rutas:** se calculan con las colisiones del mapa, incluidas escaleras, puentes y túnel. Se guardan en un archivo y se vuelven a generar cuando cambia el mapa.
-- **Atorados:** si no avanza en 2 s, calcula otra ruta. Si pasan 10 s, se mueve al punto libre más cercano fuera de la vista de todos, sin perder una vida.
+- **They never stay hidden.** Health takes 30 s to start recovering, so a wounded bot does not wait to heal. It only takes cover once every 20 s. In between, if it empties the magazine, it reloads while moving sideways.
+- **They always look for a fight.** If a team goes 30 s without seeing or hearing a rival, its bots head to the zone where there is one. That way the match does not stall even without a time limit.
+- **Aiming:** they track your speed and lead the shot. They notice a change of direction after their reaction time.
+- **Seeing:** up to 60 m, within a 120° angle, if there is nothing in between.
+- **Hearing:** shots up to 40 m and sprinting up to 15 m. They do not hear you when crouched.
+- **Weapons:** each team carries at least one Colibrí, one Jaguar and one Garza. Each bot looks for its weapon's distance: up to 8 m with the Jaguar, from 10 to 25 m with the Colibrí and more than 30 m with the Garza.
+- **Routes:** they are calculated with the map's collisions, including stairs, bridges and tunnel. They are saved in a file and generated again when the map changes.
+- **Stuck:** if a bot does not advance in 2 s, it calculates another route. If 10 s pass, it moves to the nearest free point out of everyone's sight, without losing a life.
 
-| Dificultad | Reacción | Error al apuntar | Atacantes a la vez sobre ti |
+| Difficulty | Reaction | Aiming error | Attackers on you at once |
 |---|---|---|---|
-| Fácil | 0.8 s | 5° | 1 |
+| Easy | 0.8 s | 5° | 1 |
 | Normal | 0.5 s | 3° | 2 |
-| Difícil | 0.3 s | 1.5° | Sin límite |
+| Hard | 0.3 s | 1.5° | No limit |
 
-## Pantalla
+## Screen
 
-- **Centro:** mira que se abre con la dispersión, marca al acertar, otra distinta al derribar y aviso de tiro tapado.
-- **Borde:** el [aro rojo](#aro-rojo) al recibir disparos.
-- **Abajo a la izquierda:** vida y vidas que te quedan.
-- **Abajo a la derecha:** arma, balas en el cargador, sin número de reserva, y el arma guardada. Aviso para recargar con menos de una cuarta parte.
-- **Arriba al centro:** los cuatro de cada equipo con sus vidas.
-- **Arriba a la derecha:** últimos cuatro derribos.
-- **Equipos:** los rivales se reconocen por el personaje. Tus compañeros llevan su nombre encima. La Red usa el cian y La Serpiente el magenta, como en el arte.
+- **Center:** a crosshair that opens with the spread, a marker on a hit, a different one on a takedown, and a blocked shot warning.
+- **Edge:** the [red ring](#red-ring) when you are shot.
+- **Bottom left:** health and the lives you have left.
+- **Bottom right:** weapon, bullets in the magazine, with no reserve number, and the holstered weapon. A reload reminder below a quarter of the magazine.
+- **Top center:** the four on each team with their lives.
+- **Top right:** the last four takedowns.
+- **Teams:** rivals are recognized by their character. Your teammates have their name above them. The Grid uses cyan and The Serpent magenta, as in the art.
 
-Usa el estilo de los [menús](menus). Pausar detiene la partida.
+It uses the style of the [menus](menus). Pausing stops the match.
 
-## Sonido
+## Sound
 
-El [banco](planos/index.html#sonido) tiene la música, el ambiente, las armas, los personajes, los impactos y los avisos de la partida. La [guía de audio](../art/audio/README.md) dice cómo reproducir cada clip.
+The [bank](planos/index.html#sonido) has the music, the ambience, the weapons, the characters, the impacts and the match alerts. The [audio guide](../art/audio/README.md) explains how to play each clip.
 
-- La música pasa a combate con un disparo o un rival a la vista a menos de 30 m. Vuelve a exploración después de 8 s de calma.
-- Disparos, pasos e impactos suenan desde su lugar. Los disparos se oyen hasta 80 m y los pasos hasta 20 m.
-- Opciones separa el volumen en música y efectos.
+- The music changes to combat with a shot, or with a rival in sight less than 30 m away. It returns to exploration after 8 s of calm.
+- Shots, footsteps and impacts sound from their location. Shots are heard up to 80 m away and footsteps up to 20 m.
+- Options separates the volume into music and effects.
 
-## Una partida de inicio a fin
+<a id="una-partida-de-inicio-a-fin"></a>
 
-Este es el recorrido completo de una partida. Todo ya está en el juego. Después de la tabla se explica cómo se hizo cada cosa.
+## A match from start to finish
 
-| Momento | Animaciones y sonido | Efectos y pantalla |
+This is the full course of a match. All of it is already in the game. How each part was made is explained after the table.
+
+| Moment | Animations and sound | Effects and screen |
 |---|---|---|
-| Inicio | `Reposo`, 4 s que se repiten, música «Después del apagón», 9.8 s, y señal de inicio | **Pantalla:** los dos equipos y cuenta de 3 s |
-| Te disparan | El torso se sacude en código, como se explica en [Cómo quedó](#cómo-quedó). Sonido de golpe, quejidos y latido con poca vida | **Efecto:** chispa en el cuerpo. **Pantalla:** aro rojo |
-| Le das a un rival | Sonidos de golpe, de acierto y de derribo | **Pantalla:** marca de acierto y de derribo |
-| Caes | `Morir`, 2.9 s, cayendo de espaldas, y `CaerAdelante`, 2.4 s, para disparos por la espalda. En las dos se suelta la Colibrí. Su sonido y el aviso para tus compañeros | **Efecto:** la Jaguar y la Garza también se sueltan. **Pantalla:** quién te derribó |
-| Esperas y ves a tu equipo | Música de espera, 30 s, y pulso de los últimos 5 s | **Pantalla:** cámara de compañero, su nombre y vida, y cuenta de 30 s. **Sonido:** entorno apagado |
-| Revives | `Aparecer`, 2 s, de una rodilla en el piso a la guardia, y sonido de regreso | **Efecto:** destello del color del bando y brillo mientras dura la protección |
-| Última vida | Sonido de aviso | **Pantalla:** aviso al revivir y vida marcada en rojo |
-| Queda uno en un equipo | Sonido de última vida | **Pantalla:** aviso y zona del último rival |
-| Ganas | `Victoria`, 3.2 s, distinta para cada uno, y su música | **Pantalla:** victoria y resultados |
-| Pierdes | `Derrota`, 3.2 s, distinta para cada uno, y su música | **Pantalla:** derrota y resultados |
-| Empate | Música de derrota | **Pantalla:** empate y resultados. Se usa el reposo |
+| Start | `Reposo`, a 4 s loop, the music “After the Blackout”, 9.8 s, and the start signal | **Screen:** both teams and a 3 s countdown |
+| You are shot | The torso jolts in code, as explained in [How it turned out](#how-it-turned-out). Impact sound, grunts, and a heartbeat at low health | **Effect:** spark on the body. **Screen:** red ring |
+| You hit a rival | Impact, hit and takedown sounds | **Screen:** hit and takedown markers |
+| You go down | `Morir`, 2.9 s, falling backward, and `CaerAdelante`, 2.4 s, for shots in the back. The Colibrí drops in both. Its sound, and the alert for your teammates | **Effect:** the Jaguar and the Garza drop too. **Screen:** who took you down |
+| You wait and watch your team | Waiting music, 30 s, and a tick for the last 5 s | **Screen:** teammate camera, their name and health, and a 30 s countdown. **Sound:** muffled surroundings |
+| You respawn | `Aparecer`, 2 s, from one knee on the ground to the guard stance, and the return sound | **Effect:** flash in the team color and a glow while the protection lasts |
+| Last life | Alert sound | **Screen:** notice on respawning, and the life marked in red |
+| One left on a team | Last life sound | **Screen:** notice and the last rival's zone |
+| You win | `Victoria`, 3.2 s, different for each character, and its music | **Screen:** victory and results |
+| You lose | `Derrota`, 3.2 s, different for each character, and its music | **Screen:** defeat and results |
+| Draw | Defeat music | **Screen:** draw and results. The idle is used |
 
-El empate solo pasa si caen a la vez los dos últimos.
+A draw only happens if the last two go down at the same time.
 
-### Sonido y música: ya están hechos
+### Sound and music: already done
 
-Los hizo Astra, en el [PR #21](https://github.com/diegoagd10/open-combat/pull/21). Se escuchan en el [banco de sonido](planos/index.html#sonido), y la [guía de audio](../art/audio/README.md#audio-de-partida) dice cuándo suena cada uno. Ya suenan en el juego.
+Astra made them, in [PR #21](https://github.com/diegoagd10/open-combat/pull/21). You can hear them in the [sound bank](planos/index.html#sonido), and the [audio guide](../art/audio/README.md#match-audio) says when each one plays. They already play in the game.
 
-- El aviso de última vida también sirve cuando queda uno en un equipo.
-- Mientras esperas, el sonido de la partida se oye apagado con un filtro en código.
+- The last life alert is also used when one person is left on a team.
+- While you wait, the match sound is muffled with a filter in code.
 
-### Cómo se hace: efectos y pantalla
+<a id="cómo-se-hace-efectos-y-pantalla"></a>
 
-Todo se hace en código, con Three.js para lo que está en el mapa y HTML y CSS para la pantalla.
+### How it is made: effects and screen
 
-Ya hay una demostración del aro rojo, las marcas de acierto y derribo, el fogonazo y el trazo de cada arma, las chispas, el polvo y las marcas en piedra, madera y metal. Diego aprobó cómo se ven. **Decidido.** Se abre con `npm run dev` en `/efectos.html`, y el código está en `src/efectos`. El juego usa ese mismo código, pero la página de la demostración no se compila con él.
+Everything is done in code, with Three.js for what is in the map and HTML and CSS for the screen.
 
-| Pieza | Cómo |
+There is already a demo of the red ring, the hit and takedown markers, the muzzle flash and shot trail of each weapon, the sparks, the dust and the marks on stone, wood and metal. Diego approved how they look. **Decided.** It opens with `npm run dev` at `/efectos.html`, and the code is in `src/efectos`. The game uses that same code, but the demo page is not built with it.
+
+| Piece | How |
 |---|---|
-| Aro rojo | Un degradado sobre los bordes, en CSS |
-| Marca de acierto y de derribo, avisos y cuentas | HTML y CSS, con el estilo del menú |
-| Vidas, marcador, victoria, derrota y resultados | HTML y CSS, con el estilo del menú |
-| Cámara de compañero | La cámara actual, que sigue a otro personaje |
-| Fogonazo y trazo del disparo | Formas brillantes. Colibrí: turquesa, unos 0.06 s. Jaguar: magenta, 0.1 s. Garza: ámbar, 0.12 s el fogonazo y 0.28 s el trazo |
-| Chispas, polvo y marcas en piedra, madera y metal | Partículas y calcas que se reutilizan |
-| Destello y brillo al revivir | El material del personaje se enciende con el color del bando |
-| El arma se suelta al caer | El modelo del arma, con la gravedad del mapa |
+| Red ring | A gradient over the edges, in CSS |
+| Hit and takedown markers, notices and countdowns | HTML and CSS, in the menu's style |
+| Lives, scoreboard, victory, defeat and results | HTML and CSS, in the menu's style |
+| Teammate camera | The current camera, following another character |
+| Muzzle flash and shot trail | Glowing shapes. Colibrí: turquoise, about 0.06 s. Jaguar: magenta, 0.1 s. Garza: amber, 0.12 s for the flash and 0.28 s for the trail |
+| Sparks, dust and marks on stone, wood and metal | Particles and decals that are reused |
+| Flash and glow on respawning | The character's material lights up in the team color |
+| The weapon drops on going down | The weapon model, with the map's gravity |
 
-### Cómo se hace: animaciones
+<a id="cómo-se-hace-animaciones"></a>
 
-Las animaciones se hacen en Blender, con capturas de movimiento de licencia libre cuando ayudan. No gastan créditos. Las ocho de la partida ya están en los archivos de Luz y El Patrón, y se ven en [el documento](planos/index.html#animaciones). Diego ya las aprobó.
+### How it is made: animations
 
-| Animación, para Luz y El Patrón | Cómo se hizo |
+The animations are made in Blender, with freely licensed motion captures when they help. They use no credits. The eight match animations are already in the Luz and El Patrón files, and can be seen in [the document](planos/index.html#animaciones). Diego has already approved them.
+
+| Animation, for Luz and El Patrón | How it was made |
 |---|---|
-| Reposo con el arma | Captura de una persona de pie, con respiración. El final une con el inicio |
-| Golpe por la espalda, por la izquierda y por la derecha | Blender, en 0.4 s. Se mueve sobre todo el torso. Empieza y termina en la postura de apuntar |
-| Aparecer al revivir | Captura de una persona que se pone de pie. El destello lo dibuja el juego |
-| Caída hacia adelante | Captura de una persona que se levanta, al revés: cae de rodillas y luego de frente. El arma se suelta a los 0.33 s |
-| Victoria y derrota | Blender, con el balanceo de la captura de reposo. Luz alza el arma y el puño, y al perder baja la cabeza. El Patrón se echa el arma al hombro, llama con la mano y la lleva al pecho, y al perder se hinca apoyado en el arma |
+| Idle with the weapon | Capture of a person standing, with breathing. The end joins the start |
+| Hit from behind, from the left and from the right | Blender, in 0.4 s. Mostly the torso moves. It starts and ends in the aiming stance |
+| Appearing on respawn | Capture of a person standing up. The game draws the flash |
+| Forward fall | Capture of a person getting up, in reverse: falls to the knees and then face down. The weapon drops at 0.33 s |
+| Victory and defeat | Blender, with the sway from the idle capture. Luz raises the weapon and her fist, and on losing lowers her head. El Patrón throws the weapon over his shoulder, beckons and brings his hand to his chest, and on losing kneels, leaning on the weapon |
 
-Están hechas con la Colibrí. Con la Jaguar o la Garza, el juego conserva en los brazos la postura de esa arma en reposo y en los golpes. Aparecer se ve completa solo con la Colibrí.
+They are made with the Colibrí. With the Jaguar or the Garza, the game keeps that weapon's stance in the arms during the idle and the hits. The respawn animation is only seen in full with the Colibrí.
 
-Trotar de lado y hacia atrás se hace solo si disparar sin apuntar se siente lento.
+Jogging sideways and backward will only be made if firing without aiming feels slow.
 
-## Rendimiento
+## Performance
 
-Meta: 60 cuadros por segundo a 1080p en calidad Media, en una computadora con tarjeta de video de gama media. En una laptop con gráficos integrados, 30 en Baja. Falta medir en equipos reales.
+Goal: 60 frames per second at 1080p in Medium quality, on a computer with a mid-range graphics card. On a laptop with integrated graphics, 30 in Low. It still has to be measured on real machines.
 
-| Límite | Valor |
+| Limit | Value |
 |---|---|
-| Triángulos por cuadro, con sombras | 1.5 millones |
-| Llamadas de dibujo, sin contar las sombras | 300 |
-| Descarga para empezar a jugar | 60 MB |
-| Tiempo para los bots | 2 ms por cuadro |
+| Triangles per frame, with shadows | 1.5 million |
+| Draw calls, not counting shadows | 300 |
+| Download before you can play | 60 MB |
+| Time for the bots | 2 ms per frame |
 
-| Calidad | Escala máxima | Sombras | Cambio a versión de lejos |
+| Quality | Maximum scale | Shadows | Switch to the distant version |
 |---|---|---|---|
-| Baja | 0.75 | No | 15 m |
-| Media | 1 | 2048 | 26 m |
-| Alta | 2 | 4096 | 50 m |
+| Low | 0.75 | No | 15 m |
+| Medium | 1 | 2048 | 26 m |
+| High | 2 | 4096 | 50 m |
 
-Para llegar a esos límites, el juego ya hace esto:
+To reach those limits, the game already does this:
 
-- **Personajes ligeros.** `luz.glb` y `patron.glb` pesan unos 21 y 19 MB. La partida usa copias de 3.7 y 3.3 MB, sin el arma integrada.
-- **Versiones de lejos** de personajes, armas, edificios y vehículos.
-- **Instancias** para los modelos que se repiten, como los 44 vehículos.
-- **Pocas luces.** Una luz de luna con sombra y las cinco luces más cercanas, sin sombra. Los faroles y neones brillan con su propio material.
-- **Barra de avance** mientras se cargan los modelos y los sonidos.
+- **Light characters.** `luz.glb` and `patron.glb` are about 21 and 19 MB. The match uses 3.7 and 3.3 MB copies, without the built-in weapon.
+- **Distant versions** of characters, weapons, buildings and vehicles.
+- **Instances** for repeated models, such as the 44 vehicles.
+- **Few lights.** A moonlight with shadows and the five nearest lights, without shadows. The lamps and neon lights glow with their own material.
+- **Progress bar** while the models and sounds load.
 
-Falta medir los cuadros por segundo en una computadora con tarjeta de video.
+Frames per second still have to be measured on a computer with a graphics card.
 
-## Bases técnicas
+## Technical basis
 
-- El movimiento y las colisiones siguen con el código del mapa, en `src/physics.ts`. Al inicio se habló de usar Rapier, pero lo actual ya sube escaleras, salta y esquiva.
-- El juego avanza en pasos fijos de 60 por segundo, separado del dibujo. Así se comporta igual en cualquier pantalla y facilita agregar multijugador después.
-- Los valores de armas, vida, vidas, bots y partida van en archivos de datos, para ajustarlos sin tocar la lógica.
-- Los modelos dan la imagen y las cajas del mapa siguen dando las colisiones, con los ajustes que pide el [plan](plan.md#7-poner-todo-en-el-mapa).
-- Cada paso agrega una prueba automática en Chromium, como las de `scripts/`.
+- Movement and collisions still use the map code, in `src/physics.ts`. Rapier was considered at first, but what exists already climbs stairs, jumps and dodges.
+- The game advances in fixed steps of 60 per second, separate from drawing. That way it behaves the same on any screen, and it makes adding multiplayer later easier.
+- The values for weapons, health, lives, bots and match are in data files, so they can be tuned without touching the logic.
+- The models provide the image, and the map boxes still provide the collisions, with the adjustments the [plan](plan.md#7-poner-todo-en-el-mapa) asks for.
+- Each step adds an automatic test in Chromium, like those in `scripts/`.
 
-## Orden de trabajo
+<a id="orden-de-trabajo"></a>
 
-Los pasos 1 a 7 ya están construidos. Falta que Diego los pruebe y hacer el ajuste del paso 8. Lo que se decidió al construir está en [Cómo quedó](#cómo-quedó).
+## Work order
 
-| Paso | Qué se construye | Está listo cuando |
+Steps 1 to 7 are already built. Diego still has to try them, and the tuning in step 8 remains. What was decided while building is in [How it turned out](#how-it-turned-out).
+
+| Step | What is built | It is ready when |
 |---|---|---|
-| 1 | Poner en el mapa los modelos aprobados, con los [cuidados del plan](plan.md#7-poner-todo-en-el-mapa) | Se recorre todo sin atorarse y se cumplen los límites de rendimiento |
-| 2 | Luz y El Patrón en lugar del personaje de cubos, con sus animaciones mezcladas por partes, el reposo, velocidades, agacharse y cámara al apuntar | Los pies no resbalan y se puede ir a cualquier parte del mapa |
-| 3 | Colibrí: disparar, recargar, daño y blancos de prueba | Los tiempos y el daño coinciden con su tabla |
-| 4 | Jaguar, Garza y cambio de arma | Las tres cumplen sus tablas, en la mano y guardadas |
-| 5 | Puntos de salida y regreso, y un bot que camina, busca, ataca y se cubre | Llega a todas las zonas y pelea sin ver a través de muros |
-| 6 | Partida de equipos: dos vidas, aro rojo, ver a tus compañeros, revivir, ganar o perder, pantalla y menú | Se juega una partida completa, de inicio a resultado |
-| 7 | Las demás animaciones, efectos y pantallas, todos los sonidos y luz de noche | Cada acción se ve y se oye |
-| 8 | Ajuste de dificultad, armas y rendimiento | Diego la juega y la aprueba |
+| 1 | Place the approved models in the map, with the [precautions in the plan](plan.md#7-poner-todo-en-el-mapa) | Everything can be walked through without getting stuck, and the performance limits are met |
+| 2 | Luz and El Patrón instead of the box character, with their animations blended by parts, the idle, speeds, crouching and the aiming camera | The feet do not slide and you can go anywhere on the map |
+| 3 | Colibrí: firing, reloading, damage and test targets | The times and the damage match its table |
+| 4 | Jaguar, Garza and weapon switching | All three match their tables, in hand and holstered |
+| 5 | Start and respawn points, and a bot that walks, searches, attacks and takes cover | It reaches every zone and fights without seeing through walls |
+| 6 | Team match: two lives, red ring, watching your teammates, respawning, winning or losing, screen and menu | A full match is played, from start to result |
+| 7 | The remaining animations, effects and screens, all the sounds, and night lighting | Every action is seen and heard |
+| 8 | Tuning of difficulty, weapons and performance | Diego plays it and approves it |
 
-Los edificios que faltan entran al mapa conforme se aprueben. Mientras tanto se usan sus cajas, y eso no detiene los demás pasos.
+The missing buildings go into the map as they are approved. Meanwhile their boxes are used, and that does not hold up the other steps.
 
-## Cómo quedó
+<a id="cómo-quedó"></a>
 
-La partida vive en `src/partida` y se abre desde el menú, en «Nueva partida». Los valores de armas, vida, bots y partida están en `src/partida/datos.ts`.
+## How it turned out
 
-- **Dispersión:** los grados de la tabla son el ancho total del cono. El retroceso vuelve a su lugar cuando dejas de disparar.
-- **Golpes:** el torso se sacude en código hacia el lado contrario al disparo, con cualquier arma. `RecibirDano` y los tres golpes cortos no se usan todavía, porque se hicieron con la Colibrí en las manos.
-- **Aparecer:** se ve completa si te quedas quieto con la Colibrí. Al moverte, apuntar o disparar se corta, para no quitarte el control.
-- **Bots:** prefieren su arma principal y cambian cuando la distancia no le sirve. Si algo los detiene, siguen la ruta punto por punto.
-- **Compañeros:** los bots te rodean a 1.2 m y nadie atraviesa a nadie. Si chocas con uno, se quita él. Si un compañero queda entre la cámara y tu personaje, no se dibuja en ese momento.
-- **Música y efectos** tienen volúmenes separados en Opciones.
-- **Triángulos:** con los ocho en la plaza, en Media, hay unos 880,000 a la vista en 248 llamadas de dibujo. Con la pasada de sombras son 1.33 millones y 363. Las sombras de personajes y armas salen de su versión ligera.
-- **Texturas:** se reducen al cargar, a 1024 de ancho, o a 512 en Baja. Los personajes conservan 2048 en Alta y 1024 en lo demás. Ocupan cerca de 550 MB de memoria de video en Media.
-- **Ratón:** la vista no se mueve hasta que el navegador lo captura. Si lo niega, el siguiente clic lo pide otra vez.
-- **Celular:** la calidad inicial es Media y un aviso dice que faltan los controles táctiles.
+The match lives in `src/partida` and is opened from the menu, in “New match”. The values for weapons, health, bots and match are in `src/partida/datos.ts`.
 
-| Si cambia | Corre |
+- **Spread:** the degrees in the table are the full width of the cone. The recoil returns to its place when you stop firing.
+- **Hits:** the torso jolts in code away from the shot, with any weapon. `RecibirDano` and the three short hits are not used yet, because they were made with the Colibrí in hand.
+- **Appearing:** it is seen in full if you stand still with the Colibrí. It is cut short when you move, aim or fire, so it does not take away your control.
+- **Bots:** they prefer their main weapon and switch when the distance does not suit it. If something stops them, they follow the route point by point.
+- **Teammates:** the bots go around you at 1.2 m, and nobody passes through anyone. If you bump into one, it moves out of the way. If a teammate ends up between the camera and your character, it is not drawn at that moment.
+- **Music and effects** have separate volumes in Options.
+- **Triangles:** with all eight in the plaza, in Medium, about 880,000 are in view in 248 draw calls. With the shadow pass it is 1.33 million and 363. The shadows of characters and weapons come from their light version.
+- **Textures:** they are reduced on loading, to 1024 wide, or 512 in Low. The characters keep 2048 in High and 1024 otherwise. They take up about 550 MB of video memory in Medium.
+- **Mouse:** the view does not move until the browser captures it. If it refuses, the next click asks again.
+- **Phone:** the initial quality is Medium, and a notice says that touch controls are not available yet.
+
+| If this changes | Run |
 |---|---|
-| El mapa | `node scripts/rutas.mjs`, para que los bots lo conozcan |
-| `luz.glb`, `patron.glb` o un arma | `node scripts/aligerar.mjs`, que rehace las copias ligeras de `art/modelos/juego` |
-| Cualquier regla | `node scripts/check-partida.mjs`, que juega tres partidas sin pantalla y una en Chromium |
+| The map | `node scripts/rutas.mjs`, so the bots know it |
+| `luz.glb`, `patron.glb` or a weapon | `node scripts/aligerar.mjs`, which remakes the light copies in `art/modelos/juego` |
+| Any rule | `node scripts/check-partida.mjs`, which plays three matches without a screen and one in Chromium |
 
-### Falta
+### Still missing
 
-- Medir los cuadros por segundo en una computadora con tarjeta de video.
-- Ajustar la dificultad y las armas jugando.
+- Measuring frames per second on a computer with a graphics card.
+- Tuning the difficulty and the weapons by playing.
 
-## Ideas para después
+## Ideas for later
 
-- Ropa de otro color y un accesorio para cada compañero, hechos en Blender y sin modelos nuevos.
+- Clothes in another color and an accessory for each teammate, made in Blender without new models.
 
-## Fuera de la primera versión
+## Outside the first version
 
-Multijugador, objetos que recoger, botiquines, granadas, golpes cuerpo a cuerpo, manejar vehículos, otros mapas, otros modos, celular y control.
+Multiplayer, pickups, medkits, grenades, melee, driving vehicles, other maps, other modes, phone and gamepad.

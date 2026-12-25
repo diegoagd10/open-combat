@@ -23,7 +23,7 @@ export function saveSettings(settings: typeof defaults) {
   try {
     localStorage.setItem(key, JSON.stringify(settings));
   } catch {
-    document.querySelector('#opciones small')!.textContent = 'No se pudieron guardar los ajustes';
+    document.querySelector('#opciones small')!.textContent = 'Settings could not be saved';
   }
 }
 

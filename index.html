@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,51 +13,51 @@
   <video id="entrance" muted playsinline preload="none" aria-hidden="true" poster="/art/menu/entrada.webp">
     <source src="/art/menu/entrada.mp4" type="video/mp4">
   </video>
-  <button id="gate" type="button"><b>OPEN <em>COMBAT</em></b><span class="keys">Presiona cualquier tecla</span><span class="taps">Toca la pantalla</span></button>
-  <p id="skip" hidden><span class="keys">Presiona una tecla para saltar</span><span class="taps">Toca para saltar</span></p>
+  <button id="gate" type="button"><b>OPEN <em>COMBAT</em></b><span class="keys">Press any key</span><span class="taps">Tap the screen</span></button>
+  <p id="skip" hidden><span class="keys">Press any key to skip</span><span class="taps">Tap to skip</span></p>
   <header>
-    <b><i>✕</i> LA RED</b>
-    <span>CDMX &nbsp; / &nbsp; 19°26′ N &nbsp; 99°08′ O</span>
-    <button id="motion" type="button" aria-controls="entrance scene">Pausar fondo</button>
+    <b><i>✕</i> THE GRID</b>
+    <span>CDMX &nbsp; / &nbsp; 19°26′ N &nbsp; 99°08′ W</span>
+    <button id="motion" type="button" aria-controls="entrance scene">Pause background</button>
   </header>
   <main>
     <section id="inicio">
-      <small>01 &nbsp; / &nbsp; DESPUÉS DEL APAGÓN</small>
+      <small>01 &nbsp; / &nbsp; AFTER THE BLACKOUT</small>
       <h1>OPEN<br><em>COMBAT</em></h1>
-      <button data-to="principal">Iniciar <span>↵</span></button>
+      <button data-to="principal">Start <span>↵</span></button>
     </section>
     <section id="principal" hidden>
       <small>OPEN COMBAT &nbsp; / &nbsp; 01</small>
-      <h2>Menú principal</h2>
-      <button data-to="partida">Nueva partida <span>→</span></button>
-      <button data-to="opciones">Opciones <span>→</span></button>
-      <button data-to="inicio">Volver al inicio</button>
+      <h2>Main menu</h2>
+      <button data-to="partida">New match <span>→</span></button>
+      <button data-to="opciones">Options <span>→</span></button>
+      <button data-to="inicio">Back to start</button>
     </section>
     <section id="partida" hidden>
-      <small>NUEVA PARTIDA &nbsp; / &nbsp; 4 CONTRA 4</small>
+      <small>NEW MATCH &nbsp; / &nbsp; 4 VS 4</small>
       <h2>Zócalo</h2>
-      <p class="touch">Se juega con teclado y ratón. Todavía no hay controles para pantallas táctiles.</p>
-      <label>Bando <select id="team"><option value="red">La Red (Luz)</option><option value="serpiente">La Serpiente (El Patrón)</option></select></label>
-      <label>Arma en la mano <select id="first"></select></label>
-      <label>Arma guardada <select id="second"></select></label>
-      <label>Dificultad <select id="difficulty"><option>Fácil</option><option>Normal</option><option>Difícil</option></select></label>
-      <a href="./partida.html" data-first>Jugar <span>→</span></a>
-      <a href="./mapa.html">Recorrido libre <span>→</span></a>
-      <button data-to="principal">Volver</button>
+      <p class="touch">Played with keyboard and mouse. There are no touch controls yet.</p>
+      <label>Team <select id="team"><option value="red">The Grid (Luz)</option><option value="serpiente">The Serpent (El Patrón)</option></select></label>
+      <label>Weapon in hand <select id="first"></select></label>
+      <label>Holstered weapon <select id="second"></select></label>
+      <label>Difficulty <select id="difficulty"></select></label>
+      <a href="./partida.html" data-first>Play <span>→</span></a>
+      <a href="./mapa.html">Free roam <span>→</span></a>
+      <button data-to="principal">Back</button>
     </section>
     <section id="opciones" hidden>
-      <small>OPEN COMBAT &nbsp; / &nbsp; AJUSTES LOCALES</small>
-      <h2>Opciones</h2>
-      <label>Música <output for="volume"></output><input id="volume" type="range" min="0" max="100"></label>
-      <label>Efectos <output for="effects"></output><input id="effects" type="range" min="0" max="100"></label>
-      <label>Sensibilidad del ratón <output for="speed"></output><input id="speed" type="range" min="10" max="200" step="5"></label>
-      <label>Calidad gráfica <select id="quality"><option>Baja</option><option>Media</option><option>Alta</option></select></label>
-      <label>Controles <select id="layout"><option>WASD</option><option>ZQSD</option></select></label>
-      <p>También puedes usar las flechas. Clic izquierdo dispara y derecho apunta. R recarga, y la rueda cambia de arma. Shift corre, espacio salta, C agacha y doble toque a un lado esquiva. Tab muestra el marcador y M el plano.</p>
-      <button data-to="principal">Volver</button>
+      <small>OPEN COMBAT &nbsp; / &nbsp; LOCAL SETTINGS</small>
+      <h2>Options</h2>
+      <label>Music <output for="volume"></output><input id="volume" type="range" min="0" max="100"></label>
+      <label>Effects <output for="effects"></output><input id="effects" type="range" min="0" max="100"></label>
+      <label>Mouse sensitivity <output for="speed"></output><input id="speed" type="range" min="10" max="200" step="5"></label>
+      <label>Graphics quality <select id="quality"><option value="Baja">Low</option><option value="Media">Medium</option><option value="Alta">High</option></select></label>
+      <label>Controls <select id="layout"><option>WASD</option><option>ZQSD</option></select></label>
+      <p>You can also use the arrow keys. Left click fires and right click aims. R reloads, and the wheel switches weapons. Shift sprints, Space jumps, C crouches and a double tap to one side dodges. Tab shows the scoreboard and M the map.</p>
+      <button data-to="principal">Back</button>
     </section>
   </main>
-  <footer><span>↑ ↓ &nbsp; Navegar &nbsp; · &nbsp; Enter &nbsp; Aceptar &nbsp; · &nbsp; Esc &nbsp; Volver</span><b>ZÓCALO &nbsp; // &nbsp; 01</b></footer>
+  <footer><span>↑ ↓ &nbsp; Navigate &nbsp; · &nbsp; Enter &nbsp; Select &nbsp; · &nbsp; Esc &nbsp; Back</span><b>ZÓCALO &nbsp; // &nbsp; 01</b></footer>
   <script type="module" src="/src/menu/index.ts"></script>
 </body>
 </html>

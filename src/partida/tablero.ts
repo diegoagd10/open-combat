@@ -23,7 +23,7 @@ function item(tag: string, text: string, className = ''): HTMLElement {
   return element;
 }
 
-export const livesLeft = (count: number) => (count === 1 ? 'Te queda 1 vida' : `Te quedan ${count} vidas`);
+export const livesLeft = (count: number) => (count === 1 ? '1 life left' : `${count} lives left`);
 
 export class Board {
   readonly aim = new Aim(get('aim'));
@@ -65,7 +65,7 @@ export class Board {
     get<HTMLMeterElement>('health').value = health;
     put('points', String(health));
     this.ring.setHealth(player.alive ? player.health : RULES.health);
-    put('lives', player.lives === 1 ? 'ÚLTIMA VIDA' : `${player.lives} VIDAS`);
+    put('lives', player.lives === 1 ? 'LAST LIFE' : `${player.lives} LIVES`);
     get('lives').classList.toggle('last', player.lives <= 1);
     put('held', weapon.label);
     put('stored', WEAPONS[player.stored].label);
@@ -128,17 +128,17 @@ export class Board {
     const on = !player.alive && match.phase !== 'over';
     show('wait', on);
     if (!on) return;
-    put('fallen', killer ? `TE DERRIBÓ ${killer.toUpperCase()}` : '');
+    put('fallen', killer ? `TAKEN DOWN BY ${killer.toUpperCase()}` : '');
     show('watching', !falling);
-    if (watched) put('watching', `Ves a ${watched.name} · ${Math.ceil(watched.health)} de vida · clic para cambiar`);
+    if (watched) put('watching', `Watching ${watched.name} · ${Math.ceil(watched.health)} health · click to switch`);
     else {
       const next = match.team(player.team).filter(({ dead, lives }) => dead !== null && lives > 0).sort((a, b) => b.dead! - a.dead!)[0];
-      put('watching', next && next !== player ? `Nadie en pie. ${next.name} revive en ${this.left(next)} s` : 'Nadie en pie en tu equipo');
+      put('watching', next && next !== player ? `Nobody standing. ${next.name} respawns in ${this.left(next)} s` : 'Nobody standing on your team');
     }
     const returning = player.lives > 0;
     show('count', returning);
     put('count', String(this.left(player)));
-    put('left', returning ? livesLeft(player.lives) : 'Sin vidas. Puedes ver el final o salir con Esc');
+    put('left', returning ? livesLeft(player.lives) : 'No lives left. Watch the end or press Esc to leave');
   }
 
   left(fighter: Fighter): number {
@@ -161,7 +161,7 @@ export class Board {
     const { player } = match;
     for (const team of [player.team, player.team === 'red' ? 'serpiente' : 'red'] as TeamName[]) {
       const head = table.insertRow();
-      for (const text of [TEAMS[team].label, 'Derribos', 'Vidas']) head.append(item('th', text));
+      for (const text of [TEAMS[team].label, 'Takedowns', 'Lives']) head.append(item('th', text));
       for (const fighter of match.team(team)) {
         const row = table.insertRow();
         row.className = `${team}${fighter === player ? ' me' : ''}${fighter.out ? ' gone' : ''}`;

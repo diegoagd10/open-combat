@@ -8,7 +8,15 @@ Write everything that goes into this project in English, whatever language Diego
 - Documents, READMEs and licenses.
 - Commit messages, pull requests and their comments.
 
-Only the weapon names stay in Spanish: Colibrí, Jaguar and Garza.
+These names stay in Spanish, because they represent the culture:
+
+- Weapons: Colibrí, Jaguar and Garza.
+- Characters: Luz, El Patrón and the teammates.
+- Buildings and the Zócalo: Catedral, Sagrario, Palacio Nacional, Ayuntamiento, Monte de Piedad, Portales, Hotel, Edificio gemelo and Ruinas del Templo.
+
+Translate the ordinary words around those names, such as “Catedral forecourt”. The teams are The Grid (Luz) and The Serpent (El Patrón).
+
+File names, URLs, identifiers in code and in the models, and saved settings keep the names they have.
 
 This rule is about what goes into the project, not about the chat. Reply to Diego in the language they use.
 

@@ -114,8 +114,8 @@ export const CHARACTERS: Record<CharacterName, { label: string; height: number }
 };
 
 export const TEAMS: Record<TeamName, { label: string; character: CharacterName; color: number; names: readonly string[] }> = {
-  red: { label: 'La Red', character: 'luz', color: 0x51ffea, names: ['Centella', 'Farol', 'Brasa', 'Destello'] },
-  serpiente: { label: 'La Serpiente', character: 'patron', color: 0xff529d, names: ['Colmillo', 'Ceniza', 'Sombra', 'Escama'] },
+  red: { label: 'The Grid', character: 'luz', color: 0x51ffea, names: ['Centella', 'Farol', 'Brasa', 'Destello'] },
+  serpiente: { label: 'The Serpent', character: 'patron', color: 0xff529d, names: ['Colmillo', 'Ceniza', 'Sombra', 'Escama'] },
 };
 
 // Cada equipo lleva al menos una de cada arma. La primera pareja la elige quien juega.
@@ -127,15 +127,16 @@ export const LOADOUTS: readonly (readonly [WeaponName, WeaponName])[] = [
 ];
 
 export interface Skill {
+  label: string;
   reaction: number;
   error: number;
   attackers: number;
 }
 
 export const SKILLS: Record<Difficulty, Skill> = {
-  Fácil: { reaction: 0.8, error: 5, attackers: 1 },
-  Normal: { reaction: 0.5, error: 3, attackers: 2 },
-  Difícil: { reaction: 0.3, error: 1.5, attackers: Infinity },
+  Fácil: { label: 'Easy', reaction: 0.8, error: 5, attackers: 1 },
+  Normal: { label: 'Normal', reaction: 0.5, error: 3, attackers: 2 },
+  Difícil: { label: 'Hard', reaction: 0.3, error: 1.5, attackers: Infinity },
 };
 
 export const SENSES = { sight: 60, angle: 120, shots: 40, sprint: 15 };

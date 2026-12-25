@@ -33,7 +33,7 @@ const centerX = MAP_SIZE.width / 2;
 const centerZ = MAP_SIZE.depth / 2;
 
 const { team, weapons } = readChoice();
-const walker = new Fighter(0, team, 'Tú', weapons);
+const walker = new Fighter(0, team, 'You', weapons);
 const marker = new THREE.Mesh(
   new THREE.ConeGeometry(2, 5.5, 4).rotateX(-Math.PI / 2),
   new THREE.MeshBasicMaterial({ color: 0xffffff, depthTest: false }),
@@ -75,7 +75,7 @@ controls.onPause = () => {
   running = false;
   controls.stop();
   intro.hidden = false;
-  start.textContent = 'Continuar';
+  start.textContent = 'Resume';
   start.focus();
 };
 
@@ -133,8 +133,8 @@ function showZone(): void {
   const zone = ZONES.find(
     ({ area: [x0, z0, x1, z1], underground: below = false }) => below === y < -2 && x >= x0 && x <= x1 && z >= z0 && z <= z1,
   );
-  const place = zone?.name ?? 'Calle';
-  const name = y > UPPER_FLOOR ? `${place}, arriba` : place;
+  const place = zone?.name ?? 'Street';
+  const name = y > UPPER_FLOOR ? `${place}, upper floor` : place;
   if (zoneLabel.textContent !== name) zoneLabel.textContent = name;
 }
 

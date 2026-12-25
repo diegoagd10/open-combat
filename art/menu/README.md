@@ -1,18 +1,18 @@
-# Entrada, guardia y música del menú
+# Menu intro, guard and music
 
-El fondo del menú son dos videos silenciosos de 1920 × 1200 a 30 fps, hechos en Blender:
+The menu background is two silent 1920 × 1200 videos at 30 fps, made in Blender:
 
-| Archivo | Duración | Contenido |
+| File | Length | Content |
 | --- | --- | --- |
-| `entrada.mp4` | 8 s, al presionar la primera tecla | Luz camina por el Zócalo a oscuras. Vuelve la luz en la plaza y en la Catedral. Luz se da la vuelta y toma guardia. |
-| `guardia.mp4` | 12 s, en bucle | Luz vigila, respira y mira a los lados. El primer cuadro continúa el último de la entrada. |
+| `entrada.mp4` | 8 s, on pressing the first key | Luz walks through the dark Zócalo. The lights come back on in the plaza and the Catedral. Luz turns around and takes up guard. |
+| `guardia.mp4` | 12 s, looped | Luz keeps watch, breathes and looks around. The first frame continues from the last frame of the intro. |
 
-`entrada.webp` y `guardia.webp` son el primer cuadro de cada video. La segunda es el respaldo y la imagen que se ve al solicitar movimiento reducido.
+`entrada.webp` and `guardia.webp` are the first frame of each video. The second is the fallback, and the image shown when reduced motion is requested.
 
-La escena usa el [modelo de Luz](../modelos/README.md), la [Catedral](../models/catedral/README.md) y las posiciones del mapa en [zocalo.ts](../../src/zocalo.ts). El asta es más baja que en el mapa para que la bandera entre en cuadro. El escudo de la bandera sale del [arte conceptual](../concept/zocalo/noche/kit-bandera.png). Los puestos y los edificios de los lados son provisionales y solo existen en estos videos.
+The scene uses the [Luz model](../modelos/README.md), the [Catedral](../models/catedral/README.md) and the map positions in [zocalo.ts](../../src/zocalo.ts). The flagpole is shorter than on the map so that the flag fits in the frame. The coat of arms on the flag comes from the [concept art](../concept/zocalo/noche/kit-bandera.png). The stalls and the buildings on the sides are placeholders and only exist in these videos.
 
-Las piernas, el giro y el torso de Luz parten de `Swat_ID.bvh`, cuadros 62 a 1320, de [100STYLE](https://zenodo.org/records/8127870), de Ian Mason, Sebastian Starke y Taku Komura, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Se adaptó a las proporciones de Luz, se ajustó el ritmo, se inclinó el torso y se cerró el ciclo. La cabeza, los brazos, las manos y el arma se animaron aparte. Los autores no avalan este proyecto.
+Luz's legs, turn and torso are based on `Swat_ID.bvh`, frames 62 to 1320, from [100STYLE](https://zenodo.org/records/8127870), by Ian Mason, Sebastian Starke and Taku Komura, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It was adapted to Luz's proportions, the pace was adjusted, the torso was tilted and the cycle was closed. The head, arms, hands and weapon were animated separately. The authors do not endorse this project.
 
-Luz y su equipo son © 2026 diegoagd10, todos los derechos reservados. La malla, las texturas y el esqueleto proceden de Tripo y se editaron en Blender para Open Combat. Los videos y los fotogramas se distribuyen solo para este proyecto bajo las [condiciones de sus modelos](../modelos/LICENSE.md). Se permite usarlos para jugar o desarrollar Open Combat, incluidos los forks destinados a contribuir al juego. Se prohíbe su redistribución fuera del proyecto, su venta, su uso en otros proyectos y su uso para entrenamiento o evaluación de IA sin permiso escrito.
+Luz and her equipment are © 2026 diegoagd10, all rights reserved. The mesh, textures and skeleton come from Tripo and were edited in Blender for Open Combat. The videos and frames are distributed only for this project under the [terms of its models](../modelos/LICENSE.md). They may be used to play or develop Open Combat, including in forks meant to contribute to the game. Redistributing them outside the project, selling them, using them in other projects and using them to train or evaluate AI are forbidden without written permission.
 
-La pieza instrumental original **Guardia** se generó con Sound. El MP3 estéreo de 96 s lleva un fundido cruzado de 2 s entre el final y el inicio. Se reproduce en bucle desde que empieza la entrada y comparte el ajuste de volumen con los efectos del menú. Su origen y permisos son los [mismos que los del banco de sonido](../audio/README.md#origen-y-permisos).
+The original instrumental piece **On Guard** was generated with Sound. The 96 s stereo MP3 has a 2 s crossfade between the end and the start. It plays in a loop from the start of the intro and has its own volume setting. Its origin and permissions are the [same as those of the sound bank](../audio/README.md#origin-and-permissions).

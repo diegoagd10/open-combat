@@ -330,7 +330,7 @@ async function play() {
   await advance(1);
 
   await page.keyboard.press('Escape');
-  await page.getByRole('button', { name: 'Continuar' }).waitFor();
+  await page.getByRole('button', { name: 'Resume' }).waitFor();
   before = await look();
   await advance(1);
   assert.equal((await look()).time, before.time, 'La pausa no detiene la partida');
@@ -359,7 +359,7 @@ async function play() {
   await advance(0.1);
   assert.equal((await look()).phase, 'over');
   await advance(4);
-  assert.equal(await page.locator('#title').textContent(), 'Victoria');
+  assert.equal(await page.locator('#title').textContent(), 'Victory');
   assert(await page.locator('#results').isVisible());
   await go.click();
   now = await look();

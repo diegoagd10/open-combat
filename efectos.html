@@ -1,39 +1,39 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Efectos de combate</title>
-    <meta name="claude:search" content="Demostración interactiva en 3D de los efectos de un juego de disparos: aro rojo al recibir daño, marca de acierto, fogonazo, chispas y polvo. Se dispara con el ratón o tocando la pantalla, de noche en una plaza." />
+    <title>Combat effects</title>
+    <meta name="claude:search" content="Interactive 3D demo of the effects of a shooting game: red ring when taking damage, hit marker, muzzle flash, sparks and dust. Fire with the mouse or by touching the screen, at night in a town square." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   </head>
   <body>
-    <canvas id="view" aria-label="Luz apunta a tres muros y a dos blancos. Haz clic para disparar."></canvas>
+    <canvas id="view" aria-label="Luz aims at three walls and two targets. Click to fire."></canvas>
     <div id="damage" aria-hidden="true"></div>
     <div id="aim" aria-hidden="true"></div>
     <header>
-      <h1>Efectos de combate</h1>
-      <p id="help">Cargando a Luz…</p>
+      <h1>Combat effects</h1>
+      <p id="help">Loading Luz…</p>
     </header>
     <form id="panel">
       <fieldset>
-        <legend>Te disparan desde</legend>
-        <button type="button" data-from="left">Izquierda</button>
-        <button type="button" data-from="front">Frente</button>
-        <button type="button" data-from="back">Atrás</button>
-        <button type="button" data-from="right">Derecha</button>
+        <legend>Shot from</legend>
+        <button type="button" data-from="left">Left</button>
+        <button type="button" data-from="front">Front</button>
+        <button type="button" data-from="back">Back</button>
+        <button type="button" data-from="right">Right</button>
       </fieldset>
       <fieldset>
-        <legend>Disparo</legend>
+        <legend>Weapon</legend>
         <label><input type="radio" name="weapon" value="colibri" checked /><span>Colibrí</span></label>
         <label><input type="radio" name="weapon" value="jaguar" /><span>Jaguar</span></label>
         <label><input type="radio" name="weapon" value="garza" /><span>Garza</span></label>
       </fieldset>
       <fieldset>
-        <legend>Ver</legend>
-        <label><input type="checkbox" id="slow" /><span>Cámara lenta</span></label>
-        <label><input type="checkbox" id="sound" checked /><span>Sonido</span></label>
+        <legend>View</legend>
+        <label><input type="checkbox" id="slow" /><span>Slow motion</span></label>
+        <label><input type="checkbox" id="sound" checked /><span>Sound</span></label>
       </fieldset>
-      <div id="life"><span>Vida</span><meter id="health" min="0" max="100" low="30" value="100"></meter><output id="points" for="health">100</output></div>
+      <div id="life"><span>Health</span><meter id="health" min="0" max="100" low="30" value="100"></meter><output id="points" for="health">100</output></div>
     </form>
     <script type="module" src="/src/efectos/demo.ts"></script>
   </body>

@@ -458,7 +458,7 @@ section a{color:inherit;text-underline-offset:3px}
       <div><h3>Ficha</h3><table class="num"><tbody>
         <tr><td>Altura propuesta</td><td>1.73 m</td></tr>
         <tr><td>Versión detallada, para videos</td><td>249,686 triángulos</td></tr>
-        <tr><td>Versión para el juego</td><td>24,252 triángulos</td></tr>
+        <tr><td>Versión para el juego</td><td>24,264 triángulos</td></tr>
         <tr><td>Texturas</td><td>4096 × 4096</td></tr>
         <tr><td>Esqueleto</td><td>65 huesos, con dedos</td></tr>
       </tbody></table></div>
@@ -474,8 +474,8 @@ section a{color:inherit;text-underline-offset:3px}
   </section>
   <section id="animaciones">
     <h2>Animaciones de Luz</h2>
-    <p>Son 17, y todos los personajes llevarán las mismas. Cada video muestra dos ángulos a la vez. Los de movimiento se repiten solos. Los demás se detienen al terminar y se repiten con el botón de reproducir. Empiezan sin sonido. Actívalo en los marcados «con sonido».</p>
-    <p>Caminar en todas las direcciones, sigilo y trotar parten del movimiento capturado de personas reales. La postura de apuntar, disparar, recargar, agacharse y cambiar de arma también. En cambiar de arma, el brazo derecho y el torso siguen a una persona que saca un arma. Morir usa una animación completa hecha para juegos, con brazos y manos incluidos. En saltar y esquivar, la captura mueve el torso, y las piernas se animaron para el alto y la distancia del juego. En las demás, los brazos, las manos y el arma se animaron aparte. Fuentes: <a href="https://zenodo.org/records/8127870">100STYLE</a>, de Ian Mason, Sebastian Starke y Taku Komura (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); <a href="https://accad.osu.edu/research/motion-lab/mocap-system-and-data">Open Motion Project</a>, de ACCAD, The Ohio State University (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>); <a href="http://mocap.cs.cmu.edu/">mocap.cs.cmu.edu</a>, de Carnegie Mellon University, creada con fondos de NSF EIA-0196217 (se permite en juegos; no se permite revender los datos), y <a href="https://quaternius.com/packs/universalanimationlibrary.html">Universal Animation Library</a>, de Quaternius (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). Todas están <a href="../../art/modelos/README.md#capturas-usadas">adaptadas a Luz</a>.</p>
+    <p>Son 28, y todos los personajes llevarán las mismas: 16 con la Colibrí, seis con la Jaguar y la Garza, y seis cambios de arma. Aquí están las de la Colibrí y un cambio. Las demás están en la <a href="#arma-jaguar">Jaguar</a>, la <a href="#arma-garza">Garza</a> y el <a href="#portaarmas">portaarmas</a>. Cada video muestra dos ángulos a la vez. Los de movimiento se repiten solos. Los demás se detienen al terminar y se repiten con el botón de reproducir. Empiezan sin sonido. Actívalo en los marcados «con sonido».</p>
+    <p>Caminar en todas las direcciones, sigilo y trotar parten del movimiento capturado de personas reales. La postura de apuntar, disparar, recargar, agacharse y cambiar de arma también. En los cambios de arma, el torso sigue a una persona que saca un arma. Morir usa una animación completa hecha para juegos, con brazos y manos incluidos. En saltar y esquivar, la captura mueve el torso, y las piernas se animaron para el alto y la distancia del juego. En las demás, los brazos, las manos y el arma se animaron aparte. Fuentes: <a href="https://zenodo.org/records/8127870">100STYLE</a>, de Ian Mason, Sebastian Starke y Taku Komura (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); <a href="https://accad.osu.edu/research/motion-lab/mocap-system-and-data">Open Motion Project</a>, de ACCAD, The Ohio State University (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>); <a href="http://mocap.cs.cmu.edu/">mocap.cs.cmu.edu</a>, de Carnegie Mellon University, creada con fondos de NSF EIA-0196217 (se permite en juegos; no se permite revender los datos), y <a href="https://quaternius.com/packs/universalanimationlibrary.html">Universal Animation Library</a>, de Quaternius (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). Todas están <a href="../../art/modelos/README.md#capturas-usadas">adaptadas a Luz</a>.</p>
     <div class="clips" id="clips"></div>
   </section>
   <section id="modelo-patron">
@@ -495,7 +495,7 @@ section a{color:inherit;text-underline-offset:3px}
   </section>
   <section id="animaciones-patron">
     <h2>Animaciones de El Patrón</h2>
-    <p>Son las mismas 17 de Luz, con las mismas velocidades y <a href="#animaciones">las mismas fuentes</a>, adaptadas a su cuerpo. Aquí lleva la Colibrí, pero los dos personajes podrán usar cualquier arma. La <a href="#modelo-jaguar">Jaguar</a> y la <a href="#modelo-garza">Garza</a> ya están modeladas, y las animaciones de los dos con ellas están en proceso.</p>
+    <p>Son las mismas 28 de Luz, con las mismas velocidades y <a href="#animaciones">las mismas fuentes</a>, adaptadas a su cuerpo. Aquí lleva la Colibrí. También hay videos con la <a href="#arma-jaguar">Jaguar</a>, la <a href="#arma-garza">Garza</a> y el <a href="#portaarmas">portaarmas</a>.</p>
     <div class="clips" id="clips-patron"></div>
   </section>
   <section id="modelo-colibri">
@@ -648,11 +648,11 @@ section a{color:inherit;text-underline-offset:3px}
   </section>
   <section id="portaarmas">
     <h2>Portaarmas</h2>
-    <p>Reemplaza al bloque gris. Es un cinturón de cuero con un riel de latón y un soporte en la espalda baja, donde descansa la segunda arma. Las tres armas tienen a los costados una pieza redonda del mismo tamaño, y esa pieza encaja en el soporte. Por eso cualquiera puede ir en la mano o guardada, con Luz y con El Patrón.</p>
+    <p>Es un cinturón de cuero con un riel de latón y un soporte en la espalda baja, donde descansa la segunda arma. Las tres armas tienen a los costados una pieza redonda del mismo tamaño, y esa pieza encaja en el soporte. Por eso cualquiera puede ir en la mano o guardada, con Luz y con El Patrón.</p>
     <div class="clips" id="porta"></div>
     <figure style="margin-top:32px"><img style="width:100%;height:auto;object-fit:contain" src="modelos/portaarmas-combinaciones.jpg" alt="Luz y El Patrón, vistos desde atrás, con la Jaguar, la Garza y la Colibrí guardadas en la espalda baja" loading="lazy"><figcaption><strong>Las tres armas guardadas</strong> Jaguar, Garza y Colibrí, en Luz y en El Patrón.</figcaption></figure>
     <div class="cols">
-      <div><h3>Cambio paso a paso</h3><ol class="steps" id="pasos-porta"></ol><p>Usa la animación <code>CambiarArma</code> sin modificarla. Las manos se ajustan encima para llegar a cada arma.</p></div>
+      <div><h3>Cambio paso a paso</h3><ol class="steps" id="pasos-porta"></ol><p>Hay una animación para cada una de las seis combinaciones, con las manos ajustadas a cada arma. El arma nueva rodea la cadera por la derecha. En los videos anteriores cruzaba el torso; ya está corregido.</p></div>
       <div><h3>Reglas para el juego</h3><ul>
         <li>La mano derecha siempre saca de la espalda baja. La izquierda suelta la otra arma a su costado, y el cinturón la lleva pegada al cuerpo hasta el soporte vacío. Así queda lista para el siguiente cambio.</li>
         <li>La Jaguar y la Garza descansan inclinadas, con la punta hacia abajo y a la derecha. La Colibrí va acostada, con la empuñadura a la derecha.</li>
@@ -748,7 +748,6 @@ section a{color:inherit;text-underline-offset:3px}
         <li>El camión de lona salió un poco más corto que en el arte.</li>
         <li>La luz turquesa de la batería se ve más pálida que en el arte.</li>
         <li>La báscula tiene menos óxido que en el arte.</li>
-        <li>Los videos de Luz y El Patrón de arriba todavía muestran el bloque gris al cambiar de arma. El <a href="#portaarmas">portaarmas</a> lo reemplaza al integrarlo en sus archivos.</li>
         <li>Tripo inventó un tubo de cobre a cada lado de la Jaguar. Se quitó en Blender.</li>
         <li>Caer según el terreno y el golpe se resuelve en el juego. Este video muestra una sola caída.</li>
         <li>El fogonazo es una forma sencilla. El efecto final se hace en el juego.</li>
@@ -946,7 +945,7 @@ const clips=(p,sigilo,morir)=>[
 [p+'-disparar','Disparar','Ráfaga de 9 disparos con el dedo en el gatillo. La luz del tambor baja. Con sonido.'],
 [p+'-recargar','Recargar','2.8 s. Suelta el tambor vacío y toma otro del cinturón. Con sonido provisional.'],
 [p+'-agacharse','Agacharse','Baja en 0.55 s con un pie atrás, sin dejar de apuntar, y se levanta.'],
-[p+'-cambiar','Cambiar de arma','2.1 s. La mano izquierda baja la Colibrí a su costado y la derecha saca la otra de la cadera. Con sonido provisional.'],
+[p+'-cambiar','Cambiar de arma','2.1 s. La mano izquierda guarda la Jaguar en el portaarmas y la derecha saca la Garza. Luego, al revés.'],
 [p+'-dano','Recibir daño','1.7 s. El golpe le mueve hombros, torso y cadera, sin soltar el arma. Con sonido.'],
 [p+'-morir','Morir',morir]];
 rows('clips',clips('luz','1 m/s. Agachada y encorvada, sin dejar de apuntar. Con sonido, y con los pasos más suaves.','2.9 s. Recula, suelta el arma, cae de espaldas y queda tendida con los brazos sueltos. Con sonido.'),fig);
@@ -959,20 +958,20 @@ rows('recarga',[['Inclina el arma',.1,.4],['Saca el tambor vacío y lo suelta',.
 ([n,a,b])=>`<li><span>${n}</span><i style="background-size:${(b-a)/2.8*100}% 100%;background-position:${a/(2.8-b+a)*100}% 0"></i><b>${a.toFixed(1)} a ${b.toFixed(1)} s</b></li>`);
 const pts=[...Array(20)].map((_,i)=>[1.2*Math.sin(i*.55)*Math.min(1,i/5),i*.45]),X=x=>210+x*30,Y=y=>272-y*28;
 $('patron').innerHTML=[0,3,6,9].map(y=>`<path d="M70 ${Y(y)}H350" stroke="light-dark(#d8d8d4,#3b3b39)"/><text x="62" y="${Y(y)+4}" text-anchor="end">${y}°</text>`).join('')+`<path d="M${pts.map(([x,y])=>X(x)+' '+Y(y)).join('L')}" fill="none" stroke="var(--soft)"/>`+pts.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="4.5" fill="var(--ink)"/>`).join('')+`<text x="${X(0)+12}" y="${Y(0)+18}">Primer disparo</text>`;
-for(const [i,d] of [['jaguar',[['Corredera, cartucho, gatillo y boca se mueven por su cuenta.'],['Tres disparos, uno por segundo, con bombeo. Con sonido.'],['3 s. El cartucho conecta a los 2 s.']]],['garza',[['Boca, batería, gatillo y las dos perillas se mueven por su cuenta.'],['Dos disparos con 1.9 s de espera. Con sonido.'],['3.4 s. La batería conecta a los 2.4 s.']]]])rows('arma-'+i,['Piezas separadas','Disparo','Recarga'].map((t,k)=>[i+'-'+['piezas','disparo','recarga'][k],t,d[k][0]]),fig);
+for(const [i,d] of [['jaguar',[['Corredera, cartucho, gatillo y boca se mueven por su cuenta.'],['Tres disparos, uno por segundo, con bombeo. Con sonido.'],['3 s. El cartucho conecta a los 2 s.']]],['garza',[['Boca, batería, gatillo y las dos perillas se mueven por su cuenta.'],['Dos disparos con 1.9 s de espera. Con sonido.'],['3.4 s. La batería conecta a los 2.4 s.']]]])rows('arma-'+i,[...['Piezas separadas','Disparo','Recarga'].map((t,k)=>[i+'-'+['piezas','disparo','recarga'][k],t,d[k][0]]),...[['luz','Luz'],['patron','El Patrón']].map(([p,n])=>[p+'-'+i,n+' con la '+(i==='jaguar'?'Jaguar':'Garza'),'Apunta, dispara '+(i==='jaguar'?'tres':'dos')+' veces, recarga y baja el arma. Con sonido en los disparos.'])],fig);
 const steps=(id,T,a)=>rows(id,a,([n,a,b])=>`<li><span>${n}</span><i style="background-size:${(b-a)/T*100}% 100%;background-position:${a/(T-b+a)*100}% 0"></i><b>${a.toFixed(1)} a ${b.toFixed(1)} s</b></li>`);
 steps('recarga-jaguar',3,[['Inclina el arma',.1,.5],['Suelta el cartucho vacío',.6,1.1],['Sube el nuevo',1.4,1.8],['Lo conecta',1.8,2],['Bombea la corredera',2.2,2.5],['Vuelve a apuntar',2.4,2.9]]);
 steps('recarga-garza',3.4,[['Inclina el arma',.1,.5],['Suelta la batería vacía',.6,1.1],['Sube la nueva',1.8,2.2],['La conecta',2.2,2.4],['Giran las perillas y sube la luz',2.4,3],['Vuelve a apuntar',2.8,3.3]]);
 steps('pasos-porta',2.5,[['Baja el arma con la izquierda',.2,.5],['Toma la otra con la derecha',.1,.5],['La suelta en el cinturón',.5,.6],['Sube la nueva y apunta',.6,1.5],['El cinturón lleva la guardada a la espalda',.6,1.4]]);
-rows('porta',[['portaarmas-luz','Luz: Colibrí y Jaguar','Vista desde atrás y desde la izquierda. Cambia a la Jaguar y luego vuelve a la Colibrí.'],['portaarmas-patron','El Patrón: Colibrí y Garza','Vista desde atrás y desde la izquierda. Cambia a la Garza y luego vuelve a la Colibrí.'],['portaarmas-luz-lado','Luz con la Jaguar guardada','Vista de lado, caminando y esprintando.'],['portaarmas-patron-lado','El Patrón con la Garza guardada','Vista de lado, caminando y esprintando.']],fig);
+rows('porta',[['portaarmas-luz','Luz: Colibrí y Jaguar','Vista desde atrás y desde el frente. Cambia a la Jaguar y luego vuelve a la Colibrí.'],['portaarmas-patron','El Patrón: Colibrí y Garza','Vista desde atrás y desde el frente. Cambia a la Garza y luego vuelve a la Colibrí.'],['portaarmas-luz-lado','Luz con la Jaguar guardada','Vista de lado, caminando y esprintando.'],['portaarmas-patron-lado','El Patrón con la Garza guardada','Vista de lado, caminando y esprintando.']],fig);
 rows('lista',[
-['Luz','Tripo, Blender y capturas','Aprobada, con 17 animaciones',1],
-['El Patrón','Tripo, Blender y capturas','Aprobado, con las mismas 17 animaciones que Luz',1],
+['Luz','Tripo, Blender y capturas','Aprobada, con 28 animaciones; las 12 con la Jaguar, la Garza y los cambios, por revisar',1],
+['El Patrón','Tripo, Blender y capturas','Aprobado, con las mismas 28 animaciones que Luz',1],
 ['Esquive','Capturas y Blender','Aprobado y en el mapa de prueba',1],
 ['Colibrí, metralleta','Tripo y Blender','Lista, con versión ligera',1],
 ['Garza, rifle','Tripo y Blender','Aprobada, con versión ligera',1],
 ['Jaguar, escopeta','Tripo y Blender','Aprobada, con versión ligera',1],
-['Portaarmas','Blender','Aprobado',1],
+['Portaarmas','Blender','Aprobado y puesto en los archivos de Luz y El Patrón',1],
 ['Taxi','Tripo y Blender','Listo, con versiones ligera y de lejos',1],
 ['Camión de caja, camión de lona y auto','Tripo y Blender','Listos y aprobados, con versión de lejos',1],
 ['Batería con la X, carrete, báscula y calavera cúbica','Blender','Listos y aprobados',1],
@@ -981,8 +980,6 @@ rows('lista',[
 ['Palacio Nacional','Blender y campana de Tripo','Aprobado, con versión de lejos',1],
 ['Ayuntamiento','Blender y campana de Tripo del Palacio','Aprobado, con versión de lejos',1],
 ['Banco de sonido, 18 audios','Sound','Listo; recarga y cambio de arma provisionales, aparte',1],
-['Luz y El Patrón con la Jaguar y la Garza','Blender','En proceso'],
-['Portaarmas en los archivos de Luz y El Patrón','Blender','En proceso'],
 ['Portales','Blender','En proceso, a cargo de Astra'],
 ['Monte de Piedad, Hotel y Edificio gemelo','Blender','Pendiente, a cargo de Astra'],
 ['Sagrario y Ruinas','Blender','Pendiente, a cargo de Astra'],

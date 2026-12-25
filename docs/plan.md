@@ -7,12 +7,13 @@
 | Estado | Qué |
 |---|---|
 | Hecho | Menús e intro, esquive, Luz y El Patrón con sus 36 animaciones, las tres armas y el portaarmas, vehículos, seis objetos, [demostración de los efectos](juego.md#cómo-se-hace-efectos-y-pantalla), Catedral, Palacio Nacional, Ayuntamiento, Portales, Monte de Piedad, Hotel, Edificio gemelo y Sagrario |
-| Ready for review | [Temple ruins and west bridge](../art/models/ruinas) · [Festival plaza](../art/models/plaza) · [Streets, bridges and subway](../art/models/calle) · [Fixtures and night lighting](../art/models/luces) |
+| Awaiting Diego’s approval | [Ruinas and west bridge](../art/models/ruinas) · [Festival plaza](../art/models/plaza) · [Streets, bridges and subway](../art/models/calle) · [Fixtures and night lighting](../art/models/luces) |
+| Ready for review | [Map performance](../art/models/rendimiento) |
 | En curso | [Construir el juego](juego.md#orden-de-trabajo). La [partida de 4 contra 4](juego.md#cómo-quedó) ya se puede jugar. Falta que Diego la pruebe y ajustarla |
 
 El [diseño del juego](juego.md) dice cómo se juega y en qué orden se construye. También cuenta [una partida de inicio a fin](juego.md#una-partida-de-inicio-a-fin). Los efectos, las pantallas, los [sonidos y la música](planos/index.html#sonido) ya están en el juego.
 
-El mapa que se juega ya usa los modelos aprobados, de noche. Lo que falta por modelar sigue en cajas.
+The night map uses the approved buildings, Ruinas and the new plaza and street models.
 
 ## 1. Menús · [PR #5](https://github.com/diegoagd10/open-combat/pull/5), [PR #10](https://github.com/diegoagd10/open-combat/pull/10) y [PR #11](https://github.com/diegoagd10/open-combat/pull/11)
 
@@ -94,11 +95,11 @@ El mapa que se juega ya usa los modelos aprobados, de noche. Lo que falta por mo
 - [x] [Recorrer las dos plantas, el callejón y los dos puentes](../art/models/sagrario/recorrido.jpg) con Luz y las colisiones del mapa en Chromium.
 - [x] Obtener la aprobación de Diego antes de integrar el Sagrario y continuar con las Ruinas.
 
-### Temple ruins
+### Ruinas · [PR #46](https://github.com/diegoagd10/open-combat/pull/46)
 
 - [x] Build the excavation, three terraces, twin shrines and 41 m west bridge in Blender using project materials. No Tripo credits were spent.
-- [x] Deliver [the source, both GLBs, concept comparison and turntable](../art/models/ruinas). The near model has 56,130 triangles and weighs 2.51 MB. The far model has 11,478 triangles and weighs 0.40 MB.
-- [x] [Walk both stairs, the pit, both gates and both upper connections](../art/models/ruinas/recorrido.jpg) with the original collisions. Check 2,969 floor and clearance samples in each exported mesh.
+- [x] Deliver [the Blender source, both pairs of GLBs, concept comparison and turntable](../art/models/ruinas). Ruinas and the bridge switch detail independently. They total 56,130 triangles and 2.65 MB up close, or 11,478 triangles and 0.42 MB at a distance.
+- [x] [Walk both stairs, the pit, both gates and both upper connections](../art/models/ruinas/recorrido.jpg) with the original collisions. Check 2,969 floor and clearance samples in each of the four detail combinations.
 - [ ] Get Diego’s approval.
 
 ## 3. Personajes · [PR #7](https://github.com/diegoagd10/open-combat/pull/7), [PR #8](https://github.com/diegoagd10/open-combat/pull/8), [PR #12](https://github.com/diegoagd10/open-combat/pull/12) y [PR #14](https://github.com/diegoagd10/open-combat/pull/14)
@@ -143,19 +144,19 @@ El mapa que se juega ya usa los modelos aprobados, de noche. Lo que falta por mo
 - [x] Generar el generador y la calavera en Tripo, un intento cada uno, unos 90 créditos en total según la tarifa publicada.
 - [x] Diego aprobó los seis modelos. [Verlos junto al arte](planos/index.html#modelo-objetos).
 
-### Festival plaza
+### Festival plaza · [PR #47](https://github.com/diegoagd10/open-combat/pull/47)
 
-- [x] Model the [market and plaza](../art/models/plaza/comparacion.jpg) in Blender. The ten source meshes cover 93 placements, including the newsstands, freight crates, tent, stage, flag, offering and paving.
+- [x] Model the [Tianguis and plaza](../art/models/plaza/comparacion.jpg) in Blender. The ten source meshes cover 93 placements, including the newsstands, freight crates, tent, stage, flag, Ofrenda and paving.
 - [x] Export [near and far versions](../art/models/plaza/distancias.jpg) with 39,656 and 6,636 triangles. The files weigh 1.49 MB and 0.37 MB. Tripo usage was 0 credits.
 - [ ] Get Diego’s approval for the plaza.
 
-### Streets, bridges and subway
+### Streets, bridges and subway · [PR #48](https://github.com/diegoagd10/open-combat/pull/48)
 
 - [x] Model the [streets, walls and nine remaining bridges](../art/models/calle/comparacion.jpg) and the [two stairways, concourses and tunnel](../art/models/calle/metro.jpg).
 - [x] Export [near and far versions](../art/models/calle/distancias.jpg) with 49,566 and 11,228 triangles. The files weigh 2.08 MB and 0.52 MB. Tripo usage was 0 credits.
 - [ ] Get Diego’s approval for the streets, bridges and subway.
 
-### Fixtures and night lighting
+### Fixtures and night lighting · [PR #49](https://github.com/diegoagd10/open-combat/pull/49)
 
 - [x] Model the [connection box, caged lantern, neon tubes and serpent sign](../art/models/luces/comparacion.jpg) in Blender. Five meshes cover 96 placements.
 - [x] Export [near and far versions](../art/models/luces/distancias.jpg) with 8,126 and 1,874 triangles. The files weigh 0.32 MB and 0.07 MB. Tripo usage was 0 credits.
@@ -174,11 +175,16 @@ Los modelos aprobados sustituyen a las cajas del prototipo en lo que se ve. Las 
   - Se movieron cinco que no cabían con sus medidas reales, un auto que estorbaba en una puerta del Monte de Piedad, un camión que tapaba la puerta de oriente del Hotel y un taxi que estorbaba en la de poniente del Edificio gemelo.
 - [x] **Objetos:** generadores, baterías, carretes, básculas y calaveras en los puestos y la plaza. La calavera cúbica descansa sobre una base.
 - [ ] Decidir si se cierran tres atajos. Desde el techo de los camiones en `15, 90`, `31, 134` y `165, 37` se puede saltar a un segundo piso o a un puente. Los bots no los usan.
-- [ ] Medir los cuadros por segundo en una computadora con tarjeta de video.
-- [x] Add the [temple ruins at night](../art/models/ruinas/noche.jpg), including the west bridge. With eight characters and shadows, the [scene check](../art/models/ruinas/README.md#scene-check) peaked at 1,150,580 triangles on Medium.
+- [x] Add [Ruinas at night](../art/models/ruinas/noche.jpg), including the west bridge. With eight characters and shadows, the [scene check](../art/models/ruinas/README.md#scene-check) peaked at 1,150,580 triangles on Medium.
 - [x] Add the [plaza at night](../art/models/plaza/noche.jpg) and [walk the six routes](../art/models/plaza/recorrido.jpg). With eight characters and shadows, the [scene check](../art/models/plaza/README.md#scene-check) peaked at 1,181,130 triangles on Medium.
 - [x] Add the [street set](../art/models/calle/noche.jpg) and [walk both subway directions and the nine bridges](../art/models/calle/recorrido.jpg). The [scene check](../art/models/calle/README.md#scene-check) peaked at 1,219,382 triangles on Medium with eight characters and shadows.
 - [x] Add the [night lighting](../art/models/luces/noche.jpg), compare [opponent visibility](../art/models/luces/visibilidad.jpg) in 76 views and [walk the routes](../art/models/luces/recorrido.jpg) at both levels of detail. The [scene check](../art/models/luces/README.md#scene-check) peaked at 1,229,556 triangles on Medium with eight characters and shadows.
+- [x] Measure [1080p frame rates](../art/models/rendimiento) on the RTX 4060 Ti with all eight characters in the plaza, at the Catedral and at the Sagrario. Medium reached 116.4, 112.0 and 116.2 FPS respectively. The [full map](../art/models/rendimiento/comparacion.jpg) stayed below 1.5 million triangles in the stress views. Medium peaked at 987,170 in the plaza, 1,113,039 across 20 locations and 1,184,120 in the [wide and scoped camera test](../art/models/rendimiento/camaras.csv).
+- [x] [Walk 1,110.98 m at each detail level](../art/models/rendimiento/recorrido.jpg) and verify all 15,502 route samples. The navigation file rebuilt byte for byte.
+- [x] Prepare the Catedral and Monte de Piedad during loading. Compile shaders and upload textures before switching each remaining building to full detail. [Check the first turn](../art/models/rendimiento/README.md#first-turn-at-each-spawn) at both spawns with seven active bots. The longest Medium frame at the north spawn fell from 88.82 ms to 19.86 ms.
+- [x] Time the [first walk on High](../art/models/rendimiento/README.md#first-walk-on-high) at 1080p. The peak fell from 76.87 ms on [PR #49](https://github.com/diegoagd10/open-combat/pull/49) to 18.69 ms on the 1,040.43 m match route. Including free roam and the integration check with main, five fresh starts produced 162,795 frames with a maximum of 20.955 ms. None exceeded 25 ms.
+- [ ] Review [pathfinding spikes above 2 ms](../art/models/rendimiento/README.md#bot-time) with Claude.
+- [ ] Check Low on integrated laptop graphics and get Diego’s approval.
 - [x] **Personajes:** el recorrido libre usa a Luz o a El Patrón, con las velocidades de sus animaciones.
 
 Las mecánicas de combate están en el [diseño del juego](juego.md).

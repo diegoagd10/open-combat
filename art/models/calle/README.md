@@ -15,7 +15,7 @@ The [Blender scene](calle.blend) contains 213 placements with linked geometry, p
 
 - The [street studies](../../concept/zocalo/noche/kit-calle.png) informed 25 concrete barriers, seven trees, 20 iron fence sections and 68 stone planters. Each of the 63 hedges and five flower beds fits 25 cm inside its rim. The tree grates sit at pavement level.
 - [Roads and walls](../../concept/zocalo/noche/kit-muros.png) follow the holes in the ground and the footprints of the approved buildings. The perimeter and the two blind blocks close the same edges of the playable area.
-- [Nine bridges](../../concept/zocalo/noche/kit-puentes.png) use six deck designs. Three share the 8 m span and two share the 16 m span. The 2 m connection between the cathedral and chapel has a 3 m clear width. The east crossing includes the 70 cm extension at the palace door. The [tenth crossing](../ruinas) belongs to the ruins.
+- [Nine bridges](../../concept/zocalo/noche/kit-puentes.png) use six deck designs. Three share the 8 m span and two share the 16 m span. The 2 m connection between the Catedral and the Sagrario has a 3 m clear width. The east crossing includes the 70 cm extension at the Palacio Nacional doorway. The [tenth crossing](../ruinas) leads to Ruinas.
 
 ## Underground
 
@@ -34,7 +34,7 @@ The renderer projects bounds onto the street slab. A view through either stairwe
 
 For each quality setting, 20 camera positions, eight directions and two arrangements of eight characters cover 320 views. Peaks include shadows for triangles and exclude shadows for draw calls. The download column measures a separate cold start through the first spawn.
 
-| Quality | Plaza | Cathedral forecourt | Chapel | All locations | Draw calls | Through spawn |
+| Quality | Plaza | Catedral forecourt | Sagrario | All locations | Draw calls | Through spawn |
 |---|---:|---:|---:|---:|---:|---:|
 | Low | 618,390 | 782,049 | 829,090 | 932,564 | 211 | 49.45 MB |
 | Medium | 1,015,310 | 1,182,091 | 1,219,382 | 1,219,382 | 270 | 49.45 MB |

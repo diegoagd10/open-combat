@@ -10,11 +10,13 @@ Todos los derechos reservados. Lee la [licencia](LICENSE.md) antes de usarlos. P
 | `patron.blend` | El Patrón para el juego, con esqueleto, Colibrí en las manos y las mismas 17 animaciones. |
 | `patron.glb` | Lo mismo, listo para Three.js. |
 | `patron-detallado.glb` | El Patrón en alta resolución, sin esqueleto. |
-| `colibri.blend` | La Colibrí con cuerpo, tambor, gatillo y boca separados. |
+| `colibri.blend` | La Colibrí en alta resolución, con cuerpo, tambor, gatillo y boca separados. |
+| `colibri.glb` | Lo mismo en versión ligera, de unos 21,000 triángulos, en metros y con los puntos de agarre, para Three.js. |
 | `jaguar.blend`, `garza.blend` | La escopeta y el rifle en alta resolución, con las piezas móviles separadas y los puntos de agarre. |
 | `jaguar.glb`, `garza.glb` | Lo mismo en versión ligera, de unos 21,000 triángulos, para Three.js. |
 | `portaarmas.blend`, `portaarmas.glb` | El cinturón con riel y soporte para la segunda arma, uno para Luz y otro para El Patrón, con el recorrido de cada arma al guardarse. |
-| `taxi.glb` | El taxi, sin animaciones. |
+| `taxi.glb` | El taxi para el juego, en metros, con el origen en el piso y el frente hacia +X. |
+| `taxi-lejos.glb`, `taxi-detallado.glb` | El taxi para verse a distancia, con 1,200 triángulos, y en alta resolución. |
 | `camion-caja.glb`, `camion-lona.glb`, `auto.glb` | Vehículos para el juego, en metros, con el origen en el piso y el frente hacia +X. |
 | `camion-caja-lejos.glb`, `camion-lona-lejos.glb`, `auto-lejos.glb` | Los mismos vehículos para verse a distancia: 4,000 triángulos cada camión y 1,200 el auto. |
 | `camion-caja-detallado.glb`, `camion-lona-detallado.glb`, `auto-detallado.glb` | Los mismos vehículos en alta resolución. |
@@ -47,20 +49,21 @@ El encendido y apagado del tambor y el fogonazo se ven en los videos, pero no va
 
 ## Jaguar, Garza y portaarmas
 
-Están en metros, con la punta hacia +X y la parte de arriba hacia +Z en Blender. Cada arma trae estos puntos vacíos:
+Las armas de esta sección y `colibri.glb` están en metros, con la punta hacia +X y la parte de arriba hacia +Z en Blender. Cada arma trae estos puntos vacíos:
 
 | Punto | Para qué sirve |
 |---|---|
 | `ManoDerechaLuz`, `ManoIzquierdaLuz`, `ManoDerechaPatron`, `ManoIzquierdaPatron` | Posición y giro de los huesos `RightHand` y `LeftHand` al empuñarla |
-| `Enganche` | Centro de la pieza redonda que encaja en el soporte del portaarmas. `colibri.blend` también lo trae |
+| `Enganche` | Centro de la pieza redonda que encaja en el soporte del portaarmas. `colibri.blend` también lo trae, a la escala de ese archivo: multiplica por 0.5536 para obtener metros |
 | `SalidaDisparo`, `Mira`, `Hombro` | Punta del cañón, ojo al apuntar y culata |
 
 | Arma | Piezas móviles |
 |---|---|
 | Jaguar | `Corredera` retrocede 3 cm, `Cartucho` sale hacia abajo, `Gatillo` y `Boca` |
 | Garza | `Boca` retrocede 3.2 cm, `PerillaIzquierda` y `PerillaDerecha` giran sobre Y, `Bateria` sale hacia abajo y `Gatillo` |
+| Colibrí | `drum` sale hacia abajo, `trigger` y `muzzle`, con `body` como pieza principal |
 
-La luz de `Cartucho` y `Bateria` tiene su propio material, para bajarla sin apagar el resto del arma. El movimiento de las armas solo está en los videos.
+La luz de `Cartucho`, `Bateria` y `drum`, este último en `colibri.glb`, tiene su propio material, para bajarla sin apagar el resto del arma. El movimiento de las armas solo está en los videos.
 
 En `portaarmas.glb`, agrega `PortaarmasLuz` o `PortaarmasPatron` como hijo del hueso `mixamorig:Spine` y conserva su posición, giro y escala. Así el cinturón sigue la inclinación de la cintura, y el arma guardada se inclina con la espalda.
 

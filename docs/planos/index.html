@@ -132,14 +132,14 @@ section a{color:inherit;text-underline-offset:3px}
         <li>Las balas de tus compañeros no te hacen daño.</li>
         <li>Los narcos son El Patrón y los buenos son Luz.</li>
         <li>Sin objetos que recoger ni botiquines por ahora.</li>
-        <li>Un aro rojo en el borde de la pantalla cuando te disparan.</li>
+        <li>Un aro rojo en el borde de la pantalla cuando te disparan. Brilla más del lado de donde vino el disparo, y con poca vida se queda tenue.</li>
+        <li>Hay que recargar, pero la reserva de munición no se acaba.</li>
         <li>Tercera persona, con salto y esquive. Los dos personajes usan cualquier arma.</li>
       </ul></div>
       <div><h3>Lo que se propone</h3><ul>
         <li>Si todo tu equipo cae mientras alguien espera, la partida sigue. Pierden cuando nadie está en pie ni puede revivir.</li>
         <li>Eliges bando, dos de las tres armas y dificultad.</li>
-        <li>Hay que recargar, pero la reserva no se acaba. Cada vida empieza con los cargadores llenos.</li>
-        <li>El aro rojo brilla más del lado de donde vino el disparo. Con poca vida se queda tenue.</li>
+        <li>Cada vida empieza con los cargadores llenos.</li>
         <li>Los bots siguen tus mismas reglas, no ven a través de los muros y siempre salen a buscar al otro equipo.</li>
         <li>Tus compañeros llevan su nombre encima.</li>
         <li>Empate solo si caen a la vez los dos últimos.</li>
@@ -159,6 +159,7 @@ section a{color:inherit;text-underline-offset:3px}
         <tr><td>Ganas o pierdes</td><td>Nada</td><td>Animación de victoria y de derrota, resultados y cierre musical</td></tr>
         <tr><td>Empate</td><td>Nada</td><td>Pantalla de empate y resultados</td></tr>
       </tbody></table>
+    <p>El aro rojo, las marcas de acierto y de derribo y las chispas ya están hechos en la demostración. Solo falta llevarlos al juego.</p>
     <h3>Qué falta y cómo se hace</h3>
     <table><thead><tr><th>Qué</th><th>Cómo</th><th>Piezas</th></tr></thead><tbody>
         <tr><td>Sonido, a cargo de Astra</td><td>ChatGPT, como los actuales</td><td>Recarga de cada arma, guardar y sacar el arma, gatillo sin munición, salto, caída al piso, esquive, quejidos, latido con poca vida, acierto, derribo, compañero caído, últimos segundos, regreso, última vida e inicio de la partida</td></tr>
@@ -525,7 +526,7 @@ section a{color:inherit;text-underline-offset:3px}
         <tr><td>Cadencia</td><td>600 disparos por minuto</td></tr>
         <tr><td>Tambor</td><td>40 cargas</td></tr>
         <tr><td>Vaciar el tambor</td><td>4 s</td></tr>
-        <tr><td>Reserva</td><td>4 tambores, 160 cargas. Se propone que no se acabe</td></tr>
+        <tr><td>Reserva</td><td>No se acaba</td></tr>
         <tr><td>Recarga completa</td><td>2.8 s</td></tr>
         <tr><td>Tiempo para apuntar</td><td>0.3 s</td></tr>
       </tbody></table></div>
@@ -574,7 +575,7 @@ section a{color:inherit;text-underline-offset:3px}
         <tr><td>Modo</td><td>Un disparo por clic, con bombeo</td></tr>
         <tr><td>Cadencia</td><td>60 disparos por minuto</td></tr>
         <tr><td>Cartucho</td><td>6 disparos</td></tr>
-        <tr><td>Reserva</td><td>4 cartuchos, 24 disparos. Se propone que no se acabe</td></tr>
+        <tr><td>Reserva</td><td>No se acaba</td></tr>
         <tr><td>Recarga completa</td><td>3 s</td></tr>
         <tr><td>Tiempo para apuntar</td><td>0.35 s</td></tr>
       </tbody></table></div>
@@ -624,7 +625,7 @@ section a{color:inherit;text-underline-offset:3px}
         <tr><td>Modo</td><td>Un disparo por clic</td></tr>
         <tr><td>Espera entre disparos</td><td>1.9 s</td></tr>
         <tr><td>Batería</td><td>5 disparos</td></tr>
-        <tr><td>Reserva</td><td>4 baterías, 20 disparos. Se propone que no se acabe</td></tr>
+        <tr><td>Reserva</td><td>No se acaba</td></tr>
         <tr><td>Recarga completa</td><td>3.4 s</td></tr>
         <tr><td>Tiempo para apuntar</td><td>0.45 s</td></tr>
         <tr><td>Mira</td><td>4 aumentos</td></tr>
@@ -991,7 +992,8 @@ rows('lista',[
 ['Caja eléctrica, lámpara y neones','Blender','Pendiente'],
 ['Reposo, revivir, golpes, caída hacia adelante, victoria y derrota','Capturas y Blender','Pendiente, para Luz y El Patrón'],
 ['Sonidos y música que faltan para la partida','Sound','Pendiente, a cargo de Astra'],
-['Efectos y pantallas de la partida','Three.js, HTML y CSS','Pendiente'],
+['Aro rojo, marca de acierto, fogonazo, chispas y polvo','Three.js, HTML y CSS','Aprobados en la demostración',1],
+['Los demás efectos y pantallas de la partida','Three.js, HTML y CSS','Pendiente'],
 ['Poner todo en el mapa que se juega','Three.js','Pendiente']],
 ([a,b,c,d])=>`<tr><td>${a}</td><td>${b}</td><td${d?' class="done"':''}>${c}</td></tr>`);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;

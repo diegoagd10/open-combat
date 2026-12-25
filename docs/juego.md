@@ -18,6 +18,7 @@ Todo lo que no diga «decidido» es propuesta.
 - Las balas de tus compañeros no te hacen daño.
 - Los bandos se distinguen por el personaje: los narcos son El Patrón y los buenos son Luz.
 - Por ahora no hay objetos que recoger, ni botiquines.
+- El cargador se vacía y hay que recargar, pero la reserva de munición no se acaba.
 - Cuando te disparan, aparece un aro rojo en el borde de la pantalla.
 - Tercera persona.
 - Saltar y esquivar de lado con doble toque: 3 m, con 1 s de espera. No se rueda.
@@ -72,7 +73,7 @@ Los bandos cambian de lado en cada partida. Los puntos se revisan otra vez al po
 
 ### Aro rojo
 
-Un resplandor rojo rodea el borde de la pantalla, sin tapar el centro.
+Un resplandor rojo rodea el borde de la pantalla, sin tapar el centro. **Decidido**, como se ve en la [demostración](#cómo-se-hace-efectos-y-pantalla).
 
 - Aparece en 0.1 s con cada disparo recibido y se apaga en 0.8 s.
 - Brilla más del lado de donde vino el disparo y según el daño.
@@ -137,7 +138,7 @@ Las velocidades son las de las animaciones. El mapa de prueba usa hoy 5 y 8.5 m/
 - Esquivar sirve porque los bots calculan hacia dónde vas, pero notan tarde los cambios de dirección. Si trotas en línea recta te pueden dar. Si esquivas, siguen apuntando a donde ibas hasta que reaccionan.
 - Las balas no atraviesan muros, vehículos ni puestos.
 - Al cambiar de arma, la nueva dispara a los 1.5 s.
-- El cargador se vacía y hay que recargar, pero la reserva no se acaba. Como no hay objetos que recoger ni límite de tiempo, los últimos en pie podrían quedarse sin balas y la partida no terminaría. Las tablas de las armas conservan su reserva, por si después hay objetos.
+- La reserva no se acaba. **Decidido.** Si se acabara, los últimos en pie podrían quedarse sin balas y la partida no terminaría, porque no hay objetos que recoger ni límite de tiempo.
 - Cada vida empieza con los cargadores llenos.
 
 ### Cámara
@@ -220,7 +221,7 @@ El [banco](planos/index.html#sonido) cubre la música, el ambiente, los disparos
 
 ## Lo que hay y lo que falta
 
-Este es el recorrido completo de una partida. Después de la tabla se explica cómo se hace cada cosa. Todavía no se hace nada de la última columna.
+Este es el recorrido completo de una partida. Después de la tabla se explica cómo se hace cada cosa. De la última columna, el aro rojo, las marcas de acierto y de derribo y las chispas en el cuerpo ya están hechos en la [demostración](#cómo-se-hace-efectos-y-pantalla), y solo falta llevarlos al juego. Lo demás está por hacer.
 
 | Momento | Ya existe | Falta |
 |---|---|---|
@@ -267,13 +268,15 @@ La música de inicio, exploración y combate ya está. Mientras esperas, el soni
 
 Todo se hace en código, con Three.js para lo que está en el mapa y HTML y CSS para la pantalla.
 
+Ya hay una demostración del aro rojo, las marcas de acierto y derribo, el fogonazo y el trazo de cada arma, las chispas, el polvo y las marcas en piedra, madera y metal. Diego aprobó cómo se ven. **Decidido.** Se abre con `npm run dev` en `/efectos.html`, y el código está en `src/efectos`, listo para usarse en el mapa. No forma parte del juego que se compila.
+
 | Pieza | Cómo |
 |---|---|
 | Aro rojo | Un degradado sobre los bordes, en CSS |
 | Marca de acierto y de derribo, avisos y cuentas | HTML y CSS, con el estilo del menú |
 | Vidas, marcador, victoria, derrota y resultados | HTML y CSS, con el estilo del menú |
 | Cámara de compañero | La cámara actual, que sigue a otro personaje |
-| Fogonazo y trazo del disparo | Formas brillantes de menos de 0.1 s, turquesa, magenta o ámbar según el arma |
+| Fogonazo y trazo del disparo | Formas brillantes. Colibrí: turquesa, unos 0.06 s. Jaguar: magenta, 0.1 s. Garza: ámbar, 0.12 s el fogonazo y 0.28 s el trazo |
 | Chispas, polvo y marcas en piedra, madera y metal | Partículas y calcas que se reutilizan |
 | Destello y brillo al revivir | El material del personaje se enciende con el color del bando |
 | El arma se suelta al caer | El modelo del arma, con la gravedad del mapa |

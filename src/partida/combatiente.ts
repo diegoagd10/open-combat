@@ -5,6 +5,11 @@ import { CHARACTERS, CROUCH_DROP, RULES, SPEEDS, SWAP, TEAMS, WEAPONS, type Char
 import type { Point } from './solidos';
 
 const TURN = 14;
+// Share of the asked speed that is left along a wall. Below the first value the fighter stops, above the second it slides freely.
+const SLIDE = [0.18, 0.59] as const;
+// How far the body may turn from where the player wants to go to where a wall takes it.
+const LEAN = 40 * (Math.PI / 180);
+const REACH = 0.45;
 const READY = 0.9;
 const MEMORY = 64;
 const RADIANS = Math.PI / 180;
@@ -53,6 +58,10 @@ export class Fighter {
   intent = still();
   facing = 0;
   slot: 0 | 1 = 0;
+  // For the player: stop in front of a wall instead of drifting along it.
+  steady = false;
+  // Against a wall, so it cannot sprint.
+  pressed = false;
   crouched = false;
   sprinting = false;
   airTime = 0;
@@ -290,11 +299,13 @@ export class Fighter {
     const length = Math.hypot(intent.forward, intent.right);
     const moving = length > 0.01;
     this.sprinting =
-      intent.sprint && intent.forward > 0.5 && !this.crouched && !intent.aim && !this.swap && !dodge.active && moving;
+      intent.sprint && intent.forward > 0.5 && !this.crouched && !intent.aim && !this.swap && !dodge.active && moving && !this.pressed;
     if (this.sprinting && this.reload !== null) this.cancelReload();
 
-    const { x, z } = body;
+    const { x, y, z } = body;
     const wasGrounded = body.grounded;
+    let heading: number | null = null;
+    this.pressed = false;
     if (dodge.active) {
       const speed = dodge.advance(seconds, body);
       move(body, speed.x, speed.z, seconds, solids);
@@ -309,7 +320,13 @@ export class Fighter {
       const [ahead, aside] = this.pace(forward);
       const sin = Math.sin(look.yaw);
       const cos = Math.cos(look.yaw);
-      move(body, right * cos * aside - forward * sin * ahead, -right * sin * aside - forward * cos * ahead, seconds, solids);
+      const speedX = right * cos * aside - forward * sin * ahead;
+      const speedZ = -right * sin * aside - forward * cos * ahead;
+      move(body, speedX, speedZ, seconds, solids);
+      if (this.steady && moving) {
+        heading = Math.atan2(-speedX, -speedZ);
+        if (wasGrounded && body.grounded && Math.abs(body.y - y) < 1e-3) this.press(x, z, speedX * seconds, speedZ * seconds, solids);
+      }
     }
     if (!body.grounded) this.airTime = wasGrounded && body.verticalSpeed < JUMP_SPEED / 2 ? 0.3 : this.airTime + seconds;
     else if (!wasGrounded) {
@@ -320,13 +337,41 @@ export class Fighter {
     this.velocity.z = (body.z - z) / seconds;
 
     const speed = Math.hypot(this.velocity.x, this.velocity.z);
-    const goal = this.engaged || dodge.active || intent.fire ? look.yaw : speed > 0.4 ? Math.atan2(-this.velocity.x, -this.velocity.z) : this.facing;
+    const travel = speed > 0.4 ? Math.atan2(-this.velocity.x, -this.velocity.z) : (heading ?? this.facing);
+    const off = heading === null ? 0 : Math.atan2(Math.sin(travel - heading), Math.cos(travel - heading));
+    const goal = this.engaged || dodge.active || intent.fire ? look.yaw : heading === null ? travel : heading + Math.min(LEAN, Math.max(-LEAN, off));
     this.facing = turnTo(this.facing, goal, 1 - Math.exp(-TURN * seconds));
 
     const at = (this.ticks++ % MEMORY) * 3;
     this.trail[at] = body.x;
     this.trail[at + 1] = body.y;
     this.trail[at + 2] = body.z;
+  }
+
+  // Slows the drift along a wall the fighter walks straight into, unless a corner or a door is within reach.
+  private press(x: number, z: number, askedX: number, askedZ: number, solids: readonly Box[]): void {
+    const { body } = this;
+    const asked = Math.hypot(askedX, askedZ);
+    const movedX = body.x - x;
+    const movedZ = body.z - z;
+    const moved = Math.hypot(movedX, movedZ);
+    const kept = (movedX * askedX + movedZ * askedZ) / (asked * asked);
+    if (kept >= SLIDE[1]) return;
+    if (moved > 1e-4) {
+      const probe = { ...body };
+      move(probe, (movedX / moved) * REACH, (movedZ / moved) * REACH, 1, solids);
+      const fromX = probe.x;
+      const fromZ = probe.z;
+      move(probe, (askedX / asked) * REACH, (askedZ / asked) * REACH, 1, solids);
+      const free = ((probe.x - fromX) * askedX + (probe.z - fromZ) * askedZ) / (asked * REACH);
+      if (free > SLIDE[1]) return;
+    }
+    const t = Math.max(0, (kept - SLIDE[0]) / (SLIDE[1] - SLIDE[0]));
+    const share = t * t * (3 - 2 * t);
+    body.x = x + movedX * share;
+    body.z = z + movedZ * share;
+    this.pressed = share < 0.5;
+    if (this.pressed) this.sprinting = false;
   }
 
   private pace(forward: number): [ahead: number, aside: number] {

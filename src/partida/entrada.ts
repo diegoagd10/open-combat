@@ -1,4 +1,3 @@
-import { DoubleTap, type Side } from '../dodge';
 import type { readSettings } from '../menu/settings';
 import { still, type Fighter, type Intent } from './combatiente';
 
@@ -18,10 +17,8 @@ export class Controls {
   private jump = false;
   private reload = false;
   private swap: 0 | 1 | 'next' | null = null;
-  private dodge: Side | 0 = 0;
   private change = 0;
   private clicked = false;
-  private readonly taps = new DoubleTap();
   private readonly keys = new Set<string>();
   private readonly buttons = new Set<number>();
   private readonly left: string[];
@@ -65,6 +62,8 @@ export class Controls {
         if (this.active) this.onPause();
       } else if (!this.active) document.exitPointerLock();
     });
+    // Outside full screen the page cannot stop Ctrl+W, so the browser asks before closing the game.
+    window.addEventListener('beforeunload', (event) => this.active && event.preventDefault());
     document.addEventListener('pointerlockerror', () => (this.asking = false));
   }
 
@@ -101,9 +100,7 @@ export class Controls {
     this.buttons.clear();
     this.crouch = this.jump = this.reload = this.clicked = false;
     this.swap = null;
-    this.dodge = 0;
     this.change = 0;
-    this.taps.forget();
   }
 
   // Lo que se pide para este paso. Los toques sueltos se gastan al leerlos.
@@ -122,11 +119,11 @@ export class Controls {
     intent.aim = this.buttons.has(2);
     intent.fire = this.buttons.has(0) || this.clicked;
     intent.reload = this.reload;
-    intent.dodge = this.dodge;
+    // Jumping to one side dodges. Going forward as well, it is a normal jump.
+    if (this.jump && intent.right !== 0 && intent.forward <= 0) intent.dodge = intent.right > 0 ? 1 : -1;
     if (this.swap !== null) intent.swap = this.swap === 'next' || this.swap !== player.slot;
     this.jump = this.reload = this.clicked = false;
     this.swap = null;
-    this.dodge = 0;
     this.change = 0;
     return intent;
   }
@@ -141,7 +138,7 @@ export class Controls {
   private press(event: KeyboardEvent): void {
     if (!this.active) return;
     const { code } = event;
-    if (code === 'Space' || code === 'Tab' || code.startsWith('Arrow')) event.preventDefault();
+    if (event.ctrlKey || code === 'Space' || code === 'Tab' || code.startsWith('Arrow')) event.preventDefault();
     if (event.repeat) return;
     if (code === 'Escape') {
       if (document.pointerLockElement) document.exitPointerLock();
@@ -150,12 +147,10 @@ export class Controls {
     }
     this.keys.add(code);
     if (code === 'Space') this.jump = true;
-    if (code === 'KeyC') this.crouch = !this.crouch;
+    if (code === 'KeyC' || code.startsWith('Control')) this.crouch = !this.crouch;
     if (code === 'KeyR') this.reload = true;
     if (code === 'KeyM') this.plan = !this.plan;
     if (code === 'Digit1') this.swap = 0;
     if (code === 'Digit2') this.swap = 1;
-    const side: Side | 0 = RIGHT.includes(code) ? 1 : this.left.includes(code) ? -1 : 0;
-    if (side && this.taps.tap(side, event.timeStamp / 1000)) this.dodge = side;
   }
 }

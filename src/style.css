@@ -85,3 +85,14 @@ canvas {
     display: block;
   }
 }
+
+#intro ul {
+  margin: 0;
+  padding: 0 24px;
+  max-width: 620px;
+  text-align: left;
+}
+
+#intro li {
+  margin: 8px 0;
+}

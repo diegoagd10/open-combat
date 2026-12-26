@@ -58,3 +58,5 @@ export function game({ seed = 7919, cover = false, bots = false, size = 1, lives
     },
   };
 }
+
+export { Match, TICK, arena, routes };

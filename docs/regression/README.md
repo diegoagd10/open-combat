@@ -4,11 +4,11 @@ Run `npm test` before and after a refactor. The fast suite runs the real match s
 
 | Command | Scope |
 | --- | --- |
-| `npm test` | Every `tests/*.test.mjs`: countdown, ammo, reload, cover, damage, respawn, victory, three seeded matches and the guard |
+| `npm test` | Every `tests/*.test.mjs`: countdown, ammo, reload, cover, damage, respawn, victory, three seeded matches, 150 random action sequences and the guard |
 | `npm run test:browser` | The browser run below and every `tests/browser/*.test.mjs`, after `npm run build` |
 | `npm run test:modes` | Rules of Capture the flag and Hotspot, and five bot matches of each |
 | `npm run test:all` | Fast suite, both modes, production build, browser gameplay, menus and return from a match |
-| `npm run test:stress` | 102 bot matches with repeatable seeds |
+| `npm run test:stress` | 102 bot matches with repeatable seeds, and 2,000 action sequences that change every day |
 | `npm run test:diagnostics` | Optional geometry, dodge, grenade, camera, movement and browser checks tied to engine details |
 | `npm run test:match` | Existing detailed match checks in Chromium alone |
 | `npm run benchmark` | Existing map benchmark after a production build |
@@ -28,6 +28,24 @@ MATCHES=102 node --test-name-pattern='seed 11050' tests/replays.test.mjs
 The [Capture the flag](../../scripts/check-bandera.mjs) and [Hotspot](../../scripts/check-punto.mjs) checks keep the numbers of their rules in `AGREED`, apart from the game's data. Shortening the two minutes, the time limit or a respawn breaks them. When a rule changes on purpose, change it there and in the [game design](../juego.md) too.
 
 Add a gameplay scenario when fixing a bug. Reproduce the player's actions, check the visible outcome, and run the unchanged scenario after the fix. Keep algorithm-specific comparisons in diagnostics.
+
+## Random action sequences
+
+The [sequences](../../tests/sequences.mjs) press random keys for every player in the real match, in the three modes: shoot, aim, reload, switch, jump, hop, crouch, sprint, throw the Piñata and pause. They also move players next to a rival, a flag or the zone, so that something happens. After every step they compare the match with the agreed rules. For example:
+
+- A round is one shot, and only a full reload returns them.
+- The dead do not shoot, throw or take damage. One death costs one life and returns once, after the agreed wait.
+- A Piñata bursts once, 3 s after the throw.
+- Only one flag is in play, and a contested zone scores for nobody.
+- A finished match keeps its result.
+
+Each sequence comes from a seed, so it repeats exactly. When one fails, the test shortens it and prints a command that plays it again:
+
+```sh
+SEQUENCE='{"setup":…,"actions":[…]}' node tests/sequences.test.mjs
+```
+
+Pull requests always play the same 150. The nightly run plays 2,000 new ones and prints its first seed. To repeat them, use `SEQUENCES=2000 SEED=…`. The numbers of the rules are in `AGREED`, apart from the game's data. The players are moved without walking, and the bots do not think: the [replays](../../tests/replays.test.mjs) cover that. The real pause has its own [browser test](../../tests/browser/pause.test.mjs).
 
 ## Protecting main
 

@@ -8,6 +8,7 @@ import {
 } from './datos';
 import { blastDamage, exposed, fly, reachTo, toss, type Projectile } from './granadas';
 import { FlagObjective, type News, type Objective } from './modos';
+import { HotspotObjective } from './punto';
 import { PathFinder, type Routes } from './rutas';
 import type { Point, Solids } from './solidos';
 
@@ -35,7 +36,7 @@ export type MatchEvent =
   | { type: 'respawn'; fighter: Fighter }
   | { type: 'lastStand'; fighter: Fighter }
   | { type: 'reveal'; fighter: Fighter }
-  | { type: 'news'; news: News; team: TeamName; fighter: Fighter | null }
+  | { type: 'news'; news: News; team: TeamName | null; fighter: Fighter | null }
   | { type: 'over'; winner: TeamName | null }
   | { type: FighterEvent; fighter: Fighter };
 
@@ -109,18 +110,18 @@ export class Match {
       return [x, this.floor(x, z), z];
     };
     const homes = { [setup.team]: base(own), [rival(setup.team)]: base(1 - own) } as Record<TeamName, Point>;
-    this.objective = mode === 'bandera' ? new FlagObjective(this, homes) : null;
+    this.objective = mode === 'bandera' ? new FlagObjective(this, homes) : mode === 'punto' ? new HotspotObjective(this, homes) : null;
   }
 
   get respawnWait(): number {
     return this.objective?.respawnWait ?? RULES.respawnWait;
   }
 
-  tell(news: News, team: TeamName, fighter: Fighter | null): void {
+  tell(news: News, team: TeamName | null, fighter: Fighter | null): void {
     this.events.push({ type: 'news', news, team, fighter });
   }
 
-  private floor(x: number, z: number): number {
+  floor(x: number, z: number): number {
     const node = this.routes.nearest(x, 0.15, z);
     return node < 0 ? 0.15 : this.routes.y[node];
   }
@@ -398,14 +399,13 @@ export class Match {
     const friends = living(fighter.team);
     const nearest = (list: Fighter[], x: number, z: number) =>
       Math.min(...list.map(({ body }) => Math.hypot(body.x - x, body.z - z)), 400);
-    const home = this.objective?.returnTo(fighter);
     const spots = RETURNS.map(([x, z]) => {
       const y = this.floor(x, z);
       const top: Point = [x, y + PLAYER_HEIGHT * 0.8, z];
       const danger = nearest(enemies, x, z);
       const taken = nearest([...friends, ...enemies], x, z) < 2;
       const hidden = danger > RETURN_DISTANCE && !taken && enemies.every((enemy) => !this.solids.clear(enemy.eye, top));
-      return { point: [x, y, z] as Point, danger, taken, hidden, company: home ? Math.hypot(home[0] - x, home[2] - z) : friends.length ? nearest(friends, x, z) : -danger };
+      return { point: [x, y, z] as Point, danger, taken, hidden, company: this.objective?.returnCost(fighter, x, z) ?? (friends.length ? nearest(friends, x, z) : -danger) };
     });
     const safe = spots.filter(({ hidden }) => hidden);
     if (safe.length) return safe.reduce((a, b) => (b.company < a.company ? b : a)).point;

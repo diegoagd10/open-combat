@@ -27,17 +27,21 @@ export interface Task {
   share: number;
 }
 
-export type News = 'taken' | 'dropped' | 'planted' | 'recovered' | 'returned';
+export type FlagNews = 'taken' | 'dropped' | 'planted' | 'recovered' | 'returned';
+export type ZoneNews = 'moved' | 'seized';
+export type News = FlagNews | ZoneNews;
 
 export interface Objective {
   readonly name: ModeName;
   readonly respawnWait: number;
   readonly tally: string;
   readonly limit: number;
+  readonly remark: string;
   advance(seconds: number): TeamName | 'draw' | null;
   order(fighter: Fighter, index: number): Order | null;
-  returnTo(fighter: Fighter): Point;
+  returnCost(fighter: Fighter, x: number, z: number): number;
   standing(team: TeamName): Standing;
+  score(fighter: Fighter): string;
   marks(viewer: Fighter): Mark[];
   task(viewer: Fighter): Task | null;
 }
@@ -57,11 +61,20 @@ export interface Banner {
   rescuer: Fighter | null;
 }
 
-const SIDES = ['red', 'serpiente'] as const;
-const other = (team: TeamName): TeamName => (team === 'red' ? 'serpiente' : 'red');
+export const SIDES = ['red', 'serpiente'] as const;
+export const other = (team: TeamName): TeamName => (team === 'red' ? 'serpiente' : 'red');
 
 export function within({ body }: Fighter, [x, y, z]: Point, reach: number): boolean {
   return Math.abs(body.y - y) < 1.6 && Math.hypot(body.x - x, body.z - z) < reach;
+}
+
+export const clockFace = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+
+export function roam([x, y, z]: Point, index: number, time: number, { near, far, shift }: { near: number; far: number; shift: number }): Point {
+  const round = Math.floor(time / shift) + index;
+  const turn = round * 2.4;
+  const reach = near + ((round * 0.62) % 1) * (far - near);
+  return [x + Math.cos(turn) * reach, y, z + Math.sin(turn) * reach];
 }
 
 const away = ({ body }: Fighter, [x, , z]: Point) => Math.hypot(body.x - x, body.z - z);
@@ -71,6 +84,7 @@ export class FlagObjective implements Objective {
   readonly respawnWait = CAPTURE.respawnWait;
   readonly tally = 'Flags';
   readonly limit = CAPTURE.limit;
+  readonly remark = '';
   readonly banners: Record<TeamName, Banner>;
 
   constructor(private readonly match: Match, homes: Record<TeamName, Point>) {
@@ -158,7 +172,7 @@ export class FlagObjective implements Objective {
     this.match.tell('planted', banner.team, carrier);
   }
 
-  private restore(banner: Banner, news: News, fighter: Fighter | null): void {
+  private restore(banner: Banner, news: FlagNews, fighter: Fighter | null): void {
     Object.assign(banner, { state: 'home', point: banner.home, held: 0, recovering: 0, carrier: null, rescuer: null });
     this.match.tell(news, banner.team, fighter);
   }
@@ -168,8 +182,9 @@ export class FlagObjective implements Objective {
     return [x + CAPTURE.trophy, y, z];
   }
 
-  returnTo({ team }: Fighter): Point {
-    return this.banners[team].home;
+  returnCost({ team }: Fighter, x: number, z: number): number {
+    const { home } = this.banners[team];
+    return Math.hypot(home[0] - x, home[2] - z);
   }
 
   order(fighter: Fighter, index: number): Order {
@@ -201,11 +216,8 @@ export class FlagObjective implements Objective {
     return away(fighter, goal) > ahead + 6 ? [x, goal[1], z] : goal;
   }
 
-  private around([x, y, z]: Point, index: number): Point {
-    const round = Math.floor(this.match.time / CAPTURE.shift) + index;
-    const turn = round * 2.4;
-    const reach = 3 + ((round * 0.62) % 1) * CAPTURE.guard;
-    return [x + Math.cos(turn) * reach, y, z + Math.sin(turn) * reach];
+  private around(point: Point, index: number): Point {
+    return roam(point, index, this.match.time, CAPTURE);
   }
 
   standing(team: TeamName): Standing {
@@ -217,6 +229,10 @@ export class FlagObjective implements Objective {
       held: 'Holding the flag',
     }[state];
     return { clock: Math.max(0, CAPTURE.hold - held), share: held / CAPTURE.hold, text, live: state === 'held' };
+  }
+
+  score({ scored }: Fighter): string {
+    return String(scored);
   }
 
   marks(viewer: Fighter): Mark[] {

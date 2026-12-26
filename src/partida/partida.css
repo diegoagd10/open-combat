@@ -54,7 +54,9 @@ p { margin: 0 }
 #goal small { grid-column: 1 / -1; color: #dbe4f2; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 #goal i { position: absolute; left: 0; bottom: -3px; width: 100%; height: 3px; background: var(--team); transform-origin: left }
 #goal .live output { opacity: 1; color: var(--team) }
-#goal time { padding-top: 8px; font: bold 15px monospace; color: #c7d3e4 }
+#goal div { display: grid; justify-items: center; gap: 3px; min-width: 40px; padding-top: 8px }
+#goal time { font: bold 15px monospace; color: #c7d3e4 }
+#goal em { font: bold 12px system-ui; color: #ffd166; text-shadow: 0 1px 4px #000 }
 #marks span { position: absolute; left: 0; top: 0; display: grid; justify-items: center; color: var(--team,#ffd166); font: bold 13px system-ui; text-shadow: 0 1px 4px #000,0 0 2px #000; white-space: nowrap }
 #marks span::before { content: ""; width: 16px; height: 16px; margin-bottom: 4px; border: 2px solid #fff; background: var(--team,#ffd166); rotate: 45deg; box-shadow: 0 0 10px var(--team,#ffd166) }
 #marks b,#marks small { padding: 0 6px; background: #050b19b8 }

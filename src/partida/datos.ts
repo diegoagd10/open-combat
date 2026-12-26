@@ -102,8 +102,9 @@ export const LIVES = [1, 2, 3, 4, 5] as const;
 export const STANDARD: { size: Size; lives: number } = { size: 4, lives: 2 };
 
 export const MODES = {
-  combate: { label: 'Team combat', brief: 'The surviving team wins.' },
-  bandera: { label: 'Capture the flag', brief: 'Take the rival flag to your base and hold it there for two minutes.' },
+  combate: { label: 'Team combat', brief: 'The surviving team wins.', cry: 'Fight!' },
+  bandera: { label: 'Capture the flag', brief: 'Take the rival flag to your base and hold it there for two minutes.', cry: 'Take their flag!' },
+  punto: { label: 'Hotspot', brief: 'Hold the zone alone to score. It moves every minute.', cry: 'Take the zone!' },
 } as const;
 export type ModeName = keyof typeof MODES;
 
@@ -117,9 +118,21 @@ export const CAPTURE = {
   plantReach: 2.2,
   trophy: 2.4,
   rush: 22,
-  sight: 40,
-  guard: 11,
+  near: 3,
+  far: 14,
   shift: 7,
+};
+
+export const HOTSPOT = {
+  goal: 120,
+  limit: 600,
+  stay: 60,
+  preview: 10,
+  radius: 6,
+  respawnWait: 8,
+  near: 0.5,
+  far: 4.5,
+  shift: 6,
 };
 
 export const RULES = {
@@ -180,7 +193,7 @@ export const SKILLS: Record<Difficulty, Skill> = {
   Difícil: { label: 'Hard', reaction: 0.3, error: 1.5, attackers: Infinity },
 };
 
-export const SENSES = { sight: 60, angle: 120, shots: 40, sprint: 15 };
+export const SENSES = { sight: 60, ordered: 40, angle: 120, shots: 40, sprint: 15 };
 
 type Spot = readonly [x: number, z: number];
 
@@ -192,6 +205,14 @@ export const STARTS: readonly [north: readonly Spot[], south: readonly Spot[]] =
 export const BASES: readonly [north: Spot, south: Spot] = [[95, 42], [95, 161]];
 
 export const LANES: readonly (Spot | null)[] = [null, [44, 90], [140, 90]];
+
+export const HOTSPOTS: readonly { name: string; spot: Spot; returns: readonly [north: readonly Spot[], south: readonly Spot[]] }[] = [
+  { name: 'Flagpole', spot: [82, 98], returns: [[[42, 65], [60, 42], [142, 65]], [[120, 135], [44, 154], [139, 150]]] },
+  { name: 'Palacio', spot: [158, 100], returns: [[[142, 65], [171, 63], [128, 42]], [[120, 135], [139, 150], [171, 137]]] },
+  { name: 'Ofrenda', spot: [119, 102], returns: [[[142, 65], [128, 42], [171, 63]], [[139, 150], [71, 135], [171, 137]]] },
+  { name: 'West street', spot: [46, 98], returns: [[[60, 42], [42, 65], [44, 18]], [[44, 154], [71, 135], [120, 135]]] },
+  { name: 'Portales', spot: [20, 97], returns: [[[60, 42], [42, 65], [44, 18]], [[44, 154], [71, 135], [120, 135]]] },
+];
 
 export const RETURNS: readonly Spot[] = [
   [44, 18], [60, 42], [128, 42], [144, 20], [167, 16],

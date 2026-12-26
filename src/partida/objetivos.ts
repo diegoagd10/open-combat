@@ -1,9 +1,10 @@
 import * as THREE from 'three';
 import { Cloth } from '../flag/cloth';
 import type { Fighter } from './combatiente';
-import { CAPTURE, TEAMS, type TeamName } from './datos';
+import { CAPTURE, HOTSPOT, TEAMS, type TeamName } from './datos';
 import type { Figure } from './figura';
 import type { FlagObjective, Objective } from './modos';
+import type { HotspotObjective } from './punto';
 import type { Point } from './solidos';
 
 const POLE = 2.5;
@@ -11,6 +12,9 @@ const SHEET = { width: 1.5, height: 0.95 };
 const BACK = { lean: 0.22, scale: 0.72, lift: 0.95, behind: 0.26 };
 const OWN = 0.46;
 const BEAM = 7;
+const FENCE = 2.6;
+const NEUTRAL = 0xffd166;
+const DISPUTED = 0xffffff;
 
 const EMBLEMS: Record<TeamName, string> = {
   red: 'M58 6 L26 58 L48 58 L38 96 L76 40 L52 40 Z',
@@ -76,7 +80,7 @@ export class Ring {
   private readonly paint: THREE.MeshBasicMaterial;
   private readonly glow: THREE.ShaderMaterial;
 
-  constructor(color: number, radius: number) {
+  constructor(color: number, radius: number, height = BEAM) {
     const shared = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide };
     this.paint = new THREE.MeshBasicMaterial({ ...shared, color, opacity: 0.85 });
     this.glow = new THREE.ShaderMaterial({
@@ -86,7 +90,7 @@ export class Ring {
       fragmentShader: 'varying float up; uniform vec3 tint; uniform float force; void main() { gl_FragColor = vec4(tint, force * pow(1.0 - up, 2.5)); }',
     });
     const line = new THREE.Mesh(new THREE.RingGeometry(radius - 0.09, radius, 64).rotateX(-Math.PI / 2).translate(0, 0.04, 0), this.paint);
-    const wall = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, BEAM, 48, 1, true).translate(0, BEAM / 2, 0), this.glow);
+    const wall = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, height, 48, 1, true).translate(0, height / 2, 0), this.glow);
     this.root.add(line, wall);
   }
 
@@ -108,10 +112,17 @@ export class Props {
   readonly root = new THREE.Group();
   private readonly flags: Standard[] = [];
   private readonly rings = new Map<TeamName, Ring>();
+  private readonly zones: Ring[] = [];
   private clock = 0;
 
   begin(objective: Objective | null): void {
     this.root.visible = objective !== null;
+    for (const { root } of [...this.flags, ...this.rings.values()]) root.visible = objective?.name === 'bandera';
+    for (const { root } of this.zones) root.visible = false;
+    if (objective?.name === 'punto' && !this.zones.length) {
+      for (let i = 0; i < 2; i++) this.zones.push(new Ring(NEUTRAL, HOTSPOT.radius, FENCE));
+      this.root.add(...this.zones.map(({ root }) => root));
+    }
     if (objective?.name !== 'bandera') return;
     const { banners } = objective as FlagObjective;
     for (const team of ['red', 'serpiente'] as const) {
@@ -127,8 +138,9 @@ export class Props {
   }
 
   update(objective: Objective | null, figures: ReadonlyMap<Fighter, Figure>, seconds: number): void {
-    if (objective?.name !== 'bandera') return;
     this.clock += seconds;
+    if (objective?.name === 'punto') this.mark(objective as HotspotObjective);
+    if (objective?.name !== 'bandera') return;
     const { banners } = objective as FlagObjective;
     for (const flag of this.flags) {
       const { state, carrier, point } = banners[flag.team];
@@ -151,5 +163,18 @@ export class Props {
       flag.update(seconds);
     }
     for (const [, ring] of this.rings) ring.pulse(0.17 + Math.sin(this.clock * 2.2) * 0.04);
+  }
+
+  private mark({ zone, next, holder, contested }: HotspotObjective): void {
+    const [current, coming] = this.zones;
+    const beat = Math.sin(this.clock * (contested ? 9 : 2.2));
+    current.root.visible = true;
+    current.place(zone.point);
+    current.tint(contested ? DISPUTED : holder ? TEAMS[holder].color : NEUTRAL);
+    current.pulse(0.3 + beat * 0.08);
+    coming.root.visible = next !== null;
+    if (!next) return;
+    coming.place(next.point);
+    coming.pulse(0.12 + beat * 0.06);
   }
 }

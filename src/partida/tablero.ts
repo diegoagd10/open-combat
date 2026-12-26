@@ -1,7 +1,7 @@
 import { Aim, DamageRing } from '../efectos/pantalla';
 import type { Fighter } from './combatiente';
 import { RULES, TEAMS, THROW, WEAPONS, type TeamName } from './datos';
-import type { Mark, Objective } from './modos';
+import { clockFace, type Mark, type Objective } from './modos';
 import type { Match } from './partida';
 
 const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -24,10 +24,6 @@ function item(tag: string, text: string, className = ''): HTMLElement {
   return element;
 }
 
-const minutes = (seconds: number) => {
-  const whole = Math.ceil(seconds);
-  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
-};
 
 const rival = (team: TeamName): TeamName => (team === 'red' ? 'serpiente' : 'red');
 
@@ -123,11 +119,12 @@ export class Board {
       const [title, output, bar, small] = sections[i].children as unknown as HTMLElement[];
       sections[i].className = `${team}${live ? ' live' : ''}`;
       title.textContent = TEAMS[team].label;
-      output.textContent = minutes(clock);
+      output.textContent = clockFace(clock);
       bar.style.transform = `scaleX(${share})`;
       small.textContent = text;
     }
-    get('goal').querySelector('time')!.textContent = minutes(Math.max(0, objective.limit - Math.max(0, match.time)));
+    get('goal').querySelector('time')!.textContent = clockFace(Math.max(0, objective.limit - Math.max(0, match.time)));
+    get('goal').querySelector('em')!.textContent = objective.remark;
     this.task(objective, player);
   }
 
@@ -250,7 +247,7 @@ export class Board {
       for (const fighter of match.team(team)) {
         const row = table.insertRow();
         row.className = `${team}${fighter === match.player ? ' me' : ''}${fighter.out ? ' gone' : ''}`;
-        for (const text of [fighter.name, fighter.downs, match.objective ? fighter.scored : fighter.lives]) row.insertCell().textContent = String(text);
+        for (const text of [fighter.name, fighter.downs, match.objective?.score(fighter) ?? fighter.lives]) row.insertCell().textContent = String(text);
       }
     }
     return table;

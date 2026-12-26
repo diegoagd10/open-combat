@@ -16,10 +16,11 @@ import { BLAST, CAPTURE, MODES, PINATA, RULES, SKILLS, SWAP, TEAMS, VIEW, WEAPON
 import { Controls } from './entrada';
 import { Blasts } from './estallidos';
 import { Figure, Kit } from './figura';
-import type { News } from './modos';
+import type { FlagNews } from './modos';
 import { Props } from './objetivos';
 import { Match, TICK, type MatchEvent } from './partida';
 import { Plan } from './plano';
+import type { HotspotObjective } from './punto';
 import { Routes, mapSignature } from './rutas';
 import routesUrl from './rutas.bin?url';
 import { Solids, type Point } from './solidos';
@@ -174,11 +175,21 @@ function burst(event: Extract<MatchEvent, { type: 'burst' }>): void {
 }
 
 function report({ news, team, fighter }: Extract<MatchEvent, { type: 'news' }>): void {
-  const { player } = match!;
+  const { player, objective } = match!;
+  if (news === 'moved') {
+    board.now(`The hotspot moved: ${(objective as HotspotObjective).zone.name}`, 2.6);
+    sounds.play('inicio', 0.6);
+    return;
+  }
+  if (news === 'seized') {
+    board.now(team === player.team ? 'Your team has the zone' : 'They have the zone', 1.8);
+    sounds.play(team === player.team ? 'regreso' : 'aliado', 0.8);
+    return;
+  }
   const own = team === player.team;
   const me = fighter === player;
   const name = fighter?.name ?? '';
-  const texts: Record<News, string> = {
+  const texts: Record<FlagNews, string> = {
     taken: own ? `${name} took your flag` : me ? 'You have the flag. Take it to your base' : `${name} has their flag`,
     dropped: own ? 'Your flag is on the ground. Touch it' : 'Their flag is on the ground',
     planted: own ? 'They have your flag. Take it back' : `Hold their flag for ${CAPTURE.hold / 60} minutes`,
@@ -219,7 +230,7 @@ function react(event: MatchEvent): void {
   switch (event.type) {
     case 'start':
       sounds.play('inicio');
-      board.now(match!.objective ? 'Take their flag!' : 'Fight!', 1.4);
+      board.now(MODES[match!.objective?.name ?? 'combate'].cry, 1.4);
       break;
     case 'shot': {
       shot(event);

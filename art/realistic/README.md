@@ -1,0 +1,25 @@
+# Realistic look prototype
+
+One corner of the Zócalo, the Portales in the morning, drawn close to photorealistic and walkable in the browser. It answers one question: whether the art direction of the whole game should change. The game itself does not use anything in this folder.
+
+## See it
+
+Run `npm run dev` and open `/realistic.html`. Press `B` to switch between this look and the current one from the same spot.
+
+## How it works
+
+- `scene.py` and `kit.py` model the buildings, the streets and the market stall in Blender with the measurements of the Zócalo map, and place the objects.
+- `bake.py` calculates the light that bounces between surfaces with Cycles. The browser only calculates the direct light of the sun, its shadows and the reflections.
+- `export.py` and `pack.mjs` write the files of the `game` folder, which are the ones the page loads.
+
+`make.sh` rebuilds everything. It needs Blender 5.3, an NVIDIA card with OptiX, OpenImageDenoise and about 2 GB of disk for the `source` folder, which Git ignores.
+
+## Credits and license
+
+The buildings, the streets, the stall, the papel picado, the poster and the blackboard writing are original to open-combat.
+
+The rest comes from [Poly Haven](https://polyhaven.com), under the [CC0](https://polyhaven.com/license) license, which allows any use. Many were modified: fewer polygons, other colors, smaller images.
+
+- Sky and distant buildings: [palermo_square](https://polyhaven.com/a/palermo_square). The sign on one building was painted out.
+- Surfaces: [cobblestone_floor_08](https://polyhaven.com/a/cobblestone_floor_08), [floor_tiles_06](https://polyhaven.com/a/floor_tiles_06), [grey_plaster_02](https://polyhaven.com/a/grey_plaster_02), [large_floor_tiles_02](https://polyhaven.com/a/large_floor_tiles_02), [plastered_wall_04](https://polyhaven.com/a/plastered_wall_04), [red_plaster_weathered](https://polyhaven.com/a/red_plaster_weathered), [rough_linen](https://polyhaven.com/a/rough_linen), [rough_plaster_broken](https://polyhaven.com/a/rough_plaster_broken), [rusty_metal_04](https://polyhaven.com/a/rusty_metal_04), [volcanic_rock_tiles](https://polyhaven.com/a/volcanic_rock_tiles), [wood_planks](https://polyhaven.com/a/wood_planks), [wood_planks_dirt](https://polyhaven.com/a/wood_planks_dirt).
+- Objects and plants: [brass_pot_01](https://polyhaven.com/a/brass_pot_01), [brass_pot_02](https://polyhaven.com/a/brass_pot_02), [brass_vase_01](https://polyhaven.com/a/brass_vase_01), [cardboard_box_01](https://polyhaven.com/a/cardboard_box_01), [ceramic_vase_01](https://polyhaven.com/a/ceramic_vase_01), [ceramic_vase_02](https://polyhaven.com/a/ceramic_vase_02), [ceramic_vase_04](https://polyhaven.com/a/ceramic_vase_04), [covered_car](https://polyhaven.com/a/covered_car), [fern_02](https://polyhaven.com/a/fern_02), [folding_wooden_stool](https://polyhaven.com/a/folding_wooden_stool), [food_avocado_01](https://polyhaven.com/a/food_avocado_01), [food_lime_01](https://polyhaven.com/a/food_lime_01), [food_pomegranate_01](https://polyhaven.com/a/food_pomegranate_01), [hand_truck](https://polyhaven.com/a/hand_truck), [jacaranda_tree](https://polyhaven.com/a/jacaranda_tree), [jug_01](https://polyhaven.com/a/jug_01), [lantern_chandelier_01](https://polyhaven.com/a/lantern_chandelier_01), [large_castle_door](https://polyhaven.com/a/large_castle_door), [lemon](https://polyhaven.com/a/lemon), [metal_trash_can](https://polyhaven.com/a/metal_trash_can), [modular_street_seating](https://polyhaven.com/a/modular_street_seating), [outdoor_table_chair_set_01](https://polyhaven.com/a/outdoor_table_chair_set_01), [pachira_aquatica_01](https://polyhaven.com/a/pachira_aquatica_01), [painted_wooden_bench](https://polyhaven.com/a/painted_wooden_bench), [periwinkle_plant](https://polyhaven.com/a/periwinkle_plant), [planter_box_01](https://polyhaven.com/a/planter_box_01), [planter_box_02](https://polyhaven.com/a/planter_box_02), [planter_pot_clay](https://polyhaven.com/a/planter_pot_clay), [plastic_crate_01](https://polyhaven.com/a/plastic_crate_01), [plastic_crate_02](https://polyhaven.com/a/plastic_crate_02), [plastic_monobloc_chair_01](https://polyhaven.com/a/plastic_monobloc_chair_01), [potted_plant_01](https://polyhaven.com/a/potted_plant_01), [potted_plant_02](https://polyhaven.com/a/potted_plant_02), [potted_plant_04](https://polyhaven.com/a/potted_plant_04), [rollershutter_door](https://polyhaven.com/a/rollershutter_door), [security_camera_01](https://polyhaven.com/a/security_camera_01), [standing_chalkboard_01](https://polyhaven.com/a/standing_chalkboard_01), [street_lamp_01](https://polyhaven.com/a/street_lamp_01), [street_lamp_02](https://polyhaven.com/a/street_lamp_02), [utility_box_01](https://polyhaven.com/a/utility_box_01), [water_manhole_cover](https://polyhaven.com/a/water_manhole_cover), [wicker_basket_01](https://polyhaven.com/a/wicker_basket_01), [wicker_basket_02](https://polyhaven.com/a/wicker_basket_02), [wine_bottles_01](https://polyhaven.com/a/wine_bottles_01), [wooden_crate_01](https://polyhaven.com/a/wooden_crate_01), [wooden_display_shelves_01](https://polyhaven.com/a/wooden_display_shelves_01).

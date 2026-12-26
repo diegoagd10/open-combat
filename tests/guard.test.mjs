@@ -3,45 +3,46 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { review } from '../scripts/guard.mjs';
 
-const path = 'tests/gameplay.test.mjs';
-const before = readFileSync(path, 'utf8');
-const asks = (after, file = path, old = before) => review([{ path: file, before: old, after }]).length > 0;
+const existing = 'tests/gameplay.test.mjs';
+const before = readFileSync(existing, 'utf8');
+const asks = (path, old, after) => review([{ path, before: old, after }]).length > 0;
+const edited = (from, to) => {
+  assert(before.includes(from));
+  return asks(existing, before, before.replace(from, to));
+};
 
-test('Adding tests and refactoring the game need no approval', () => {
-  assert(!asks(before + "\nconst far = 40;\ntest('Another scenario', () => { assert(far); });"));
-  assert(!asks("import './new.test.mjs';\n" + before));
-  assert(!asks('// A comment\n' + before.replaceAll('  ', '\t')));
-  assert(!asks('anything', 'tests/new.test.mjs', null));
-  assert(!asks('anything', 'src/partida/partida.ts'));
-  assert(!asks(null, 'src/partida/partida.ts'));
+test('New tests and game code need no approval', () => {
+  assert(!asks('tests/another.test.mjs', null, 'anything'));
+  assert(!asks('tests/browser/another.test.mjs', null, 'anything'));
+  assert(!asks('src/partida/partida.ts', 'old', 'new'));
+  assert(!asks('src/partida/partida.ts', 'old', null));
+  assert(!asks(existing, before, '// A comment\n' + before.replaceAll('  ', '\t')));
+  assert(!asks('scripts/check-partida.mjs', 'old', 'new'));
 });
 
-test('Weakening an existing test needs approval', () => {
-  const loosen = (from, to) => {
-    assert(before.includes(from));
-    return before.replace(from, to);
-  };
-  assert(asks(loosen('assert.equal(session.enemy.health, 80);', 'assert(session.enemy.health < 100);')));
-  assert(asks(loosen("test('A solid wall", "test.skip('A solid wall")));
-  assert(asks(before.slice(0, before.lastIndexOf('\ntest('))));
-  assert(asks(null));
-  assert(asks('process.exit(0);\n' + before));
-  assert(asks("test('Nothing', { only: true }, () => {});\n" + before));
-  assert(asks(before + '\nfunction assert() {}'));
-  assert(asks('not JavaScript('));
+test('Changing an existing check needs approval', () => {
+  assert(edited('assert.equal(session.enemy.health, 80);', 'assert(session.enemy.health < 100);'));
+  assert(edited("test('A solid wall", "test.skip('A solid wall"));
+  assert(edited("import test from 'node:test';", "import test from 'node:test';\nimport './quit.mjs';"));
+  assert(edited("import test from 'node:test';", "import test from 'node:test';\nconst stop = process.exit(0);"));
+  assert(asks(existing, before, null));
+  assert(asks(existing, before, 'not JavaScript('));
+  assert(asks('scripts/check-partida.mjs', 'old', null));
+  assert(asks('scripts/guard.mjs', 'old()', 'now()'));
 });
 
-test('The runner, the workflows and the guard need approval', () => {
-  for (const file of ['.github/workflows/gameplay.yml', 'scripts/guard.mjs', 'tsconfig.json']) {
-    assert(asks('anything', file));
-    assert(asks(null, file));
+test('Changing how the checks run needs approval', () => {
+  for (const path of ['.github/workflows/new.yml', 'tsconfig.json', '.npmrc', 'vite.config.ts', 'vite.config.js']) {
+    assert(asks(path, null, 'anything'), path);
+    assert(asks(path, 'anything', null), path);
   }
-  assert(asks('name: New', '.github/workflows/new.yml', null));
-  const manifest = (scripts) => JSON.stringify({ scripts });
-  const old = manifest({ test: 'node tests/run.mjs', dev: 'vite' });
-  const changed = (scripts) => asks(manifest(scripts), 'package.json', old);
-  assert(!changed({ test: 'node tests/run.mjs && node tests/more.mjs', dev: 'vite --host', 'test:new': 'node new.mjs' }));
-  assert(changed({ test: 'node tests/run.mjs || true', dev: 'vite' }));
-  assert(changed({ dev: 'vite' }));
-  assert(changed({ test: 'node tests/run.mjs', pretest: 'exit 0', dev: 'vite' }));
+  const scripts = { test: "node --test 'tests/*.test.mjs'", dev: 'vite' };
+  const changed = (change) => asks('package.json', JSON.stringify({ scripts }), JSON.stringify({ scripts: { ...scripts, ...change } }));
+  assert(!changed({ dev: 'vite --host', 'test:new': 'node new.mjs' }));
+  assert(changed({ test: scripts.test + ' && true || true' }));
+  assert(changed({ test: undefined }));
+  assert(changed({ pretest: 'exit 0' }));
+  assert(changed({ prepare: 'node empty.mjs' }));
+  assert(changed({ postinstall: 'node empty.mjs' }));
+  assert(asks('package.json', JSON.stringify({ scripts }), 'not JSON'));
 });

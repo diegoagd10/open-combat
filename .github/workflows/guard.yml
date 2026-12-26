@@ -30,7 +30,7 @@ jobs:
     steps:
       - run: >
           gh api "repos/$REPO/statuses/$HEAD_SHA" -f context=guard -f state=pending
-          -f target_url="$RUN_URL" -f description='Looking for weakened checks. Open Details if it asks for approval' --silent
+          -f target_url="$RUN_URL" -f description='Looking for loosened checks. Open Details if it asks for approval' --silent
       - uses: actions/checkout@v4
         with:
           ref: main
@@ -73,7 +73,7 @@ jobs:
           text='The guard could not finish'
           if [ "$VERDICT" = clear ]; then
             state=success
-            text='No existing check is weakened'
+            text='No existing check is loosened'
           elif [ "$VERDICT" = approval ]; then
             text='Changes to the checks need the approval of the owner'
             approved=$(gh api "repos/$REPO/actions/runs/$GITHUB_RUN_ID/approvals" --jq \

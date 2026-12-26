@@ -4,7 +4,8 @@ Run `npm test` before and after a refactor. The fast suite runs the real match s
 
 | Command | Scope |
 | --- | --- |
-| `npm test` | Countdown, ammo, reload, cover, damage, respawn, victory and three seeded matches |
+| `npm test` | Every `tests/*.test.mjs`: countdown, ammo, reload, cover, damage, respawn, victory, three seeded matches and the guard |
+| `npm run test:browser` | The browser run below and every `tests/browser/*.test.mjs`, after `npm run build` |
 | `npm run test:modes` | Rules of Capture the flag and Hotspot, and five bot matches of each |
 | `npm run test:all` | Fast suite, both modes, production build, browser gameplay, menus and return from a match |
 | `npm run test:stress` | 102 bot matches with repeatable seeds |
@@ -35,11 +36,14 @@ Nothing merges into main until `rules`, `browser` and `guard` pass. The [guard](
 | Change | Needs Diego's approval |
 | --- | --- |
 | Game code, models, sounds and documents | No |
-| A new test file, a new `test(...)` or import in an existing one, or another step at the end of a command | No |
-| Changing or removing existing code in `tests/` or `scripts/check-*.mjs`, including the adapter | Yes |
-| The `test` and `build` commands in `package.json`, `tsconfig.json`, `.github/`, the guard or the ruleset | Yes |
+| A new test file | No |
+| Existing code in `tests/`, in the guard or in the four `scripts/check-*.mjs` that GitHub runs: `bandera`, `punto`, `menu` and `return` | Yes |
+| Removing any other `scripts/check-*.mjs`. Editing them is free, because GitHub does not run them | Yes |
+| The `test` and `build` commands and the npm hooks in `package.json`, `.npmrc`, `tsconfig.json`, `vite.config.ts`, `.github/` and the ruleset | Yes |
 
-It compares code, so comments and formatting do not count. It cannot tell a stricter expectation from a looser one: both ask. A changed number in the game's data does not ask, but the tests that know the agreed value fail.
+Comments and formatting do not count. It cannot tell a stricter expectation from a looser one: both ask. A changed number in the game's data does not ask, but the tests that know the agreed value fail.
+
+**Put each new scenario in its own file.** It then needs no approval and no list to edit: `npm test` runs every `tests/*.test.mjs` in its own process, and `npm run test:browser` every `tests/browser/*.test.mjs`. The [New match test](../../tests/browser/new-match.test.mjs) is an example with the browser.
 
 To see the result before pushing, commit and run `node scripts/guard.mjs origin/main HEAD`.
 
@@ -47,17 +51,36 @@ When it needs approval, `guard` stays pending. Diego opens its Details, reads th
 
 ### Setup
 
-Diego does this once in GitHub, in this order. Agents must not do it for them.
+Diego does this once in GitHub, in this order, with the guard already in main. Agents must not do it for them.
 
 1. **Approval.** In [Environments](https://github.com/diegoagd10/open-combat/settings/environments), create `owner-approval`. Tick “Required reviewers” and add `diegoagd10`. Leave “Prevent self-review” off, because the pull requests are also from that account. Turn off “Allow administrators to bypass configured protection rules”. Save.
-2. **Access for agents.** On each computer where agents work, replace the GitHub login with a [fine-grained token](https://github.com/settings/personal-access-tokens/new). Give it Contents, Pull requests and Issues with write access, Actions with read access, and nothing else. Without Deployments it cannot approve, and without Administration it cannot change the protection. Run `gh auth logout`, then `gh auth login --with-token`, and remove any other saved GitHub token.
-3. **Protection.** In [Rulesets](https://github.com/diegoagd10/open-combat/settings/rules), choose “New ruleset”, “Import a ruleset” and [main-ruleset.json](main-ruleset.json). Create it. It has no exceptions, not even for administrators. Merge commits still work.
+2. **Access for agents.** On each computer where agents work, replace the GitHub login with a [fine-grained token](https://github.com/settings/personal-access-tokens/new).
+   - **Repositories:** the token replaces the login for every project on that computer. Choose “All repositories”, or select each one that agents use there. In the others, `gh` stops working.
+   - **Expiration:** `gh` also stops when the token expires. Write the date down and create another one before then.
+   - **Permissions:** Contents, Pull requests and Issues with write access, Actions with read access, and nothing else. Without Deployments it cannot approve, without Administration it cannot change the protection, and without Workflows it cannot push changes to `.github/` over HTTPS.
+   - **Change it:** run `gh auth logout`, then `gh auth login --with-token`, and remove any other saved GitHub token. SSH keys can stay: they push branches, also with changes to `.github/`, but cannot approve or change settings.
+3. **Trial.** Before locking main, open a pull request that edits an existing test. Check that `guard` waits, approve it and check that it passes.
+4. **Protection.** In [Rulesets](https://github.com/diegoagd10/open-combat/settings/rules), choose “New ruleset”, “Import a ruleset” and [main-ruleset.json](main-ruleset.json). Create it. It has no exceptions, not even for administrators. Merge commits still work.
+
+Pull requests that were open before the guard reached main have no `guard` result. They stay blocked until their next push.
+
+**To undo it,** open the ruleset in [Rulesets](https://github.com/diegoagd10/open-combat/settings/rules) and set its enforcement to “Disabled”. Everything can merge again at once.
 
 ### What it does not stop
 
-- An agent with a full token of Diego's account can approve or remove the protection. That is why step 2 matters. So can an agent that controls a browser where Diego is signed in.
-- A pull request could add a workflow that reports a false `guard`. The real one still asks for approval, because `.github/` is protected, but GitHub may accept the false one. Do not merge a pull request that touches `.github/` without checking that Diego approved it in the guard run.
-- A new test can be useless. The guard protects the tests that exist, and does not judge the new ones.
+This keeps an agent from loosening a check by accident or for convenience. It does not stop one that sets out to cheat.
+
+- **A full login of Diego's account** can approve and remove the protection. That is why step 2 matters. So can an agent that controls a browser where Diego is signed in.
+- **The game code runs inside the tests,** and so do new tests. Code written to fool them can do it without asking.
+- **A false `guard` result.** A pull request that touches `.github/` could add a workflow that reports it. The real one still asks, but GitHub may accept the false one. Before merging a pull request that touches `.github/`, check in the guard run that Diego approved it. The token of step 2 does not cover pushes with an SSH key or from the cloud.
+- **New tests can be useless.** The guard protects the ones that exist and does not judge the new ones.
+
+What is known about the access of Claude's cloud sessions, checked on 2026-12-26:
+
+| Action | Result |
+| --- | --- |
+| Approve | Refused. GitHub answered “Resource not accessible by integration”. It [requires](https://docs.github.com/en/rest/actions/workflow-runs) write access to Deployments |
+| Change or disable the ruleset | Not known. It [requires](https://docs.github.com/en/rest/repos/rules) write access to Administration. The session can read the protection of a branch, which [requires](https://docs.github.com/en/rest/branches/branch-protection) read access to Administration, but nobody has tried to write. Assume that it might be possible |
 
 ## Review the browser run
 

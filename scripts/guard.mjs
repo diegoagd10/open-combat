@@ -1,83 +1,52 @@
-// Finds changes that could weaken the checks: node scripts/guard.mjs origin/main HEAD
+// Finds changes that could loosen the checks: node scripts/guard.mjs origin/main HEAD
 import { execFileSync } from 'node:child_process';
 import { appendFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { parseAst } from 'vite';
 
-const WHOLE = /^(\.github\/|tsconfig\.json$|scripts\/guard\.mjs$|docs\/regression\/main-ruleset\.json$)/;
-const CHECKS = /^(tests\/|scripts\/check-)/;
-const COMMANDS = /^(pre|post)?(test|build)(:|$)/;
+// How the checks run. Any change asks, also a new file.
+const SETUP = /^(\.github\/|tsconfig[^/]*\.json$|vite\.config\.|docs\/regression\/main-ruleset\.json$)|(^|\/)\.npmrc$/;
+// What GitHub runs. The other scripts/check-*.mjs are diagnostics: they only ask when they are removed.
+const REQUIRED = /^(tests\/|scripts\/(guard|check-(bandera|punto|menu|return))\.mjs$)/;
+const DIAGNOSTIC = /^scripts\/check-/;
+const COMMANDS = /^(test|build)(:|$)/;
+// npm runs these by itself.
+const HOOKS = /^(pre|post|install$|prepare$)/;
 
-// Formatting, comments and quotes do not count.
-const plain = (node) => JSON.stringify(node, (key, value) => (['start', 'end', 'range', 'loc', 'raw'].includes(key) ? undefined : value));
+const POSITION = ['start', 'end', 'range', 'loc', 'raw'];
 
-function names(node, found = new Set()) {
-  if (Array.isArray(node)) for (const item of node) names(item, found);
-  else if (node && typeof node === 'object') {
-    if (node.type === 'Identifier') found.add(node.name);
-    for (const value of Object.values(node)) names(value, found);
-  }
-  return found;
-}
+// Formatting and comments do not count.
+const code = (text) => JSON.stringify(parseAst(text).body, (key, value) => (POSITION.includes(key) ? undefined : value));
 
-function harmless(node, used) {
-  if (node.type === 'ExpressionStatement') {
-    // test('name', fn), without options such as skip.
-    const { type, callee, arguments: args } = node.expression;
-    return type === 'CallExpression' && callee.name === 'test' && args.length === 2 && /Function/.test(args[1].type);
-  }
-  const declared = {
-    ImportDeclaration: () => node.specifiers.map(({ local }) => local),
-    FunctionDeclaration: () => [node.id],
-    VariableDeclaration: () => node.declarations.map(({ id }) => id),
-  }[node.type]?.();
-  return Boolean(declared) && ![...names(declared)].some((name) => used.has(name));
-}
-
-/** What an existing check file loses, or null if it only gains tests. */
-export function weakened(before, after) {
-  let old;
-  let now;
+function sameChecks(before, after) {
   try {
-    old = parseAst(before).body;
-    now = parseAst(after).body;
+    return code(before) === code(after);
   } catch {
-    return 'cannot be compared';
+    return false;
   }
-  const used = names(old);
-  let kept = 0;
-  for (const node of now) {
-    if (kept < old.length && plain(node) === plain(old[kept])) kept++;
-    else if (!harmless(node, used)) return 'changes existing code';
-  }
-  return kept < old.length ? 'changes or removes existing code' : null;
 }
 
-/** Commands of the checks that change, other than adding more steps at the end. */
-export function commands(before, after) {
-  const old = JSON.parse(before).scripts ?? {};
-  let now;
-  try {
-    now = JSON.parse(after).scripts ?? {};
-  } catch {
-    return ['cannot be read'];
-  }
-  return [...new Set([...Object.keys(old), ...Object.keys(now)])].filter((name) => {
-    if (!COMMANDS.test(name)) return false;
-    if (!(name in old)) return /^(pre|post)/.test(name);
-    return now[name] !== old[name] && !now[name]?.startsWith(old[name] + ' && ');
-  }).map((name) => `the "${name}" command changes`);
+function commands(before, after) {
+  const read = (text) => {
+    try {
+      return JSON.parse(text).scripts ?? {};
+    } catch {
+      return {};
+    }
+  };
+  const [old, now] = [read(before), read(after)];
+  return [...new Set([...Object.keys(old), ...Object.keys(now)])]
+    .filter((name) => old[name] !== now[name] && (HOOKS.test(name) || (COMMANDS.test(name) && name in old)));
 }
 
 /** Reasons to ask for approval. Each file is { path, before, after }; null means that it does not exist. */
 export function review(files) {
   return files.flatMap(({ path, before, after }) => {
-    if (WHOLE.test(path)) return [`${path}: protected file`];
-    if (path === 'package.json') return commands(before ?? '{}', after ?? '').map((reason) => `${path}: ${reason}`);
-    if (!CHECKS.test(path) || before === null) return [];
+    if (SETUP.test(path)) return [`${path}: decides how the checks run`];
+    if (path === 'package.json') return commands(before, after).map((name) => `${path}: the "${name}" command changes`);
+    if (before === null || !(REQUIRED.test(path) || DIAGNOSTIC.test(path))) return [];
     if (after === null) return [`${path}: removed or renamed`];
-    const reason = weakened(before, after);
-    return reason ? [`${path}: ${reason}`] : [];
+    return REQUIRED.test(path) && !sameChecks(before, after) ? [`${path}: an existing check changes`] : [];
   });
 }
 
@@ -88,7 +57,7 @@ export function changes(base, head) {
   const files = [];
   for (let i = 0; i + 1 < fields.length; i += 2) {
     const [status, path] = [fields[i], fields[i + 1]];
-    const relevant = path === 'package.json' || CHECKS.test(path);
+    const relevant = path === 'package.json' || REQUIRED.test(path);
     const read = (commit) => (relevant ? git('show', `${commit}:${path}`) : '');
     files.push({ path, before: status === 'A' ? null : read(from), after: status === 'D' ? null : read(head) });
   }
@@ -100,7 +69,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const reasons = review(changes(base, head));
   const text = reasons.length
     ? ['These changes to the checks need the approval of the owner:', '', ...reasons.map((reason) => `- ${reason}`)].join('\n')
-    : 'No existing check is weakened.';
+    : 'No existing check is loosened.';
   console.log(text);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Guard for ${head}\n\n${text}\n`);
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `verdict=${reasons.length ? 'approval' : 'clear'}\n`);

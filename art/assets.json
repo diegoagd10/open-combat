@@ -267,6 +267,34 @@
       "seconds": 1.0,
       "loop": false
     },
+    "player.hurt.operador.1": {
+      "title": "Operador grunt 1",
+      "wav": "art/audio/zocalo/dano-operador-1.wav",
+      "mp3": "art/audio/zocalo/dano-operador-1.mp3",
+      "seconds": 0.3,
+      "loop": false
+    },
+    "player.hurt.operador.2": {
+      "title": "Operador grunt 2",
+      "wav": "art/audio/zocalo/dano-operador-2.wav",
+      "mp3": "art/audio/zocalo/dano-operador-2.mp3",
+      "seconds": 0.3,
+      "loop": false
+    },
+    "player.hurt.operador.3": {
+      "title": "Operador grunt 3",
+      "wav": "art/audio/zocalo/dano-operador-3.wav",
+      "mp3": "art/audio/zocalo/dano-operador-3.mp3",
+      "seconds": 0.5,
+      "loop": false
+    },
+    "player.death.operador": {
+      "title": "Operador death",
+      "wav": "art/audio/zocalo/muerte-operador.wav",
+      "mp3": "art/audio/zocalo/muerte-operador.mp3",
+      "seconds": 1.0,
+      "loop": false
+    },
     "match.hit": {
       "title": "Hit",
       "wav": "art/audio/zocalo/acierto.wav",

@@ -1,6 +1,6 @@
 # Open Combat audio
 
-Open [the sound bank](../../docs/planos/index.html#sonido) in the browser. The [inventory](../assets.json) contains 48 audio events and 32 visual references. [On Guard](../menu/README.md), the menu theme, is in `art/menu/`. All paths in the JSON start from the repository root.
+Open [the sound bank](../../docs/planos/index.html#sonido) in the browser. The [inventory](../assets.json) contains 52 audio events and 32 visual references. [On Guard](../menu/README.md), the menu theme, is in `art/menu/`. All paths in the JSON start from the repository root.
 
 ## Integration with Three.js and Vite
 
@@ -44,6 +44,7 @@ Reload times are counted from the start of the animation. Play a single full WAV
 
 - The files in `granadas` were synthesized for this project with [`sintetiza.py`](granadas/sintetiza.py), without recordings or samples.
 - The three Militar grunts and the death reaction come from one original Sound take (A v5). The four mono WAV files preserve the 48 kHz samples without the pauses between cues. Each has an MP3 preview.
+- The Operador clips use the same format. The B v2 death reaction combines two of the masked damage grunts with a lower pitch and a fading tail.
 - The 26 match audio files in the table were generated with ChatGPT's Sound, without external recordings or imitations. They include three instrumental pieces and six wordless grunts. The rail, movement and reload effects combine fragments of the takes from this session. Knocks, levels and fades were adjusted, with a crossfade between cycles for the heartbeat. The MP3 files were encoded from the stereo 16-bit, 48 kHz PCM WAV files.
 - Diego confirmed that the 18 original tracks came from ChatGPT. They are instrumental music, ambience and effects.
 - On Guard, the instrumental menu theme, was generated with the same sound tool, according to [its page](../menu/README.md). The same terms apply to it.

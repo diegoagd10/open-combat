@@ -39,6 +39,7 @@ export class Board {
     get('feed').replaceChildren();
     get('names').replaceChildren();
     get('teams').replaceChildren();
+    get('teams').classList.toggle('crowded', match.size > 4);
     this.badges.clear();
     this.labels.clear();
     this.notices = [];
@@ -150,7 +151,7 @@ export class Board {
     if (watched) put('watching', `Watching ${watched.name} · ${Math.ceil(watched.health)} health · click to switch`);
     else {
       const next = match.team(player.team).filter(({ dead, lives }) => dead !== null && lives > 0).sort((a, b) => b.dead! - a.dead!)[0];
-      put('watching', next && next !== player ? `Nobody standing. ${next.name} respawns in ${this.left(next)} s` : 'Nobody standing on your team');
+      put('watching', next && next !== player ? `Nobody standing. ${next.name} respawns in ${this.left(next)} s` : match.size === 1 ? '' : 'Nobody standing on your team');
     }
     const returning = player.lives > 0;
     show('count', returning);

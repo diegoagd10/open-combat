@@ -41,6 +41,8 @@ p { margin: 0 }
   text-align: center;
   font: normal bold 14px monospace;
 }
+.crowded .team { gap: 4px }
+.crowded .team i { width: 26px }
 .team i.down { opacity: .55 }
 .team i.out { opacity: .25; text-decoration: line-through }
 .red { --team: var(--cyan) }

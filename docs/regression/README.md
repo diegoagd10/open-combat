@@ -81,7 +81,7 @@ When it needs approval, `guard` is red and its Details list the changes. To appr
 
 Diego does this once in GitHub, with the guard already in main. Agents must not do it for them.
 
-1. **Trial.** Before locking main, open a pull request that edits an existing test. Check that `guard` is red, add the label and check that it turns green.
+1. **Trial.** Before locking main, open a pull request that edits an existing test. Check that `guard` is red, add the label and check that it turns green. Nobody has tried it from the GitHub phone app: if the guard takes the label off, add it in a browser.
 2. **Protection.** In [Rulesets](https://github.com/diegoagd10/open-combat/settings/rules), choose “New ruleset”, “Import a ruleset” and [main-ruleset.json](main-ruleset.json). Create it. It has no exceptions, not even for administrators. Merge commits still work.
 
 Pull requests that were open before the guard reached main have no `guard` result. They stay blocked until their next push.
@@ -93,7 +93,7 @@ Pull requests that were open before the guard reached main have no `guard` resul
 This keeps an agent from loosening a check by accident or for convenience. It does not stop one that sets out to cheat.
 
 - **An agent on Diego's computer can add the label.** `gh` is logged in there as Diego, and GitHub cannot tell them apart. The rule in [AGENTS.md](../../AGENTS.md) forbids it, and the pull request shows when the label was added. That login can also remove the ruleset. So can an agent that controls a browser where Diego is signed in.
-  - Optional: replace that login with a [fine-grained token](https://github.com/settings/personal-access-tokens/new) without Administration access, and it can no longer change the ruleset. It can still add the label, because opening pull requests needs the same access as labels.
+  - Optional: replace that login with a [fine-grained token](https://github.com/settings/personal-access-tokens/new) without Administration access, and it can no longer change the ruleset. It can still add the label, because opening pull requests needs the same access as labels. The token replaces the login for every project on that computer, so include each repository that agents use there. It also expires: `gh` stops until there is a new one.
 - **The game code runs inside the tests,** and so do new tests. Code written to fool them can do it without asking.
 - **A false `guard` result.** A pull request that touches `.github/` could add a workflow that reports it. The real one still asks, but GitHub may accept the false one. Before merging a pull request that touches `.github/`, check that Diego added the label.
 - **New tests can be useless.** The guard protects the ones that exist and does not judge the new ones.
@@ -102,7 +102,7 @@ Claude's cloud sessions act through the Claude GitHub App. Checked on 2026-12-26
 
 | Action | Result |
 | --- | --- |
-| Approve | Does not count. GitHub records the app in a label that the session adds, also when it shows Diego's name |
+| Approve | Does not count. GitHub recorded the app in all three ways that a session can add a label over REST, also when it shows Diego's name. GraphQL is not available there |
 | Change or disable the ruleset | Not allowed. The app has only read access to Administration, and changing it [requires](https://docs.github.com/en/rest/repos/rules) write access |
 
 ## Review the browser run

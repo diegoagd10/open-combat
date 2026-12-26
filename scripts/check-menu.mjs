@@ -100,6 +100,15 @@ try {
   assert.deepEqual([await page.locator('#size').inputValue(), await page.locator('#lives').inputValue()], ['4', '2']);
   assert.deepEqual(await page.locator('#size option').allTextContents(), ['1 vs 1', '2 vs 2', '4 vs 4', '8 vs 8']);
   assert.deepEqual(await page.locator('#lives option').allTextContents(), ['1', '2', '3', '4', '5']);
+  assert.deepEqual(await page.locator('#mode option').allTextContents(), ['Team combat', 'Capture the flag', 'Hotspot']);
+  for (const [mode, brief] of [['bandera', /rival flag/], ['punto', /zone/]]) {
+    await page.locator('#mode').selectOption(mode);
+    assert(await page.locator('#lives').isHidden(), 'Lives are offered in a mode without them');
+    assert.match(await page.locator('#brief').textContent(), brief);
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('open-combat.partida')).mode), mode);
+  }
+  await page.locator('#mode').selectOption('combate');
+  assert(await page.locator('#lives').isVisible());
   await page.locator('#size').selectOption('8');
   await page.locator('#lives').selectOption('5');
   await page.locator('#team').selectOption('serpiente');

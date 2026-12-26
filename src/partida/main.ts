@@ -12,12 +12,15 @@ import { MAP_SIZE, ZONES, buildMap } from '../zocalo';
 import { Armory } from './armas';
 import type { Fighter } from './combatiente';
 import { ShoulderCamera } from './camara';
-import { BLAST, PINATA, RULES, SKILLS, SWAP, TEAMS, VIEW, WEAPONS } from './datos';
+import { BLAST, CAPTURE, MODES, PINATA, RULES, SKILLS, SWAP, TEAMS, VIEW, WEAPONS } from './datos';
 import { Controls } from './entrada';
 import { Blasts } from './estallidos';
 import { Figure, Kit } from './figura';
+import type { FlagNews } from './modos';
+import { Props } from './objetivos';
 import { Match, TICK, type MatchEvent } from './partida';
 import { Plan } from './plano';
+import type { HotspotObjective } from './punto';
 import { Routes, mapSignature } from './rutas';
 import routesUrl from './rutas.bin?url';
 import { Solids, type Point } from './solidos';
@@ -42,7 +45,7 @@ const settings = readSettings();
 const choice = readChoice();
 const quality = settings.quality as Quality;
 get('layout').textContent = settings.layout;
-const kicker = `${choice.size} VS ${choice.size} MATCH`;
+const kicker = choice.mode === 'combate' ? `${choice.size} VS ${choice.size} MATCH` : `${MODES[choice.mode].label.toUpperCase()} · ${choice.size} VS ${choice.size}`;
 get('kicker').textContent = kicker;
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -65,7 +68,8 @@ const armory = new Armory();
 const particles = new Particles();
 const flashes = Array.from({ length: 6 }, (_, i) => new MuzzleFlash(particles, i === 0));
 const blasts = new Blasts(particles, solids);
-scene.add(particles.root, blasts.root, ...flashes.map(({ root }) => root));
+const props = new Props();
+scene.add(props.root, particles.root, blasts.root, ...flashes.map(({ root }) => root));
 
 let routes: Routes;
 let kits: Record<'luz' | 'patron', Kit>;
@@ -91,6 +95,7 @@ function begin(): void {
     team: choice.team,
     weapons: choice.weapons,
     difficulty: choice.difficulty,
+    mode: choice.mode,
     size: choice.size,
     lives: choice.lives,
     south: choice.played % 2 === 1,
@@ -100,6 +105,7 @@ function begin(): void {
   for (const { root } of figures.values()) scene.add(root);
   for (const figure of figures.values()) figure.hold(blasts.make());
   blasts.begin();
+  props.begin(match.objective);
   shaken = deaf = 0;
   watched = null;
   killer = '';
@@ -168,12 +174,64 @@ function burst(event: Extract<MatchEvent, { type: 'burst' }>): void {
   thud(position);
 }
 
+function report({ news, team, fighter }: Extract<MatchEvent, { type: 'news' }>): void {
+  const { player, objective } = match!;
+  if (news === 'moved') {
+    board.now(`The hotspot moved: ${(objective as HotspotObjective).zone.name}`, 2.6);
+    sounds.play('inicio', 0.6);
+    return;
+  }
+  if (news === 'seized') {
+    board.now(team === player.team ? 'Your team has the zone' : 'They have the zone', 1.8);
+    sounds.play(team === player.team ? 'regreso' : 'aliado', 0.8);
+    return;
+  }
+  const own = team === player.team;
+  const me = fighter === player;
+  const name = fighter?.name ?? '';
+  const texts: Record<FlagNews, string> = {
+    taken: own ? `${name} took your flag. Recover it` : me ? 'You have the flag. Take it to your base' : `${name} has their flag`,
+    dropped: own ? 'Your flag is on the ground. Take it home' : 'Their flag is on the ground',
+    planted: own ? 'They have your flag. Take it back' : `Hold their flag for ${CAPTURE.hold / 60} minutes`,
+    rescued: own ? (me ? 'You have your flag. Take it home' : `${name} is bringing your flag home`) : `${name} took their flag back. Stop them`,
+    recovered: own ? (me ? 'You recovered your flag' : `${name} recovered your flag`) : 'They recovered their flag',
+    returned: own ? 'Your flag is back at your base' : 'Their flag is back at their base',
+  };
+  board.now(texts[news], 2.6);
+  const good = own === (news === 'recovered' || news === 'rescued' || news === 'returned' || news === 'dropped');
+  sounds.play(good ? 'regreso' : 'aliado', 0.8);
+}
+
+function showMarks(): void {
+  const { objective, player } = match!;
+  const kept = new Set<string>();
+  if (objective && match!.phase !== 'over') {
+    const spot = new THREE.Vector3();
+    const width = window.innerWidth / 2;
+    const height = window.innerHeight / 2;
+    for (const mark of objective.marks(player)) {
+      const [x, y, z] = mark.point;
+      spot.set(x, y + 3.1, z);
+      const distance = Math.hypot(x - player.body.x, z - player.body.z);
+      const behind = spot.clone().applyMatrix4(camera.matrixWorldInverse).z > 0;
+      spot.project(camera);
+      let sx = spot.x * (behind ? -1 : 1);
+      let sy = behind ? -1 : -spot.y;
+      const excess = Math.max(Math.abs(sx) / 0.92, Math.abs(sy) / 0.72, behind ? 1 : 0);
+      if (excess > 1) [sx, sy] = [sx / excess, sy / excess];
+      kept.add(mark.id);
+      board.pin(mark, { x: width * (1 + sx), y: height * (1 + sy) }, distance);
+    }
+  }
+  board.unpin(kept);
+}
+
 function react(event: MatchEvent): void {
   const { player } = match!;
   switch (event.type) {
     case 'start':
       sounds.play('inicio');
-      board.now('Fight!', 1.4);
+      board.now(MODES[match!.objective?.name ?? 'combate'].cry, 1.4);
       break;
     case 'shot': {
       shot(event);
@@ -223,6 +281,7 @@ function react(event: MatchEvent): void {
       controls.face(player.look.yaw);
       shoulder.cut();
       sounds.play('regreso');
+      if (match!.objective) break;
       board.now(livesLeft(player.lives), 2.5);
       if (player.lives === 1) sounds.play('ultima', 0.9, 0.6);
       break;
@@ -239,6 +298,9 @@ function react(event: MatchEvent): void {
       break;
     case 'burst':
       burst(event);
+      break;
+    case 'news':
+      report(event);
       break;
     case 'lastStand':
       if (match!.size === 1) break;
@@ -424,7 +486,7 @@ function advance(): void {
 
 function tellTime(): void {
   const { player, phase, time } = match!;
-  const left = phase === 'countdown' ? Math.ceil(-time) : player.alive || !player.lives ? Infinity : board.left(player);
+  const left = phase === 'countdown' ? Math.ceil(-time) : player.alive || !player.lives ? Infinity : board.left(match!, player);
   if (left < counted && left > 0) {
     if (phase === 'countdown') board.now(String(left), 0.9);
     if (left <= 5) sounds.play('pulso', 0.6);
@@ -470,6 +532,7 @@ function frame(seconds: number): void {
     }
     placeCamera(seconds);
     deaf = Math.max(0, deaf - seconds);
+    props.update(match.objective, figures, camera.position, seconds);
     blasts.aim(match.player);
     blasts.update(match.projectiles, seconds, rest / TICK, camera.position);
     dangers();
@@ -487,8 +550,10 @@ function frame(seconds: number): void {
     board.update(match, seconds);
     board.waiting(match, (match.player.dead ?? 0) < FALL_VIEW, watched, killer);
     showNames();
+    showMarks();
+    board.goal(match);
     plan.open = controls.plan;
-    plan.update(match.player, match.team(match.player.team));
+    plan.update(match.player, match.team(match.player.team), match.objective?.marks(match.player) ?? []);
     const score = get('score');
     if (score.hidden === controls.score) score.hidden = !controls.score;
     if (controls.score) score.replaceChildren(board.table(match));
@@ -524,7 +589,7 @@ function results(): void {
   controls.stop();
   const minutes = `${Math.floor(time / 60)}:${String(Math.floor(time % 60)).padStart(2, '0')}`;
   const title = winner === null ? 'Draw' : winner === player.team ? 'Victory' : 'Defeat';
-  const text = winner === null ? 'The last two went down at the same time.' : `${TEAMS[winner].label} won in ${minutes}.`;
+  const text = winner === null ? (match!.objective ? 'Nobody held on longer.' : 'The last two went down at the same time.') : `${TEAMS[winner].label} won in ${minutes}.`;
   choice.played++;
   saveChoice(choice);
   get('results').replaceChildren(board.table(match!));
@@ -586,8 +651,10 @@ async function load(): Promise<void> {
   view.ready();
   progress.hidden = true;
   const { team, difficulty, weapons, size, lives } = choice;
+  const count = lives === 1 ? 'one life' : `${lives} lives`;
+  const rules = choice.mode === 'combate' ? `${size === 1 ? 'You both have' : 'Everyone has'} ${count}.` : MODES[choice.mode].brief;
   const pair = weapons.map((name) => WEAPONS[name].label).join(' and ');
-  panel(kicker, 'Zócalo', `You play for ${TEAMS[team].label} with ${pair}. Difficulty: ${SKILLS[difficulty].label.toLowerCase()}. ${size === 1 ? 'You both have' : 'Everyone has'} ${lives === 1 ? 'one life' : `${lives} lives`}.`, 'Start', true);
+  panel(kicker, 'Zócalo', `You play for ${TEAMS[team].label} with ${pair}. Difficulty: ${SKILLS[difficulty].label.toLowerCase()}. ${rules}`, 'Start', true);
   automatic = true;
   document.body.dataset.ready = 'true';
 }

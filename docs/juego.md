@@ -11,10 +11,11 @@ Everything that does not say “decided” is a proposal.
 
 - Team versus team combat in the Zócalo, with bots: El Patrón's narcos against Luz's good guys. Multiplayer is left for later.
 - Before playing you choose 1 vs 1, 2 vs 2, 4 vs 4 or 8 vs 8. It is you and bots against bots, and it starts at 4 vs 4.
-- You also choose from one to five lives for everyone. It starts at two. The surviving team wins.
-- When you die you watch your teammates for 30 s, and then respawn.
+- There are three modes: Team combat, [Capture the flag](#capture-the-flag) and [Hotspot](#hotspot). Diego played the last two as prototypes and approved them on 2026-12-26.
+- In Team combat you also choose from one to five lives for everyone. It starts at two. The surviving team wins.
+- When you die you watch your teammates, and then respawn: after 30 s in Team combat, 12 s in Capture the flag and 8 s in Hotspot.
 - Health recovers on its own after 30 s without taking damage.
-- There is no time limit. The match ends when one team is eliminated.
+- Team combat has no time limit. The match ends when one team is eliminated.
 - Your teammates' bullets do not hurt you.
 - The teams are told apart by their character: the narcos are El Patrón and the good guys are Luz.
 - For now there are no pickups or medkits.
@@ -31,6 +32,8 @@ Everything that does not say “decided” is a proposal.
 
 The story is already in the document: after the blackout, Luz's faction, The Grid, and El Patrón's, The Serpent, fight over the city center's power.
 
+This table is for Team combat. The other two modes change only what their sections say.
+
 | Rule | Value |
 |---|---|
 | Teams | The Grid, with Luz, against The Serpent, with El Patrón. **Decided** |
@@ -44,11 +47,40 @@ The story is already in the document: after the blackout, Luz's faction, The Gri
 | The last two go down at the same time | Draw |
 | Friendly fire | Does no damage. **Decided** |
 
-- **How it starts:** in “New match” you choose the players, the lives, a team, two of the three weapons and a difficulty. Free roam is kept as a separate option.
+- **How it starts:** in “New match” you choose the mode, the players, the lives in Team combat, a team, two of the three weapons and a difficulty. Free roam is kept as a separate option.
 - **Starting points:** each team has its own, about 120 m from the other's, at these [coordinates](#start-and-respawn-points).
 - **Respawning:** a point more than 30 m from any rival and out of their sight is used, preferably near a teammate. If none qualifies, the one farthest from the rivals. All 16 are in the [list](#start-and-respawn-points).
-- **So the match does not stall:** the bots always [go looking](#bots) for the other team. Also, when a team has only one person left and no lives to use, the screen shows which zone they are in every 15 s.
-- **At the end:** who won, and everyone's takedowns and lives, with “Play again” and “Back to menu”.
+- **So Team combat does not stall:** the bots always [go looking](#bots) for the other team. Also, when a team has only one person left and no lives to use, the screen shows which zone they are in every 15 s.
+- **At the end:** who won, and everyone's takedowns and lives, flags or time in the zone, with “Play again” and “Back to menu”.
+
+### Capture the flag
+
+Take the rival flag to your base and hold it there for two minutes. The rules are **decided**; the numbers are in `CAPTURE`, in `src/partida/datos.ts`.
+
+| Rule | Value |
+|---|---|
+| Taking it | By touching it at the rival base. It is planted beside your own flag on arrival |
+| Your flag is away | Your team can only recover it. The rival flag stays locked until yours is back, so only one flag is in play |
+| Recovering it | Touch it and carry it home. It counts on arrival |
+| The two minutes | They stop while the owners carry the flag, go on if it is planted again and start over once it gets home |
+| The carrier goes down | The flag stays on the ground. Either team can pick it up, and it goes back by itself after 30 s |
+| Carrying | You can shoot, and you sprint at 7 m/s instead of 7.5 |
+| Lives and respawn | No limit. You respawn after 12 s, near your base |
+| Time limit | 10 minutes. The team with the longest hold wins, and it is a draw if they are equal |
+
+The bases are at `95, 42` and `95, 161`, and the teams switch sides every match.
+
+### Hotspot
+
+Hold the zone to score. The first team with two minutes wins. The numbers are in `HOTSPOT` and the zones in `HOTSPOTS`, in `src/partida/datos.ts`.
+
+| Rule | Value |
+|---|---|
+| Scoring | One second for each second your team is alone in the zone. With rivals inside, nobody scores |
+| The zone | A circle with a 6 m radius. It moves every minute, and the next one shows 10 s before |
+| Order | Flagpole `82, 98` · Palacio `158, 100` · Ofrenda `119, 102` · West street `46, 98` · Portales `20, 97` |
+| Lives and respawn | No limit. You respawn after 8 s, at a point chosen for each zone and side |
+| Time limit | 10 minutes. The team with more time wins, and it is a draw if they are equal |
 
 ### Start and respawn points
 
@@ -234,10 +266,11 @@ The bots follow the same rules as you: health, speed, damage, ammo and reload ti
 
 - **Center:** a crosshair that opens with the spread, a marker on a hit, a different one on a takedown, and a blocked shot warning.
 - **Edge:** the [red ring](#red-ring) when you are shot.
-- **Bottom left:** health and the lives you have left.
+- **Bottom left:** health and, in Team combat, the lives you have left.
 - **Bottom right:** weapon, bullets in the magazine, with no reserve number, and the holstered weapon. A reload reminder below a quarter of the magazine. Next to them, the Piñatas left.
 - **Around the center:** an arrow and the distance to a Piñata that can hurt you, less than 8 m away.
-- **Top center:** everyone on each team with their lives.
+- **Top center:** in Team combat, everyone on each team with their lives. In the other modes, each team's clock, what it is doing, the time left and, in Hotspot, when the zone moves.
+- **Objectives:** a marker with the distance to each flag or zone, also on the map. While your flag is away, the rival one says “Locked: recover yours first”, and a notice explains it when you get close.
 - **Top right:** the last four takedowns.
 - **Teams:** rivals are recognized by their character. Your teammates have their name above them. The Grid uses cyan and The Serpent magenta, as in the art.
 
@@ -392,6 +425,7 @@ The match lives in `src/partida` and is opened from the menu, in “New match”
 - **Bots:** they prefer their main weapon and switch when the distance does not suit it. If something stops them, they follow the route point by point.
 - **Teammates:** the bots go around you at 1.2 m, and nobody passes through anyone. If you bump into one, it moves out of the way. If a teammate ends up between the camera and your character, it is not drawn at that moment.
 - **8 vs 8** runs slower than 4 vs 4. With everyone on screen in the plaza, at 1080p on the RTX 4060 Ti, it goes from 115 to 91 FPS on Medium, from 106 to 92 on High and from 62 to 52 on Ultra. In bot-only matches with two lives on Normal, 1 vs 1 lasted from 1.5 to 3 minutes and 8 vs 8 from 4 to 7.
+- **Capture the flag and Hotspot:** in matches between bots on Normal, half of those of Capture the flag ended in about 5 minutes at 4 vs 4 and 6 at 8 vs 8. In 1 vs 1, about half reached the 10 minutes. Half of those of Hotspot ended in about 5 minutes, and the team that starts in the south won slightly more.
 - **Music and effects** have separate volumes in Options.
 - The [night map benchmark](../scripts/medir-mapa.mjs) measures a different workload from the [44-second match](https://github.com/diegoagd10/open-combat/pull/50). It times close-range combat with all eight characters on screen across six runs per location. On Medium at 1080p, the RTX 4060 Ti reached 116.4 FPS in the plaza, 112.0 at the Catedral and 116.2 at the Sagrario. [Full results and bot timing](../art/models/rendimiento/README.md#combat-at-1080p).
 - [Scene budget](../art/models/rendimiento/README.md#scene-check) with all eight characters on Medium. The plaza peaked at 987,170 triangles with shadows. Across 20 locations, the peaks were 1,113,039 triangles with shadows and 250 draw calls excluding shadows. A [separate search over 986 camera positions](../art/models/rendimiento/camaras.csv) found a peak of 1,184,120 triangles. Characters and weapons use their light models for shadows. The map casts shadows from solid volumes inside the moon’s view.
@@ -405,6 +439,8 @@ The match lives in `src/partida` and is opened from the menu, in “New match”
 | The map | `node scripts/rutas.mjs`, so the bots know it |
 | `luz.glb`, `patron.glb` or a weapon | `node scripts/aligerar.mjs`, which remakes the light copies in `art/modelos/juego` |
 | Any rule | `node scripts/check-partida.mjs`, which plays six matches of all four sizes without a screen and one in Chromium |
+| Capture the flag | `node scripts/check-bandera.mjs`, which checks its rules and plays five matches between bots |
+| Hotspot | `node scripts/check-punto.mjs`, which does the same with its own |
 | The Piñata or how the bots use it | `node scripts/check-granadas.mjs`, which checks 900 throws, the damage, the fleeing and five matches between bots |
 
 ### Still missing
@@ -419,4 +455,4 @@ The match lives in `src/partida` and is opened from the menu, in “New match”
 
 ## Outside the first version
 
-Multiplayer, pickups, medkits, other grenades, melee, driving vehicles, other maps, other modes, phone and gamepad.
+Multiplayer, pickups, medkits, other grenades, melee, driving vehicles, other maps, phone and gamepad.

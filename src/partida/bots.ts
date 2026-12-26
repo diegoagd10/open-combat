@@ -2,6 +2,7 @@ import type { Side } from '../dodge';
 import { still, type Fighter } from './combatiente';
 import { BLAST, PATROL, PINATA, SENSES, WEAPONS } from './datos';
 import { solveLob, type Projectile } from './granadas';
+import type { Order } from './modos';
 import type { Match } from './partida';
 import type { Path } from './rutas';
 import type { Point } from './solidos';
@@ -31,6 +32,10 @@ const LOB_WAIT = 11;
 const LOB_NEAR = 7;
 const LOB_FAR = 21;
 const LOB_MISS = 2.2;
+const MOVED = 7;
+const HEARD_BUSY = 20;
+const DUEL = 10;
+const GRAB = 4;
 const HALF_SIGHT = (SENSES.angle / 2) * (Math.PI / 180);
 const RADIANS = Math.PI / 180;
 
@@ -69,6 +74,9 @@ export class Brain {
   private lobIn = 2;
   private lobbed = -Infinity;
   private asking = false;
+  private order: Order | null = null;
+  private headed: Point | null = null;
+  private rushing = false;
 
   constructor(
     private readonly self: Fighter,
@@ -87,13 +95,16 @@ export class Brain {
     this.covered = -Infinity;
     this.pending = false;
     this.anchorAge = this.frozen = 0;
+    this.order = this.headed = null;
+    this.rushing = false;
     this.fear = null;
     this.lobIn = 1 + this.index * 0.4;
   }
 
   hear([x, y, z]: Point): void {
     this.match.contact[this.self.team] = this.match.time;
-    if (this.state === 'attack' || this.state === 'cover' || this.state === 'flee') return;
+    if (this.state === 'attack' || this.state === 'cover' || this.state === 'flee' || this.rushing) return;
+    if (this.order && Math.hypot(x - this.self.body.x, z - this.self.body.z) > HEARD_BUSY) return;
     this.last = [x, y, z];
     this.enter('search');
   }
@@ -102,7 +113,7 @@ export class Brain {
     const { self, match } = this;
     match.contact[self.team] = match.time;
     this.last = [x, y, z];
-    if (this.state === 'patrol') this.enter('search');
+    if (this.state === 'patrol' && !this.rushing) this.enter('search');
     if (this.dodgeIn <= 0 && match.random() < 0.45) this.dodgeIn = 0.1 + match.random() * 0.2;
   }
 
@@ -115,9 +126,11 @@ export class Brain {
     if (this.endure(seconds)) return;
     if ((this.lookIn -= seconds) <= 0) {
       this.lookIn += LOOK_EVERY;
+      this.command();
       this.perceive();
     }
-    if (this.state === 'attack') this.attack(seconds);
+    if (this.rushing) this.rush();
+    else if (this.state === 'attack') this.attack(seconds);
     else if (this.state === 'cover') this.cover();
     else if (this.state === 'search') this.search();
     else this.patrol();
@@ -132,6 +145,38 @@ export class Brain {
     }
     if (this.dodgeIn < 0) this.dodgeIn = Math.min(0, this.dodgeIn + seconds / 3);
     this.unstick(seconds);
+  }
+
+  private command(): void {
+    const { self, match, index, target } = this;
+    this.order = match.objective?.order(self, index) ?? null;
+    const { order } = this;
+    const before = this.rushing;
+    this.rushing = false;
+    if (order?.urgent && this.state !== 'flee' && this.state !== 'cover') {
+      const { x, z } = self.body;
+      const duel = target?.alive && this.unseen < 0.6 && this.distance(target) < DUEL;
+      this.rushing = !duel || Math.hypot(order.point[0] - x, order.point[2] - z) < GRAB;
+    }
+    if (this.rushing === before) return;
+    if (this.rushing) this.enter('patrol');
+    this.path = this.headed = null;
+  }
+
+  private rush(): void {
+    const { order } = this;
+    if (!order) return;
+    this.head(order.point);
+    if (!this.path) this.turn(this.self.look.yaw, 0, 1 / 60, 6);
+    this.follow(true);
+  }
+
+  private head(point: Point): void {
+    const { headed } = this;
+    if (headed && Math.hypot(headed[0] - point[0], headed[2] - point[2]) > MOVED) this.path = null;
+    if (this.path || this.pending) return;
+    this.headed = point;
+    this.go(point);
   }
 
   private endure(seconds: number): boolean {
@@ -258,7 +303,7 @@ export class Brain {
       const dx = other.body.x - eye[0];
       const dz = other.body.z - eye[2];
       const distance = Math.hypot(dx, other.body.y - self.body.y, dz);
-      if (distance > SENSES.sight) continue;
+      if (distance > (match.objective && self.hurtAge > 2 ? match.objective.sight : SENSES.sight)) continue;
       const known = other === this.target && this.unseen < 1;
       if (!known && distance > 1.5 && Math.abs(wrap(Math.atan2(-dx, -dz) - self.look.yaw)) > HALF_SIGHT) continue;
       if (!match.solids.clear(eye, other.head) && !match.solids.clear(eye, other.chest)) continue;
@@ -281,11 +326,16 @@ export class Brain {
     this.unseen = 0;
     this.last = [best.body.x, best.body.y, best.body.z];
     match.contact[self.team] = match.time;
-    if (this.state === 'patrol' || this.state === 'search') this.enter('attack');
+    if (!this.rushing && (this.state === 'patrol' || this.state === 'search')) this.enter('attack');
   }
 
   private patrol(): void {
-    const { self, match } = this;
+    const { self, match, order } = this;
+    if (order) {
+      this.head(order.point);
+      this.follow(true);
+      return;
+    }
     const quiet = match.time - match.contact[self.team] > QUIET;
     if (!this.path && !this.pending) this.go(quiet ? this.nearRival() : this.zone());
     this.follow(quiet);

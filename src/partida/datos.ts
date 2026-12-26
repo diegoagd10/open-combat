@@ -101,6 +101,42 @@ export type Size = (typeof SIZES)[number];
 export const LIVES = [1, 2, 3, 4, 5] as const;
 export const STANDARD: { size: Size; lives: number } = { size: 4, lives: 2 };
 
+export const MODES = {
+  combate: { label: 'Team combat', brief: 'The surviving team wins.', cry: 'Fight!' },
+  bandera: { label: 'Capture the flag', brief: 'Take the rival flag to your base and hold it there for two minutes. If yours is away, bring it home first.', cry: 'Take their flag!' },
+  punto: { label: 'Hotspot', brief: 'Hold the zone alone to score. It moves every minute.', cry: 'Take the zone!' },
+} as const;
+export type ModeName = keyof typeof MODES;
+
+export const CAPTURE = {
+  hold: 120,
+  limit: 600,
+  lost: 30,
+  respawnWait: 12,
+  touch: 1.6,
+  warn: 5,
+  plantReach: 2.2,
+  trophy: 2.4,
+  rush: 22,
+  near: 3,
+  far: 14,
+  sight: 22,
+  shift: 7,
+};
+
+export const HOTSPOT = {
+  goal: 120,
+  limit: 600,
+  stay: 60,
+  preview: 10,
+  radius: 6,
+  sight: 40,
+  respawnWait: 8,
+  near: 0.5,
+  far: 4.5,
+  shift: 6,
+};
+
 export const RULES = {
   health: 100,
   recoveryWait: 30,
@@ -113,7 +149,7 @@ export const RULES = {
   lastStandNotice: 15,
 };
 
-export const SPEEDS = { jog: 4.3, sprint: 7.5, aimForward: 1.7, aimSide: 1.2, crouch: 1, busy: 1.7 };
+export const SPEEDS = { jog: 4.3, sprint: 7.5, aimForward: 1.7, aimSide: 1.2, crouch: 1, busy: 1.7, laden: 7 };
 export const CROUCH_DROP = 0.35;
 
 // Camera over the shoulder, in metres. `lens` is the vertical field of view, in degrees.
@@ -166,6 +202,18 @@ type Spot = readonly [x: number, z: number];
 export const STARTS: readonly [north: readonly Spot[], south: readonly Spot[]] = [
   [[96, 44], [92, 44], [99, 44], [104, 44], [92, 40], [96, 40], [100, 40], [104, 40]],
   [[95, 163], [92, 164], [98, 163], [101, 163], [93.5, 159], [96.5, 159], [99.5, 159], [102.5, 159]],
+];
+
+export const BASES: readonly [north: Spot, south: Spot] = [[95, 42], [95, 161]];
+
+export const LANES: readonly (Spot | null)[] = [null, [44, 90], [140, 90]];
+
+export const HOTSPOTS: readonly { name: string; spot: Spot; returns: readonly [north: readonly Spot[], south: readonly Spot[]] }[] = [
+  { name: 'Flagpole', spot: [82, 98], returns: [[[42, 65], [60, 42], [142, 65]], [[120, 135], [44, 154], [139, 150]]] },
+  { name: 'Palacio', spot: [158, 100], returns: [[[142, 65], [171, 63], [128, 42]], [[120, 135], [139, 150], [171, 137]]] },
+  { name: 'Ofrenda', spot: [119, 102], returns: [[[142, 65], [128, 42], [171, 63]], [[139, 150], [71, 135], [171, 137]]] },
+  { name: 'West street', spot: [46, 98], returns: [[[60, 42], [42, 65], [44, 18]], [[44, 154], [71, 135], [120, 135]]] },
+  { name: 'Portales', spot: [20, 97], returns: [[[60, 42], [42, 65], [44, 18]], [[44, 154], [71, 135], [120, 135]]] },
 ];
 
 export const RETURNS: readonly Spot[] = [

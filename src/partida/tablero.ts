@@ -1,6 +1,7 @@
 import { Aim, DamageRing } from '../efectos/pantalla';
 import type { Fighter } from './combatiente';
 import { RULES, TEAMS, THROW, WEAPONS, type TeamName } from './datos';
+import { clockFace, type Mark, type Objective } from './modos';
 import type { Match } from './partida';
 
 const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -23,6 +24,9 @@ function item(tag: string, text: string, className = ''): HTMLElement {
   return element;
 }
 
+
+const rival = (team: TeamName): TeamName => (team === 'red' ? 'serpiente' : 'red');
+
 export const livesLeft = (count: number) => (count === 1 ? '1 life left' : `${count} lives left`);
 
 export class Board {
@@ -30,12 +34,19 @@ export class Board {
   readonly ring = new DamageRing(get('damage'));
   private readonly badges = new Map<Fighter, HTMLElement>();
   private readonly labels = new Map<Fighter, HTMLElement>();
+  private readonly pins = new Map<string, HTMLElement>();
   private notices: { text: string; seconds: number }[] = [];
   private noticeLeft = 0;
 
   begin(match: Match): void {
     this.danger(null, 1);
-    const { player } = match;
+    const { player, objective } = match;
+    get('marks').replaceChildren();
+    this.pins.clear();
+    show('teams', !objective);
+    show('goal', objective !== null);
+    show('task', false);
+    show('lives', !objective);
     get('feed').replaceChildren();
     get('names').replaceChildren();
     get('teams').replaceChildren();
@@ -99,6 +110,52 @@ export class Board {
     }
   }
 
+  goal(match: Match): void {
+    const { objective, player } = match;
+    if (!objective) return;
+    const sections = get('goal').querySelectorAll('section');
+    for (const [i, team] of [player.team, rival(player.team)].entries()) {
+      const { clock, share, text, live } = objective.standing(team);
+      const [title, output, bar, small] = sections[i].children as unknown as HTMLElement[];
+      sections[i].className = `${team}${live ? ' live' : ''}`;
+      title.textContent = TEAMS[team].label;
+      output.textContent = clockFace(clock);
+      bar.style.transform = `scaleX(${share})`;
+      small.textContent = text;
+    }
+    get('goal').querySelector('time')!.textContent = clockFace(Math.max(0, objective.limit - Math.max(0, match.time)));
+    get('goal').querySelector('em')!.textContent = objective.remark;
+    this.task(objective, player);
+  }
+
+  private task(objective: Objective, player: Fighter): void {
+    const task = objective.task(player);
+    show('task', task !== null);
+    if (!task) return;
+    const [label, bar] = get('task').children as unknown as HTMLElement[];
+    label.textContent = task.text;
+    bar.style.transform = `scaleX(${Math.min(1, task.share)})`;
+  }
+
+  pin({ id, team, text, locked = false }: Mark, place: { x: number; y: number }, distance: number): void {
+    let pin = this.pins.get(id);
+    if (!pin) {
+      pin = item('span', '');
+      pin.append(item('b', ''), item('small', ''));
+      this.pins.set(id, pin);
+      get('marks').append(pin);
+    }
+    pin.className = `${team ?? ''}${locked ? ' locked' : ''}`;
+    pin.hidden = false;
+    pin.children[0].textContent = text;
+    pin.children[1].textContent = `${Math.round(distance)} m`;
+    pin.style.transform = `translate(${place.x}px, ${place.y}px) translate(-50%, -50%)`;
+  }
+
+  unpin(kept: ReadonlySet<string>): void {
+    for (const [id, pin] of this.pins) if (!kept.has(id)) pin.hidden = true;
+  }
+
   notice(text: string, seconds = 2.5): void {
     this.notices.push({ text, seconds });
   }
@@ -151,16 +208,16 @@ export class Board {
     if (watched) put('watching', `Watching ${watched.name} · ${Math.ceil(watched.health)} health · click to switch`);
     else {
       const next = match.team(player.team).filter(({ dead, lives }) => dead !== null && lives > 0).sort((a, b) => b.dead! - a.dead!)[0];
-      put('watching', next && next !== player ? `Nobody standing. ${next.name} respawns in ${this.left(next)} s` : match.size === 1 ? '' : 'Nobody standing on your team');
+      put('watching', next && next !== player ? `Nobody standing. ${next.name} respawns in ${this.left(match, next)} s` : match.size === 1 ? '' : 'Nobody standing on your team');
     }
     const returning = player.lives > 0;
     show('count', returning);
-    put('count', String(this.left(player)));
-    put('left', returning ? livesLeft(player.lives) : 'No lives left. Watch the end or press Esc to leave');
+    put('count', String(this.left(match, player)));
+    put('left', match.objective ? '' : returning ? livesLeft(player.lives) : 'No lives left. Watch the end or press Esc to leave');
   }
 
-  left(fighter: Fighter): number {
-    return Math.max(0, Math.ceil(RULES.respawnWait - (fighter.dead ?? 0)));
+  left(match: Match, fighter: Fighter): number {
+    return Math.max(0, Math.ceil(match.respawnWait - (fighter.dead ?? 0)));
   }
 
   label(fighter: Fighter, place: { x: number; y: number } | null): void {
@@ -186,11 +243,11 @@ export class Board {
     const table = document.createElement('table');
     for (const team of teams) {
       const head = table.insertRow();
-      for (const text of [TEAMS[team].label, 'Takedowns', 'Lives']) head.append(item('th', text));
+      for (const text of [TEAMS[team].label, 'Takedowns', match.objective?.tally ?? 'Lives']) head.append(item('th', text));
       for (const fighter of match.team(team)) {
         const row = table.insertRow();
         row.className = `${team}${fighter === match.player ? ' me' : ''}${fighter.out ? ' gone' : ''}`;
-        for (const text of [fighter.name, fighter.downs, fighter.lives]) row.insertCell().textContent = String(text);
+        for (const text of [fighter.name, fighter.downs, match.objective?.score(fighter) ?? fighter.lives]) row.insertCell().textContent = String(text);
       }
     }
     return table;

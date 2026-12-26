@@ -3,10 +3,12 @@ import { PLAYER_HEIGHT, move } from '../physics';
 import { Brain } from './bots';
 import { Fighter, type FighterEvent } from './combatiente';
 import {
-  BLAST, HITBOX, LOADOUTS, PINATA, RETURNS, RETURN_DISTANCE, RULES, SENSES, SKILLS, STANDARD, STARTS, TEAMS,
-  type Difficulty, type Size, type TeamName, type WeaponName,
+  BASES, BLAST, HITBOX, LOADOUTS, PINATA, RETURNS, RETURN_DISTANCE, RULES, SENSES, SKILLS, STANDARD, STARTS, TEAMS,
+  type Difficulty, type ModeName, type Size, type TeamName, type WeaponName,
 } from './datos';
 import { blastDamage, exposed, fly, reachTo, toss, type Projectile } from './granadas';
+import { FlagObjective, type News, type Objective } from './modos';
+import { HotspotObjective } from './punto';
 import { PathFinder, type Routes } from './rutas';
 import type { Point, Solids } from './solidos';
 
@@ -34,6 +36,7 @@ export type MatchEvent =
   | { type: 'respawn'; fighter: Fighter }
   | { type: 'lastStand'; fighter: Fighter }
   | { type: 'reveal'; fighter: Fighter }
+  | { type: 'news'; news: News; team: TeamName | null; fighter: Fighter | null }
   | { type: 'over'; winner: TeamName | null }
   | { type: FighterEvent; fighter: Fighter };
 
@@ -41,6 +44,7 @@ export interface Setup {
   team: TeamName;
   weapons: readonly [WeaponName, WeaponName];
   difficulty: Difficulty;
+  mode?: ModeName;
   size?: Size;
   lives?: number;
   south: boolean;
@@ -60,6 +64,7 @@ export class Match {
   readonly skill;
   readonly size: Size;
   readonly lives: number;
+  readonly objective: Objective | null;
   // Last moment when each team saw or heard a rival.
   readonly contact: Record<TeamName, number> = { red: 0, serpiente: 0 };
   events: MatchEvent[] = [];
@@ -81,7 +86,8 @@ export class Match {
     this.random = setup.random ?? Math.random;
     this.skill = SKILLS[setup.difficulty];
     this.size = setup.size ?? STANDARD.size;
-    this.lives = setup.lives ?? STANDARD.lives;
+    const mode = setup.mode ?? 'combate';
+    this.lives = mode === 'combate' ? (setup.lives ?? STANDARD.lives) : Infinity;
     this.paths = new PathFinder(routes);
     const own = setup.south ? 1 : 0;
     for (const team of [setup.team, rival(setup.team)]) {
@@ -99,9 +105,23 @@ export class Match {
       }
     }
     this.player = this.fighters[0];
+    const base = (side: number): Point => {
+      const [x, z] = BASES[side];
+      return [x, this.floor(x, z), z];
+    };
+    const homes = { [setup.team]: base(own), [rival(setup.team)]: base(1 - own) } as Record<TeamName, Point>;
+    this.objective = mode === 'bandera' ? new FlagObjective(this, homes) : mode === 'punto' ? new HotspotObjective(this, homes) : null;
   }
 
-  private floor(x: number, z: number): number {
+  get respawnWait(): number {
+    return this.objective?.respawnWait ?? RULES.respawnWait;
+  }
+
+  tell(news: News, team: TeamName | null, fighter: Fighter | null): void {
+    this.events.push({ type: 'news', news, team, fighter });
+  }
+
+  floor(x: number, z: number): number {
     const node = this.routes.nearest(x, 0.15, z);
     return node < 0 ? 0.15 : this.routes.y[node];
   }
@@ -336,7 +356,15 @@ export class Match {
 
   private referee(): void {
     for (const fighter of this.fighters) {
-      if (fighter.dead !== null && fighter.lives > 0 && fighter.dead >= RULES.respawnWait) this.respawn(fighter);
+      if (fighter.dead !== null && fighter.lives > 0 && fighter.dead >= this.respawnWait) this.respawn(fighter);
+    }
+    if (this.objective) {
+      const result = this.objective.advance(TICK);
+      if (!result) return;
+      this.phase = 'over';
+      this.winner = result === 'draw' ? null : result;
+      this.events.push({ type: 'over', winner: this.winner });
+      return;
     }
     const lost = (['red', 'serpiente'] as const).filter((name) => this.team(name).every(({ out }) => out));
     if (lost.length) {
@@ -377,7 +405,7 @@ export class Match {
       const danger = nearest(enemies, x, z);
       const taken = nearest([...friends, ...enemies], x, z) < 2;
       const hidden = danger > RETURN_DISTANCE && !taken && enemies.every((enemy) => !this.solids.clear(enemy.eye, top));
-      return { point: [x, y, z] as Point, danger, taken, hidden, company: friends.length ? nearest(friends, x, z) : -danger };
+      return { point: [x, y, z] as Point, danger, taken, hidden, company: this.objective?.returnCost(fighter, x, z) ?? (friends.length ? nearest(friends, x, z) : -danger) };
     });
     const safe = spots.filter(({ hidden }) => hidden);
     if (safe.length) return safe.reduce((a, b) => (b.company < a.company ? b : a)).point;

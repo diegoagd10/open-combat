@@ -2,6 +2,7 @@ import type { Box } from '../geometry';
 import { MAP_SIZE } from '../zocalo';
 import type { Fighter } from './combatiente';
 import { TEAMS } from './datos';
+import type { Mark } from './modos';
 
 const SCALE = 5;
 
@@ -43,10 +44,16 @@ export class Plan {
     this.canvas.hidden = !open;
   }
 
-  update(player: Fighter, team: readonly Fighter[]): void {
+  update(player: Fighter, team: readonly Fighter[], marks: readonly Mark[]): void {
     if (!this.open) return;
     const { paint } = this;
     paint.drawImage(this.base, 0, 0);
+    for (const { team: owner, text, locked, point: [x, , z] } of marks) {
+      paint.fillStyle = locked ? '#8b94a5' : owner ? `#${TEAMS[owner].color.toString(16).padStart(6, '0')}` : '#ffd166';
+      paint.fillRect(x * SCALE - 9, z * SCALE - 9, 18, 18);
+      paint.font = 'bold 18px system-ui';
+      paint.fillText(text, x * SCALE + 16, z * SCALE - 8);
+    }
     for (const fighter of team) {
       if (!fighter.alive) continue;
       paint.save();

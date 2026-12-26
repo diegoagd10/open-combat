@@ -133,6 +133,9 @@ p { margin: 0 }
   pointer-events: none;
 }
 table { border-collapse: collapse; min-width: min(420px,84vw) }
+.tables { display: flex; flex-wrap: wrap; gap: 0 28px }
+.tables table { min-width: min(340px,84vw) }
+#score .tables { flex-wrap: nowrap }
 th,td { padding: clamp(2px,.7vh,6px) 12px; text-align: right }
 th { color: #c7d3e4; font: bold 12px monospace }
 th:first-child,td:first-child { text-align: left }

@@ -1,6 +1,8 @@
 // Run with node scripts/check-partida.mjs. Plays whole matches without a screen and then one in Chromium.
 import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { PerspectiveCamera, Vector3 } from 'three';
 import { createServer } from 'vite';
@@ -241,6 +243,14 @@ async function movement() {
   for (let i = 0; i < 10; i++) player.step(1 / 60, solids.near(96, 128, 2.5));
   assert(shot() < 100, 'The protection lasts more than 2 s');
   console.log('Walls, reload while sprinting and 2 s of protection correct.');
+}
+
+function apart() {
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [fileURLToPath(import.meta.url), 'play'], { stdio: 'inherit' });
+    child.on('error', reject);
+    child.on('exit', (code) => (code === 0 ? resolve() : reject(new Error('The match in Chromium fails'))));
+  });
 }
 
 async function play() {
@@ -513,12 +523,30 @@ async function play() {
     }), crouched, `${key} without keyboard lock`);
     await other.keyboard.up(key);
   }
+  await other.evaluate(() => {
+    for (const fighter of prueba.match.team('serpiente')) {
+      fighter.lives = 1;
+      fighter.protection = 0;
+      if (fighter.alive) fighter.hurt(100, 0);
+      fighter.lives = 0;
+    }
+    for (let i = 0; i < 300; i++) prueba.frame(1 / 60);
+  });
+  assert.equal(await other.locator('#title').textContent(), 'Victory');
+  for (const [width, height] of [[1280, 720], [1366, 650], [1440, 780], [1920, 1080]]) {
+    await other.setViewportSize({ width, height });
+    for (const id of ['#title', '#go']) {
+      const { y, height: tall } = await other.locator(id).boundingBox();
+      assert(y >= 0 && y + tall <= height, `${id} is out of sight at ${width} x ${height}`);
+    }
+  }
   assert.deepEqual(errors, []);
   console.log('Walking, sprinting, jumping, crouching, dodging, shooting, reloading, switching, pausing, dying, reviving and winning correct.');
 }
 
 try {
-  await Promise.all([simulate(), crowd(), frame(), movement(), play()]);
+  if (process.argv[2] === 'play') await play();
+  else await Promise.all([simulate(), crowd(), frame(), movement(), apart()]);
 } finally {
   await browser?.close();
   await server.close();

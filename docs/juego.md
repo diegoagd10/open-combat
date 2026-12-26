@@ -374,7 +374,7 @@ Steps 1 to 7 are already built. The tuning in step 8 remains. What was decided w
 | 3 | Colibrí: firing, reloading, damage and test targets | The times and the damage match its table |
 | 4 | Jaguar, Garza and weapon switching | All three match their tables, in hand and holstered |
 | 5 | Start and respawn points, and a bot that walks, searches, attacks and takes cover | It reaches every zone and fights without seeing through walls |
-| 6 | Team match: two lives, red ring, watching your teammates, respawning, winning or losing, screen and menu | A full match is played, from start to result |
+| 6 | Team match: the size and the lives you choose, red ring, watching your teammates, respawning, winning or losing, screen and menu | A full match is played, from start to result |
 | 7 | The remaining animations, effects and screens, all the sounds, and night lighting | Every action is seen and heard |
 | 8 | Tuning of difficulty, weapons and performance | Diego plays it and approves it |
 

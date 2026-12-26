@@ -174,15 +174,22 @@ export class Board {
     return this.labels.keys();
   }
 
-  table(match: Match): HTMLTableElement {
+  table(match: Match): HTMLElement {
+    const teams = [match.player.team, match.player.team === 'red' ? 'serpiente' : 'red'] as TeamName[];
+    if (match.size <= 4) return this.rows(match, teams);
+    const pair = item('div', '', 'tables');
+    pair.append(...teams.map((team) => this.rows(match, [team])));
+    return pair;
+  }
+
+  private rows(match: Match, teams: readonly TeamName[]): HTMLTableElement {
     const table = document.createElement('table');
-    const { player } = match;
-    for (const team of [player.team, player.team === 'red' ? 'serpiente' : 'red'] as TeamName[]) {
+    for (const team of teams) {
       const head = table.insertRow();
       for (const text of [TEAMS[team].label, 'Takedowns', 'Lives']) head.append(item('th', text));
       for (const fighter of match.team(team)) {
         const row = table.insertRow();
-        row.className = `${team}${fighter === player ? ' me' : ''}${fighter.out ? ' gone' : ''}`;
+        row.className = `${team}${fighter === match.player ? ' me' : ''}${fighter.out ? ' gone' : ''}`;
         for (const text of [fighter.name, fighter.downs, fighter.lives]) row.insertCell().textContent = String(text);
       }
     }

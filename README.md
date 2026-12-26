@@ -43,6 +43,11 @@ Open the address shown in the terminal, usually http://localhost:5173.
 
 To build the final version: `npm run build`.
 
+## Testing gameplay
+
+Run `npm test` for a quick gameplay check or `npm run test:all` to include the build and Chromium.
+The [regression guide](docs/regression/README.md) covers replaying a failure, reviewing screenshots and measuring performance.
+
 ## Plans and concept art
 
 [docs/planos](docs/planos) has the floor plans, the section, the Palacio elevation and a video of the 3D model rotating.

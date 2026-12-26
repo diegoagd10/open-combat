@@ -4,7 +4,7 @@ Run `npm test` before and after a refactor. The fast suite runs the real match s
 
 | Command | Scope |
 | --- | --- |
-| `npm test` | Every `tests/*.test.mjs`: countdown, ammo, reload, cover, damage, respawn, victory, three seeded matches, 150 random action sequences and the guard |
+| `npm test` | Every `tests/*.test.mjs`: countdown, ammo, reload, cover, damage, respawn, victory, three seeded matches, 150 random action sequences, the map, the models and sounds, and the guard |
 | `npm run test:browser` | The browser run below and every `tests/browser/*.test.mjs`, after `npm run build` |
 | `npm run test:modes` | Rules of Capture the flag and Hotspot, and five bot matches of each |
 | `npm run test:all` | Fast suite, both modes, production build, browser gameplay, menus and return from a match |
@@ -46,6 +46,15 @@ SEQUENCE='{"setup":…,"actions":[…]}' node tests/sequences.test.mjs
 ```
 
 Pull requests always play the same 150. The nightly run plays 2,000 new ones and prints its first seed. To repeat them, use `SEQUENCES=2000 SEED=…`. The numbers of the rules are in `AGREED`, apart from the game's data. The players are moved without walking, and the bots do not think: the [replays](../../tests/replays.test.mjs) cover that. The real pause has its own [browser test](../../tests/browser/pause.test.mjs).
+
+## Map and assets
+
+A missing model or sound does not stop the match: the game shows boxes or stays silent. These tests make it visible.
+
+- [Map](../../tests/map.test.mjs): the bot routes in `rutas.bin` are the ones that today's map and physics give. Every start, respawn point, flag base, hotspot and patrol point can be reached on foot and left again. Every zone can be entered.
+- [Assets](../../tests/assets.test.mjs): every file that the code asks for exists, and every model opens. Each character has its bones and the whole list of animations, each weapon its muzzle and magazine, and everything placed on the map its near and far models. Each sound that the match plays is there and is audio.
+
+If the routes fail after changing the map or the physics, run `node scripts/rutas.mjs` and commit the file. Making them again takes about 20 s, the longest part of `npm test`. These tests do not check how a model looks or how a sound is heard.
 
 ## Protecting main
 

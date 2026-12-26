@@ -31,15 +31,16 @@ Add a gameplay scenario when fixing a bug. Reproduce the player's actions, check
 
 ## Random action sequences
 
-The [sequences](../../tests/sequences.mjs) press random keys for every player in the real match, in the three modes: shoot, aim, reload, switch, jump, hop, crouch, sprint, throw the Piñata and pause. They also move players next to a rival, a flag or the zone, so that something happens. After every step they compare the match with the agreed rules. For example:
+The [sequences](../../tests/sequences.mjs) press random keys for every player in the real match, in the three modes: shoot, aim, reload, switch, jump, hop, crouch, sprint, throw the Piñata and pause. They also move players next to a rival, a flag or the zone, so that something happens, and burst Piñatas beside players who have just returned. After every step they compare the match with the agreed rules. For example:
 
 - A round is one shot, and only a full reload returns them.
 - The dead do not shoot, throw or take damage. One death costs one life and returns once, after the agreed wait.
 - A Piñata bursts once, 3 s after the throw.
-- Only one flag is in play, and a contested zone scores for nobody.
+- Nothing hurts a protected player, and the first shot or throw ends the protection.
+- Only one flag is in play, and its two minutes start over when it gets home. A contested zone scores for nobody.
 - A finished match keeps its result.
 
-Each sequence comes from a seed, so it repeats exactly. When one fails, the test shortens it and prints a command that plays it again:
+Each sequence comes from a seed, so it repeats exactly. When one breaks a rule or crashes the game, the test names the seed, shortens the sequence and prints a command that plays it again:
 
 ```sh
 SEQUENCE='{"setup":…,"actions":[…]}' node tests/sequences.test.mjs

@@ -8,7 +8,8 @@ const { buildZocalo, MAP_SIZE } = await load('/src/zocalo.ts');
 const { Solids } = await load('/src/partida/solidos.ts');
 const { Routes } = await load('/src/partida/rutas.ts');
 const { Match } = await load('/src/partida/partida.ts');
-const { HOTSPOT, HOTSPOTS } = await load('/src/partida/datos.ts');
+const { HOTSPOTS } = await load('/src/partida/datos.ts');
+const AGREED = { goal: 120, limit: 600, stay: 60, preview: 10, respawnWait: 8 };
 const { buffer, byteOffset, length } = fs.readFileSync('src/partida/rutas.bin');
 const { routes } = Routes.decode(buffer.slice(byteOffset, byteOffset + length));
 const solids = new Solids(buildZocalo().filter((box) => box.solid), MAP_SIZE.width, MAP_SIZE.depth);
@@ -61,24 +62,26 @@ function rules() {
   game.me.hurt(100, 0);
   game.step(5);
   near(game.objective.held.serpiente, 5, 'A fallen fighter still contests the zone');
-  game.step(HOTSPOT.respawnWait - 4.5);
+  game.step(AGREED.respawnWait - 5.5);
+  assert(!game.me.alive, 'The fallen fighter respawns too soon');
+  game.step(1);
   assert(game.me.alive && game.me.lives === Infinity, 'The fallen fighter does not respawn');
   assert.deepEqual(game.news, ['seized', 'seized']);
 
   game = start();
   game.enter(game.me);
   const [first, second] = game.objective.zones;
-  game.step(HOTSPOT.stay - HOTSPOT.preview - 1);
+  game.step(AGREED.stay - AGREED.preview - 1);
   assert.equal(game.objective.next, null, 'The next zone shows too early');
   game.step(2);
   assert.equal(game.objective.next, second, 'The next zone does not show');
   assert.equal(game.objective.zone, first);
-  game.step(HOTSPOT.preview);
+  game.step(AGREED.preview);
   assert.equal(game.objective.zone, second, 'The zone does not move');
-  near(game.objective.held.red, HOTSPOT.stay, 'The old zone still scores');
+  near(game.objective.held.red, AGREED.stay, 'The old zone still scores');
   assert(game.news.includes('moved'));
   game.enter(game.me);
-  game.step(HOTSPOT.goal - HOTSPOT.stay - 1.5);
+  game.step(AGREED.goal - AGREED.stay - 1.5);
   assert.equal(game.match.phase, 'playing', 'It is won too early');
   game.leave(game.me);
   game.step(2);
@@ -90,11 +93,13 @@ function rules() {
   game.enter(game.foe);
   game.step(20);
   game.leave(game.foe);
-  game.step(HOTSPOT.limit - 19);
+  game.step(AGREED.limit - 21);
+  assert.equal(game.match.phase, 'playing', 'The time limit comes too soon');
+  game.step(2);
   assert.deepEqual([game.match.phase, game.match.winner], ['over', 'serpiente'], 'At the limit, the longest hold does not win');
 
   game = start();
-  game.step(HOTSPOT.limit + 1);
+  game.step(AGREED.limit + 1);
   assert.deepEqual([game.match.phase, game.match.winner], ['over', null], 'Without scoring it is not a draw');
   console.log('Scoring, contesting, moving, warning and winning correct.');
 }
@@ -107,7 +112,7 @@ function matches() {
       match.step();
       for (const event of match.events) if (event.type === 'news') count[event.news]++;
       match.events = [];
-      assert(match.time < HOTSPOT.limit + 1, 'The match does not end');
+      assert(match.time < AGREED.limit + 1, 'The match does not end');
     }
     const { red, serpiente } = match.objective.held;
     assert(red + serpiente > 0, `${size} vs ${size}: nobody scores`);

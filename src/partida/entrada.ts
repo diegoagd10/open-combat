@@ -1,4 +1,4 @@
-import { watchPage } from '../fullscreen';
+import { controlCrouches, watchPage } from '../fullscreen';
 import type { readSettings } from '../menu/settings';
 import { still, type Fighter, type Intent } from './combatiente';
 
@@ -117,8 +117,8 @@ export class Controls {
     intent.forward = down(this.forward) - down(['KeyS', 'ArrowDown']);
     intent.right = down(RIGHT) - down(this.left);
     intent.sprint = down(['ShiftLeft', 'ShiftRight']) === 1;
-    // Control crouches while it is held. C stays until it is pressed again, or until you jump or sprint.
-    const held = down(['ControlLeft', 'ControlRight']) === 1;
+    // Control crouches while it is held, where that cannot close the game. C stays until it is pressed again, or until you jump or sprint.
+    const held = controlCrouches && down(['ControlLeft', 'ControlRight']) === 1;
     if (held) intent.sprint = false;
     // Space alone waits a moment for A or D, because nobody presses both keys at exactly the same time.
     const jumping = this.jump > 0 && (intent.forward !== 0 || intent.right !== 0 || --this.jump === 0);

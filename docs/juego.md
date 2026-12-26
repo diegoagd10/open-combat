@@ -172,7 +172,7 @@ It stays close to the right shoulder, like Leon's in Resident Evil Requiem. **Re
 | Reload | R | R goes back to the start |
 | Switch weapons | Wheel, 1 or 2 | Wheel, 1 or 2 |
 | Sprint | Shift | Same |
-| Crouch | Ctrl while held, or C, which toggles | Same |
+| Crouch | Ctrl while held, or C, which toggles. Only C where Ctrl + W would close the game | Same |
 | Jump | Space | Same |
 | Hop to one side | A or D with Space | Same |
 | Switch teammate while waiting | Left or right click | Not available |
@@ -180,7 +180,7 @@ It stays close to the right shoulder, like Leon's in Resident Evil Requiem. **Re
 | Map | M | Aerial view without roofs |
 | Pause | Esc | Same |
 
-Ctrl + W closes the tab, so the game opens in full screen and locks the keyboard. Chrome, Edge and Opera allow it. The other browsers ask before closing, but Firefox closes anyway if W stays pressed, so there it is better to crouch with C. On a Mac the shortcut is Cmd + W, so Ctrl + W should not close anything. First person and the aerial view stay only in free roam, because the match is in third person and rivals would be visible from above. The match map shows your position and that of your teammates.
+Ctrl + W closes the tab, so the game opens in full screen and locks the keyboard. Chrome, Edge and Opera allow it. The other browsers ask before closing, but Firefox closes anyway if W stays pressed. So there only C crouches, and the help does not mention Ctrl. On a Mac the shortcut is Cmd + W, so Ctrl still crouches. First person and the aerial view stay only in free roam, because the match is in third person and rivals would be visible from above. The match map shows your position and that of your teammates.
 
 ## Bots
 

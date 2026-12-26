@@ -1,6 +1,7 @@
 // Control crouches while it is held, so W is pressed with it all the time, and Ctrl+W closes the tab.
 // Only a full screen page that locks the keyboard receives those keys. Chrome, Edge and Opera allow it.
-// In other browsers the game asks before closing (see watchPage).
+// In other browsers the game asks before closing (see watchPage), but Firefox closes anyway while W stays pressed.
+// So there only C crouches, except on a Mac, where the shortcut is Cmd+W.
 interface Keyboard {
   lock(): Promise<void>;
   unlock(): void;
@@ -10,6 +11,9 @@ interface Keyboard {
 // Inside a frame of another site, the parent is out of reach.
 const page = reachable(window.parent) ? window.parent : window;
 const { keyboard } = page.navigator as Navigator & { keyboard?: Keyboard };
+
+export const controlCrouches = Boolean(keyboard) || navigator.platform.startsWith('Mac');
+if (!controlCrouches) for (const help of document.querySelectorAll('[data-control]')) help.remove();
 
 function reachable(other: Window): boolean {
   try {

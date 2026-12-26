@@ -76,6 +76,7 @@ export class Match {
       for (let i = 0; i < RULES.size; i++) {
         const mine = team === setup.team && i === 0;
         const fighter = new Fighter(this.fighters.length, team, mine && setup.human ? 'You' : TEAMS[team].names[i], mine ? setup.weapons : LOADOUTS[i]);
+        fighter.human = mine && setup.human;
         const [x, z] = STARTS[side][i];
         fighter.place(x, this.floor(x, z), z, side ? 0 : Math.PI);
         fighter.heard = (type) => this.events.push({ type, fighter });

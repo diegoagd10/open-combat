@@ -3,22 +3,16 @@ import { createServer } from 'vite';
 
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
 try {
-  const { DODGE, Dodge, DoubleTap } = await server.ssrLoadModule('/src/dodge.ts');
+  const { DODGE, Dodge, HOP } = await server.ssrLoadModule('/src/dodge.ts');
   const { move, PLAYER_RADIUS } = await server.ssrLoadModule('/src/physics.ts');
   const { buildZocalo, SPAWN } = await server.ssrLoadModule('/src/zocalo.ts');
   const box = (x, y, z, width, height, depth) => ({ x, y, z, width, height, depth, yaw: 0, solid: true });
   const floor = box(0, -0.5, 0, 100, 1, 100);
   const start = () => ({ x: 0, y: 0, z: 0, verticalSpeed: 0, grounded: true });
 
-  const taps = new DoubleTap();
-  const tap = (dodge, side, seconds, heading, body) => {
-    if (taps.tap(side, seconds)) dodge.start(side, heading, body);
-  };
-
   function run(body, solids, fps, side, heading = 0) {
     const dodge = new Dodge();
-    tap(dodge, side, 1, heading, body);
-    tap(dodge, side, 1 + DODGE.tapWindow * 0.8, heading, body);
+    dodge.start(side, heading, body);
     assert(dodge.active);
     let highest = body.y;
     let time = 0;
@@ -45,30 +39,29 @@ try {
   }
 
   const body = start();
-  const dodge = new Dodge();
-  tap(dodge, 1, 1, 0, body);
-  tap(dodge, 1, 1 + DODGE.tapWindow + 0.05, 0, body);
-  assert(!dodge.active);
-  taps.forget();
-  tap(dodge, 1, 2, 0, body);
-  tap(dodge, -1, 2.1, 0, body);
-  assert(!dodge.active);
-  dodge.reset();
-  taps.forget();
-  tap(dodge, 1, 2, 0, { ...body, grounded: false });
-  tap(dodge, 1, 2.1, 0, { ...body, grounded: false });
-  assert(!dodge.active);
+  assert(!new Dodge().start(1, 0, { ...body, grounded: false }));
 
   const { dodge: used } = run(start(), [floor], 60, 1);
   used.rest(DODGE.cooldown - 0.1);
-  tap(used, 1, 5, 0, body);
-  tap(used, 1, 5.1, 0, body);
-  assert(!used.active);
+  assert(!used.start(1, 0, body));
   used.rest(0.11);
-  taps.forget();
-  tap(used, 1, 6, 0, body);
-  tap(used, 1, 6.1, 0, body);
-  assert(used.active);
+  assert(used.start(1, 0, body));
+
+  // The player's hop has no wait and does not brake first.
+  const hop = new Dodge();
+  for (let i = 0; i < 5; i++) {
+    assert(hop.hop(1, 0, body, 4.3), `Hop ${i + 1} does not start`);
+    assert(!hop.hop(1, 0, body, 4.3));
+    let slowest = Infinity;
+    while (hop.active) {
+      const { x } = hop.advance(1 / 60, body);
+      move(body, x, 0, 1 / 60, [floor]);
+      if (!hop.landed) slowest = Math.min(slowest, x);
+    }
+    assert(slowest >= 4.3 && hop.elapsed >= DODGE.duration - 0.05, `Hop: ${slowest} m/s`);
+    assert(body.grounded);
+  }
+  assert(HOP.duration < DODGE.duration);
 
   const solids = buildZocalo().filter((item) => item.solid);
   const straight = solids.filter((item) => item.yaw === 0);

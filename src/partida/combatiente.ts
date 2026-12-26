@@ -5,6 +5,13 @@ import { CHARACTERS, CROUCH_DROP, RULES, SPEEDS, SWAP, TEAMS, WEAPONS, type Char
 import type { Point } from './solidos';
 
 const TURN = 14;
+// Share of the asked speed that is left along a wall. Below the first value the fighter stops, above the second it slides freely.
+const SLIDE = [0.18, 0.59] as const;
+// How far the body may turn from where the player wants to go to where a wall takes it.
+const LEAN = 40 * (Math.PI / 180);
+const REACH = 0.45;
+// A hop asked for a little early waits until the ground is reached.
+const EARLY = 0.25;
 const READY = 0.9;
 const MEMORY = 64;
 const RADIANS = Math.PI / 180;
@@ -53,6 +60,12 @@ export class Fighter {
   intent = still();
   facing = 0;
   slot: 0 | 1 = 0;
+  // For the player, not the bots: stop at walls, hop without waiting, aim while hopping and reload while jogging.
+  human = false;
+  // Against a wall, so it cannot sprint.
+  pressed = false;
+  // Hopping towards where the body already runs, so it does not turn to the front and back.
+  leaping = false;
   crouched = false;
   sprinting = false;
   airTime = 0;
@@ -71,6 +84,9 @@ export class Fighter {
   hurtAngle = 0;
   heard: (event: FighterEvent) => void = () => undefined;
   private wait = 0;
+  private ran = false;
+  private asked: Side | 0 = 0;
+  private askedFor = 0;
   private trigger = false;
   private loaded = false;
   private readonly trail = new Float32Array(MEMORY * 3);
@@ -259,7 +275,7 @@ export class Fighter {
       }
       if (this.reload >= weapon.reload) this.reload = null;
     }
-    const raised = (intent.aim && !this.sprinting && this.reload === null && !this.swap && !this.dodge.active) as boolean;
+    const raised = (intent.aim && !this.sprinting && this.reload === null && !this.swap && (this.human || !this.dodge.active)) as boolean;
     this.aim = Math.min(1, Math.max(0, this.aim + (raised ? seconds : -seconds) / weapon.aimTime));
   }
 
@@ -277,7 +293,7 @@ export class Fighter {
 
   private walk(seconds: number, solids: readonly Box[]): void {
     const { body, intent, dodge, look } = this;
-    if (intent.dodge && dodge.start(intent.dodge, look.yaw, body)) {
+    if (this.human ? this.hop(seconds) : intent.dodge && dodge.start(intent.dodge, look.yaw, body)) {
       this.crouched = this.crouched && !canStand(body, solids);
       this.sprinting = false;
       this.heard('dodge');
@@ -289,27 +305,39 @@ export class Fighter {
 
     const length = Math.hypot(intent.forward, intent.right);
     const moving = length > 0.01;
+    // A reload asked for in the middle of a sprint wins. Pressing sprint again cancels it.
+    const loading = this.human && this.reload !== null && this.ran;
+    this.ran = intent.sprint;
     this.sprinting =
-      intent.sprint && intent.forward > 0.5 && !this.crouched && !intent.aim && !this.swap && !dodge.active && moving;
+      intent.sprint && !loading && intent.forward > 0.5 && !this.crouched && !intent.aim && !this.swap && !dodge.active && moving && !this.pressed;
     if (this.sprinting && this.reload !== null) this.cancelReload();
 
-    const { x, z } = body;
+    const { x, y, z } = body;
     const wasGrounded = body.grounded;
+    let heading: number | null = null;
+    this.pressed = false;
+    const forward = moving ? intent.forward / Math.max(1, length) : 0;
+    const right = moving ? intent.right / Math.max(1, length) : 0;
+    const [ahead, aside] = this.pace(forward);
+    const sin = Math.sin(look.yaw);
+    const cos = Math.cos(look.yaw);
+    const speedX = right * cos * aside - forward * sin * ahead;
+    const speedZ = -right * sin * aside - forward * cos * ahead;
     if (dodge.active) {
       const speed = dodge.advance(seconds, body);
-      move(body, speed.x, speed.z, seconds, solids);
+      const { landed } = dodge;
+      move(body, speed.x + (speedX - speed.x) * landed, speed.z + (speedZ - speed.z) * landed, seconds, solids);
     } else {
       dodge.rest(seconds);
-      if (intent.jump && body.grounded && !this.crouched) {
+      if (intent.jump && !(this.human && intent.dodge) && body.grounded && !this.crouched) {
         jump(body);
         this.heard('jump');
       }
-      const forward = moving ? intent.forward / Math.max(1, length) : 0;
-      const right = moving ? intent.right / Math.max(1, length) : 0;
-      const [ahead, aside] = this.pace(forward);
-      const sin = Math.sin(look.yaw);
-      const cos = Math.cos(look.yaw);
-      move(body, right * cos * aside - forward * sin * ahead, -right * sin * aside - forward * cos * ahead, seconds, solids);
+      move(body, speedX, speedZ, seconds, solids);
+      if (this.human && moving) {
+        heading = Math.atan2(-speedX, -speedZ);
+        if (wasGrounded && body.grounded && Math.abs(body.y - y) < 1e-3) this.press(x, z, speedX * seconds, speedZ * seconds, solids);
+      }
     }
     if (!body.grounded) this.airTime = wasGrounded && body.verticalSpeed < JUMP_SPEED / 2 ? 0.3 : this.airTime + seconds;
     else if (!wasGrounded) {
@@ -320,7 +348,10 @@ export class Fighter {
     this.velocity.z = (body.z - z) / seconds;
 
     const speed = Math.hypot(this.velocity.x, this.velocity.z);
-    const goal = this.engaged || dodge.active || intent.fire ? look.yaw : speed > 0.4 ? Math.atan2(-this.velocity.x, -this.velocity.z) : this.facing;
+    const travel = speed > 0.4 ? Math.atan2(-this.velocity.x, -this.velocity.z) : (heading ?? this.facing);
+    const off = heading === null ? 0 : Math.atan2(Math.sin(travel - heading), Math.cos(travel - heading));
+    if (!dodge.active || this.engaged || intent.fire) this.leaping = false;
+    const goal = this.leaping ? this.sideways(dodge.direction) : this.engaged || dodge.active || intent.fire ? look.yaw : heading === null ? travel : heading + Math.min(LEAN, Math.max(-LEAN, off));
     this.facing = turnTo(this.facing, goal, 1 - Math.exp(-TURN * seconds));
 
     const at = (this.ticks++ % MEMORY) * 3;
@@ -329,10 +360,53 @@ export class Fighter {
     this.trail[at + 2] = body.z;
   }
 
+  private hop(seconds: number): boolean {
+    const { body, intent, look, velocity } = this;
+    this.askedFor = intent.dodge ? EARLY : this.askedFor - seconds;
+    this.asked = intent.dodge || (this.askedFor > 0 ? this.asked : 0);
+    if (!this.asked) return false;
+    const from = this.asked * (velocity.x * Math.cos(look.yaw) - velocity.z * Math.sin(look.yaw));
+    if (!this.dodge.hop(this.asked, look.yaw, body, from)) return false;
+    this.leaping = !this.engaged && Math.cos(this.facing - this.sideways(this.asked)) > 0.5;
+    this.asked = 0;
+    return true;
+  }
+
+  private sideways(side: Side): number {
+    return this.look.yaw - (side * Math.PI) / 2;
+  }
+
+  // Slows the drift along a wall the fighter walks straight into, unless a corner or a door is within reach.
+  private press(x: number, z: number, askedX: number, askedZ: number, solids: readonly Box[]): void {
+    const { body } = this;
+    const asked = Math.hypot(askedX, askedZ);
+    const movedX = body.x - x;
+    const movedZ = body.z - z;
+    const moved = Math.hypot(movedX, movedZ);
+    const kept = (movedX * askedX + movedZ * askedZ) / (asked * asked);
+    if (kept >= SLIDE[1]) return;
+    if (moved > 1e-4) {
+      const probe = { ...body };
+      move(probe, (movedX / moved) * REACH, (movedZ / moved) * REACH, 1, solids);
+      const fromX = probe.x;
+      const fromZ = probe.z;
+      move(probe, (askedX / asked) * REACH, (askedZ / asked) * REACH, 1, solids);
+      const free = ((probe.x - fromX) * askedX + (probe.z - fromZ) * askedZ) / (asked * REACH);
+      if (free > SLIDE[1]) return;
+    }
+    const t = Math.max(0, (kept - SLIDE[0]) / (SLIDE[1] - SLIDE[0]));
+    const share = t * t * (3 - 2 * t);
+    body.x = x + movedX * share;
+    body.z = z + movedZ * share;
+    this.pressed = share < 0.5;
+    if (this.pressed) this.sprinting = false;
+  }
+
   private pace(forward: number): [ahead: number, aside: number] {
     if (this.crouched) return [SPEEDS.crouch, SPEEDS.crouch];
     if (this.sprinting) return [SPEEDS.sprint, SPEEDS.sprint];
     if (this.engaged || this.intent.fire) return [forward > 0 ? SPEEDS.aimForward : SPEEDS.aimSide, SPEEDS.aimSide];
+    if (this.human && this.reload !== null && this.intent.sprint) return [SPEEDS.jog, SPEEDS.jog];
     if (this.reload !== null || this.swap) return [SPEEDS.busy, SPEEDS.busy];
     return [SPEEDS.jog, SPEEDS.jog];
   }

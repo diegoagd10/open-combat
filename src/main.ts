@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import './style.css';
 import { connectToMenu } from './frame';
+import { enterFullscreen } from './fullscreen';
 import { readChoice, readSettings } from './menu/settings';
 import { QUALITY, ModelLoader, World, createRenderer, type Quality } from './mundo';
 import { Armory } from './partida/armas';
@@ -36,6 +37,7 @@ const centerZ = MAP_SIZE.depth / 2;
 
 const { team, weapons } = readChoice();
 const walker = new Fighter(0, team, 'You', weapons);
+walker.human = true;
 const marker = new THREE.Mesh(
   new THREE.ConeGeometry(2, 5.5, 4).rotateX(-Math.PI / 2),
   new THREE.MeshBasicMaterial({ color: 0xffffff, depthTest: false }),
@@ -87,6 +89,7 @@ start.addEventListener('click', () => {
   running = true;
   intro.hidden = true;
   controls.start();
+  enterFullscreen();
 });
 
 window.addEventListener('keydown', ({ code, repeat }) => {

@@ -1,6 +1,7 @@
 import './style.css';
 import { SKILLS, WEAPONS, type Difficulty, type TeamName, type WeaponName } from '../partida/datos';
 import { LEAVE } from '../frame';
+import { leaveFullscreen } from '../fullscreen';
 import { readChoice, readSettings, saveChoice, saveSettings } from './settings';
 import move from '../../art/audio/zocalo/menu-mover.wav';
 import accept from '../../art/audio/zocalo/menu-aceptar.wav';
@@ -185,6 +186,7 @@ function closeGame() {
   if (!game) return;
   game.remove();
   game = null;
+  leaveFullscreen();
   document.body.classList.remove('playing');
   // The match saves who starts on each side.
   Object.assign(choice, readChoice());

@@ -88,10 +88,11 @@ try {
     assert(await player.evaluate(() => document.querySelector('#theme').paused && document.querySelector('#scene').paused));
     await game.locator('#go').click();
     await game.locator('#hud').waitFor();
-    await player.waitForFunction(() => window.sound.state === 'running');
+    await player.waitForFunction(() => window.sound.state === 'running' && document.fullscreenElement);
     assert.equal(player.url(), root);
     await player.keyboard.press('Escape');
     await game.getByRole('button', { name: 'Resume' }).waitFor();
+    assert(await player.evaluate(() => document.fullscreenElement), 'Pausing leaves the full screen');
     if (leave === 'link') await game.getByRole('link', { name: 'Back to menu' }).click();
     else if (leave === 'browser') await player.goBack();
     else {
@@ -101,6 +102,7 @@ try {
     await player.locator('#principal').waitFor();
     assert.equal(await player.locator('#game').count(), 0);
     assert.equal(player.url(), root);
+    await player.waitForFunction(() => !document.fullscreenElement);
     await player.waitForFunction(() => window.graphics.isContextLost() && !document.querySelector('#theme').paused);
     assert.notEqual(await player.evaluate(() => window.sound.state), 'running');
     assert.equal(await player.evaluate(() => document.activeElement.dataset.to), 'partida');

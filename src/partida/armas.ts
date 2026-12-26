@@ -9,7 +9,7 @@ const FILES = import.meta.glob<string>(
 
 const LOADS: Record<WeaponName, string> = { colibri: 'drum', jaguar: 'Cartucho', garza: 'Bateria' };
 
-// De cerca, la versión ligera no se ve: solo hace la sombra, que así cuesta mucho menos.
+// Up close the light version is not visible: it only casts the shadow, which costs much less that way.
 const CASTER = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
 
 export class Stand {
@@ -41,7 +41,7 @@ interface Model {
   shoot?: THREE.AnimationClip;
 }
 
-// Une las piezas que comparten material, para dibujar cada arma lejana en dos llamadas.
+// Joins the parts that share a material, to draw each distant weapon in two calls.
 function merge(root: THREE.Object3D): THREE.Group {
   const groups = new Map<THREE.Material, { place: number[]; normal: number[]; uv: number[]; index: number[] }>();
   const point = new THREE.Vector3();
@@ -123,7 +123,7 @@ export class Gun {
     this.load.matrixAutoUpdate = false;
     if (model.shoot) {
       this.mixer = new THREE.AnimationMixer(this.near);
-      // La carga la mueve la recarga del personaje, no esta animación.
+      // The character's reload moves the magazine, not this animation.
       const tracks = model.shoot.tracks.filter((track) => !track.name.startsWith(LOADS[name]));
       this.action = this.mixer.clipAction(new THREE.AnimationClip(name, model.shoot.duration, tracks)).play();
       this.action.paused = true;
@@ -140,7 +140,7 @@ export class Gun {
     return this.near.visible;
   }
 
-  // `shotAge`: segundos desde el último disparo. Mueve corredera, boca y perillas.
+  // `shotAge`: seconds since the last shot. Moves the slide, the muzzle and the knobs.
   update(shotAge: number): void {
     if (!this.mixer || !this.action || !this.close) return;
     const time = Math.min(shotAge, this.action.getClip().duration - 1e-3);
@@ -149,7 +149,7 @@ export class Gun {
     this.mixer.update(0);
   }
 
-  // `place`: la carga con respecto al arma, durante una recarga.
+  // `place`: the magazine relative to the weapon, during a reload.
   setLoad(place: THREE.Matrix4 | null): void {
     this.load.matrix.copy(place ?? this.rest);
     this.load.visible = place === null || place.getMaxScaleOnAxis() > 0.05;

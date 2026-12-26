@@ -1,4 +1,4 @@
-// Vuelve a generar las rutas de los bots cuando cambia el mapa: node scripts/rutas.mjs
+// Generates the bot routes again when the map changes: node scripts/rutas.mjs
 import fs from 'node:fs';
 import { createServer } from 'vite';
 
@@ -12,7 +12,7 @@ try {
   const routes = Routes.build(solids, MAP_SIZE.width, MAP_SIZE.depth, { ...SPAWN, verticalSpeed: 0, grounded: true });
   const bytes = routes.encode(mapSignature(boxes));
   fs.writeFileSync('src/partida/rutas.bin', bytes);
-  console.log(`${routes.size} puntos, ${(bytes.length / 1024).toFixed(0)} KB`);
+  console.log(`${routes.size} points, ${(bytes.length / 1024).toFixed(0)} KB`);
 } finally {
   await server.close();
 }

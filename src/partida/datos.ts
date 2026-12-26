@@ -18,10 +18,10 @@ export interface Weapon {
   pellets: number;
   body: Falloff;
   head: Falloff;
-  // Ancho total del cono de tiro, en grados.
+  // Full width of the cone of fire, in degrees.
   spread: { hip: number; aim: number; crouch: number };
   recoil: { up: number; side: number; recover: number };
-  // Con mira telescópica, la vista pasa a `lens` grados cuando el arma ya está arriba.
+  // With a telescopic sight, the view goes to `lens` degrees once the weapon is up.
   scope: { lens: number } | null;
   range: readonly [best: number, longest: number];
 }
@@ -96,7 +96,7 @@ export const RULES = {
 export const SPEEDS = { jog: 4.3, sprint: 7.5, aimForward: 1.7, aimSide: 1.2, crouch: 1, busy: 1.7 };
 export const CROUCH_DROP = 0.35;
 
-// Cámara sobre el hombro, en metros. `lens` es el campo de visión vertical, en grados.
+// Camera over the shoulder, in metres. `lens` is the vertical field of view, in degrees.
 export const VIEW = {
   height: 1.62,
   walk: { distance: 1.75, shoulder: 0.5, lens: 60 },
@@ -118,7 +118,7 @@ export const TEAMS: Record<TeamName, { label: string; character: CharacterName; 
   serpiente: { label: 'The Serpent', character: 'patron', color: 0xff529d, names: ['Colmillo', 'Ceniza', 'Sombra', 'Escama'] },
 };
 
-// Cada equipo lleva al menos una de cada arma. La primera pareja la elige quien juega.
+// Each team carries at least one of each weapon. The player chooses the first pair.
 export const LOADOUTS: readonly (readonly [WeaponName, WeaponName])[] = [
   ['colibri', 'jaguar'],
   ['colibri', 'jaguar'],
@@ -156,7 +156,7 @@ export const RETURNS: readonly Spot[] = [
 ];
 export const RETURN_DISTANCE = 30;
 
-// Zonas por las que patrullan los bots, en los dos pisos.
+// Zones that the bots patrol, on both floors.
 export const PATROL: readonly Point[] = [
   [89, 0.15, 30], [70, 4.15, 24], [108, 4.15, 24], [96, 0.15, 43], [58, 0.15, 20], [122, 0.15, 30], [18, 0.15, 20], [20, 4.15, 32],
   [33, 0.15, 65], [33, 0.15, 111], [20, 4.15, 70], [20, 4.15, 104], [44, 0, 90], [18, 0.15, 146], [58, 4.15, 158], [70, 0.15, 149],

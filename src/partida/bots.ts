@@ -16,12 +16,12 @@ const QUIET = 30;
 const SWAP_WAIT = 5;
 const STUCK = 2;
 const LOST = 10;
-// Más que un peldaño: junto a una escalera todavía no se ha subido.
+// More than one step of a stair: next to a staircase, it has not been climbed yet.
 const LEVEL = 0.4;
 const AVOID_REACH = 2.5;
 const AVOID_WIDTH = { player: 1.2, bot: 0.95 };
 const SNAGGED = 0.4;
-// Segundos sin avanzar por la ruta antes de dejar los atajos, y puntos que sigue así.
+// Seconds without advancing along the route before giving up shortcuts, and points it continues that way.
 const STALLED = 1.5;
 const CAREFUL = 8;
 const HALF_SIGHT = (SENSES.angle / 2) * (Math.PI / 180);
@@ -63,7 +63,7 @@ export class Brain {
     private readonly match: Match,
     private readonly index: number,
   ) {
-    // Cada bot mira en un cuadro distinto para repartir el trabajo.
+    // Each bot looks in a different frame to spread the work.
     this.lookIn = (self.id / 8) * LOOK_EVERY;
   }
 
@@ -171,7 +171,7 @@ export class Brain {
 
   private zone(): Point {
     const { match, index } = this;
-    // Cada bot del equipo toma un grupo de zonas distinto.
+    // Each bot on the team takes a different group of zones.
     const choices = PATROL.filter((_, i) => i % 4 === index % 4);
     return choices[Math.floor(match.random() * choices.length)];
   }
@@ -243,7 +243,7 @@ export class Brain {
   private chooseWeapon(distance: number): void {
     const { self, match } = this;
     if (self.swap || match.time - this.swapped < SWAP_WAIT) return;
-    // Prefiere su arma principal, aunque no sea la mejor para esa distancia.
+    // It prefers its main weapon, even if it is not the best one for that distance.
     const fit = (name: Fighter['held']) => {
       const [best, longest] = WEAPONS[name].range;
       const loyalty = name === self.weapons[0] ? -0.6 : 0;
@@ -259,7 +259,7 @@ export class Brain {
   private aimAt(target: Fighter, seconds: number, distance: number): void {
     const { self, match, error } = this;
     const { reaction } = match.skill;
-    // Ve dónde estaba hace un momento y supone que siguió igual.
+    // It sees where the target was a moment ago and assumes it kept going the same way.
     const before = target.past(reaction + 0.1);
     const then = target.past(reaction);
     const guess = (i: 0 | 2) => then[i] + ((then[i] - before[i]) / 0.1) * reaction;
@@ -293,7 +293,7 @@ export class Brain {
     const yaw = Math.atan2(-(chest[0] - eye[0]), -(chest[2] - eye[2]));
     const loose = match.skill.error * RADIANS + 0.5 / distance;
     if (Math.abs(wrap(yaw - self.look.yaw)) > loose) return false;
-    // No dispara si un compañero estorba.
+    // It does not shoot if a teammate is in the way.
     if (this.clock * 60 % 6 < 1) this.lineClear = match.trace(self, eye, self.direction, distance).fighter?.team !== self.team;
     return this.lineClear;
   }
@@ -384,7 +384,7 @@ export class Brain {
     });
   }
 
-  // Sigue la ruta y corta camino cuando puede ir en línea recta.
+  // Follows the route and cuts the corner when it can go in a straight line.
   private follow(sprint: boolean): void {
     const { self, match, path } = this;
     if (!path) return;
@@ -393,7 +393,7 @@ export class Brain {
     const { x, y, z } = self.body;
     const close = (i: number, reach: number) =>
       Math.hypot(routes.x[nodes[i]] - x, routes.z[nodes[i]] - z) < reach && Math.abs(routes.y[nodes[i]] - y) < LEVEL;
-    // Si algo lo detiene o va y viene entre dos atajos, los deja y va punto por punto.
+    // If something stops it or it goes back and forth between two shortcuts, it drops them and goes point by point.
     this.stalled += 1 / 60;
     if (this.stalled > STALLED && !this.careful) this.careful = CAREFUL;
     const before = this.at;
@@ -432,7 +432,7 @@ export class Brain {
     return other === this.match.player && !this.match.brains.has(other) ? AVOID_WIDTH.player : AVOID_WIDTH.bot;
   }
 
-  // Alguien está parado en ese punto de la ruta.
+  // Someone is standing on that point of the route.
   private taken(node: number): boolean {
     const { self, match } = this;
     const { x, y, z } = match.routes;
@@ -443,7 +443,7 @@ export class Brain {
     );
   }
 
-  // Rodea a quien tiene enfrente. Al jugador le deja más espacio para no taparle la vista.
+  // Goes around whoever is in front. It leaves the player more space, so it does not block their view.
   private avoid(yaw: number): number {
     const { self, match } = this;
     let nearest = AVOID_REACH;
@@ -462,10 +462,10 @@ export class Brain {
       [nearest, bearing, berth, who] = [distance, angle, needed, other];
     }
     if (!who) return 0;
-    // Se queda con el lado que eligió, para no dudar frente a la misma persona.
+    // It keeps the side it chose, so it does not hesitate in front of the same person.
     if (this.around.who !== who || this.clock - this.around.time > 0.5) this.around = { who, side: bearing > 0 ? -1 : 1, time: 0 };
     this.around.time = this.clock;
-    // Si por ese lado no avanza, prueba el otro.
+    // If it makes no progress on that side, it tries the other.
     if (this.frozen > 0.4 && this.frozen % 0.4 < 1 / 60) this.around.side *= -1;
     const heading = yaw - self.look.yaw;
     for (const side of [this.around.side, -this.around.side]) {
@@ -507,7 +507,7 @@ export class Brain {
     }
   }
 
-  // Último recurso: el punto libre más cercano que nadie esté viendo.
+  // Last resort: the nearest free point that nobody is looking at.
   private relocate(): void {
     const { self, match } = this;
     const { routes, solids, random } = match;

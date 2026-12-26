@@ -289,7 +289,7 @@ export function buildMap(): ZocaloMap {
       block(westTower, top, top + 0.4, LIGHT, upper);
     });
     block([104.8, 32, 112.8, 39.5], 0, 17.4, WHITE);
-    // El campanario es más angosto que el fuste. Las cajas siguen el contorno del modelo.
+    // The bell tower is narrower than the tower shaft. The boxes follow the outline of the model.
     for (const x of [65.6, 105.2]) {
       block([x, 32.4, x + 7.2, 39.1], 17.4, 26, WHITE, upper);
       block([x + 1.2, 33.5, x + 6, 38], 26, 32, WHITE, upper);

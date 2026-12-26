@@ -1,4 +1,4 @@
-// Ejecutar con node scripts/check-menu.mjs después de npm run build.
+// Run with node scripts/check-menu.mjs after npm run build.
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { preview } from 'vite';
@@ -20,7 +20,7 @@ try {
   const press = key => page.keyboard.press(key);
   const gate = page.locator('#gate');
   const playing = id => page.waitForFunction(id => document.querySelector(id).currentTime > 0.2, id);
-  // Nada empieza hasta la primera tecla. Esa tecla arranca juntas la entrada y la música.
+  // Nothing starts until the first key. That key starts the intro and the music together.
   assert(await gate.isVisible());
   assert(await page.locator('main').evaluate(element => element.inert));
   await page.waitForTimeout(500);
@@ -39,7 +39,7 @@ try {
   assert(!await page.locator('main').evaluate(element => element.inert));
   assert(await page.locator('#inicio').isVisible());
   assert(await music.evaluate(audio => !audio.paused));
-  // La segunda tecla salta la entrada.
+  // The second key skips the intro.
   await page.reload();
   await press('a');
   await playing('#entrance');
@@ -83,7 +83,7 @@ try {
     }
   }
   assert.equal(await page.locator('#volume').inputValue(), '61');
-  // Un ratón quieto sobre otro botón no cambia lo que eligió el teclado.
+  // A still mouse over another button does not change what the keyboard chose.
   await press('Enter');
   const { x, y } = await page.locator('#principal [data-to="opciones"]').boundingBox();
   await press('Escape');
@@ -112,10 +112,10 @@ try {
   await press('Enter');
   await page.frameLocator('#game').locator('#panel').waitFor();
   assert.equal(page.url(), root);
-  // La partida dibuja sin parar y le quitaría tiempo a los videos que siguen.
+  // The match draws without stopping and would take time from the videos that follow.
   await page.goto('about:blank');
 
-  // La dirección de la partida también empieza por la entrada, y se puede tocar en lugar de usar teclas.
+  // The address of the match also starts with the intro, and tapping works instead of keys.
   const phone = await browser.newContext({ reducedMotion: 'no-preference', hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
   const direct = await phone.newPage();
   direct.on('pageerror', error => errors.push(error.message));
@@ -127,7 +127,7 @@ try {
   await direct.waitForFunction(() => document.querySelector('#scene').currentTime > 0);
   await direct.locator('#entrance').waitFor({ state: 'hidden' });
 
-  // Si el video no carga, el menú aparece de todas formas.
+  // If the video does not load, the menu appears anyway.
   const broken = await browser.newContext({ reducedMotion: 'no-preference' });
   await broken.route('**/entrada*.mp4', route => route.abort());
   const without = await broken.newPage();
@@ -135,7 +135,7 @@ try {
   await without.keyboard.press('Enter');
   await without.waitForFunction(() => !document.querySelector('main').inert, null, { timeout: 10000 });
   assert.deepEqual(errors, []);
-  console.log('Menú, música, fondo y navegación correctos.');
+  console.log('Menu, music, background and navigation correct.');
 } finally {
   await browser?.close();
   await server.close();

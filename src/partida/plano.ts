@@ -5,7 +5,7 @@ import { TEAMS } from './datos';
 
 const SCALE = 5;
 
-// Plano visto desde arriba. Solo muestra a tu equipo.
+// Map seen from above. It only shows your team.
 export class Plan {
   private readonly canvas = document.querySelector<HTMLCanvasElement>('#plan')!;
   private readonly paint: CanvasRenderingContext2D;

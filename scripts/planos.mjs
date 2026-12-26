@@ -45,7 +45,7 @@ const isBridge = (b) =>
   b.shade > 0.9 &&
   Math.min(b.width, b.depth) > 1.9 &&
   Math.max(b.width, b.depth) < 45;
-// Los vehículos y la ofrenda se dibujan en blanco. Lo negro son muros cortados.
+// Vehicles and the Ofrenda are drawn in white. Black means cut walls.
 const object = (b) => b.part === 'vehiculos' || b.part === 'ofrenda';
 const poly = (b, a) => `<path d="M${b.pts.map((p) => n(p[0]) + ' ' + n(p[1])).join('L')}Z" ${a}/>`;
 const F = 'font-family="Hanken Grotesk,Helvetica Neue,Helvetica,Arial,sans-serif"';

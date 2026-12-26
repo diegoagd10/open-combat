@@ -32,7 +32,7 @@ export interface Bulk {
   top: number;
 }
 
-// Colisiones medidas en cada modelo, a lo largo de su eje X y sin contar los espejos.
+// Collisions measured on each model, along its X axis and without counting the mirrors.
 export const VEHICLES: Record<VehicleName, readonly Bulk[]> = {
   auto: [{ from: -1.75, to: 0.7, half: 0.87, top: 1.8 }, { from: 0.7, to: 1.75, half: 0.86, top: 1.1 }],
   taxi: [
@@ -46,7 +46,7 @@ export const VEHICLES: Record<VehicleName, readonly Bulk[]> = {
 
 export type BuildingName = Extract<Part, 'monte-de-piedad' | 'hotel' | 'catedral' | 'sagrario' | 'palacio-nacional' | 'ayuntamiento' | 'edificio-gemelo' | 'portales'>;
 
-// Los modelos traen su propio piso, así que la acera se corta en estas huellas.
+// The models bring their own floor, so the sidewalk is cut out at these footprints.
 export const FOOTPRINTS: Record<BuildingName, readonly Rect[]> = {
   'monte-de-piedad': [[0, 0, 36, 38]],
   hotel: [[0, 138, 36, 170]],

@@ -6,7 +6,7 @@ const LOOK_SPEED = 0.0023;
 const TOGETHER = 4;
 const RIGHT = ['KeyD', 'ArrowRight'];
 
-// Teclado y ratón. La partida solo recibe lo que se quiere hacer en cada paso.
+// Keyboard and mouse. The match only receives what the player wants to do in each step.
 export class Controls {
   yaw = 0;
   pitch = 0;
@@ -53,13 +53,13 @@ export class Controls {
       if (event.ctrlKey) event.preventDefault();
     }, { passive: false });
     window.addEventListener('mousemove', ({ movementX, movementY }) => {
-      // Lo que se mueve el ratón antes de capturarlo no es para mirar.
+      // Mouse movement before the capture is not for looking around.
       if (!this.active || this.asking) return;
       const speed = this.speed * this.zoom;
       this.yaw -= movementX * speed;
       this.pitch = Math.min(1.4, Math.max(-1.4, this.pitch - movementY * speed));
     });
-    // Con el ratón capturado, el navegador consume Esc y libera el puntero.
+    // While the mouse is captured, the browser consumes Esc and releases the pointer.
     document.addEventListener('pointerlockchange', () => {
       this.asking = false;
       // This event can arrive a frame late, when Esc has already released the mouse or paused.
@@ -88,7 +88,7 @@ export class Controls {
     this.capture();
   }
 
-  // Si el navegador niega la captura, el ratón sigue moviendo la vista y el siguiente clic la pide otra vez.
+  // If the browser denies the capture, the mouse still moves the view and the next click asks for it again.
   private capture(): void {
     if (this.asking) return;
     this.asking = true;
@@ -109,7 +109,7 @@ export class Controls {
     this.change = 0;
   }
 
-  // Lo que se pide para este paso. Los toques sueltos se gastan al leerlos.
+  // What is asked for in this step. Single presses are used up when they are read.
   read(player: Fighter): Intent {
     const intent = still();
     const down = (codes: string[]) => (codes.some((code) => this.keys.has(code)) ? 1 : 0);
@@ -122,7 +122,7 @@ export class Controls {
     // Space alone waits a moment for A or D, because nobody presses both keys at exactly the same time.
     const jumping = this.jump > 0 && (intent.forward !== 0 || intent.right !== 0 || --this.jump === 0);
     if (jumping || (intent.sprint && intent.forward > 0)) {
-      // Saltar o correr también te levanta.
+      // Jumping or sprinting also makes you stand up.
       intent.jump = jumping && !player.crouched;
       this.crouch = false;
     }
@@ -140,7 +140,7 @@ export class Controls {
     return intent;
   }
 
-  // Al esperar, un clic pasa a otro compañero.
+  // While waiting, a click switches to another teammate.
   readSwitch(): number {
     const { change } = this;
     this.change = 0;

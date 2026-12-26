@@ -239,6 +239,34 @@
       "seconds": 0.4,
       "loop": false
     },
+    "player.hurt.militar.1": {
+      "title": "Militar grunt 1",
+      "wav": "art/audio/zocalo/dano-militar-1.wav",
+      "mp3": "art/audio/zocalo/dano-militar-1.mp3",
+      "seconds": 0.3,
+      "loop": false
+    },
+    "player.hurt.militar.2": {
+      "title": "Militar grunt 2",
+      "wav": "art/audio/zocalo/dano-militar-2.wav",
+      "mp3": "art/audio/zocalo/dano-militar-2.mp3",
+      "seconds": 0.3,
+      "loop": false
+    },
+    "player.hurt.militar.3": {
+      "title": "Militar grunt 3",
+      "wav": "art/audio/zocalo/dano-militar-3.wav",
+      "mp3": "art/audio/zocalo/dano-militar-3.mp3",
+      "seconds": 0.5,
+      "loop": false
+    },
+    "player.death.militar": {
+      "title": "Militar death",
+      "wav": "art/audio/zocalo/muerte-militar.wav",
+      "mp3": "art/audio/zocalo/muerte-militar.mp3",
+      "seconds": 1.0,
+      "loop": false
+    },
     "match.hit": {
       "title": "Hit",
       "wav": "art/audio/zocalo/acierto.wav",

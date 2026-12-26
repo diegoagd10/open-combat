@@ -133,7 +133,7 @@ The night map uses the approved buildings, Ruinas and the new plaza and street m
 - [x] Put the weapon holster in the Luz and El Patrón files, in place of the gray block.
 - [x] Make a weapon switch for each of the six combinations, with the hands on each weapon. The earlier videos had a mistake: the new weapon crossed the torso. [How to place them in the game](../art/modelos/README.md#how-to-attach-the-weapons-to-the-character).
 
-### Piñata
+### Piñata · [PR #60](https://github.com/diegoagd10/open-combat/pull/60)
 
 - [x] Make three playable grenade prototypes. On 2026-12-26 Diego chose only the Piñata.
 - [x] Model it in Blender and add the throw, the two blast reactions and the thrown fall to Luz and El Patrón. No credits were used.

@@ -106,6 +106,10 @@ try {
     assert(await page.locator('#lives').isHidden(), 'Lives are offered in a mode without them');
     assert.match(await page.locator('#brief').textContent(), brief);
     assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('open-combat.partida')).mode), mode);
+    const size = page.viewportSize();
+    await page.setViewportSize({ width: 1280, height: 720 });
+    assert(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight), `New match does not fit at 1280 × 720 in ${mode}`);
+    await page.setViewportSize(size);
   }
   await page.locator('#mode').selectOption('combate');
   assert(await page.locator('#lives').isVisible());

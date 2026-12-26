@@ -250,7 +250,7 @@ export class FlagObjective implements Objective {
   task(viewer: Fighter): Task | null {
     const { team } = viewer;
     const prize = this.banners[other(team)];
-    if (!this.locked(team) || !within(viewer, prize.point, CAPTURE.warn)) return null;
+    if (!viewer.alive || !this.locked(team) || !within(viewer, prize.point, CAPTURE.warn)) return null;
     return { text: 'You cannot take it: your flag is away', share: 0 };
   }
 }

@@ -59,6 +59,9 @@ function rules() {
   assert.equal(game.match.phase, 'playing', 'It is won too early');
   game.step(1.2);
   assert.deepEqual([game.match.phase, game.match.winner], ['over', 'red'], 'Two minutes do not win');
+  const { time } = game.match;
+  game.step(3);
+  assert.equal(game.match.time, time, 'The clock goes on after the match ends');
 
   game = start();
   plant(game);
@@ -69,6 +72,9 @@ function rules() {
   assert.deepEqual([game.red.state, game.red.carrier], ['home', null], 'The rival flag can be taken while your own is away');
   assert(game.match.objective.marks(game.foe).some(({ locked }) => locked), 'The locked flag is not marked');
   assert(game.match.objective.task(game.foe), 'Nothing explains why the flag cannot be taken');
+  game.foe.hurt(100, 0);
+  assert.equal(game.match.objective.task(game.foe), null, 'The notice stays while waiting to respawn');
+  game.step(CAPTURE.respawnWait + 0.1);
   game.go(game.foe, game.serpiente.point);
   game.step(0.1);
   assert.deepEqual([game.serpiente.state, game.serpiente.carrier], ['carried', game.foe], 'The owner does not pick up the flag');

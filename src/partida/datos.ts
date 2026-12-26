@@ -79,6 +79,23 @@ export const WEAPONS: Record<WeaponName, Weapon> = {
 
 export const SWAP = { duration: 2.1, change: 0.6, ready: 1.5 };
 
+export const PINATA = { label: 'Piñata', fuse: 3, color: 0xff2f8e };
+
+export const THROW = {
+  perLife: 2,
+  speed: 16,
+  lift: 13,
+  gravity: 14,
+  bounce: 0.42,
+  grip: 0.72,
+  radius: 0.08,
+  grab: 0.2,
+  hold: 0.47,
+  release: 0.62,
+  duration: 1.18,
+};
+export const BLAST = { lethal: 1.5, reach: 5.5, strongest: 85, weakest: 12, stun: 0.8, reaction: 1.2, push: 4.5, lift: 3.6, heard: 60 };
+
 export const RULES = {
   size: 4,
   lives: 2,

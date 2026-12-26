@@ -3,9 +3,10 @@ import { PLAYER_HEIGHT, move } from '../physics';
 import { Brain } from './bots';
 import { Fighter, type FighterEvent } from './combatiente';
 import {
-  HITBOX, LOADOUTS, RETURNS, RETURN_DISTANCE, RULES, SENSES, SKILLS, STARTS, TEAMS,
+  BLAST, HITBOX, LOADOUTS, PINATA, RETURNS, RETURN_DISTANCE, RULES, SENSES, SKILLS, STARTS, TEAMS,
   type Difficulty, type TeamName, type WeaponName,
 } from './datos';
+import { blastDamage, exposed, fly, reachTo, toss, type Projectile } from './granadas';
 import { PathFinder, type Routes } from './rutas';
 import type { Point, Solids } from './solidos';
 
@@ -25,7 +26,11 @@ export type MatchEvent =
   | { type: 'start' }
   | { type: 'shot'; shooter: Fighter; weapon: WeaponName; muzzle: Point; impacts: Impact[] }
   | { type: 'hurt'; victim: Fighter; shooter: Fighter; damage: number; angle: number; head: boolean; down: boolean }
-  | { type: 'down'; victim: Fighter; shooter: Fighter; weapon: WeaponName; head: boolean }
+  | { type: 'down'; victim: Fighter; shooter: Fighter; weapon: WeaponName | 'pinata'; head: boolean }
+  | { type: 'throw'; projectile: Projectile }
+  | { type: 'bounce'; projectile: Projectile; speed: number }
+  | { type: 'beep'; projectile: Projectile; left: number }
+  | { type: 'burst'; projectile: Projectile }
   | { type: 'respawn'; fighter: Fighter }
   | { type: 'lastStand'; fighter: Fighter }
   | { type: 'reveal'; fighter: Fighter }
@@ -58,6 +63,8 @@ export class Match {
   time = -RULES.countdown;
   winner: TeamName | null = null;
   aimFrom: { origin: Point; direction: Point } | null = null;
+  readonly projectiles: Projectile[] = [];
+  private launched = 0;
   readonly brains = new Map<Fighter, Brain>();
   private readonly attackers = new Set<Fighter>();
   private readonly noticed: Record<TeamName, number> = { red: -Infinity, serpiente: -Infinity };
@@ -108,7 +115,7 @@ export class Match {
     this.paths.work(PATH_WORK);
     for (const fighter of this.fighters) {
       if (playing && fighter.alive) this.brains.get(fighter)?.think(TICK);
-      else if (!playing) fighter.intent = { ...fighter.intent, forward: 0, right: 0, fire: false, jump: false, dodge: 0, sprint: false, aim: false };
+      else if (!playing) fighter.intent = { ...fighter.intent, forward: 0, right: 0, fire: false, jump: false, dodge: 0, sprint: false, aim: false, grenade: false };
     }
     const fired: Fighter[] = [];
     for (const fighter of this.fighters) {
@@ -120,7 +127,68 @@ export class Match {
     // All the shots of this step are fired before counting who went down. That is how a draw is possible.
     const standing = new Set(this.fighters.filter(({ alive }) => alive));
     for (const fighter of fired) this.shoot(fighter, standing);
+    this.lobs(playing);
     if (playing) this.referee();
+  }
+
+  private lobs(playing: boolean): void {
+    for (const fighter of this.fighters) {
+      if (!fighter.thrown) continue;
+      fighter.thrown = false;
+      this.launch(fighter);
+    }
+    const burst: Projectile[] = [];
+    for (const projectile of this.projectiles) {
+      projectile.age += TICK;
+      const bounce = fly(projectile, TICK, this.solids);
+      if (bounce && bounce.speed > 0) this.events.push({ type: 'bounce', projectile, speed: bounce.speed });
+      const left = PINATA.fuse - projectile.age;
+      projectile.beep -= TICK;
+      if (projectile.beep <= 0 && left > 0) {
+        projectile.beep = Math.max(0.09, Math.min(0.5, left * 0.22));
+        this.events.push({ type: 'beep', projectile, left });
+      }
+      if (left <= 0 || projectile.position[1] < -20) burst.push(projectile);
+    }
+    if (!burst.length) return;
+    this.projectiles.splice(0, Infinity, ...this.projectiles.filter((projectile) => !burst.includes(projectile)));
+    for (const projectile of burst) this.burst(projectile, playing);
+  }
+
+  private launch(fighter: Fighter): void {
+    const { eye, hand, lob, look } = fighter;
+    const from = this.solids.clear(eye, hand) ? hand : eye;
+    const flight = toss(from, lob?.yaw ?? look.yaw, lob?.pitch ?? look.pitch, lob?.power);
+    fighter.lob = null;
+    const projectile: Projectile = { ...flight, id: this.launched++, owner: fighter, age: 0, beep: 0 };
+    this.projectiles.push(projectile);
+    this.events.push({ type: 'throw', projectile });
+  }
+
+  private burst(projectile: Projectile, playing: boolean): void {
+    const { owner, position } = projectile;
+    this.events.push({ type: 'burst', projectile });
+    if (!playing) return;
+    const near = this.fighters.filter((fighter) => fighter.alive && fighter.protection <= 0 && (fighter === owner || fighter.team !== owner.team));
+    this.noise(owner, BLAST.heard);
+    for (const victim of near) {
+      const distance = reachTo(position, victim);
+      const damage = blastDamage(distance);
+      if (!damage || !exposed(position, victim, this.solids)) continue;
+      const { x, z } = victim.body;
+      const angle = Math.atan2(-(position[0] - x), -(position[2] - z));
+      const down = victim.blast(damage, angle, BLAST.push * (1 - (0.6 * distance) / BLAST.reach));
+      this.wounded(victim, owner, damage, angle, false, down, 'pinata');
+    }
+  }
+
+  private wounded(victim: Fighter, shooter: Fighter, damage: number, angle: number, head: boolean, down: boolean, weapon: WeaponName | 'pinata'): void {
+    this.events.push({ type: 'hurt', victim, shooter, damage, angle, head, down });
+    if (shooter !== victim) this.brains.get(victim)?.attacked(shooter);
+    if (!down) return;
+    if (shooter !== victim) shooter.downs++;
+    this.release(victim);
+    this.events.push({ type: 'down', victim, shooter, weapon, head });
   }
 
   private rescue(fighter: Fighter): void {
@@ -191,12 +259,7 @@ export class Match {
       if (!victim.alive) continue;
       const angle = Math.atan2(-(shooter.body.x - victim.body.x), -(shooter.body.z - victim.body.z));
       const down = victim.hurt(total, angle);
-      this.events.push({ type: 'hurt', victim, shooter, damage: total, angle, head, down });
-      this.brains.get(victim)?.attacked(shooter);
-      if (!down) continue;
-      shooter.downs++;
-      this.release(victim);
-      this.events.push({ type: 'down', victim, shooter, weapon: held, head });
+      this.wounded(victim, shooter, total, angle, head, down, held);
     }
   }
 

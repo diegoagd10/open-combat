@@ -13,6 +13,7 @@ Everyone has two lives, and the surviving team wins.
 | Left click | Fire |
 | Right click | Aim |
 | R | Reload |
+| G, held | Aim the Piñata, and release to throw it. Right click cancels |
 | Wheel, 1 or 2 | Switch weapons |
 | Shift | Sprint |
 | Ctrl, held | Crouch, in Chrome, Edge, Opera and on a Mac |

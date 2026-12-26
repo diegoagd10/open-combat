@@ -32,6 +32,9 @@ Reload times are counted from the start of the animation. Play a single full WAV
 | `match.start` | At the start of the match. |
 | `match.hit` / `match.elimination` | For the shooter: use the hit when damage is confirmed, or the elimination if it was the final blow. They are heard without a spatial position. |
 | `match.teammateDown` | When another member of your team goes down. |
+| `granadas/lanzar`, `rebote`, `mecha` | When the Piñata leaves the hand, on each bounce, and on each beep of the fuse. |
+| `granadas/pinata`, `confeti` | Together when it bursts, from its position. |
+| `granadas/zumbido` | Without a position, when the blast hits the player. |
 | `music.spectate` | While watching the team as you wait to respawn. It replaces the game music for 30 s. Fade it out if the match ends earlier. |
 | `match.respawnTick` | Once per second when 5, 4, 3, 2 and 1 s are left before returning. |
 | `match.respawn` / `match.lastLife` | On regaining control, play the return and then the last life alert if there are no respawns left. |
@@ -39,6 +42,7 @@ Reload times are counted from the start of the animation. Play a single full WAV
 
 ## Origin and permissions
 
+- The files in `granadas` were synthesized for this project with [`sintetiza.py`](granadas/sintetiza.py), without recordings or samples.
 - The 26 match audio files in the table were generated with ChatGPT's Sound, without external recordings or imitations. They include three instrumental pieces and six wordless grunts. The rail, movement and reload effects combine fragments of the takes from this session. Knocks, levels and fades were adjusted, with a crossfade between cycles for the heartbeat. The MP3 files were encoded from the stereo 16-bit, 48 kHz PCM WAV files.
 - Diego confirmed that the 18 original tracks came from ChatGPT. They are instrumental music, ambience and effects.
 - On Guard, the instrumental menu theme, was generated with the same sound tool, according to [its page](../menu/README.md). The same terms apply to it.

@@ -23,6 +23,7 @@ Everything that does not say “decided” is a proposal.
 - Third person.
 - Jumping, and hopping sideways with A or D and Space: 3 m, as many times as you like, also while aiming. There is no roll.
 - From the roofs of three trucks you can jump to an upper floor or a bridge. It stays that way.
+- The only grenade is the [Piñata](#piñata), for you and for the bots.
 - Both characters can use any weapon, and carry one in hand and another holstered.
 - Damage, fire rate, ammo and recoil of the [Jaguar](planos/index.html#modelo-jaguar) and the [Garza](planos/index.html#modelo-garza). Those of the [Colibrí](planos/index.html#mecanicas) are initial values. All three are tuned by playing.
 
@@ -38,7 +39,7 @@ The story is already in the document: after the blackout, Luz's faction, The Gri
 | Victory | The surviving team wins: the other one has nobody standing and no lives left to use. **Decided** |
 | Wait to respawn | 30 s. **Decided.** The proposal is to count them from the moment you go down |
 | If a whole team goes down while someone is waiting | The match goes on. Whoever has another life respawns when their countdown ends. The team only loses when nobody is standing or able to respawn |
-| Protection on respawning | **Decided.** 2 s, the length of `Aparecer`, or until your first shot |
+| Protection on respawning | **Decided.** 2 s, the length of `Aparecer`, or until your first shot or throw |
 | Time limit | None. **Decided** |
 | The last two go down at the same time | Draw |
 | Friendly fire | Does no damage. **Decided** |
@@ -145,6 +146,24 @@ The speeds are those of the animations, also in free roam.
 - The reserve never runs out. **Decided.** If it did, the last ones standing could be left without bullets and the match would not end, because there are no pickups and no time limit.
 - Each life starts with full magazines.
 
+### Piñata
+
+A piñata that bursts into confetti. Diego chose it among three prototypes. **Decided.** The key, the amount, the times and the damage are the prototype's, and are tuned by playing. They are in `PINATA`, `THROW` and `BLAST`, inside [`src/partida/datos.ts`](../src/partida/datos.ts).
+
+| Rule | Value |
+|---|---|
+| Amount | 2 per life |
+| Fuse | 3 s from the moment it leaves the hand |
+| Damage | Takes down anyone within 1.5 m. From there it falls from 85 to 12 at 5.5 m, where it ends |
+| Who it hurts | Rivals and whoever throws it. Not their teammates |
+| Cover | A wall between the blast and the body protects |
+
+- **Throwing:** hold G and the arm stays back while a dotted arc shows the path and where it lands. Release to throw. Right click cancels, and so does pausing. A quick tap throws as soon as the arm is back.
+- It bounces on floors, walls and vehicles, and never goes through them.
+- You cannot fire, reload or switch weapons while throwing.
+- **When it hits you,** the body reacts according to the side the blast came from, and the screen shakes. With reduced motion it does not shake.
+- An own Piñata costs a life, but it is not a takedown for anyone.
+
 ### Camera
 
 It stays close to the right shoulder, like Leon's in Resident Evil Requiem. **Requested by Diego.** The measurements are ours and are adjusted in `VIEW`, inside [`src/partida/datos.ts`](../src/partida/datos.ts).
@@ -171,6 +190,7 @@ It stays close to the right shoulder, like Leon's in Resident Evil Requiem. **Re
 | Aim | Right click, held | Not available |
 | Reload | R | R goes back to the start |
 | Switch weapons | Wheel, 1 or 2 | Wheel, 1 or 2 |
+| Throw the Piñata | G: hold to aim, release to throw. Right click cancels | Not available |
 | Sprint | Shift | Same |
 | Crouch | Ctrl while held, or C, which toggles. Only C where Ctrl + W would close the game | Same |
 | Jump | Space | Same |
@@ -192,6 +212,7 @@ The bots follow the same rules as you: health, speed, damage, ammo and reload ti
 | Search | Goes to the last place where it saw or heard them | It sees them, or 8 s pass |
 | Attack | Aims, fires and moves sideways or dodges | It loses sight of them. Also if it drops below 40 health or empties the magazine, when it can take cover again |
 | Take cover | Goes to the nearest cover and reloads | Its magazine is full, or 6 s pass. Then it goes back to searching, even if its health is low |
+| Flee | Runs away from a Piñata that it sees less than 7 m away, after its reaction time plus 0.25 s | The Piñata bursts |
 
 - **They never stay hidden.** Health takes 30 s to start recovering, so a wounded bot does not wait to heal. It only takes cover once every 20 s. In between, if it empties the magazine, it reloads while moving sideways.
 - **They always look for a fight.** If a team goes 30 s without seeing or hearing a rival, its bots head to the zone where there is one. That way the match does not stall even without a time limit.
@@ -199,6 +220,7 @@ The bots follow the same rules as you: health, speed, damage, ammo and reload ti
 - **Seeing:** up to 60 m, within a 120° angle, if there is nothing in between.
 - **Hearing:** shots up to 40 m and sprinting up to 15 m. They do not hear you when crouched.
 - **Weapons:** each team carries at least one Colibrí, one Jaguar and one Garza. Each bot looks for its weapon's distance: up to 8 m with the Jaguar, from 10 to 25 m with the Colibrí and more than 30 m with the Garza.
+- **Piñata:** they throw it at a rival between 7 and 21 m away, above all when the rival has just taken cover. Each bot waits at least 11 s between throws.
 - **Routes:** they are calculated with the map's collisions, including stairs, bridges and tunnel. They are saved in a file and generated again when the map changes.
 - **Stuck:** if a bot does not advance in 2 s, it calculates another route. If 10 s pass, it moves to the nearest free point out of everyone's sight, without losing a life.
 
@@ -213,7 +235,8 @@ The bots follow the same rules as you: health, speed, damage, ammo and reload ti
 - **Center:** a crosshair that opens with the spread, a marker on a hit, a different one on a takedown, and a blocked shot warning.
 - **Edge:** the [red ring](#red-ring) when you are shot.
 - **Bottom left:** health and the lives you have left.
-- **Bottom right:** weapon, bullets in the magazine, with no reserve number, and the holstered weapon. A reload reminder below a quarter of the magazine.
+- **Bottom right:** weapon, bullets in the magazine, with no reserve number, and the holstered weapon. A reload reminder below a quarter of the magazine. Next to them, the Piñatas left.
+- **Around the center:** an arrow and the distance to a Piñata that can hurt you, less than 8 m away.
 - **Top center:** the four on each team with their lives.
 - **Top right:** the last four takedowns.
 - **Teams:** rivals are recognized by their character. Your teammates have their name above them. The Grid uses cyan and The Serpent magenta, as in the art.
@@ -239,6 +262,9 @@ This is the full course of a match. All of it is already in the game. How each p
 | Start | `Reposo`, a 4 s loop, the music “After the Blackout”, 9.8 s, and the start signal | **Screen:** both teams and a 3 s countdown |
 | You are shot | The torso jolts in code, as explained in [How it turned out](#how-it-turned-out). Impact sound, grunts, and a heartbeat at low health | **Effect:** spark on the body. **Screen:** red ring |
 | You hit a rival | Impact, hit and takedown sounds | **Screen:** hit and takedown markers |
+| You throw a Piñata | `LanzarGranada`, 1.2 s, with the left hand. The throw, the bounces and the beep of the fuse | **Effect:** arc, landing ring and trail |
+| A Piñata bursts near you | `ExplosionFrente` or `ExplosionEspalda`, 1.2 s. The explosion, the confetti and a ringing in the ears | **Effect:** flash, wave, sparks and confetti. **Screen:** shake and red ring |
+| A Piñata takes you down | `MorirExplosion`, 1.8 s. The body is thrown | **Screen:** who took you down |
 | You go down | `Morir`, 2.9 s, falling backward, and `CaerAdelante`, 2.4 s, for shots in the back. The Colibrí drops in both. Its sound, and the alert for your teammates | **Effect:** the Jaguar and the Garza drop too. **Screen:** who took you down |
 | You wait and watch your team | Waiting music, 30 s, and a tick for the last 5 s | **Screen:** teammate camera, their name and health, and a 30 s countdown. **Sound:** muffled surroundings |
 | You respawn | `Aparecer`, 2 s, from one knee on the ground to the guard stance, and the return sound | **Effect:** flash in the team color and a glow while the protection lasts |
@@ -273,6 +299,7 @@ There is already a demo of the red ring, the hit and takedown markers, the muzzl
 | Teammate camera | The current camera, following another character |
 | Muzzle flash and shot trail | Glowing shapes. Colibrí: turquoise, about 0.06 s. Jaguar: magenta, 0.1 s. Garza: amber, 0.12 s for the flash and 0.28 s for the trail |
 | Sparks, dust and marks on stone, wood and metal | Particles and decals that are reused |
+| Piñata: arc, trail, flash, wave and confetti | Glowing shapes, particles and one instanced mesh for all the confetti |
 | Flash and glow on respawning | The character's material lights up in the team color |
 | The weapon drops on going down | The weapon model, with the map's gravity |
 
@@ -288,6 +315,8 @@ The animations are made in Blender, with freely licensed motion captures when th
 | Hit from behind, from the left and from the right | Blender, in 0.4 s. Mostly the torso moves. It starts and ends in the aiming stance |
 | Appearing on respawn | Capture of a person standing up. The game draws the flash |
 | Forward fall | Capture of a person getting up, in reverse: falls to the knees and then face down. The weapon drops at 0.33 s |
+| Throwing the Piñata, blast from the front and from behind | Blender, from the aiming stance |
+| Thrown by a blast | Blender, over the fall in `Morir` |
 | Victory and defeat | Blender, with the sway from the idle capture. Luz raises the weapon and her fist, and on losing lowers her head. El Patrón throws the weapon over his shoulder, beckons and brings his hand to his chest, and on losing kneels, leaning on the weapon |
 
 They are made with the Colibrí. With the Jaguar or the Garza, the game keeps that weapon's stance in the arms during the idle and the hits. The respawn animation is only seen in full with the Colibrí.
@@ -316,7 +345,7 @@ Ultra also adds wet floor reflections, contact shadows, glow, ground mist and fi
 
 To reach those limits, the game already does this:
 
-- **Light characters.** `luz.glb` and `patron.glb` are about 21 and 19 MB. The match uses 3.7 and 3.3 MB copies, without the built-in weapon.
+- **Light characters.** `luz.glb` and `patron.glb` are about 21 and 20 MB. The match uses 3.9 and 3.5 MB copies, without the built-in weapon.
 - **Distant versions** of characters, weapons, buildings and vehicles.
 - **Instances** for repeated models, such as the 44 vehicles.
 - **Few lights.** A moonlight with shadows and the five nearest lights, or twelve in Ultra, without shadows. The lamps and neon lights glow with their own material.
@@ -375,6 +404,7 @@ The match lives in `src/partida` and is opened from the menu, in “New match”
 | The map | `node scripts/rutas.mjs`, so the bots know it |
 | `luz.glb`, `patron.glb` or a weapon | `node scripts/aligerar.mjs`, which remakes the light copies in `art/modelos/juego` |
 | Any rule | `node scripts/check-partida.mjs`, which plays three matches without a screen and one in Chromium |
+| The Piñata or how the bots use it | `node scripts/check-granadas.mjs`, which checks 900 throws, the damage, the fleeing and five matches between bots |
 
 ### Still missing
 
@@ -388,4 +418,4 @@ The match lives in `src/partida` and is opened from the menu, in “New match”
 
 ## Outside the first version
 
-Multiplayer, pickups, medkits, grenades, melee, driving vehicles, other maps, other modes, phone and gamepad.
+Multiplayer, pickups, medkits, other grenades, melee, driving vehicles, other maps, other modes, phone and gamepad.

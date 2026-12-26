@@ -9,7 +9,15 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "planos": "node scripts/planos.mjs",
-    "video": "node scripts/video.mjs"
+    "video": "node scripts/video.mjs",
+    "test": "node tests/run.mjs",
+    "test:stress": "MATCHES=102 node tests/replays.test.mjs",
+    "test:match": "node scripts/check-partida.mjs play",
+    "test:menu": "node scripts/check-menu.mjs && node scripts/check-return.mjs",
+    "test:diagnostics": "node tests/rays.mjs && node scripts/check-dodge.mjs && node scripts/check-granadas.mjs && node scripts/check-partida.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:all": "npm test && npm run build && npm run test:browser && npm run test:menu",
+    "benchmark": "node scripts/medir-mapa.mjs"
   },
   "dependencies": {
     "three": "^0.188.0"

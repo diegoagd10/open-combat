@@ -171,7 +171,7 @@ export class Fighter {
     return [x - sin * ahead + cos * aside, y + this.height * share - (this.crouched ? CROUCH_DROP : 0), z - cos * ahead - sin * aside];
   }
 
-  // Where it was a few seconds ago, so the bots react late.
+  // Where it was up to about a second ago, so the bots react late.
   past(seconds: number): Point {
     const back = Math.min(this.ticks - 1, Math.round(seconds * 60), MEMORY - 1);
     if (back < 0) return [this.body.x, this.body.y, this.body.z];

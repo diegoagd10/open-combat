@@ -66,5 +66,5 @@ for (const name of ['colibri', 'jaguar', 'garza']) {
 
 function report(name, far) {
   const size = fs.statSync(`${TO}/${name}.glb`).size / 1e6;
-  console.log(`${name}: ${size.toFixed(2)} MB, ${Math.round(far)} triángulos de lejos`);
+  console.log(`${name}: ${size.toFixed(2)} MB, ${Math.round(far)} triangles from afar`);
 }

@@ -135,7 +135,7 @@ try {
   await without.keyboard.press('Enter');
   await without.waitForFunction(() => !document.querySelector('main').inert, null, { timeout: 10000 });
   assert.deepEqual(errors, []);
-  console.log('Menú, música, fondo y navegación correctos.');
+  console.log('Menu, music, background and navigation correct.');
 } finally {
   await browser?.close();
   await server.close();

@@ -34,7 +34,7 @@ try {
       assert(time < DODGE.duration + 0.051);
       const blocked = start();
       run(blocked, [floor, box(side * 1.55, 1.5, 0, 0.1, 3, 20)], fps, side);
-      assert(Math.abs(blocked.x) <= 1.5 - PLAYER_RADIUS + 1e-3, `${fps} fps, muro: ${blocked.x}`);
+      assert(Math.abs(blocked.x) <= 1.5 - PLAYER_RADIUS + 1e-3, `${fps} fps, wall: ${blocked.x}`);
     }
   }
 
@@ -74,10 +74,10 @@ try {
     if (!walker.grounded || walker.y < -20) Object.assign(walker, SPAWN, { verticalSpeed: 0, grounded: true });
     run(walker, solids, 60, i % 2 ? 1 : -1, heading);
     for (let k = 0; k < 90 && !walker.grounded; k++) move(walker, 0, 0, 1 / 60, solids);
-    assert(!inside(walker), `dentro de un muro en ${walker.x}, ${walker.z}`);
+    assert(!inside(walker), `inside a wall at ${walker.x}, ${walker.z}`);
     tried++;
   }
-  console.log(`Esquive correcto: ${DODGE.distance} m a 20, 30, 60 y 144 cuadros, muros, espera y ${tried} esquives en el mapa.`);
+  console.log(`Dodge correct: ${DODGE.distance} m at 20, 30, 60 and 144 frames per second, walls, wait and ${tried} dodges on the map.`);
 } finally {
   await server.close();
 }

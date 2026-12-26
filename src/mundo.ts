@@ -555,7 +555,7 @@ export class World {
     this.flagSeen = false;
     const { shadow } = QUALITY[this.quality];
     if (shadow) {
-      // It moves in steps of one shadow map texel so the edges do not shimmer.
+      // It moves in steps of eight shadow map texels so the edges do not shimmer.
       const grain = (SHADOW_REACH * 2) / shadow * 8;
       const x = Math.round(eye.x / grain) * grain;
       const z = Math.round(eye.z / grain) * grain;

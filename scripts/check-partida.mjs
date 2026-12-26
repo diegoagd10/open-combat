@@ -20,8 +20,8 @@ async function simulate() {
   const boxes = buildZocalo().filter((box) => box.solid);
   const { buffer, byteOffset, length } = fs.readFileSync('src/partida/rutas.bin');
   const { routes, signature } = Routes.decode(buffer.slice(byteOffset, byteOffset + length));
-  assert.equal(signature, mapSignature(boxes), 'El mapa cambió: corre node scripts/rutas.mjs');
-  for (const [x, z] of [...STARTS.flat(), ...RETURNS]) assert(routes.nearest(x, 0.15, z) >= 0, `Punto aislado: ${x}, ${z}`);
+  assert.equal(signature, mapSignature(boxes), 'The map changed: run node scripts/rutas.mjs');
+  for (const [x, z] of [...STARTS.flat(), ...RETURNS]) assert(routes.nearest(x, 0.15, z) >= 0, `Isolated point: ${x}, ${z}`);
 
   const solids = new Solids(boxes, MAP_SIZE.width, MAP_SIZE.depth);
   for (const [seed, difficulty] of ['Fácil', 'Normal', 'Difícil'].entries()) {
@@ -45,17 +45,17 @@ async function simulate() {
         const stay = stays[fighter.id];
         const { x, z } = fighter.body;
         if (!path || !fighter.alive || Math.hypot(x - stay.x, z - stay.z) > 1.5) Object.assign(stay, { x, z, since: match.time });
-        assert(match.time - stay.since < 20, `${difficulty}: un bot camina en el mismo lugar, en ${x.toFixed(1)}, ${z.toFixed(1)}`);
+        assert(match.time - stay.since < 20, `${difficulty}: a bot walks in the same place, at ${x.toFixed(1)}, ${z.toFixed(1)}`);
       }
       downs += match.events.filter(({ type }) => type === 'down').length;
       match.events = [];
-      assert(match.time < 900, `${difficulty}: la partida no termina`);
+      assert(match.time < 900, `${difficulty}: the match does not end`);
     }
     const lost = match.fighters.reduce((sum, { lives }) => sum + 2 - lives, 0);
-    assert.equal(lost, downs, `${difficulty}: vidas y derribos no coinciden`);
-    assert.equal(moved, 0, `${difficulty}: un bot quedó atorado`);
+    assert.equal(lost, downs, `${difficulty}: lives and takedowns do not match`);
+    assert.equal(moved, 0, `${difficulty}: a bot got stuck`);
     if (match.winner) assert(match.fighters.filter(({ team }) => team !== match.winner).every(({ out }) => out));
-    console.log(`${difficulty}: gana ${match.winner ?? 'nadie'} en ${match.time.toFixed(0)} s con ${downs} derribos.`);
+    console.log(`${difficulty}: winner ${match.winner ?? 'nobody'} in ${match.time.toFixed(0)} s with ${downs} takedowns.`);
   }
 }
 
@@ -94,12 +94,12 @@ async function crowd() {
         least = Math.min(least, distance);
         const time = distance < 1.3 && seed % 3 ? (beside.get(mate) ?? 0) + 1 / 60 : 0;
         beside.set(mate, time);
-        assert(time < 4, `${mate.name} se queda pegado al jugador`);
+        assert(time < 4, `${mate.name} stays stuck to the player`);
       }
     }
   }
-  assert(least > 0.7, `Un compañero se encima con el jugador: ${least.toFixed(2)} m entre los dos`);
-  console.log(`Compañeros a ${least.toFixed(2)} m o más del jugador.`);
+  assert(least > 0.7, `A teammate overlaps the player: ${least.toFixed(2)} m between them`);
+  console.log(`Teammates ${least.toFixed(2)} m or more from the player.`);
 }
 
 // Puts the camera all over the map and checks that it does not enter the walls or end up behind the back.
@@ -136,8 +136,8 @@ async function frame() {
       }
       before = aside;
     }
-    assert(swaps <= 1, `La cámara cambia de hombro ${swaps} veces junto a las columnas`);
-    assert(jump < 0.06, `La cámara brinca ${jump.toFixed(2)} m en un cuadro junto a las columnas`);
+    assert(swaps <= 1, `The camera switches shoulders ${swaps} times next to the columns`);
+    assert(jump < 0.06, `The camera jumps ${jump.toFixed(2)} m in one frame next to the columns`);
   }
   let total = 0;
   let covered = 0;
@@ -157,7 +157,7 @@ async function frame() {
           camera.updateMatrixWorld();
           for (const [x, y] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
             const corner = new Vector3(x, y, -1).unproject(camera);
-            assert(!inside(corner), `La cámara entra en un muro en ${place.toArray().map((n) => n.toFixed(1))}`);
+            assert(!inside(corner), `The camera enters a wall at ${place.toArray().map((n) => n.toFixed(1))}`);
           }
           total++;
           const aside = Math.abs((camera.position.x - place.x) * Math.cos(camera.rotation.y) - (camera.position.z - place.z) * Math.sin(camera.rotation.y));
@@ -166,8 +166,8 @@ async function frame() {
       }
     }
   }
-  assert(covered / total < 0.002, `La espalda tapa la mira en ${covered} de ${total} vistas`);
-  console.log(`Cámara libre de muros en ${total} vistas: ${covered} con la espalda en la mira y ${hidden} sin personaje por falta de espacio.`);
+  assert(covered / total < 0.002, `The back covers the crosshair in ${covered} of ${total} views`);
+  console.log(`Camera clear of walls in ${total} views: ${covered} with the back over the crosshair and ${hidden} without the character for lack of space.`);
 }
 
 // Walls, reloading in the middle of a sprint and the 2 s of protection, without a browser.
@@ -269,26 +269,26 @@ async function play() {
     window.asked = 0;
     canvas.requestPointerLock = () => new Promise((_, refuse) => {
       window.asked++;
-      window.refuse = () => refuse(new Error('Sin captura'));
+      window.refuse = () => refuse(new Error('No capture'));
     });
   });
   const view = () => page.evaluate(() => [prueba.controls.yaw, prueba.controls.pitch]);
   await go.click();
   const first = await view();
   await page.mouse.move(500, 20);
-  assert.deepEqual(await view(), first, 'La vista se mueve antes de capturar el ratón');
+  assert.deepEqual(await view(), first, 'The view moves before the mouse is captured');
   await page.evaluate(() => window.refuse());
   await page.mouse.move(320, 180);
-  assert.notDeepEqual(await view(), first, 'Sin captura no se puede mirar');
+  assert.notDeepEqual(await view(), first, 'Without the capture it is not possible to look around');
   await page.mouse.down();
   await page.mouse.up();
-  assert.equal(await page.evaluate(() => window.asked), 2, 'El clic no vuelve a pedir el ratón');
+  assert.equal(await page.evaluate(() => window.asked), 2, 'The click does not ask for the mouse again');
   await page.evaluate(() => {
     window.refuse();
     delete document.querySelector('canvas').requestPointerLock;
   });
   await hold(['KeyW'], 1);
-  assert.equal((await look()).z, 44, 'Se mueve antes de tiempo');
+  assert.equal((await look()).z, 44, 'It moves too early');
   await advance(2.2);
   assert.equal((await look()).phase, 'playing');
 
@@ -305,24 +305,24 @@ async function play() {
   let before = await look();
   await hold(['KeyD'], 1);
   let now = await look();
-  assert(now.x - before.x > 3.8 && now.x - before.x < 4.5, `Trote: ${now.x - before.x} m`);
+  assert(now.x - before.x > 3.8 && now.x - before.x < 4.5, `Jog: ${now.x - before.x} m`);
   before = now;
   await hold(['KeyA'], (before.x - 96) / 4.3);
   before = await look();
   await hold(['KeyS'], 1);
   now = await look();
-  assert(now.z - before.z > 3.8, `Hacia atrás: ${now.z - before.z} m`);
+  assert(now.z - before.z > 3.8, `Backwards: ${now.z - before.z} m`);
   before = now;
   await hold(['KeyW', 'ShiftLeft'], 0.6);
   now = await look();
-  assert(before.z - now.z > 4, `Carrera: ${before.z - now.z} m`);
+  assert(before.z - now.z > 4, `Sprint: ${before.z - now.z} m`);
   await page.keyboard.press('Space');
   await advance(0.3);
-  assert((await look()).y > now.y + 0.8, 'No salta');
+  assert((await look()).y > now.y + 0.8, 'It does not jump');
   await advance(1);
   await page.keyboard.press('KeyC');
   await advance(0.2);
-  assert((await look()).crouched, 'No se agacha');
+  assert((await look()).crouched, 'It does not crouch');
   await page.keyboard.press('KeyC');
   before = await look();
   await page.keyboard.down('ControlLeft');
@@ -384,10 +384,10 @@ async function play() {
   assert(now.ammo < 40 && now.downs === 1, `Disparo: ${JSON.stringify(now)}`);
   await page.keyboard.press('KeyR');
   await advance(3);
-  assert.equal((await look()).ammo, 40, 'No recarga');
+  assert.equal((await look()).ammo, 40, 'It does not reload');
   await page.keyboard.press('Digit2');
   await advance(2.2);
-  assert.equal((await look()).held, 'jaguar', 'No cambia de arma');
+  assert.equal((await look()).held, 'jaguar', 'It does not switch weapons');
   // The wheel also switches while Control crouches, without zooming the page.
   await page.evaluate(() => window.addEventListener('wheel', (event) => (window.wheel = [event.ctrlKey, event.defaultPrevented])));
   for (const held of ['colibri', 'jaguar']) {
@@ -422,12 +422,12 @@ async function play() {
       prueba.frame(1 / 60);
     }
   });
-  assert(await page.evaluate(() => prueba.camera.position.x < prueba.match.player.body.x - 0.25), 'La cámara no cambia de hombro');
+  assert(await page.evaluate(() => prueba.camera.position.x < prueba.match.player.body.x - 0.25), 'The camera does not switch shoulders');
   await page.mouse.down();
   await advance(0.1);
   await page.mouse.up();
   await page.mouse.up({ button: 'right' });
-  assert(await page.evaluate(() => prueba.match.fighters[5].health < 100), 'El tiro no pega en la mira junto a un muro');
+  assert(await page.evaluate(() => prueba.match.fighters[5].health < 100), 'The shot does not land on the crosshair next to a wall');
   await page.evaluate(() => {
     prueba.match.player.place(96, 0.15, 126, 0);
     prueba.controls.face(0);
@@ -438,11 +438,11 @@ async function play() {
   await page.getByRole('button', { name: 'Resume' }).waitFor();
   before = await look();
   await advance(1);
-  assert.equal((await look()).time, before.time, 'La pausa no detiene la partida');
+  assert.equal((await look()).time, before.time, 'The pause does not stop the match');
   await go.click();
   await hold(['KeyS'], 0.5);
   now = await look();
-  assert(now.time > before.time && now.z > before.z + 1.5, 'Al continuar no se puede caminar');
+  assert(now.time > before.time && now.z > before.z + 1.5, 'It is not possible to walk after resuming');
 
   const fall = (who) => page.evaluate((who) => {
     const { match } = prueba;
@@ -454,12 +454,12 @@ async function play() {
   }, who);
   await fall('player');
   await advance(4);
-  assert(await page.locator('#watching').isVisible(), 'No se ve a los compañeros');
+  assert(await page.locator('#watching').isVisible(), 'The teammates are not shown');
   await advance(24);
   assert.equal((await look()).alive, false);
   await advance(3);
   now = await look();
-  assert(now.alive && now.lives === 1 && now.health === 100, 'No revive a los 30 s');
+  assert(now.alive && now.lives === 1 && now.health === 100, 'It does not revive after 30 s');
   await fall('rivals');
   await advance(0.1);
   assert.equal((await look()).phase, 'over');
@@ -468,9 +468,9 @@ async function play() {
   assert(await page.locator('#results').isVisible());
   await go.click();
   now = await look();
-  assert(now.phase === 'countdown' && now.lives === 2, 'No empieza otra partida');
+  assert(now.phase === 'countdown' && now.lives === 2, 'Another match does not start');
   assert.deepEqual(errors, []);
-  console.log('Caminar, correr, saltar, agacharse, esquivar, disparar, recargar, cambiar, pausar, morir, revivir y ganar correctos.');
+  console.log('Walking, sprinting, jumping, crouching, dodging, shooting, reloading, switching, pausing, dying, reviving and winning correct.');
 }
 
 try {

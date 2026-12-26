@@ -23,7 +23,7 @@ try {
   await page.waitForTimeout(800);
   await page.keyboard.up('KeyW');
   await page.waitForTimeout(500);
-  assert(!still.equals(await page.screenshot()), 'El personaje no avanza');
+  assert(!still.equals(await page.screenshot()), 'The character does not move forward');
   await press('Escape');
   await page.getByRole('button', { name: 'Resume' }).waitFor();
   await press('Enter');
@@ -40,7 +40,7 @@ try {
   await page.locator('#principal').waitFor();
   // If the browser denies the capture, Esc still opens the pause.
   await page.addInitScript(() => {
-    HTMLCanvasElement.prototype.requestPointerLock = () => Promise.reject(new Error('Sin captura'));
+    HTMLCanvasElement.prototype.requestPointerLock = () => Promise.reject(new Error('No capture'));
   });
   await page.goto(new URL('mapa.html', server.resolvedUrls.local[0]).href);
   await start.click();
@@ -135,7 +135,7 @@ try {
     await early.close();
   }
   assert.deepEqual(errors, []);
-  console.log('Pausa, reanudación y regreso al menú correctos.');
+  console.log('Pause, resume and return to the menu correct.');
 } finally {
   await browser?.close();
   await server.close();

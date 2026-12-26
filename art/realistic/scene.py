@@ -225,6 +225,8 @@ def lower(b, frame, length, openings, mat, y1=DECK, start=0.0):
             b.sweep(line, DADO, 'stone', tint=(0.66, 0.63, 0.62))
         at = c
     for (kind, u, wide), (a, d, c, e) in zip(openings, holes):
+        if d == FLOOR:
+            b.box(a, 0.02, -0.43, c, FLOOR + 0.008, 0.02, 'stone', 0.006, frame=frame, tint=(0.62, 0.59, 0.57))
         surround(b, frame, a, d, c, e, sill=kind in ('window', 'vitrine'))
         if kind == 'shutter':
             curtain(b, frame, a, d, c, e, -0.3, rng.choice(COLORS))
@@ -301,8 +303,15 @@ def bulb(point, size, power):
     LAMPS.append([round(v, 3) for v in point])
 
 
-def room(x0, z0, x1, z1, mat):
+def room(x0, z0, x1, z1, mat, holes):
     top = 3.6
+    blockers.box(x0, -0.3, z0 - 0.3, x1 + 0.4, FLOOR - 0.03, z1 + 0.3, 'dark')
+    at = z0
+    for a, c, low, high in [*holes, (z1, z1, FLOOR, top)]:
+        for za, zc, ya, yc in ((at, a, FLOOR, top), (a, c, FLOOR, low), (a, c, high, top)):
+            if zc - za > 0.01 and yc - ya > 0.01:
+                arcade.quad([(x1, ya, za), (x1, ya, zc), (x1, yc, zc), (x1, yc, za)], (-1, 0, 0), mat)
+        at = c
     for corners, n, m in (
         ([(x0, FLOOR, z0), (x0, FLOOR, z1), (x0, top, z1), (x0, top, z0)], (1, 0, 0), mat),
         ([(x0, FLOOR, z0), (x1, FLOOR, z0), (x1, top, z0), (x0, top, z0)], (0, 0, 1), mat),
@@ -346,8 +355,10 @@ def block(z0):
     if north:
         face = Frame((0, 0, z1), (1, 0, 0), (0, 0, 1))
         lower(city, face, 30, [('window', 1.5, 1.6), ('shutter', 5, 3), ('window', 10, 1.6), ('castle', 13.5, 1.95), ('window', 17.4, 1.6), ('shutter', 20, 3), ('vitrine', 25.4, 2.4)], 'plaster')
-        room(24, z0 + 15.8, 29.6, z0 + 21.8, 'cream')
-        room(24, z0 + 29.2, 29.6, z0 + 36.9, 'cream')
+        room(24, z0 + 15.8, 29.6, z0 + 21.8, 'cream', [(z0 + 17, z0 + 20, FLOOR, 2.75)])
+        room(24, z0 + 29.2, 29.6, z0 + 36.9, 'cream', [(z0 + 30, z0 + 32.5, FLOOR, 2.75), (z0 + 34, z0 + 36.4, 0.92, 2.75)])
+        for box in ((29.0, 0.88, 33.96, 29.04, 2.79, 36.44), (29.04, 2.75, 33.96, 29.6, 2.79, 36.44), (29.04, 0.88, 33.96, 29.6, 0.92, 36.44), (29.04, 0.92, 33.96, 29.6, 2.75, 34), (29.04, 0.92, 36.4, 29.6, 2.75, 36.44)):
+            arcade.box(*box[:2], z0 + box[2], *box[3:5], z0 + box[5], 'planks', 0.004)
         blockers.box(0.5, 0, z0 + 0.5, 23.9, DECK, z1 - 1.1, 'dark')
         blockers.box(24, 0, z0 + 0.5, 28.9, DECK, z0 + 15.7, 'dark')
         blockers.box(24, 0, z0 + 21.9, 28.9, DECK, z0 + 29.1, 'dark')
@@ -612,6 +623,8 @@ def decorate():
     for z in (77.2, 79.2, 81.2):
         bulb((26.6, 2.6, z), 0.06, 45)
         fine.tube([(26.6, 2.68, z), (26.6, 3.5, z)], 0.006, 'iron', tint=(1, 1, 1))
+    bulb((26.8, 2.6, 64.6), 0.06, 60)
+    fine.tube([(26.8, 2.68, 64.6), (26.8, 3.5, 64.6)], 0.006, 'iron', tint=(1, 1, 1))
     for z in (62.6, 64.2, 65.8, 67.2):
         p('wooden_display_shelves_01', 24.3, FLOOR, z, S, 1.15)
         for y in (0.41, 0.78, 1.16, 1.56):

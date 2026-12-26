@@ -228,6 +228,7 @@ export class FlagObjective implements Objective {
       const text = { home: 'Take', carried: 'Escort', dropped: 'Pick up', held: 'Hold' }[prize.state];
       marks.push({ id: prize.team, team: prize.team, text, point: prize.point });
     }
+    if (prize.carrier === viewer && own.state === 'home') return marks;
     const text = { home: 'Defend', carried: 'Stop', dropped: 'Recover', held: 'Recover' }[own.state];
     marks.push({ id: own.team, team: own.team, text, point: own.point });
     return marks;

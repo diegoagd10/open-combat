@@ -167,6 +167,7 @@ export class Brain {
     const { order } = this;
     if (!order) return;
     this.head(order.point);
+    if (!this.path) this.turn(this.self.look.yaw, 0, 1 / 60, 6);
     this.follow(true);
   }
 

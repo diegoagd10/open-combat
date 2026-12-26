@@ -8,8 +8,9 @@ import type { Point } from './solidos';
 
 const POLE = 2.5;
 const SHEET = { width: 1.5, height: 0.95 };
-const BACK = { lean: 0.32, scale: 0.8, lift: 1.05, behind: 0.24 };
-const BEAM = 14;
+const BACK = { lean: 0.22, scale: 0.72, lift: 0.95, behind: 0.26 };
+const OWN = 0.46;
+const BEAM = 7;
 
 const EMBLEMS: Record<TeamName, string> = {
   red: 'M58 6 L26 58 L48 58 L38 96 L76 40 L52 40 Z',
@@ -80,9 +81,9 @@ export class Ring {
     this.paint = new THREE.MeshBasicMaterial({ ...shared, color, opacity: 0.85 });
     this.glow = new THREE.ShaderMaterial({
       ...shared,
-      uniforms: { tint: { value: new THREE.Color(color) }, force: { value: 0.4 } },
+      uniforms: { tint: { value: new THREE.Color(color) }, force: { value: 0.2 } },
       vertexShader: 'varying float up; void main() { up = uv.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-      fragmentShader: 'varying float up; uniform vec3 tint; uniform float force; void main() { gl_FragColor = vec4(tint, force * pow(1.0 - up, 3.0)); }',
+      fragmentShader: 'varying float up; uniform vec3 tint; uniform float force; void main() { gl_FragColor = vec4(tint, force * pow(1.0 - up, 2.5)); }',
     });
     const line = new THREE.Mesh(new THREE.RingGeometry(radius - 0.09, radius, 64).rotateX(-Math.PI / 2).translate(0, 0.04, 0), this.paint);
     const wall = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, BEAM, 48, 1, true).translate(0, BEAM / 2, 0), this.glow);
@@ -138,9 +139,9 @@ export class Props {
         const { position } = figures.get(carrier)!.root;
         const { facing } = carrier;
         const drop = carrier.crouched ? 0.35 : 0;
-        root.rotation.set(BACK.lean, facing, 0, 'YXZ');
+        root.rotation.set(-BACK.lean, facing + Math.PI, 0, 'YXZ');
         root.position.set(position.x + Math.sin(facing) * BACK.behind, position.y + BACK.lift - drop, position.z + Math.cos(facing) * BACK.behind);
-        root.scale.setScalar(BACK.scale);
+        root.scale.setScalar(carrier.human ? OWN : BACK.scale);
         root.visible = figures.get(carrier)!.root.visible;
       } else {
         root.position.set(...point);
@@ -149,6 +150,6 @@ export class Props {
       }
       flag.update(seconds);
     }
-    for (const [, ring] of this.rings) ring.pulse(0.3 + Math.sin(this.clock * 2.2) * 0.08);
+    for (const [, ring] of this.rings) ring.pulse(0.17 + Math.sin(this.clock * 2.2) * 0.04);
   }
 }

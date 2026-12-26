@@ -81,7 +81,7 @@ const start = get<HTMLButtonElement>('start');
 get('keyboard').textContent = {
   safe: 'Enter opens full screen, so Ctrl+W does not close the game.',
   asked: 'This browser cannot block Ctrl+W, so it asks before closing the game. Use C if you prefer.',
-  open: 'Careful: in this test page Ctrl+W still closes the tab. Tap Ctrl and let go before you walk.',
+  open: 'Careful: in this test page Ctrl+W still closes the tab. To walk crouched, use Ctrl with the arrow keys.',
 }[keysAre];
 
 function respawn(): void {
@@ -92,7 +92,7 @@ function respawn(): void {
 
 function show(): void {
   const mode = walker.human ? 'New movement' : 'Walls and reload as in today’s game';
-  get('zone').textContent = running && !held ? `${mode} · Ctrl+W can close this tab` : mode;
+  get('zone').textContent = running && !held ? `${mode} · with Ctrl, walk with the arrow keys: Ctrl+W closes this tab` : mode;
 }
 
 controls.onPause = () => {

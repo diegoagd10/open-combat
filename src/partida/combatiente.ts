@@ -10,6 +10,8 @@ const SLIDE = [0.18, 0.59] as const;
 // How far the body may turn from where the player wants to go to where a wall takes it.
 const LEAN = 40 * (Math.PI / 180);
 const REACH = 0.45;
+// A hop asked for a little early waits until the ground is reached.
+const EARLY = 0.25;
 const READY = 0.9;
 const MEMORY = 64;
 const RADIANS = Math.PI / 180;
@@ -62,6 +64,8 @@ export class Fighter {
   human = false;
   // Against a wall, so it cannot sprint.
   pressed = false;
+  // Hopping towards where the body already runs, so it does not turn to the front and back.
+  leaping = false;
   crouched = false;
   sprinting = false;
   airTime = 0;
@@ -81,6 +85,8 @@ export class Fighter {
   heard: (event: FighterEvent) => void = () => undefined;
   private wait = 0;
   private ran = false;
+  private asked: Side | 0 = 0;
+  private askedFor = 0;
   private trigger = false;
   private loaded = false;
   private readonly trail = new Float32Array(MEMORY * 3);
@@ -269,7 +275,7 @@ export class Fighter {
       }
       if (this.reload >= weapon.reload) this.reload = null;
     }
-    const raised = (intent.aim && !this.sprinting && this.reload === null && !this.swap && !this.dodge.active) as boolean;
+    const raised = (intent.aim && !this.sprinting && this.reload === null && !this.swap && (this.human || !this.dodge.active)) as boolean;
     this.aim = Math.min(1, Math.max(0, this.aim + (raised ? seconds : -seconds) / weapon.aimTime));
   }
 
@@ -287,7 +293,7 @@ export class Fighter {
 
   private walk(seconds: number, solids: readonly Box[]): void {
     const { body, intent, dodge, look } = this;
-    if (intent.dodge && dodge.start(intent.dodge, look.yaw, body)) {
+    if (this.human ? this.hop(seconds) : intent.dodge && dodge.start(intent.dodge, look.yaw, body)) {
       this.crouched = this.crouched && !canStand(body, solids);
       this.sprinting = false;
       this.heard('dodge');
@@ -310,22 +316,23 @@ export class Fighter {
     const wasGrounded = body.grounded;
     let heading: number | null = null;
     this.pressed = false;
+    const forward = moving ? intent.forward / Math.max(1, length) : 0;
+    const right = moving ? intent.right / Math.max(1, length) : 0;
+    const [ahead, aside] = this.pace(forward);
+    const sin = Math.sin(look.yaw);
+    const cos = Math.cos(look.yaw);
+    const speedX = right * cos * aside - forward * sin * ahead;
+    const speedZ = -right * sin * aside - forward * cos * ahead;
     if (dodge.active) {
       const speed = dodge.advance(seconds, body);
-      move(body, speed.x, speed.z, seconds, solids);
+      const { landed } = dodge;
+      move(body, speed.x + (speedX - speed.x) * landed, speed.z + (speedZ - speed.z) * landed, seconds, solids);
     } else {
       dodge.rest(seconds);
-      if (intent.jump && body.grounded && !this.crouched) {
+      if (intent.jump && !(this.human && intent.dodge) && body.grounded && !this.crouched) {
         jump(body);
         this.heard('jump');
       }
-      const forward = moving ? intent.forward / Math.max(1, length) : 0;
-      const right = moving ? intent.right / Math.max(1, length) : 0;
-      const [ahead, aside] = this.pace(forward);
-      const sin = Math.sin(look.yaw);
-      const cos = Math.cos(look.yaw);
-      const speedX = right * cos * aside - forward * sin * ahead;
-      const speedZ = -right * sin * aside - forward * cos * ahead;
       move(body, speedX, speedZ, seconds, solids);
       if (this.human && moving) {
         heading = Math.atan2(-speedX, -speedZ);
@@ -343,13 +350,30 @@ export class Fighter {
     const speed = Math.hypot(this.velocity.x, this.velocity.z);
     const travel = speed > 0.4 ? Math.atan2(-this.velocity.x, -this.velocity.z) : (heading ?? this.facing);
     const off = heading === null ? 0 : Math.atan2(Math.sin(travel - heading), Math.cos(travel - heading));
-    const goal = this.engaged || dodge.active || intent.fire ? look.yaw : heading === null ? travel : heading + Math.min(LEAN, Math.max(-LEAN, off));
+    if (!dodge.active || this.engaged || intent.fire) this.leaping = false;
+    const goal = this.leaping ? this.sideways(dodge.direction) : this.engaged || dodge.active || intent.fire ? look.yaw : heading === null ? travel : heading + Math.min(LEAN, Math.max(-LEAN, off));
     this.facing = turnTo(this.facing, goal, 1 - Math.exp(-TURN * seconds));
 
     const at = (this.ticks++ % MEMORY) * 3;
     this.trail[at] = body.x;
     this.trail[at + 1] = body.y;
     this.trail[at + 2] = body.z;
+  }
+
+  private hop(seconds: number): boolean {
+    const { body, intent, look, velocity } = this;
+    this.askedFor = intent.dodge ? EARLY : this.askedFor - seconds;
+    this.asked = intent.dodge || (this.askedFor > 0 ? this.asked : 0);
+    if (!this.asked) return false;
+    const from = this.asked * (velocity.x * Math.cos(look.yaw) - velocity.z * Math.sin(look.yaw));
+    if (!this.dodge.hop(this.asked, look.yaw, body, from)) return false;
+    this.leaping = !this.engaged && Math.cos(this.facing - this.sideways(this.asked)) > 0.5;
+    this.asked = 0;
+    return true;
+  }
+
+  private sideways(side: Side): number {
+    return this.look.yaw - (side * Math.PI) / 2;
   }
 
   // Slows the drift along a wall the fighter walks straight into, unless a corner or a door is within reach.

@@ -2,6 +2,8 @@ import type { readSettings } from '../menu/settings';
 import { still, type Fighter, type Intent } from './combatiente';
 
 const LOOK_SPEED = 0.0023;
+// Steps of 1/60 s.
+const TOGETHER = 4;
 const RIGHT = ['KeyD', 'ArrowRight'];
 
 // Teclado y ratón. La partida solo recibe lo que se quiere hacer en cada paso.
@@ -14,7 +16,7 @@ export class Controls {
   private active = false;
   private asking = false;
   private crouch = false;
-  private jump = false;
+  private jump = 0;
   private reload = false;
   private swap: 0 | 1 | 'next' | null = null;
   private change = 0;
@@ -98,7 +100,8 @@ export class Controls {
   release(): void {
     this.keys.clear();
     this.buttons.clear();
-    this.crouch = this.jump = this.reload = this.clicked = false;
+    this.crouch = this.reload = this.clicked = false;
+    this.jump = 0;
     this.swap = null;
     this.change = 0;
   }
@@ -110,19 +113,25 @@ export class Controls {
     intent.forward = down(this.forward) - down(['KeyS', 'ArrowDown']);
     intent.right = down(RIGHT) - down(this.left);
     intent.sprint = down(['ShiftLeft', 'ShiftRight']) === 1;
-    if (this.jump || (intent.sprint && intent.forward > 0)) {
+    // Control crouches while it is held. C stays until it is pressed again, or until you jump or sprint.
+    const held = down(['ControlLeft', 'ControlRight']) === 1;
+    if (held) intent.sprint = false;
+    // Space alone waits a moment for A or D, because nobody presses both keys at exactly the same time.
+    const jumping = this.jump > 0 && (intent.forward !== 0 || intent.right !== 0 || --this.jump === 0);
+    if (jumping || (intent.sprint && intent.forward > 0)) {
       // Saltar o correr también te levanta.
-      intent.jump = this.jump && !player.crouched;
+      intent.jump = jumping && !player.crouched;
       this.crouch = false;
     }
-    intent.crouch = this.crouch;
+    intent.crouch = held || this.crouch;
     intent.aim = this.buttons.has(2);
     intent.fire = this.buttons.has(0) || this.clicked;
     intent.reload = this.reload;
     // Jumping to one side dodges. Going forward as well, it is a normal jump.
-    if (this.jump && intent.right !== 0 && intent.forward <= 0) intent.dodge = intent.right > 0 ? 1 : -1;
+    if (jumping && intent.right !== 0 && intent.forward <= 0) intent.dodge = intent.right > 0 ? 1 : -1;
     if (this.swap !== null) intent.swap = this.swap === 'next' || this.swap !== player.slot;
-    this.jump = this.reload = this.clicked = false;
+    if (jumping) this.jump = 0;
+    this.reload = this.clicked = false;
     this.swap = null;
     this.change = 0;
     return intent;
@@ -146,8 +155,8 @@ export class Controls {
       return;
     }
     this.keys.add(code);
-    if (code === 'Space') this.jump = true;
-    if (code === 'KeyC' || code.startsWith('Control')) this.crouch = !this.crouch;
+    if (code === 'Space') this.jump = TOGETHER;
+    if (code === 'KeyC') this.crouch = !this.crouch;
     if (code === 'KeyR') this.reload = true;
     if (code === 'KeyM') this.plan = !this.plan;
     if (code === 'Digit1') this.swap = 0;

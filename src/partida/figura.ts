@@ -457,6 +457,10 @@ export class Figure {
       legs.play('Aparecer', this.risen, seconds, 0.1);
       return;
     }
+    if (fighter.leaping) {
+      legs.play('Saltar', fighter.dodge.share * (TAKEOFF + AIRBORNE), seconds, 0.08);
+      return;
+    }
     if (fighter.dodge.active) {
       legs.play(fighter.dodge.direction > 0 ? 'EsquivarDerecha' : 'EsquivarIzquierda', fighter.dodge.elapsed, seconds, 0.06);
       return;
@@ -496,6 +500,11 @@ export class Figure {
     return this.risen < RISE && this.fighter.held === 'colibri' && this.kit.has('Aparecer');
   }
 
+  // The torso keeps aiming, or running, during a hop of the player.
+  private get steady(): boolean {
+    return this.fighter.leaping || (this.fighter.human && this.fighter.intent.aim);
+  }
+
   private rest(seconds: number): number {
     this.rested = (this.rested + seconds) % this.kit.clips.get('Reposo')!.legs.duration;
     return this.rested;
@@ -506,7 +515,7 @@ export class Figure {
     const { held, swap, reload } = fighter;
     const raised = fighter.engaged || fighter.intent.fire;
     this.raise = THREE.MathUtils.clamp(this.raise + (raised ? seconds / 0.16 : -seconds / 0.3), 0, 1);
-    if (!fighter.alive || fighter.dodge.active || this.rising || (this.ending && this.kit.has(this.ending))) {
+    if (!fighter.alive || (fighter.dodge.active && !this.steady) || this.rising || (this.ending && this.kit.has(this.ending))) {
       const time = fighter.dead ?? (this.ending ? this.endTime : this.rising ? this.risen : fighter.dodge.elapsed);
       torso.play(legs.current, time, seconds, fighter.alive ? 0.08 : 0.1);
       return;
@@ -533,7 +542,7 @@ export class Figure {
       this.pushed = 0;
       this.pushedFrom = fighter.hurtAngle - fighter.facing;
     }
-    const alive = fighter.alive && !fighter.dodge.active;
+    const alive = fighter.alive && (!fighter.dodge.active || this.steady);
     const share = alive ? this.raise : 0;
     const pitch = THREE.MathUtils.clamp(fighter.look.pitch + fighter.kick.pitch * 0.6, -LOOK_DOWN, LOOK_UP) * share;
     const off = Math.atan2(Math.sin(fighter.look.yaw - fighter.facing), Math.cos(fighter.look.yaw - fighter.facing));

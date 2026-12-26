@@ -4,18 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Open Combat · Movement prototype</title>
-    <meta name="claude:search" content="Practice yard of the Open Combat shooter, played with keyboard and mouse in third person. It tries four changes: stopping at walls, dodging with a side key and Space, crouching with Control, and reloading in the middle of a sprint. Gray boxes at night, with walls, corners and a door." />
+    <meta name="claude:search" content="Practice yard of the Open Combat shooter, played with keyboard and mouse in third person. It tries four changes: stopping at walls, hopping with a side key and Space, crouching while Control is held, and reloading in the middle of a sprint. Gray boxes at night, with walls, corners and a door." />
   </head>
   <body>
     <div id="zone"></div>
-    <div id="keys">WASD: move · Shift: sprint · A or D + Space: dodge · Space: jump · Ctrl or C: crouch · R: reload · T: compare with today · B: back to start · Esc: pause</div>
+    <div id="keys">WASD: move · Shift: sprint · A or D + Space: hop to that side · Space: jump · hold Ctrl: crouch · R: reload · T: compare with today · B: back to start · Esc: pause</div>
     <label id="reload" hidden>Reloading <progress id="loaded" max="1" value="0"></progress></label>
     <div id="intro">
       <h1>Movement prototype</h1>
       <ul>
         <li><b>Walls:</b> run straight into one and you stop. At an angle you run along it. </li>
-        <li><b>Dodge:</b> hold A or D and press Space. With W held too, it is a normal jump.</li>
-        <li><b>Crouch:</b> press Ctrl. C still works.</li>
+        <li><b>Side hop:</b> hold A or D and press Space, as many times as you like, also while you aim. With W held too, it is a normal jump.</li>
+        <li><b>Crouch:</b> hold Ctrl, and let go to stand up. C stays crouched until you press it again.</li>
         <li><b>Reload:</b> press R while you sprint. You slow to a jog, reload, and sprint again. Press Shift again to cancel it.</li>
         <li>Press T to compare the walls and the reload with today's game.</li>
       </ul>

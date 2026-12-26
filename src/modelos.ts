@@ -156,17 +156,20 @@ export function nightMaterial(material: THREE.MeshStandardMaterial, field: THREE
       #include <opaque_fragment>
     `).replace('#include <tonemapping_fragment>', `
       #include <tonemapping_fragment>
+      #ifdef TONE_MAPPING
       // Restore coloured glass where the film curve rolls off to white.
       float peak = max(totalEmissiveRadiance.r, max(totalEmissiveRadiance.g, totalEmissiveRadiance.b));
       vec3 hue = totalEmissiveRadiance / max(peak, 0.001);
       float tube = smoothstep(0.8, 1.6, peak) * (1. - smoothstep(0.02, 0.2, min(hue.r, hue.g)));
       gl_FragColor.rgb = mix(gl_FragColor.rgb, hue, tube * 0.96);
+      #endif
     `);
   };
 }
 
 function atlasMaterial(map: THREE.Texture, side: THREE.Side, masked: boolean) {
   const material = new THREE.MeshStandardMaterial({ map, vertexColors: true, side });
+  material.userData.atlas = true;
   if (masked) material.defines = { ...material.defines, MASKED_ATLAS: true };
   material.onBeforeCompile = (shader) => {
     const varyings = 'varying vec4 vTile; varying vec4 vGlow; varying vec3 vFinish;\n';
@@ -210,6 +213,7 @@ export async function batchBuilding(
   model: THREE.Group,
   pause?: () => Promise<void>,
   kit?: Awaited<ReturnType<typeof atlasFor>>,
+  finish?: (name: string) => number,
 ): Promise<void> {
   const meshes = surfaces(model);
   if (meshes.length < (kit ? 1 : 2)) return;
@@ -231,6 +235,7 @@ export async function batchBuilding(
     const tilesUV = attribute('tile', 4);
     const surface = attribute('finish', 3);
     const glow = attribute('glow', 4);
+    const kind = finish && attribute('kind', 1);
     const indexCount = batch.reduce((n, m) => n + (m.geometry.index?.count ?? m.geometry.attributes.position.count), 0);
     const indices = total > 65535 ? new Uint32Array(indexCount) : new Uint16Array(indexCount);
     let cursor = 0;
@@ -241,6 +246,7 @@ export async function batchBuilding(
       const normalMatrix = new THREE.Matrix3().getNormalMatrix(matrixWorld);
       const region = m.map && tiles.get(m.map.image as ImageBitmap);
       const light = m.emissive.clone().multiplyScalar(m.emissiveIntensity);
+      const share = finish?.(m.name) ?? 0;
       m.map?.updateMatrix();
       for (let i = 0; i < position.count; i++) {
         if (pause && i % 2048 === 0) await pause();
@@ -258,6 +264,7 @@ export async function batchBuilding(
         colors.setXYZ(at, m.color.r * (color?.getX(i) ?? 1), m.color.g * (color?.getY(i) ?? 1), m.color.b * (color?.getZ(i) ?? 1));
         surface.setXYZ(at, m.metalness, m.roughness, m.alphaTest);
         glow.setXYZW(at, light.r, light.g, light.b, m.emissiveMap ? 1 : 0);
+        kind?.setX(at, share);
       }
       const count = geometry.index?.count ?? position.count;
       for (let i = 0; i < count; i++) indices[cursor++] = offset + (geometry.index?.getX(i) ?? i);
@@ -277,7 +284,7 @@ export async function batchBuilding(
 // the vertex data and triangle order intact, including the material seams.
 export async function buildingView(model: THREE.Group, pause?: () => Promise<void>) {
   model.updateMatrixWorld(true);
-  const clips: ((frustum: THREE.Frustum) => void)[] = [];
+  const clips: ((frusta: readonly THREE.Frustum[]) => void)[] = [];
   const point = new THREE.Vector3();
   const stride = 192 * 3;
   const used = new Set<THREE.BufferGeometry>();
@@ -312,11 +319,11 @@ export async function buildingView(model: THREE.Group, pause?: () => Promise<voi
       runs.push({ faces, bounds, slot: start });
     }
     index.setUsage(THREE.DynamicDrawUsage);
-    clips.push((frustum) => {
+    clips.push((frusta) => {
       let count = 0;
       let dirty = false;
       for (const run of runs) {
-        if (!frustum.intersectsBox(run.bounds)) {
+        if (!frusta.some((frustum) => frustum.intersectsBox(run.bounds))) {
           run.slot = -1;
           continue;
         }
@@ -337,15 +344,15 @@ export async function buildingView(model: THREE.Group, pause?: () => Promise<voi
   }
   return {
     model,
-    clip(frustum: THREE.Frustum) {
-      for (const clip of clips) clip(frustum);
+    clip(frusta: readonly THREE.Frustum[]) {
+      for (const clip of clips) clip(frusta);
     },
   };
 }
 
 // Each kit has one atlas across all its prototypes, including masked cloth
 // and leaves. Only the two LODs of a prototype can contribute a draw call.
-export async function unpackKit(model: THREE.Group): Promise<Map<string, StaticMesh>> {
+export async function unpackKit(model: THREE.Group, finish?: (name: string) => number): Promise<Map<string, StaticMesh>> {
   const atlas = await atlasFor(surfaces(model));
   const parts = new Map<string, StaticMesh>();
   for (const node of [...model.children]) {
@@ -360,7 +367,7 @@ export async function unpackKit(model: THREE.Group): Promise<Map<string, StaticM
       parts.set(node.name, node as StaticMesh);
       continue;
     }
-    await batchBuilding(local, undefined, atlas);
+    await batchBuilding(local, undefined, atlas, finish);
     const mesh = local.children.at(-1);
     if (!(mesh instanceof THREE.Mesh)) throw new Error('Missing kit geometry for ' + node.name);
     parts.set(node.name, mesh as StaticMesh);

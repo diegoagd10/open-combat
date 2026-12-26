@@ -4,6 +4,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { Occlusion, type KitName, type Part, type Rect } from './geometry';
 import { buildGraybox } from './graybox';
 import { FOOTPRINTS, batchBuilding, buildingView, distantGeometry, nightMaterial, unpackKit, type Fixture, type Placement } from './modelos';
+import type { ShrinkRequest } from './shrink';
 import { MAP_SIZE, type ZocaloMap } from './zocalo';
 import sky from '../art/models/luces/cielo.webp';
 
@@ -25,11 +26,11 @@ const FILES = {
 export type Quality = 'Baja' | 'Media' | 'Alta' | 'Ultra';
 
 // `detail`: ancho máximo de las texturas. `skin`: el de los personajes, que se ven más de cerca.
-export const QUALITY: Record<Quality, { ratio: number; shadow: number; near: number; detail: number; skin: number }> = {
-  Baja: { ratio: 0.75, shadow: 0, near: 15, detail: 512, skin: 1024 },
-  Media: { ratio: 1, shadow: 2048, near: 26, detail: 1024, skin: 1024 },
-  Alta: { ratio: 2, shadow: 4096, near: 50, detail: 1024, skin: 2048 },
-  Ultra: { ratio: 2, shadow: 8192, near: 90, detail: 2048, skin: 2048 },
+export const QUALITY: Record<Quality, { ratio: number; shadow: number; near: number; detail: number; skin: number; lamps: number }> = {
+  Baja: { ratio: 0.75, shadow: 0, near: 15, detail: 512, skin: 1024, lamps: 5 },
+  Media: { ratio: 1, shadow: 2048, near: 26, detail: 1024, skin: 1024, lamps: 5 },
+  Alta: { ratio: 2, shadow: 4096, near: 50, detail: 1024, skin: 2048, lamps: 5 },
+  Ultra: { ratio: 2, shadow: 8192, near: 90, detail: 2048, skin: 2048, lamps: 12 },
 };
 
 const NIGHT = 0x101933;
@@ -88,6 +89,23 @@ const LAMPS: readonly Lamp[] = [
   ...[138.38, 147.38, 156.38, 165.38].map((x) => [x, 5.99, 17.25, CYAN] as const),
 ];
 
+let shrinker: Worker | undefined;
+
+function shrinkAside(image: ImageBitmap, options: ImageBitmapOptions): Promise<ImageBitmap> {
+  shrinker ??= new Worker(new URL('./shrink.ts', import.meta.url), { type: 'module' });
+  const { port1, port2 } = new MessageChannel();
+  const request: ShrinkRequest = { image, options, reply: port2 };
+  return new Promise((resolve, reject) => {
+    port1.onmessage = ({ data }: MessageEvent<ImageBitmap | string>) => {
+      port1.close();
+      if (typeof data === 'string') reject(new Error(data));
+      else resolve(data);
+    };
+    shrinker!.onerror = ({ message }) => reject(new Error(message));
+    shrinker!.postMessage(request, [image, port2]);
+  });
+}
+
 // Reduce las texturas grandes antes de mandarlas a la tarjeta de video.
 export class ModelLoader extends GLTFLoader {
   constructor(private readonly limit: number, private readonly background = false) {
@@ -124,14 +142,18 @@ export class ModelLoader extends GLTFLoader {
     if (!(image instanceof ImageBitmap)) return;
     const share = this.limit / Math.max(image.width, image.height);
     if (share >= 1) return;
-    if (this.background) await nextFrame();
-    source.data = await createImageBitmap(image, {
+    const options: ImageBitmapOptions = {
       resizeWidth: Math.round(image.width * share),
       resizeHeight: Math.round(image.height * share),
       resizeQuality: 'high',
       premultiplyAlpha: 'none',
       colorSpaceConversion: 'none',
-    });
+    };
+    if (this.background) {
+      source.data = await shrinkAside(image, options);
+      return;
+    }
+    source.data = await createImageBitmap(image, options);
     image.close();
   }
 }
@@ -152,8 +174,15 @@ const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() 
 
 // The match already calls compileAsync under its loading screen. Free roam
 // renders while loading and can run the same setup once the map is ready.
-class MapScene extends THREE.Scene {
+export class MapScene extends THREE.Scene {
   initialize?: (renderer: THREE.WebGLRenderer) => void;
+  finish?: Finish;
+  views?: readonly THREE.Camera[];
+}
+
+export interface Finish {
+  kind(name: string): number;
+  refine(material: THREE.MeshStandardMaterial, paving: boolean): void;
 }
 
 function textures(root: THREE.Object3D): Set<THREE.Texture> {
@@ -294,14 +323,14 @@ export class World {
   private readonly buildings: Building[] = [];
   private readonly flocks: Flock[] = [];
   private readonly occlusion: Occlusion;
-  private readonly frustum = new THREE.Frustum();
+  private readonly frusta = [new THREE.Frustum(), new THREE.Frustum()];
   private readonly clip = new THREE.Matrix4();
   private readonly instance = new THREE.Matrix4();
   private readonly moon = new THREE.DirectionalLight(0x9db7ff, 1.85);
   private readonly sources: Lamp[] = [...LAMPS];
-  private readonly lamps = Array.from({ length: 5 }, () => new THREE.PointLight(WARM, 0, 17, 1.6));
+  private readonly lamps: readonly THREE.PointLight[];
   private readonly closest: Lamp[] = [];
-  private readonly distances = new Float64Array(this.lamps.length + 1);
+  private readonly distances: Float64Array;
   private readonly field: THREE.Data3DTexture;
   private readonly shaded = new WeakSet<THREE.Material>();
   private detailQueue = Promise.resolve();
@@ -315,6 +344,8 @@ export class World {
     private readonly map: ZocaloMap,
     private readonly quality: Quality,
   ) {
+    this.lamps = Array.from({ length: QUALITY[quality].lamps }, () => new THREE.PointLight(WARM, 0, 17, 1.6));
+    this.distances = new Float64Array(this.lamps.length + 1);
     for (const { name, x, z, yaw = 0 } of map.kits.plaza) {
       if (name.startsWith('puesto')) {
         this.sources.push([x - 1.23, 2.19, z + 0.52, WARM, 4.3], [x + 0.41, 2.33, z + 0.14, name === 'puesto1' ? CYAN : MAGENTA, 5.2]);
@@ -392,7 +423,7 @@ export class World {
         const model = await get(path + suffix + '.glb', pause ? detailLoader : loader);
         if (!model) return;
         model.name = name + suffix;
-        await batchBuilding(model, pause);
+        await batchBuilding(model, pause, undefined, this.scene.finish?.kind);
         model.traverse((item) => {
           if (item instanceof THREE.Mesh) this.light(item.material);
         });
@@ -455,8 +486,8 @@ export class World {
       done();
       done();
       if (!near && !far) return;
-      const high = await unpackKit((near ?? far)!);
-      const low = far && near ? await unpackKit(far) : high;
+      const high = await unpackKit((near ?? far)!, this.scene.finish?.kind);
+      const low = far && near ? await unpackKit(far, this.scene.finish?.kind) : high;
       const groups = Map.groupBy(this.map.kits[name], (f) => f.name);
       if (![...groups.keys()].every((key) => high.has(key) && low.has(key))) return;
       for (const [key, list] of groups) this.addFixtures(key, list, high.get(key)!, low.get(key)!);
@@ -554,6 +585,7 @@ export class World {
     if (!(material instanceof THREE.MeshStandardMaterial) || this.shaded.has(material)) return;
     this.shaded.add(material);
     nightMaterial(material, this.field, wet);
+    this.scene.finish?.refine(material, wet);
   }
 
   private addFixtures(name: string, list: Fixture[], high: THREE.Mesh, low: THREE.Mesh): void {
@@ -683,13 +715,15 @@ export class World {
   // This hook runs after the camera matrices have been updated, including on
   // turns in place. Only visible instances are sent to the colour pass.
   private prepare(camera: THREE.Camera, renderer: THREE.WebGLRenderer): void {
-    if (this.aerial) return;
+    const views = this.scene.views ?? [camera];
+    if (this.aerial || camera !== views[0]) return;
     this.updateShadows?.();
     const eye = camera.position;
     const reach = QUALITY[this.quality].near * this.zoom;
-    this.frustum.setFromProjectionMatrix(this.clip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+    const frusta = views.map(({ projectionMatrix, matrixWorldInverse }, i) =>
+      this.frusta[i].setFromProjectionMatrix(this.clip.multiplyMatrices(projectionMatrix, matrixWorldInverse)));
     this.occlusion.update(eye);
-    const visible = (b: THREE.Box3) => this.frustum.intersectsBox(b) && !this.occlusion.hidden(b);
+    const visible = (b: THREE.Box3) => frusta.some((frustum) => frustum.intersectsBox(b)) && !this.occlusion.hidden(b);
     for (const building of this.buildings) {
       const { areas, bounds, near, far } = building;
       let distance = Infinity;
@@ -703,7 +737,7 @@ export class World {
       const detail = near !== undefined && distance < reach;
       far.model.visible = show && !detail;
       if (near) near.model.visible = show && detail;
-      if (show) (detail ? near : far).clip(this.frustum);
+      if (show) (detail ? near : far).clip(frusta);
     }
     for (const { places, near, far, detail, range } of this.flocks) {
       const limit = range ? range * this.zoom : Infinity;

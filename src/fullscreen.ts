@@ -7,8 +7,17 @@ interface Keyboard {
 }
 
 // The menu opens the game in a frame, and only the outer page may lock the keyboard.
-const page = window.parent;
+// Inside a frame of another site, the parent is out of reach.
+const page = reachable(window.parent) ? window.parent : window;
 const { keyboard } = page.navigator as Navigator & { keyboard?: Keyboard };
+
+function reachable(other: Window): boolean {
+  try {
+    return Boolean(other.document);
+  } catch {
+    return false;
+  }
+}
 
 // Call it from a click or a key.
 export function enterFullscreen(): void {

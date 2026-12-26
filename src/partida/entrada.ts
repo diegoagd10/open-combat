@@ -46,9 +46,12 @@ export class Controls {
       if (button !== 1) this.change = button === 0 ? 1 : -1;
     });
     window.addEventListener('mouseup', ({ button }) => this.buttons.delete(button));
-    window.addEventListener('wheel', () => {
-      if (this.active) this.swap = 'next';
-    }, { passive: true });
+    window.addEventListener('wheel', (event) => {
+      if (!this.active) return;
+      this.swap = 'next';
+      // With Control held to crouch, the wheel would zoom the page.
+      if (event.ctrlKey) event.preventDefault();
+    }, { passive: false });
     window.addEventListener('mousemove', ({ movementX, movementY }) => {
       // Lo que se mueve el ratón antes de capturarlo no es para mirar.
       if (!this.active || this.asking) return;

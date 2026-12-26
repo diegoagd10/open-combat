@@ -388,6 +388,20 @@ async function play() {
   await page.keyboard.press('Digit2');
   await advance(2.2);
   assert.equal((await look()).held, 'jaguar', 'No cambia de arma');
+  // The wheel also switches while Control crouches, without zooming the page.
+  await page.evaluate(() => window.addEventListener('wheel', (event) => (window.wheel = [event.ctrlKey, event.defaultPrevented])));
+  for (const held of ['colibri', 'jaguar']) {
+    await page.keyboard.down('ControlLeft');
+    await page.mouse.wheel(0, 100);
+    await page.waitForFunction(() => window.wheel);
+    assert.deepEqual(await page.evaluate(() => window.wheel), [true, true], 'Control and the wheel zoom the page');
+    await advance(2.2);
+    const crouching = await look();
+    assert(crouching.crouched && crouching.held === held, 'The wheel does not switch weapons while crouched');
+    await page.evaluate(() => (window.wheel = null));
+    await page.keyboard.up('ControlLeft');
+  }
+  await advance(0.3);
 
   // Con un muro a la derecha la cámara cambia de hombro, y el tiro sigue pegando en la mira.
   await page.evaluate(() => {

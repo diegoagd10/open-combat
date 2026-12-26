@@ -112,6 +112,15 @@ button:focus,a:focus,a:hover,#inicio button,[data-first] {
 #brief { margin: 0 0 4px; padding: 8px 20px; font-size: 14px }
 #partida .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
 #partida .pair label:has(+ [hidden]) { grid-column: 1 / -1 }
+@media (min-width: 761px) and (max-height: 960px) {
+  #partida:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; width: 600px }
+  #partida > * { grid-column: 1 / -1 }
+  #partida > label:has(#first, #second),#partida > a { grid-column: auto }
+  main:has(#partida:not([hidden])) { padding: 14px 0 }
+  #partida label { margin: 2px 0 }
+  #partida h2 { font-size: 44px; margin: 14px 0 18px }
+  #partida > a,#partida > button { padding: 11px 20px; margin: 4px 0 }
+}
 label { flex-wrap: wrap; font-size: 15px; gap: 8px }
 label:focus-within { border-color: var(--cyan) }
 input { width: 100%; accent-color: var(--cyan); cursor: pointer }

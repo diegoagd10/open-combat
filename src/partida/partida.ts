@@ -131,7 +131,7 @@ export class Match {
   }
 
   step(): void {
-    this.time += TICK;
+    if (this.phase !== 'over') this.time += TICK;
     if (this.phase === 'countdown') {
       if (this.time < 0) return;
       this.phase = 'playing';

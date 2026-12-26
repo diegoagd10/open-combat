@@ -1,5 +1,5 @@
-import bpy,sys
-q=sys.argv[sys.argv.index('--')+1]; D='/home/dagd/projects/open-combat-3d/personajes/'
+import bpy,sys,os
+q,trabajo=sys.argv[sys.argv.index('--')+1:][:2]; D=os.path.abspath(trabajo)+'/'; os.makedirs(D+'juego',exist_ok=True)
 bpy.ops.wm.open_mainfile(filepath=D+f'salida/{q}-tripo.blend')
 print('OBJ',[(o.name,o.type,o.hide_get(),o.hide_viewport) for o in bpy.data.objects])
 for m in bpy.data.materials:

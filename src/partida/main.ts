@@ -190,14 +190,15 @@ function report({ news, team, fighter }: Extract<MatchEvent, { type: 'news' }>):
   const me = fighter === player;
   const name = fighter?.name ?? '';
   const texts: Record<FlagNews, string> = {
-    taken: own ? `${name} took your flag` : me ? 'You have the flag. Take it to your base' : `${name} has their flag`,
-    dropped: own ? 'Your flag is on the ground. Touch it' : 'Their flag is on the ground',
+    taken: own ? `${name} took your flag. Recover it` : me ? 'You have the flag. Take it to your base' : `${name} has their flag`,
+    dropped: own ? 'Your flag is on the ground. Take it home' : 'Their flag is on the ground',
     planted: own ? 'They have your flag. Take it back' : `Hold their flag for ${CAPTURE.hold / 60} minutes`,
+    rescued: own ? (me ? 'You have your flag. Take it home' : `${name} is bringing your flag home`) : `${name} took their flag back. Stop them`,
     recovered: own ? (me ? 'You recovered your flag' : `${name} recovered your flag`) : 'They recovered their flag',
     returned: own ? 'Your flag is back at your base' : 'Their flag is back at their base',
   };
   board.now(texts[news], 2.6);
-  const good = own === (news === 'recovered' || news === 'returned' || news === 'dropped');
+  const good = own === (news === 'recovered' || news === 'rescued' || news === 'returned' || news === 'dropped');
   sounds.play(good ? 'regreso' : 'aliado', 0.8);
 }
 
@@ -531,7 +532,7 @@ function frame(seconds: number): void {
     }
     placeCamera(seconds);
     deaf = Math.max(0, deaf - seconds);
-    props.update(match.objective, figures, seconds);
+    props.update(match.objective, figures, camera.position, seconds);
     blasts.aim(match.player);
     blasts.update(match.projectiles, seconds, rest / TICK, camera.position);
     dangers();

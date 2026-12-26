@@ -64,16 +64,29 @@ function rules() {
   plant(game);
   game.step(60);
   game.me.place(40, 0.15, 100, 0);
+  game.go(game.foe, game.red.home);
+  game.step(1);
+  assert.deepEqual([game.red.state, game.red.carrier], ['home', null], 'The rival flag can be taken while your own is away');
+  assert(game.match.objective.marks(game.foe).some(({ locked }) => locked), 'The locked flag is not marked');
+  assert(game.match.objective.task(game.foe), 'Nothing explains why the flag cannot be taken');
   game.go(game.foe, game.serpiente.point);
-  game.step(CAPTURE.recover - 0.5);
-  assert.equal(game.serpiente.state, 'held', 'It is recovered too soon');
-  game.go(game.foe, [40, 0.15, 112]);
   game.step(0.1);
-  game.go(game.foe, game.serpiente.point);
-  game.step(CAPTURE.recover - 0.5);
-  assert.equal(game.serpiente.state, 'held', 'Leaving does not restart the recovery');
-  game.step(0.7);
-  assert.deepEqual([game.serpiente.state, game.serpiente.held], ['home', 0], 'Recovering does not start the cycle again');
+  assert.deepEqual([game.serpiente.state, game.serpiente.carrier], ['carried', game.foe], 'The owner does not pick up the flag');
+  const { held } = game.serpiente;
+  game.step(5);
+  assert.equal(game.serpiente.held, held, 'The clock runs while the flag is away from the base');
+  game.go(game.foe, [96, 0.15, 128]);
+  game.step(0.1);
+  assert.equal(game.serpiente.state, 'carried', 'It counts as recovered before reaching home');
+  game.foe.hurt(100, 0);
+  game.step(0.1);
+  assert.equal(game.serpiente.state, 'dropped');
+  game.go(game.me, game.serpiente.point);
+  game.step(0.1);
+  game.go(game.me, game.red.home, 1.5);
+  game.step(0.1);
+  assert.equal(game.serpiente.state, 'held', 'The thieves cannot take it back to their base');
+  assert(Math.abs(game.serpiente.held - held) < 0.1, 'The clock does not go on where it stopped');
 
   game = start();
   steal(game);
@@ -86,7 +99,7 @@ function rules() {
   game.step(CAPTURE.respawnWait);
   assert(game.me.alive && game.me.lives === Infinity, 'The carrier does not respawn');
   game.step(CAPTURE.lost - CAPTURE.respawnWait);
-  assert.equal(game.serpiente.state, 'home', 'A lost flag does not go back');
+  assert.equal(game.serpiente.state, 'home', 'A forgotten flag does not go back');
 
   game = start();
   steal(game);
@@ -96,21 +109,21 @@ function rules() {
   game.step(0.1);
   game.go(game.foe, game.serpiente.point);
   game.step(0.1);
-  assert.equal(game.serpiente.state, 'home', 'Touching your own flag on the ground does not recover it');
-  assert.deepEqual(game.news, ['taken', 'dropped', 'recovered']);
-
-  game = start();
-  plant(game);
+  assert.equal(game.serpiente.carrier, game.foe, 'Your own flag on the ground cannot be picked up');
+  game.go(game.foe, game.serpiente.home);
+  game.step(0.1);
+  assert.deepEqual([game.serpiente.state, game.serpiente.held, game.foe.laden], ['home', 0, false], 'Bringing it home does not recover it');
+  assert.deepEqual(game.news, ['taken', 'dropped', 'rescued', 'recovered']);
   game.go(game.foe, game.red.home);
   game.step(0.1);
-  assert.equal(game.red.carrier, game.foe, 'Both flags cannot be away');
-  console.log('Taking, carrying, dropping, returning, holding and recovering correct.');
+  assert.equal(game.red.carrier, game.foe, 'After recovering yours, the rival flag stays locked');
+  console.log('Taking, carrying, dropping, returning, holding, locking and recovering correct.');
 }
 
 function matches() {
   for (const [seed, size] of [1, 2, 4, 4, 8].entries()) {
     const match = create({ human: false, random: seeded(seed + 1), size, south: seed % 2 === 1 });
-    const count = { taken: 0, planted: 0, recovered: 0, dropped: 0, returned: 0 };
+    const count = { taken: 0, planted: 0, rescued: 0, recovered: 0, dropped: 0, returned: 0 };
     while (match.phase !== 'over') {
       match.step();
       for (const event of match.events) if (event.type === 'news') count[event.news]++;

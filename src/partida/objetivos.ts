@@ -137,7 +137,7 @@ export class Props {
     }
   }
 
-  update(objective: Objective | null, figures: ReadonlyMap<Fighter, Figure>, seconds: number): void {
+  update(objective: Objective | null, figures: ReadonlyMap<Fighter, Figure>, eye: THREE.Vector3, seconds: number): void {
     this.clock += seconds;
     if (objective?.name === 'punto') this.mark(objective as HotspotObjective);
     if (objective?.name !== 'bandera') return;
@@ -158,7 +158,7 @@ export class Props {
       } else {
         root.position.set(...point);
         if (state === 'dropped') root.rotation.set(0, 0, -0.35);
-        root.visible = true;
+        root.visible = Math.hypot(point[0] - eye.x, point[2] - eye.z) > SHEET.width + 0.5;
       }
       flag.update(seconds);
     }

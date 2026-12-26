@@ -103,7 +103,7 @@ export const STANDARD: { size: Size; lives: number } = { size: 4, lives: 2 };
 
 export const MODES = {
   combate: { label: 'Team combat', brief: 'The surviving team wins.', cry: 'Fight!' },
-  bandera: { label: 'Capture the flag', brief: 'Take the rival flag to your base and hold it there for two minutes.', cry: 'Take their flag!' },
+  bandera: { label: 'Capture the flag', brief: 'Take the rival flag to your base and hold it there for two minutes. If yours is away, bring it home first.', cry: 'Take their flag!' },
   punto: { label: 'Hotspot', brief: 'Hold the zone alone to score. It moves every minute.', cry: 'Take the zone!' },
 } as const;
 export type ModeName = keyof typeof MODES;
@@ -111,15 +111,16 @@ export type ModeName = keyof typeof MODES;
 export const CAPTURE = {
   hold: 120,
   limit: 600,
-  recover: 4,
-  lost: 20,
-  respawnWait: 8,
+  lost: 30,
+  respawnWait: 12,
   touch: 1.6,
+  warn: 5,
   plantReach: 2.2,
   trophy: 2.4,
   rush: 22,
   near: 3,
   far: 14,
+  sight: 22,
   shift: 7,
 };
 
@@ -129,6 +130,7 @@ export const HOTSPOT = {
   stay: 60,
   preview: 10,
   radius: 6,
+  sight: 40,
   respawnWait: 8,
   near: 0.5,
   far: 4.5,
@@ -147,7 +149,7 @@ export const RULES = {
   lastStandNotice: 15,
 };
 
-export const SPEEDS = { jog: 4.3, sprint: 7.5, aimForward: 1.7, aimSide: 1.2, crouch: 1, busy: 1.7, laden: 6 };
+export const SPEEDS = { jog: 4.3, sprint: 7.5, aimForward: 1.7, aimSide: 1.2, crouch: 1, busy: 1.7, laden: 7 };
 export const CROUCH_DROP = 0.35;
 
 // Camera over the shoulder, in metres. `lens` is the vertical field of view, in degrees.
@@ -193,7 +195,7 @@ export const SKILLS: Record<Difficulty, Skill> = {
   Difícil: { label: 'Hard', reaction: 0.3, error: 1.5, attackers: Infinity },
 };
 
-export const SENSES = { sight: 60, ordered: 40, angle: 120, shots: 40, sprint: 15 };
+export const SENSES = { sight: 60, angle: 120, shots: 40, sprint: 15 };
 
 type Spot = readonly [x: number, z: number];
 

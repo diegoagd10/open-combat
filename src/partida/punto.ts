@@ -15,6 +15,7 @@ const away = ([hx, , hz]: Point, x: number, z: number) => Math.hypot(hx - x, hz 
 export class HotspotObjective implements Objective {
   readonly name = 'punto';
   readonly respawnWait = HOTSPOT.respawnWait;
+  readonly sight = HOTSPOT.sight;
   readonly tally = 'In zone';
   readonly limit = HOTSPOT.limit;
   readonly held: Record<TeamName, number> = { red: 0, serpiente: 0 };

@@ -303,7 +303,7 @@ export class Brain {
       const dx = other.body.x - eye[0];
       const dz = other.body.z - eye[2];
       const distance = Math.hypot(dx, other.body.y - self.body.y, dz);
-      if (distance > (this.order && self.hurtAge > 2 ? SENSES.ordered : SENSES.sight)) continue;
+      if (distance > (match.objective && self.hurtAge > 2 ? match.objective.sight : SENSES.sight)) continue;
       const known = other === this.target && this.unseen < 1;
       if (!known && distance > 1.5 && Math.abs(wrap(Math.atan2(-dx, -dz) - self.look.yaw)) > HALF_SIGHT) continue;
       if (!match.solids.clear(eye, other.head) && !match.solids.clear(eye, other.chest)) continue;

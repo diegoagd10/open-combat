@@ -1,4 +1,4 @@
-import { LIVES, MODES, SIZES, SKILLS, STANDARD, WEAPONS, type Difficulty, type ModeName, type Size, type TeamName, type WeaponName } from '../partida/datos';
+import { LIVES, MODES, SIZES, SKILLS, STANDARD, TEAMS, WEAPONS, type CharacterName, type Difficulty, type ModeName, type Size, type TeamName, type WeaponName } from '../partida/datos';
 
 const key = 'open-combat.settings';
 const touch = matchMedia('(pointer: coarse)').matches;
@@ -29,6 +29,7 @@ export function saveSettings(settings: typeof defaults) {
 
 export interface Choice {
   team: TeamName;
+  character: CharacterName;
   weapons: [WeaponName, WeaponName];
   difficulty: Difficulty;
   mode: ModeName;
@@ -40,10 +41,12 @@ export interface Choice {
 const choiceKey = 'open-combat.partida';
 
 export function readChoice(): Choice {
-  const choice: Choice = { team: 'red', weapons: ['colibri', 'jaguar'], difficulty: 'Normal', mode: 'combate', ...STANDARD, played: 0 };
+  const choice: Choice = { team: 'red', character: 'luz', weapons: ['colibri', 'jaguar'], difficulty: 'Normal', mode: 'combate', ...STANDARD, played: 0 };
   try {
     const data = JSON.parse(localStorage.getItem(choiceKey) ?? '{}');
     if (data.team === 'serpiente') choice.team = data.team;
+    const { characters } = TEAMS[choice.team];
+    choice.character = characters.includes(data.character) ? data.character : characters[0];
     if (data.difficulty in SKILLS) choice.difficulty = data.difficulty;
     const [first, second] = data.weapons ?? [];
     if (first in WEAPONS && second in WEAPONS && first !== second) choice.weapons = [first, second];

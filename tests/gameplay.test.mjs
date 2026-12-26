@@ -62,3 +62,13 @@ test('Losing the last life ends the match in favor of the surviving team', () =>
   assert.equal(session.winner, 'red');
   assert.equal(session.enemy.lives, 0);
 });
+
+test('The player keeps the chosen character and both teams mix their three', () => {
+  for (const character of ['luz', 'capitan', 'cuervo']) {
+    const { roster } = game({ character, size: 4 });
+    const cast = team => roster.filter(p => p.team === team).map(p => p.character);
+    assert.equal(roster[0].character, character);
+    assert.deepEqual(new Set(cast('red')), new Set(['luz', 'capitan', 'cuervo']));
+    assert.deepEqual(new Set(cast('serpiente')), new Set(['patron', 'compa', 'comandante']));
+  }
+});

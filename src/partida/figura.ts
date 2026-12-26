@@ -8,7 +8,7 @@ import type { Fighter } from './combatiente';
 import { BLAST, CHARACTERS, RULES, SPEEDS, TEAMS, THROW, type CharacterName, type WeaponName } from './datos';
 import type { Point } from './solidos';
 
-const FILES = import.meta.glob<string>('../../art/modelos/juego/{luz,patron}.glb', { query: '?url', import: 'default', eager: true });
+const FILES = import.meta.glob<string>('../../art/modelos/juego/{luz,capitan,cuervo,patron,compa,comandante}.glb', { query: '?url', import: 'default', eager: true });
 
 const FRAME = 1 / 30;
 const FADE = 0.15;
@@ -118,10 +118,28 @@ export class Kit {
     this.measure(animations);
   }
 
-  static async load(loader: GLTFLoader, name: CharacterName, done: () => void): Promise<Kit> {
-    const { scene, animations } = await loader.loadAsync(FILES[`../../art/modelos/juego/${name}.glb`]);
-    done();
-    return new Kit(scene, animations, CHARACTERS[name].height);
+  static files(names: readonly CharacterName[]): CharacterName[] {
+    return [...new Set(names.flatMap((name) => [CHARACTERS[name].moves, name]))];
+  }
+
+  static async load(loader: GLTFLoader, names: readonly CharacterName[], done: () => void): Promise<Record<CharacterName, Kit>> {
+    const files = Kit.files(names);
+    const models = await Promise.all(files.map(async (name) => {
+      const model = await loader.loadAsync(FILES[`../../art/modelos/juego/${name}.glb`]);
+      done();
+      return model;
+    }));
+    const kits = {} as Record<CharacterName, Kit>;
+    for (const [i, name] of files.entries()) {
+      const { scene, animations } = models[i];
+      const { height, moves } = CHARACTERS[name];
+      kits[name] = moves === name ? new Kit(scene, animations, height) : kits[moves].dress(scene);
+    }
+    return kits;
+  }
+
+  private dress(scene: THREE.Group): Kit {
+    return Object.assign(Object.create(Kit.prototype) as Kit, this, { scene });
   }
 
   has(name: string): boolean {

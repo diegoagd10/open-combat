@@ -10,7 +10,9 @@ All rights reserved. Read the [license](LICENSE.md) before using them. You can s
 | `patron.blend` | El Patrón for the game, with skeleton, weapon holster, Colibrí in hand and the same 40 animations. |
 | `patron.glb` | The same, ready for Three.js. |
 | `patron-detallado.glb` | El Patrón in high resolution, without a skeleton. |
-| `fuentes/` | The Blender scripts used to make the eight match animations. They are for reference: running them needs the original captures and adjusted paths. `fuentes/pinata` has the ones for the Piñata and its four animations. |
+| `capitan.glb`, `cuervo.glb` | Capitán MMGA and Cuervo, Luz's teammates, with El Patrón's skeleton, weapon holster and 40 animations. |
+| `compa.glb`, `comandante.glb` | El Compa and El Comandante, El Patrón's teammates, with the same. |
+| `fuentes/` | The Blender scripts used to make the eight match animations. They are for reference: running them needs the original captures and adjusted paths. `fuentes/pinata` has the ones for the Piñata and its four animations. `fuentes/personajes` has the ones that put El Patrón's skeleton, hands and holster on the four newest characters and export them. |
 | `colibri.blend` | The Colibrí in high resolution, with body, drum, trigger and muzzle separate. |
 | `colibri.glb` | The same in a light version of about 21,000 triangles, in meters and with the grip points, for Three.js. |
 | `jaguar.blend`, `garza.blend` | The shotgun and the rifle in high resolution, with the moving parts separate and the grip points. |
@@ -27,9 +29,9 @@ All rights reserved. Read the [license](LICENSE.md) before using them. You can s
 | `generador.glb`, `calavera.glb` | Objects for the game generated in Tripo, also in meters and with the front toward +X. |
 | `generador-detallado.glb`, `calavera-detallada.glb` | The same two objects in high resolution. |
 
-## Animations of Luz and El Patrón
+## Animations of the characters
 
-Both have the same ones, at 30 frames per second. Each model is almost 1 unit tall. To get meters, scale Luz by 1.73 and El Patrón by 1.80.
+All six have the same ones, at 30 frames per second. Each model is almost 1 unit tall. To get meters, scale Luz by 1.73 and the others by 1.80. Capitán MMGA, Cuervo, El Compa and El Comandante use El Patrón's.
 
 | Name | Loops | Speed |
 |---|---|---|
@@ -62,7 +64,7 @@ The drum lighting up and going dark, the muzzle flash and the flash in `Aparecer
 
 ## Copies for the match
 
-`juego/` has light copies made by `node scripts/aligerar.mjs`: `luz.glb` and `patron.glb` without the built-in weapon and with the 6,000 triangle `Lejos` mesh, and the distant versions of the three weapons. Do not edit them. Change the original and run the command again.
+`juego/` has light copies made by `node scripts/aligerar.mjs`: the six characters without the built-in weapon, with up to 22,500 triangles and with the 6,000 triangle `Lejos` mesh, and the distant versions of the three weapons. The copies of Capitán MMGA, Cuervo, El Compa and El Comandante have no animations: the game gives them El Patrón's. Do not edit them. Change the original and run the command again.
 
 ## Weapons and weapon holster
 
@@ -86,7 +88,7 @@ The light of `Cartucho`, `Bateria` and `drum`, the last one in `colibri.glb`, ha
 
 ### How to attach the weapons to the character
 
-The Luz and El Patrón files have the weapon holster at the waist, attached to the `mixamorig:Spine` bone, and the Colibrí with its drums. The Jaguar and the Garza are added at these empty points, which are already to scale. Place each piece at the point's origin, without moving or rotating it:
+The character files have the weapon holster at the waist, attached to the `mixamorig:Spine` bone, and the Colibrí with its drums. In the four newest ones the Colibrí and its drums are empty points with the same names and animations. The Jaguar and the Garza are added at these empty points, which are already to scale. Place each piece at the point's origin, without moving or rotating it:
 
 | Point | What goes there | When it is used |
 |---|---|---|
@@ -97,7 +99,7 @@ The Luz and El Patrón files have the weapon holster at the waist, attached to t
 
 - Outside those animations, the points shrink until they disappear. The Colibrí and its drums do the same when they are not in use.
 - The hip carries the charges of the weapon in hand. In a switch they shrink from 0.47 to 0.6 s and grow from 0.6 to 0.73 s. Swap `Cartucho` for `Bateria` there.
-- The holstered weapon is placed by matching its `Enganche` with `GuardarJaguar`, `GuardarGarza` or `GuardarColibri`, with `Luz` or `Patron` at the end of the name. All three are in the weapon holster. The switches start and end exactly in that position.
+- The holstered weapon is placed by matching its `Enganche` with `GuardarJaguar`, `GuardarGarza` or `GuardarColibri`, with `Luz` or `Patron` at the end of the name. The four newest characters use the `Patron` ones. All three are in the weapon holster. The switches start and end exactly in that position.
 - `Arma` goes from one weapon to the other when a switch starts. Blend the bones between animations, but not this point: if you blend it, the new weapon crosses the body.
 
 <a id="origen"></a>
@@ -106,7 +108,8 @@ The Luz and El Patrón files have the weapon holster at the waist, attached to t
 
 | Part | Where it comes from |
 |---|---|
-| Meshes, textures and skeleton | Tripo, paid plan |
+| Meshes, textures and skeleton | Tripo, paid plan. Capitán MMGA, Cuervo, El Compa and El Comandante use El Patrón's skeleton, with the neck and head joints moved back to fit them |
+| Hands of Capitán MMGA, Cuervo, El Compa and El Comandante | Modeled in Blender |
 | Battery, cable reel, scale, cube skull and Piñata | Modeled and painted in Blender from the project's art |
 | Legs and body of `Caminar`, `Sigilo`, `Retroceder`, `CaminarIzquierda` and `CaminarDerecha` | Motion capture from [100STYLE](https://zenodo.org/records/8127870), by Ian Mason, Sebastian Starke and Taku Komura, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Standing stance and sway of `Agacharse`, of the weapon switches and of `Apuntar`, `Disparar` and `Recargar` with the three weapons, and starting stance of `Morir` | Motion capture from 100STYLE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |

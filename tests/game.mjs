@@ -17,11 +17,11 @@ const arena = world([]);
 const wall = { x: 96, y: 2, z: 125, width: 6, height: 4, depth: 0.5, yaw: 0, solid: true };
 
 export function game({ seed = 7919, cover = false, bots = false, size = 1, lives = 1,
-  difficulty = 'Normal', south = false, weapons = ['colibri', 'jaguar'] } = {}) {
+  difficulty = 'Normal', south = false, weapons = ['colibri', 'jaguar'], character } = {}) {
   let state = seed;
   const random = () => (state = state * 48271 % 2147483647) / 2147483647;
   const match = new Match(cover ? world([wall]) : arena, routes,
-    { random, team: 'red', weapons, difficulty, south, size, lives, human: !bots });
+    { random, team: 'red', character, weapons, difficulty, south, size, lives, human: !bots });
   const player = match.player;
   const target = match.team('serpiente')[0];
   if (!bots) match.brains.clear();
@@ -54,7 +54,7 @@ export function game({ seed = 7919, cover = false, bots = false, size = 1, lives
     get enemy() { return { health: target.health, lives: target.lives, alive: target.alive }; },
     get winner() { return match.winner; },
     get roster() {
-      return match.fighters.map(({ team, lives, alive, health, spot }) => ({ team, lives, alive, health, spot }));
+      return match.fighters.map(({ team, character, lives, alive, health, spot }) => ({ team, character, lives, alive, health, spot }));
     },
   };
 }

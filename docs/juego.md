@@ -17,7 +17,7 @@ Everything that does not say “decided” is a proposal.
 - Health recovers on its own after 30 s without taking damage.
 - Team combat has no time limit. The match ends when one team is eliminated.
 - Your teammates' bullets do not hurt you.
-- The teams are told apart by their character: the narcos are El Patrón and the good guys are Luz.
+- The teams are told apart by their characters: the narcos are El Patrón, El Compa and El Comandante, and the good guys are Luz, Capitán MMGA and Cuervo.
 - For now there are no pickups or medkits.
 - The magazine runs empty and you have to reload, but reserve ammo never runs out.
 - When you are shot, a red ring appears at the edge of the screen.
@@ -36,7 +36,7 @@ This table is for Team combat. The other two modes change only what their sectio
 
 | Rule | Value |
 |---|---|
-| Teams | The Grid, with Luz, against The Serpent, with El Patrón. **Decided** |
+| Teams | The Grid, with Luz, Capitán MMGA and Cuervo, against The Serpent, with El Patrón, El Compa and El Comandante. You choose yours, and the bots of each team take turns with the three. **Decided** |
 | Players | 1 vs 1, 2 vs 2, 4 vs 4 or 8 vs 8, always with you on one team and bots in the other places. It starts at 4 vs 4. **Decided** |
 | Lives | From 1 to 5 per person, the same for everyone. It starts at 2. **Decided** |
 | Victory | The surviving team wins: the other one has nobody standing and no lives left to use. **Decided** |
@@ -47,7 +47,7 @@ This table is for Team combat. The other two modes change only what their sectio
 | The last two go down at the same time | Draw |
 | Friendly fire | Does no damage. **Decided** |
 
-- **How it starts:** in “New match” you choose the mode, the players, the lives in Team combat, a team, two of the three weapons and a difficulty. Free roam is kept as a separate option.
+- **How it starts:** in “New match” you choose the mode, the players, the lives in Team combat, a team, one of its three characters, two of the three weapons and a difficulty. Free roam is kept as a separate option.
 - **Starting points:** each team has its own, about 120 m from the other's, at these [coordinates](#start-and-respawn-points).
 - **Respawning:** a point more than 30 m from any rival and out of their sight is used, preferably near a teammate. If none qualifies, the one farthest from the rivals. All 16 are in the [list](#start-and-respawn-points).
 - **So Team combat does not stall:** the bots always [go looking](#bots) for the other team. Also, when a team has only one person left and no lives to use, the screen shows which zone they are in every 15 s.
@@ -138,7 +138,7 @@ Today the character is a single cylinder 0.35 m in radius and 1.8 m tall. That o
 | Head | Sphere 0.14 m in radius, attached to the head bone | The same |
 | Body | Capsule 0.28 m in radius, from the feet to the neck | The same, shorter: it follows the hips and the neck |
 
-The sizes are adjusted to Luz and El Patrón. Both must offer nearly the same target, so that choosing a team gives no advantage.
+The sizes are adjusted to Luz, at 1.73 m, and El Patrón, at 1.80 m like the other four. All must offer nearly the same target, so that choosing a team or a character gives no advantage.
 
 ### Movement
 
@@ -378,7 +378,7 @@ Ultra also adds wet floor reflections, contact shadows, glow, ground mist and fi
 
 To reach those limits, the game already does this:
 
-- **Light characters.** `luz.glb` and `patron.glb` are about 21 and 20 MB. The match uses 3.9 and 3.5 MB copies, without the built-in weapon.
+- **Light characters.** `luz.glb` and `patron.glb` are about 21 and 20 MB. The match uses 2.9 and 2.5 MB copies, without the built-in weapon. The other four characters take El Patrón's animations from his copy, so theirs are about 1 MB each.
 - **Distant versions** of characters, weapons, buildings and vehicles.
 - **Instances** for repeated models, such as the 44 vehicles.
 - **Few lights.** A moonlight with shadows and the five nearest lights, or twelve in Ultra, without shadows. The lamps and neon lights glow with their own material.
@@ -437,7 +437,7 @@ The match lives in `src/partida` and is opened from the menu, in “New match”
 | If this changes | Run |
 |---|---|
 | The map | `node scripts/rutas.mjs`, so the bots know it |
-| `luz.glb`, `patron.glb` or a weapon | `node scripts/aligerar.mjs`, which remakes the light copies in `art/modelos/juego` |
+| A character or a weapon | `node scripts/aligerar.mjs`, with its name to do only that one, which remakes the light copies in `art/modelos/juego` |
 | Any rule | `node scripts/check-partida.mjs`, which plays six matches of all four sizes without a screen and one in Chromium |
 | Capture the flag | `node scripts/check-bandera.mjs`, which checks its rules and plays five matches between bots |
 | Hotspot | `node scripts/check-punto.mjs`, which does the same with its own |

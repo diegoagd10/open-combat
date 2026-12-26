@@ -7,7 +7,7 @@ import { QUALITY, ModelLoader, World, createRenderer, type Quality } from './mun
 import { Armory } from './partida/armas';
 import { Fighter } from './partida/combatiente';
 import { ShoulderCamera } from './partida/camara';
-import { TEAMS, VIEW } from './partida/datos';
+import { VIEW } from './partida/datos';
 import { Controls } from './partida/entrada';
 import { Figure, Kit } from './partida/figura';
 import { TICK } from './partida/partida';
@@ -35,8 +35,8 @@ const { scene } = world;
 const centerX = MAP_SIZE.width / 2;
 const centerZ = MAP_SIZE.depth / 2;
 
-const { team, weapons } = readChoice();
-const walker = new Fighter(0, team, 'You', weapons);
+const { team, character, weapons } = readChoice();
+const walker = new Fighter(0, team, 'You', weapons, undefined, character);
 walker.human = true;
 const marker = new THREE.Mesh(
   new THREE.ConeGeometry(2, 5.5, 4).rotateX(-Math.PI / 2),
@@ -158,15 +158,15 @@ respawn();
 setView('third');
 
 const progress = get<HTMLProgressElement>('progress');
-progress.max = World.fileCount(map) + Armory.files + 1;
+progress.max = World.fileCount(map) + Armory.files + Kit.files([character]).length;
 const done = () => {
   progress.value++;
 };
 const loader = new ModelLoader(QUALITY[quality].detail);
 const skins = new ModelLoader(QUALITY[quality].skin);
 const armory = new Armory();
-void Promise.all([Kit.load(skins, TEAMS[team].character, done), armory.load(loader, done), world.load(loader, done)]).then(([kit]) => {
-  figure = new Figure(kit, armory, walker);
+void Promise.all([Kit.load(skins, [character], done), armory.load(loader, done), world.load(loader, done)]).then(([kits]) => {
+  figure = new Figure(kits[character], armory, walker);
   scene.add(figure.root);
   screen.ready();
   progress.remove();

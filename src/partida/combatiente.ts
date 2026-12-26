@@ -65,7 +65,6 @@ export class Fighter {
   readonly kick = { yaw: 0, pitch: 0 };
   readonly dodge = new Dodge();
   readonly ammo: [number, number];
-  readonly character: CharacterName;
   readonly height: number;
   // The figure writes these from the bones. Without a figure they are calculated from the posture.
   readonly pose = { live: false, head: [0, 0, 0] as Point, neck: [0, 0, 0] as Point, muzzle: [0, 0, 0] as Point };
@@ -121,9 +120,9 @@ export class Fighter {
     readonly name: string,
     readonly weapons: readonly [WeaponName, WeaponName],
     public lives = STANDARD.lives,
+    readonly character: CharacterName = TEAMS[team].characters[0],
   ) {
-    this.character = TEAMS[team].character;
-    this.height = CHARACTERS[this.character].height;
+    this.height = CHARACTERS[character].height;
     this.ammo = [WEAPONS[weapons[0]].magazine, WEAPONS[weapons[1]].magazine];
   }
 

@@ -343,6 +343,15 @@ export async function buildingView(model: THREE.Group, pause?: () => Promise<voi
   };
 }
 
+// The kit brings the flag as a still sheet joined to its pole. Take it out
+// before the pole goes into the atlas, and keep its material for the waving one.
+export function takeStillFlag(kit: THREE.Group): THREE.MeshStandardMaterial | undefined {
+  const still = kit.getObjectsByProperty('isMesh', true).find((node): node is StaticMesh =>
+    node instanceof THREE.Mesh && node.material instanceof THREE.MeshStandardMaterial && node.material.name === 'Cutout Tricolor');
+  still?.removeFromParent();
+  return still?.material;
+}
+
 // Each kit has one atlas across all its prototypes, including masked cloth
 // and leaves. Only the two LODs of a prototype can contribute a draw call.
 export async function unpackKit(model: THREE.Group): Promise<Map<string, StaticMesh>> {

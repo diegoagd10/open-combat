@@ -178,6 +178,6 @@ renderer.setAnimationLoop((time) => {
   figure?.update(running ? seconds : 0, rest / TICK);
   placeCamera(seconds);
   showZone();
-  world.update(camera.position);
+  world.update(camera.position, 1, seconds);
   screen.draw(camera);
 });

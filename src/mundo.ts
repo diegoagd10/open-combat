@@ -2,8 +2,9 @@ import * as THREE from 'three';
 import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { Occlusion, type KitName, type Part, type Rect } from './geometry';
+import { Flag } from './flag/flag';
 import { buildGraybox } from './graybox';
-import { FOOTPRINTS, batchBuilding, buildingView, distantGeometry, nightMaterial, unpackKit, type Fixture, type Placement } from './modelos';
+import { FOOTPRINTS, batchBuilding, buildingView, distantGeometry, nightMaterial, takeStillFlag, unpackKit, type Fixture, type Placement } from './modelos';
 import { MAP_SIZE, type ZocaloMap } from './zocalo';
 import sky from '../art/models/luces/cielo.webp';
 
@@ -304,6 +305,8 @@ export class World {
   private readonly distances = new Float64Array(this.lamps.length + 1);
   private readonly field: THREE.Data3DTexture;
   private readonly shaded = new WeakSet<THREE.Material>();
+  private flag?: Flag;
+  private flagSeen = false;
   private detailQueue = Promise.resolve();
   private ready = false;
   private preview?: { renderer: THREE.WebGLRenderer; camera: THREE.Camera };
@@ -455,11 +458,18 @@ export class World {
       done();
       done();
       if (!near && !far) return;
+      const cloth = [near, far].map((model) => model && takeStillFlag(model)).find(Boolean);
       const high = await unpackKit((near ?? far)!);
       const low = far && near ? await unpackKit(far) : high;
       const groups = Map.groupBy(this.map.kits[name], (f) => f.name);
       if (![...groups.keys()].every((key) => high.has(key) && low.has(key))) return;
       for (const [key, list] of groups) this.addFixtures(key, list, high.get(key)!, low.get(key)!);
+      const pole = groups.get('bandera')?.[0];
+      if (cloth && pole) {
+        this.flag = new Flag(cloth, pole.x, pole.z);
+        this.light(this.flag.material);
+        this.models.add(this.flag);
+      }
       const part = this.parts.get(name);
       if (part) part.replaced = true;
     };
@@ -508,7 +518,10 @@ export class World {
     }
   }
 
-  update(eye: THREE.Vector3, zoom = 1): void {
+  update(eye: THREE.Vector3, zoom = 1, seconds = 0): void {
+    // The cloth rests while no view, including the puddle mirror, can see it.
+    if (this.flagSeen) this.flag?.update(seconds);
+    this.flagSeen = false;
     const { shadow } = QUALITY[this.quality];
     if (shadow) {
       // Se mueve por pasos de un punto del mapa de sombras para que los bordes no tiemblen.
@@ -690,6 +703,10 @@ export class World {
     this.frustum.setFromProjectionMatrix(this.clip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
     this.occlusion.update(eye);
     const visible = (b: THREE.Box3) => this.frustum.intersectsBox(b) && !this.occlusion.hidden(b);
+    if (this.flag) {
+      this.flag.visible = visible(this.flag.bounds);
+      this.flagSeen ||= this.flag.visible;
+    }
     for (const building of this.buildings) {
       const { areas, bounds, near, far } = building;
       let distance = Infinity;

@@ -413,7 +413,7 @@ function frame(seconds: number): void {
     if (controls.score) score.replaceChildren(board.table(match));
     if (match.phase === 'over' && (overFor += seconds) > RESULTS_WAIT) results();
   }
-  world.update(camera.position, scoped() ? 3 : 1);
+  world.update(camera.position, scoped() ? 3 : 1, seconds);
 }
 
 function panel(kicker: string, title: string, text: string, button: string, help: boolean): void {

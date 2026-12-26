@@ -33,7 +33,7 @@ export class Cloth {
   readonly normals: Float32Array;
   readonly uvs: Float32Array;
   readonly indices: Uint16Array;
-  readonly wind: Wind = { speed: 7, gusts: 0.35 };
+  readonly wind: Wind = { speed: 6.4, gusts: 0.35 };
 
   private readonly now: Float32Array;
   private readonly old: Float32Array;

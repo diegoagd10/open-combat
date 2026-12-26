@@ -26,7 +26,7 @@ The [Blender file](plaza.blend) has seven collections of models, packed textures
 
 - [Stalls and newsstands](../../concept/zocalo/noche/kit-puestos.png) keep the existing counter, post and roof footprints. The goods sit on 1.25 m counters. The [shop interiors](../../concept/zocalo/noche/kit-comercio.png) already belong to the approved [Portales](../portales), [Hotel](../hotel) and [Monte de Piedad](../monte-de-piedad) models. The new 1.4 m shipping crates use their cedar and ironwork.
 - The [service tent](../../concept/zocalo/noche/kit-carpa.png) encloses the playable 15 × 11 m footprint. Four doorways and the gaps between three tables and a tall case follow the map. The stage uses one central 5 m staircase with four risers to reach +1.35 m.
-- The [flagpole](../../concept/zocalo/noche/kit-bandera.png) reaches 30 m. The base has steps on the east and west, with the upper landing at +1.95 m. The [Ofrenda](../../concept/zocalo/noche/kit-ofrenda.png) supports the existing cube skull at +4.75 m. The game places it once, along with the other approved goods.
+- The [flagpole](../../concept/zocalo/noche/kit-bandera.png) reaches 30 m. The cloth in the GLB is still: the game takes its fabric and moves it in the wind with [src/flag](../../../src/flag). The base has steps on the east and west, with the upper landing at +1.95 m. The [Ofrenda](../../concept/zocalo/noche/kit-ofrenda.png) supports the existing cube skull at +4.75 m. The game places it once, along with the other approved goods.
 - Paving covers 82 × 74 m at +0.15 m, with two 5 × 3 m openings for the subway.
 
 ## Verification

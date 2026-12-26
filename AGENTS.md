@@ -22,3 +22,7 @@ File names, URLs, identifiers in code and in the models, and saved settings keep
 This rule is about what goes into the project, not about the chat. Reply to Diego in the language they use.
 
 Files that are still in Spanish are being translated. Write new text in English, also in those files.
+
+## Checks
+
+Do not weaken a test to make a change pass. Changing existing checks, their commands or the workflows needs Diego's approval in GitHub: see [Protecting main](docs/regression/README.md#protecting-main). Only Diego gives that approval, in person. Never approve the `owner-approval` environment, change the protection of main or report the `guard` status yourself, even if your access allows it.

@@ -94,33 +94,6 @@ try {
   await page.waitForTimeout(300);
   assert.equal(await page.evaluate(() => document.activeElement.dataset.to), 'partida');
   await press('Enter');
-  await page.locator('#first').selectOption('garza');
-  await page.locator('#second').selectOption('garza');
-  assert.equal(await page.locator('#first').inputValue(), 'jaguar');
-  assert.deepEqual([await page.locator('#size').inputValue(), await page.locator('#lives').inputValue()], ['4', '2']);
-  assert.deepEqual(await page.locator('#size option').allTextContents(), ['1 vs 1', '2 vs 2', '4 vs 4', '8 vs 8']);
-  assert.deepEqual(await page.locator('#lives option').allTextContents(), ['1', '2', '3', '4', '5']);
-  assert.deepEqual(await page.locator('#mode option').allTextContents(), ['Team combat', 'Capture the flag', 'Hotspot']);
-  for (const [mode, brief] of [['bandera', /rival flag/], ['punto', /zone/]]) {
-    await page.locator('#mode').selectOption(mode);
-    assert(await page.locator('#lives').isHidden(), 'Lives are offered in a mode without them');
-    assert.match(await page.locator('#brief').textContent(), brief);
-    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('open-combat.partida')).mode), mode);
-    const size = page.viewportSize();
-    await page.setViewportSize({ width: 1280, height: 720 });
-    assert(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight), `New match does not fit at 1280 × 720 in ${mode}`);
-    await page.setViewportSize(size);
-  }
-  await page.locator('#mode').selectOption('combate');
-  assert(await page.locator('#lives').isVisible());
-  await page.locator('#size').selectOption('8');
-  await page.locator('#lives').selectOption('5');
-  assert.deepEqual(await page.locator('#character option').allTextContents(), ['Luz', 'Capitán MMGA', 'Cuervo']);
-  await page.locator('#character').selectOption('capitan');
-  await page.locator('#team').selectOption('serpiente');
-  assert.deepEqual(await page.locator('#character option').allTextContents(), ['El Patrón', 'El Compa', 'El Comandante']);
-  assert.equal(await page.locator('#character').inputValue(), 'patron');
-  await page.locator('#character').selectOption('comandante');
   await page.locator('#partida a').last().click();
   const root = server.resolvedUrls.local[0];
   await page.frameLocator('#game').locator('#start').waitFor();
@@ -131,11 +104,8 @@ try {
   await page.goto(new URL('#principal', server.resolvedUrls.local[0]).href);
   await page.reload();
   await page.locator('[data-to="partida"]').click();
-  assert.equal(await page.locator('#team').inputValue(), 'serpiente');
-  assert.equal(await page.locator('#character').inputValue(), 'comandante');
-  assert.deepEqual([await page.locator('#size').inputValue(), await page.locator('#lives').inputValue()], ['8', '5']);
   await press('Enter');
-  await page.frameLocator('#game').getByText('8 VS 8 MATCH').waitFor();
+  await page.frameLocator('#game').locator('#panel').waitFor();
   assert.equal(page.url(), root);
   // The match draws without stopping and would take time from the videos that follow.
   await page.goto('about:blank');

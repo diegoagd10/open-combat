@@ -1,3 +1,4 @@
+import json
 import math
 import os
 import random
@@ -6,8 +7,10 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 
-from kit import SOURCE, Builder, Frame, Library, material, to_blender
+from kit import HERE, SOURCE, Builder, Frame, Library, material, to_blender
 
+with open(os.path.join(HERE, 'signs.json')) as f:
+    SIGNS = json.load(f)
 FLOOR = 0.15
 DECK = 3.85
 UPPER = 4.3
@@ -17,9 +20,8 @@ LENGTH = 38
 BAYS = 12
 SPACING = (LENGTH - 1) / BAYS
 SPRING = 2.38
-SUN = Vector((math.cos(math.radians(27)) * math.cos(math.radians(30)), -math.cos(math.radians(27)) * math.sin(math.radians(30)), math.sin(math.radians(27))))
 
-arcade, city, ground, fine, far, blockers = (Builder(n) for n in ('arcade', 'city', 'ground', 'fine', 'far', 'blockers'))
+arcade, city, ground, fine, far, glow, blockers = (Builder(n) for n in ('arcade', 'city', 'ground', 'fine', 'far', 'glow', 'blockers'))
 library = Library()
 rng = random.Random(7)
 
@@ -169,14 +171,32 @@ def balcony(b, frame, u0, u1, y):
             fine.box(u - s, h - s / 2, 0, u + s, h + s / 2, front, 'iron', **options)
 
 
+def panel(name):
+    cell = SIGNS[name]
+    u0, u1 = cell['x'] / 2048, (cell['x'] + cell['w']) / 2048
+    v0, v1 = 1 - (cell['y'] + cell['h']) / 2048, 1 - cell['y'] / 2048
+    return u0, v0, u1, v1
+
+
+def curtain_window(frame, a, d, c, e, look):
+    u0, v0, u1, v1 = panel(f'curtain_{look}')
+    if frame.along[0] * frame.out[2] - frame.along[2] * frame.out[0] < 0:
+        u0, u1 = u1, u0
+    glow.quad([(a, d, -0.27), (c, d, -0.27), (c, e, -0.27), (a, e, -0.27)], (0, 0, 1), 'window_cold' if look == 'c' else 'window_warm', frame=frame, uvs=[(u0, v0), (u1, v0), (u1, v1), (u0, v1)])
+
+
 def upper(frame, length, centers, mat, balconies=True, quoins=True):
     v0, v1 = UPPER + 0.12, UPPER + 2.95
     holes = [(c - 0.6, v0, c + 0.6, v1) for c in centers]
     wall(city, frame, 0, length, UPPER - 0.05, EAVES, holes, mat)
     for a, d, c, e in holes:
         surround(city, frame, a, d, c, e, sill=False)
-        casement(city, frame, a, d, c, e, -0.2, 2, 4, 'pane')
-        city.quad([(a, d, -0.27), (c, d, -0.27), (c, e, -0.27), (a, e, -0.27)], (0, 0, 1), 'dark', frame=frame)
+        look = rng.choice((None, None, 'a', 'b', 'a', 'c'))
+        casement(city, frame, a, d, c, e, -0.2, 2, 4, 'glass' if look else 'pane')
+        if look:
+            curtain_window(frame, a, d, c, e, look)
+        else:
+            city.quad([(a, d, -0.27), (c, d, -0.27), (c, e, -0.27), (a, e, -0.27)], (0, 0, 1), 'dark', frame=frame)
         city.box(a - 0.34, e + 0.3, 0, c + 0.34, e + 0.42, 0.2, 'trim', 0.02, skip=((2, 0),), frame=frame)
         if balconies:
             balcony(city, frame, a - 0.38, c + 0.38, v0)
@@ -368,12 +388,14 @@ def block(z0):
         blockers.box(0.5, 0, z0 + 1.1, 28.9, DECK, z1 - 0.5, 'dark')
     blockers.box(0.4, DECK + 0.02, z0 + 0.4, 35.6, EAVES, z1 - 0.4, 'dark')
 
-    arcade.quad([(30, DECK, z0), (35.2, DECK, z0), (35.2, DECK, z1), (30, DECK, z1)], (0, -1, 0), 'planks', turn=True)
-    beams = 49
+    arcade.quad([(30, DECK, z0), (35.2, DECK, z0), (35.2, DECK, z1), (30, DECK, z1)], (0, -1, 0), 'cream', tint=(0.92, 0.88, 0.8))
+    beams = 25
     for i in range(beams):
         z = z0 + 0.9 + (LENGTH - 1.8) * i / (beams - 1)
         j = rng.uniform(-0.008, 0.008)
-        arcade.box(29.98, DECK - 0.23 + j, z - 0.08, 35.05, DECK + 0.02, z + 0.08, 'timber', 0.014, vary=0.14, skip=((1, 1), (0, 0), (0, 1)))
+        deep = 0.3 if i % 2 == 0 else 0.2
+        half = 0.12 if i % 2 == 0 else 0.075
+        arcade.box(29.98, DECK - deep + j, z - half, 35.05, DECK + 0.02, z + half, 'timber', 0.014, vary=0.14, skip=((1, 1), (0, 0), (0, 1)))
     arcade.box(30, DECK - 0.36, z0 + 0.8, 30.14, DECK - 0.22, z1 - 0.8, 'timber', 0.014, turn=False, tint=(0.85, 0.8, 0.75))
 
     city.sweep(rect(0, z0, 36, z1), BELT, 'trim', closed=True)
@@ -457,7 +479,7 @@ def streets():
     curb([(38, 91), (38, 131)], lambda dx, dz: (-1, 0))
     curb([(52, 30), (52, 145)], lambda dx, dz: (1, 0))
     ground.quad([(52.24, FLOOR, 50), (70, FLOOR, 50), (70, FLOOR, 112), (52.24, FLOOR, 112)], (0, 1, 0), 'paving')
-    for x0, z0, x1, z1 in ((70, -20, 170, 190), (52.24, -20, 70, 50), (52.24, 112, 70, 190), (-12, -20, 52.24, 30), (36, 145, 52.24, 190)):
+    for x0, z0, x1, z1 in ((70, 40, 148, 145), (52.24, 40, 70, 50), (52.24, 112, 70, 145), (52.24, -20, 148, 40), (-12, -20, 52.24, 30), (36, 145, 148, 190)):
         nx, nz = max(1, round((x1 - x0) / 3)), max(1, round((z1 - z0) / 3))
         xs, zs = np.linspace(x0, x1, nx + 1), np.linspace(z0, z1, nz + 1)
         points = [(x, FLOOR if x0 > 50 else 0, z) for z in zs for x in xs]
@@ -551,7 +573,7 @@ def decorate():
             z = z0 + 0.5 + SPACING * (i + 1)
             p('lantern_chandelier_01', 32.55, 3.44, z, 0.3 * i, 0.95, group='lamps')
             fine.tube([(32.55, 3.43, z), (32.55, 3.66, z)], 0.008, 'iron', tint=(1, 1, 1))
-            bulb((32.55, 3.44 - 0.52, z), 0.05, 26)
+            bulb((32.55, 3.44 - 0.52, z), 0.05, 34)
     for z0, column_index in ((46, 12), (46, 8), (46, 4), (46, 0), (92, 0), (92, 4), (92, 8)):
         p('street_lamp_02', 36.0, 2.75, z0 + SPACING * column_index + 0.5, E, 0.8, group='lamps')
 
@@ -749,14 +771,13 @@ def awning(z, x0, x1, y, out, frame):
         fine.tube([frame.point(p) for p in ((u, y - 0.75, 0.03), (u, y - 0.67, out))], 0.012, 'iron', tint=(1, 1, 1))
 
 
-def compose():
+def compose(dress):
     for z0 in BLOCKS:
         block(z0)
     neighbour(Frame((0, 0, 38), (1, 0, 0), (0, 0, 1)), 36, 'cream')
     neighbour(Frame((36, 0, 38), (0, 0, -1), (1, 0, 0)), 38, 'cream')
     neighbour(Frame((-12, 0, 130), (0, 0, -1), (1, 0, 0)), 92, 'ochre', 2.2)
     neighbour(Frame((36, 0, 138), (-1, 0, 0), (0, 0, -1)), 48, 'plaster')
-    neighbour(Frame((36, 0, 170), (0, 0, -1), (1, 0, 0)), 32, 'plaster')
     streets()
     trees()
     decorate()
@@ -765,8 +786,9 @@ def compose():
     awning(84, 20 - 0.2, 23.2, 3.45, 1.15, Frame((0, 0, 84), (1, 0, 0), (0, 0, 1)))
     awning(84, 25.2, 28, 3.45, 1.1, Frame((0, 0, 84), (1, 0, 0), (0, 0, 1)))
     awning(92, 13 - 0.2, 16.2, 3.45, 1.15, Frame((36, 0, 92), (-1, 0, 0), (0, 0, -1)))
+    dress()
     built = {}
-    for b in (arcade, city, ground, fine, far, blockers):
+    for b in (arcade, city, ground, fine, far, glow, blockers):
         obj = b.build()
         obj['group'] = b.name
         built[b.name] = obj

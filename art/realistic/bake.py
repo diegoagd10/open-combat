@@ -10,7 +10,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCE = os.path.join(HERE, 'source')
 LIGHTMAPS = {'arcade': 4096, 'city': 4096, 'ground': 4096}
-VERTEX = ('fine', 'far', 'props', 'plants', 'fruit', 'lamps', 'tree')
+VERTEX = ('fine', 'far', 'landmarks', 'props', 'plants', 'fruit', 'lamps', 'tree')
 SAMPLES = int(os.environ.get('SAMPLES', 256))
 context = bpy.context
 
@@ -102,16 +102,6 @@ def denoise(pixels):
     return out
 
 
-def passes(run):
-    sun = bpy.data.objects['sun']
-    sun.hide_render = False
-    first = run({'INDIRECT'})
-    sun.hide_render = True
-    second = run({'DIRECT'})
-    sun.hide_render = False
-    return first + second
-
-
 def bake_image(obj, size):
     image = bpy.data.images.new('bake', size, size, float_buffer=True, alpha=True)
     for m in obj.data.materials:
@@ -127,7 +117,7 @@ def bake_image(obj, size):
         image.pixels.foreach_get(data)
         return data.reshape(size, size, 4)[:, :, :3].copy()
 
-    pixels = denoise(np.clip(np.nan_to_num(passes(run)), 0, 60))
+    pixels = denoise(np.clip(np.nan_to_num(run({'DIRECT', 'INDIRECT'})), 0, 60))
     for m in obj.data.materials:
         m.node_tree.nodes.remove(m.node_tree.nodes['bake'])
     bpy.data.images.remove(image)
@@ -146,7 +136,7 @@ def bake_vertices(obj):
         mesh.color_attributes['_light'].data.foreach_get('color', data)
         return data
 
-    data = np.clip(np.nan_to_num(passes(run)), 0, 30).reshape(-1, 4)
+    data = np.clip(np.nan_to_num(run({'DIRECT', 'INDIRECT'})), 0, 30).reshape(-1, 4)
     edges = np.empty(len(mesh.edges) * 2, np.int32)
     mesh.edges.foreach_get('vertices', edges)
     edges = edges.reshape(-1, 2)

@@ -9,6 +9,8 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCE = os.path.join(HERE, 'source')
+SKY = os.path.join(SOURCE, 'hdri', 'kloppenheim_07_puresky', 'kloppenheim_07_puresky.hdr')
+SKY_POWER = 0.03
 TILES = {
     'stone': ('grey_plaster_02', 1.6), 'trim': ('grey_plaster_02', 1.3), 'plaster': ('red_plaster_weathered', 2.4),
     'ochre': ('rough_plaster_broken', 2.2), 'tezontle': ('volcanic_rock_tiles', 1.9), 'floor': ('floor_tiles_06', 2.4),
@@ -18,9 +20,16 @@ TILES = {
 }
 TINTS = {
     'stone': (1.0, 0.93, 0.84), 'trim': (1.05, 1.0, 0.92), 'plaster': (0.92, 0.72, 0.62), 'ochre': (0.95, 0.88, 0.78),
-    'tezontle': (2.3, 1.05, 0.88), 'floor': (1, 1, 1), 'cobble': (0.72, 0.71, 0.7), 'paving': (1.15, 1.08, 1.0),
+    'tezontle': (1.45, 0.72, 0.6), 'floor': (1, 1, 1), 'cobble': (0.72, 0.71, 0.7), 'paving': (1.15, 1.08, 1.0),
     'planks': (0.55, 0.42, 0.34), 'timber': (0.75, 0.6, 0.5), 'canvas': (1, 1, 1), 'iron': (0.05, 0.055, 0.06),
     'cream': (1.25, 1.12, 0.92), 'shutter': (0.45, 0.6, 0.55),
+}
+
+
+GLOW = {
+    'glow_warm': ((1.0, 0.56, 0.22), 22), 'neon_pink': ((1.0, 0.03, 0.28), 26), 'neon_cyan': ((0.03, 0.62, 1.0), 26), 'neon_white': ((1.0, 0.86, 0.68), 16),
+    'sign_box': ((0.95, 0.8, 0.55), 1.5), 'sign_neon': ((1.0, 0.22, 0.2), 1.3), 'sign_green': ((0.08, 1.0, 0.3), 3),
+    'window_warm': ((1.0, 0.6, 0.28), 0.5), 'window_cold': ((0.5, 0.7, 1.0), 0.3), 'landmark_window': ((1.0, 0.55, 0.22), 0.5),
 }
 
 
@@ -66,10 +75,13 @@ def material(name):
         bsdf.inputs['Base Color'].default_value = (1, 1, 1, 1)
         bsdf.inputs['Roughness'].default_value = 0.02
         bsdf.inputs['Transmission Weight'].default_value = 1
-    elif name.startswith('glow'):
-        bsdf.inputs['Base Color'].default_value = (1, 0.8, 0.55, 1)
-        bsdf.inputs['Emission Color'].default_value = (1, 0.62, 0.3, 1)
-        bsdf.inputs['Emission Strength'].default_value = 60
+    elif name in GLOW:
+        color, strength = GLOW[name]
+        bsdf.inputs['Base Color'].default_value = (0.02, 0.02, 0.02, 1)
+        bsdf.inputs['Emission Color'].default_value = (*color, 1)
+        bsdf.inputs['Emission Strength'].default_value = strength
+    elif name == 'bills':
+        bsdf.inputs['Base Color'].default_value = (0.4, 0.34, 0.26, 1)
     elif name == 'dark':
         bsdf.inputs['Base Color'].default_value = (0.02, 0.018, 0.016, 1)
     elif name.startswith('paper'):

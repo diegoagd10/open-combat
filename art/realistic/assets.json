@@ -1,20 +1,22 @@
 {
-  "hdri": { "palermo_square": "8k" },
+  "hdri": {"kloppenheim_07_puresky": "4k"},
   "textures": {
-    "grey_plaster_02": "2k", "red_plaster_weathered": "2k", "rough_plaster_broken": "2k", "volcanic_rock_tiles": "2k",
-    "floor_tiles_06": "2k", "cobblestone_floor_08": "2k", "large_floor_tiles_02": "2k", "wood_planks": "2k",
-    "wood_planks_dirt": "2k", "rough_linen": "1k", "rusty_metal_04": "1k", "plastered_wall_04": "1k"
+    "grey_plaster_02": "2k", "red_plaster_weathered": "2k", "rough_plaster_broken": "2k", "volcanic_rock_tiles": "2k", "floor_tiles_06": "2k",
+    "cobblestone_floor_08": "2k", "large_floor_tiles_02": "2k", "wood_planks": "2k", "wood_planks_dirt": "2k", "rough_linen": "1k",
+    "rusty_metal_04": "1k", "plastered_wall_04": "1k", "worn_brick_wall": "2k"
   },
   "models": {
     "rollershutter_door": "2k", "large_castle_door": "2k", "jacaranda_tree": "2k", "street_lamp_01": "2k", "street_lamp_02": "1k",
-    "lantern_chandelier_01": "2k", "outdoor_table_chair_set_01": "2k", "wooden_display_shelves_01": "1k", "wicker_basket_01": "1k",
-    "wicker_basket_02": "1k", "potted_plant_01": "2k", "potted_plant_02": "2k", "potted_plant_04": "1k", "planter_box_01": "1k",
-    "planter_box_02": "1k", "planter_pot_clay": "1k", "pachira_aquatica_01": "2k", "ceramic_vase_01": "1k", "ceramic_vase_02": "1k",
-    "ceramic_vase_04": "1k", "brass_pot_01": "1k", "brass_pot_02": "1k", "brass_vase_01": "1k", "standing_chalkboard_01": "1k",
-    "plastic_monobloc_chair_01": "1k", "utility_box_01": "1k", "wooden_crate_01": "1k", "plastic_crate_01": "1k",
-    "plastic_crate_02": "1k", "food_lime_01": "1k", "food_avocado_01": "1k", "food_pomegranate_01": "1k", "lemon": "1k",
-    "covered_car": "2k", "jug_01": "1k", "security_camera_01": "1k", "water_manhole_cover": "1k", "painted_wooden_bench": "1k",
-    "fern_02": "1k", "cardboard_box_01": "1k", "folding_wooden_stool": "1k", "hand_truck": "1k", "metal_trash_can": "1k",
-    "wine_bottles_01": "1k", "modular_street_seating": "1k", "periwinkle_plant": "1k"
+    "lantern_chandelier_01": "2k", "outdoor_table_chair_set_01": "2k", "wooden_display_shelves_01": "1k", "wicker_basket_01": "1k", "wicker_basket_02": "1k",
+    "potted_plant_01": "2k", "potted_plant_02": "2k", "potted_plant_04": "1k", "planter_box_01": "1k", "planter_box_02": "1k",
+    "planter_pot_clay": "1k", "pachira_aquatica_01": "2k", "ceramic_vase_01": "1k", "ceramic_vase_02": "1k", "ceramic_vase_04": "1k",
+    "brass_pot_01": "1k", "brass_pot_02": "1k", "brass_vase_01": "1k", "standing_chalkboard_01": "1k", "plastic_monobloc_chair_01": "1k",
+    "utility_box_01": "1k", "wooden_crate_01": "1k", "plastic_crate_01": "1k", "plastic_crate_02": "1k", "food_lime_01": "1k",
+    "food_avocado_01": "1k", "food_pomegranate_01": "1k", "lemon": "1k", "covered_car": "2k", "jug_01": "1k",
+    "security_camera_01": "1k", "water_manhole_cover": "1k", "painted_wooden_bench": "1k", "fern_02": "1k", "cardboard_box_01": "1k",
+    "folding_wooden_stool": "1k", "hand_truck": "1k", "metal_trash_can": "1k", "wine_bottles_01": "1k", "modular_street_seating": "1k",
+    "periwinkle_plant": "1k", "CoffeeCart_01": "1k", "trashbag": "1k", "concrete_road_barrier_02": "1k", "exterior_aircon_unit": "1k",
+    "small_lpg_tank": "1k", "pot_enamel_01": "1k", "plastic_crate_03": "1k", "wooden_broom": "1k", "industrial_wall_sconce": "1k",
+    "WetFloorSign_01": "1k", "wooden_stool_01": "1k"
   }
 }

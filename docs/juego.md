@@ -158,7 +158,7 @@ A piñata that bursts into confetti. Diego chose it among three prototypes. **De
 | Who it hurts | Rivals and whoever throws it. Not their teammates |
 | Cover | A wall between the blast and the body protects |
 
-- **Throwing:** hold G and the arm stays back while a dotted arc shows the path and where it lands. Release to throw. Right click cancels, and so does pausing. A quick tap throws as soon as the arm is back.
+- **Throwing:** hold G and the arm stays back while a dotted arc shows the path and where it lands. Release to throw. Right click cancels, and so does pausing or leaving the window. A quick tap throws as soon as the arm is back.
 - It bounces on floors, walls and vehicles, and never goes through them.
 - You cannot fire, reload or switch weapons while throwing.
 - **When it hits you,** the body reacts according to the side the blast came from, and the screen shakes. With reduced motion it does not shake.
@@ -218,7 +218,7 @@ The bots follow the same rules as you: health, speed, damage, ammo and reload ti
 - **They always look for a fight.** If a team goes 30 s without seeing or hearing a rival, its bots head to the zone where there is one. That way the match does not stall even without a time limit.
 - **Aiming:** they track your speed and lead the shot. They notice a change of direction after their reaction time.
 - **Seeing:** up to 60 m, within a 120° angle, if there is nothing in between.
-- **Hearing:** shots up to 40 m and sprinting up to 15 m. They do not hear you when crouched.
+- **Hearing:** shots up to 40 m, sprinting up to 15 m and a bursting Piñata up to 60 m. They go to where it burst, not to whoever threw it. They do not hear you when crouched.
 - **Weapons:** each team carries at least one Colibrí, one Jaguar and one Garza. Each bot looks for its weapon's distance: up to 8 m with the Jaguar, from 10 to 25 m with the Colibrí and more than 30 m with the Garza.
 - **Piñata:** they throw it at a rival between 7 and 21 m away, above all when the rival has just taken cover. Each bot waits at least 11 s between throws.
 - **Routes:** they are calculated with the map's collisions, including stairs, bridges and tunnel. They are saved in a file and generated again when the map changes.

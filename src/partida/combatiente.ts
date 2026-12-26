@@ -287,6 +287,11 @@ export class Fighter {
     return this.shoot(seconds);
   }
 
+  get spot(): Point {
+    const { x, y, z } = this.body;
+    return [x, y, z];
+  }
+
   lower(): void {
     if (this.toss && this.toss.time <= THROW.hold) this.toss = this.lob = null;
   }

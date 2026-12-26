@@ -91,17 +91,17 @@ export class Brain {
     this.lobIn = 1 + this.index * 0.4;
   }
 
-  hear(source: Fighter): void {
+  hear([x, y, z]: Point): void {
     this.match.contact[this.self.team] = this.match.time;
     if (this.state === 'attack' || this.state === 'cover' || this.state === 'flee') return;
-    this.last = [source.body.x, source.body.y, source.body.z];
+    this.last = [x, y, z];
     this.enter('search');
   }
 
-  attacked(shooter: Fighter): void {
+  attacked([x, y, z]: Point): void {
     const { self, match } = this;
     match.contact[self.team] = match.time;
-    this.last = [shooter.body.x, shooter.body.y, shooter.body.z];
+    this.last = [x, y, z];
     if (this.state === 'patrol') this.enter('search');
     if (this.dodgeIn <= 0 && match.random() < 0.45) this.dodgeIn = 0.1 + match.random() * 0.2;
   }
@@ -547,7 +547,7 @@ export class Brain {
     self.intent.forward = Math.cos(off);
     self.intent.right = -Math.sin(off);
     self.intent.sprint = sprint && Math.abs(off) < 0.5 && nodes.length - this.at > 12;
-    if (self.sprinting && this.clock % 0.5 < 1 / 60) match.noise(self, SENSES.sprint);
+    if (self.sprinting && this.clock % 0.5 < 1 / 60) match.noise(self.team, self.spot, SENSES.sprint);
   }
 
   private berth(other: Fighter): number {

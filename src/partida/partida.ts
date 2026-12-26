@@ -170,7 +170,7 @@ export class Match {
     this.events.push({ type: 'burst', projectile });
     if (!playing) return;
     const near = this.fighters.filter((fighter) => fighter.alive && fighter.protection <= 0 && (fighter === owner || fighter.team !== owner.team));
-    this.noise(owner, BLAST.heard);
+    this.noise(owner.team, position, BLAST.heard);
     for (const victim of near) {
       const distance = reachTo(position, victim);
       const damage = blastDamage(distance);
@@ -178,13 +178,13 @@ export class Match {
       const { x, z } = victim.body;
       const angle = Math.atan2(-(position[0] - x), -(position[2] - z));
       const down = victim.blast(damage, angle, BLAST.push * (1 - (0.6 * distance) / BLAST.reach));
-      this.wounded(victim, owner, damage, angle, false, down, 'pinata');
+      this.wounded(victim, owner, position, damage, angle, false, down, 'pinata');
     }
   }
 
-  private wounded(victim: Fighter, shooter: Fighter, damage: number, angle: number, head: boolean, down: boolean, weapon: WeaponName | 'pinata'): void {
+  private wounded(victim: Fighter, shooter: Fighter, source: Point, damage: number, angle: number, head: boolean, down: boolean, weapon: WeaponName | 'pinata'): void {
     this.events.push({ type: 'hurt', victim, shooter, damage, angle, head, down });
-    if (shooter !== victim) this.brains.get(victim)?.attacked(shooter);
+    if (shooter !== victim) this.brains.get(victim)?.attacked(source);
     if (!down) return;
     if (shooter !== victim) shooter.downs++;
     this.release(victim);
@@ -254,12 +254,12 @@ export class Match {
     }
     shooter.recoil(this.random);
     this.events.push({ type: 'shot', shooter, weapon: held, muzzle, impacts });
-    this.noise(shooter, SENSES.shots);
+    this.noise(shooter.team, shooter.spot, SENSES.shots);
     for (const [victim, { total, head }] of damage) {
       if (!victim.alive) continue;
       const angle = Math.atan2(-(shooter.body.x - victim.body.x), -(shooter.body.z - victim.body.z));
       const down = victim.hurt(total, angle);
-      this.wounded(victim, shooter, total, angle, head, down, held);
+      this.wounded(victim, shooter, shooter.spot, total, angle, head, down, held);
     }
   }
 
@@ -307,10 +307,10 @@ export class Match {
     return [out[0] / length, out[1] / length, out[2] / length];
   }
 
-  noise(source: Fighter, reach: number): void {
+  noise(team: TeamName, source: Point, reach: number): void {
+    const [x, y, z] = source;
     for (const [fighter, brain] of this.brains) {
-      if (fighter.team === source.team || !fighter.alive) continue;
-      const { x, y, z } = source.body;
+      if (fighter.team === team || !fighter.alive) continue;
       if (Math.hypot(x - fighter.body.x, y - fighter.body.y, z - fighter.body.z) < reach) brain.hear(source);
     }
   }

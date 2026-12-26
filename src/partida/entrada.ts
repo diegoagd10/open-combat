@@ -14,6 +14,7 @@ export class Controls {
   zoom = 1;
   plan = false;
   onPause: () => void = () => undefined;
+  onRelease: () => void = () => undefined;
   private active = false;
   private asking = false;
   private crouch = false;
@@ -109,6 +110,7 @@ export class Controls {
     this.jump = 0;
     this.swap = null;
     this.change = 0;
+    this.onRelease();
   }
 
   // What is asked for in this step. Single presses are used up when they are read.

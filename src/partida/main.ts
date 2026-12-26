@@ -506,7 +506,6 @@ function panel(kicker: string, title: string, text: string, button: string, help
 function pause(): void {
   if (!running) return;
   running = false;
-  match?.player.lower();
   controls.stop();
   sounds.pause();
   get('results').hidden = get('score').hidden = true;
@@ -539,6 +538,7 @@ get('go').addEventListener('click', () => {
   enterFullscreen();
 });
 controls.onPause = pause;
+controls.onRelease = () => match?.player.lower();
 
 function resize(): void {
   camera.aspect = window.innerWidth / window.innerHeight;

@@ -144,6 +144,26 @@ function pinata() {
   console.log(`Piñata: kills at 1 m, health left at 2, 3, 4 and 5 m: ${steps.map(Math.round).join(', ')}. Walls and teammates protected.`);
 }
 
+function hearing() {
+  const match = ready();
+  const { player } = match;
+  const [near, far, hit] = match.team('serpiente');
+  player.place(96, FLOOR, 160, 0);
+  near.place(96, FLOOR, 110, 0);
+  far.place(96, FLOOR, 30, 0);
+  hit.place(92, FLOOR, 103, 0);
+  const brains = [near, far, hit].map((fighter) => new Brain(fighter, match, 0));
+  [near, far, hit].forEach((fighter, i) => match.brains.set(fighter, brains[i]));
+  const place = [96, FLOOR + 0.08, 103];
+  at(match, player, place);
+  match.step();
+  assert(hit.health < 100, 'The blast does not reach the rival next to it');
+  assert.deepEqual(brains[0].last, place, 'A rival hears the burst somewhere else');
+  assert.equal(brains[1].last, null, 'It is heard from too far away');
+  assert.deepEqual(brains[2].last, place, 'A wounded rival knows where the thrower is');
+  console.log('Rivals hear the burst where it happens, without finding out where the thrower is.');
+}
+
 function matches() {
   for (const seed of [0, 1, 2, 3, 4]) {
     const match = new Match(solids, routes, setup({ human: false, random: seeded(seed + 21), south: seed % 2 === 1 }));
@@ -205,6 +225,7 @@ try {
   throwing();
   pinata();
   fleeing();
+  hearing();
   matches();
   assert(solveLob([96, 1.8, 128], [96, 0.2, 114], 3, solids).miss < 1.5);
   assert(BLAST.reach < 6);

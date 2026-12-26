@@ -71,6 +71,9 @@ p { margin: 0 }
 #grenade b { font-size: 14px }
 #grenade output { font: bold 26px/1 monospace }
 #grenade small { grid-column: 1 / -1; justify-self: end; display: flex; justify-content: flex-end; width: 0; color: #c7d3e4; white-space: nowrap }
+@media (max-width: 760px) {
+  #grenade small { position: absolute; right: 0; bottom: 100% }
+}
 #grenade.none { opacity: .45 }
 #danger {
   position: absolute;

@@ -217,7 +217,7 @@ async function movement() {
   assert(Math.abs(run(loader, [floor], 1, 0, true) - SPEEDS.jog) < 0.1, 'It does not jog while it reloads');
   assert(run(loader, [floor], 2.5, 0) > SPEEDS.sprint - 0.1 && loader.ammo[0] === 40, 'It does not sprint again after the reload');
 
-  const match = new Match(solids, routes, { team: 'red', weapons: ['colibri', 'jaguar'], difficulty: 'Normal', south: false, human: true });
+  const match = new Match(solids, routes, { team: 'red', weapons: ['colibri', 'jaguar'], difficulty: 'Normal', south: false, human: true, random: () => 0.5 });
   const { player } = match;
   const rival = match.fighters[4];
   const shot = () => {
@@ -443,6 +443,13 @@ async function play() {
   await hold(['KeyS'], 0.5);
   now = await look();
   assert(now.time > before.time && now.z > before.z + 1.5, 'It is not possible to walk after resuming');
+  await page.keyboard.down('KeyG');
+  await advance(0.8);
+  assert(await page.evaluate(() => prueba.match.player.toss !== null), 'Holding G does not raise the arm');
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+  await advance(1);
+  assert(await page.evaluate(() => prueba.match.player.toss === null && prueba.match.player.grenades === 2), 'Leaving the window throws the Piñata');
+  await page.keyboard.up('KeyG');
 
   const fall = (who) => page.evaluate((who) => {
     const { match } = prueba;

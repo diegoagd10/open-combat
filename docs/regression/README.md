@@ -50,7 +50,7 @@ Pull requests always play the same 150. The nightly run plays 2,000 new ones and
 
 ## Map and assets
 
-A missing model or sound does not stop the match: the game shows boxes or stays silent. These tests make it visible.
+Many missing files do not stop the match: a building turns into gray blocks, and a sound is silent. These tests make it visible.
 
 - [Map](../../tests/map.test.mjs): the bot routes in `rutas.bin` are the ones that today's map and physics give. Every start, respawn point, flag base, hotspot and patrol point can be reached on foot and left again. Every zone can be entered.
 - [Assets](../../tests/assets.test.mjs): every file that the code asks for exists, and every model opens. Each character has its bones and the whole list of animations, each weapon its muzzle and magazine, and everything placed on the map its near and far models. Each sound that the match plays is there and is audio.

@@ -15,7 +15,7 @@ Everyone has two lives, and the surviving team wins.
 | R | Reload |
 | Wheel, 1 or 2 | Switch weapons |
 | Shift | Sprint |
-| Ctrl, held | Crouch |
+| Ctrl, held | Crouch, in Chrome, Edge, Opera and on a Mac |
 | C | Crouch until you press it again |
 | Space | Jump |
 | Space with A or D | Hop to that side |
@@ -23,7 +23,7 @@ Everyone has two lives, and the surviving team wins.
 | M | Map |
 | Esc | Pause |
 
-The game opens in full screen, because otherwise Ctrl + W would close the tab while you walk crouched. Chrome, Edge and Opera block that key there. Other browsers ask before closing.
+The game opens in full screen, because otherwise Ctrl + W would close the tab while you walk crouched. Chrome, Edge and Opera block that key there. Other browsers ask before closing, but Firefox closes anyway if W stays pressed. So in those browsers only C crouches, except on a Mac, where the shortcut is Cmd + W.
 
 In free roam, V switches between first and third person, M shows the aerial view and R goes back to the start.
 

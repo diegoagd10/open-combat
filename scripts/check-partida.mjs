@@ -469,6 +469,31 @@ async function play() {
   await go.click();
   now = await look();
   assert(now.phase === 'countdown' && now.lives === 2, 'Another match does not start');
+
+  // Firefox has no keyboard lock, and there holding Control and W closes the game. Only C crouches.
+  const other = await browser.newPage({ viewport: { width: 640, height: 360 } });
+  other.on('pageerror', (error) => errors.push(error.message));
+  await other.addInitScript(() => {
+    Object.defineProperty(navigator, 'keyboard', { value: undefined });
+    Object.defineProperty(navigator, 'platform', { value: 'Win32' });
+    localStorage.setItem('open-combat.settings', JSON.stringify({ quality: 'Baja' }));
+  });
+  await other.goto(`http://127.0.0.1:${port}/partida.html?prueba`);
+  await other.locator('body[data-ready]').waitFor({ timeout: 90000 });
+  assert.match(await other.locator('#help').textContent(), /· press C to crouch/);
+  await other.evaluate(() => prueba.manual());
+  await other.locator('#go').click();
+  await other.evaluate(() => {
+    for (let i = 0; i < 240; i++) prueba.frame(1 / 60);
+  });
+  for (const [key, crouched] of [['ControlLeft', false], ['KeyC', true]]) {
+    await other.keyboard.down(key);
+    assert.equal(await other.evaluate(() => {
+      for (let i = 0; i < 12; i++) prueba.frame(1 / 60);
+      return prueba.match.player.crouched;
+    }), crouched, `${key} without keyboard lock`);
+    await other.keyboard.up(key);
+  }
   assert.deepEqual(errors, []);
   console.log('Walking, sprinting, jumping, crouching, dodging, shooting, reloading, switching, pausing, dying, reviving and winning correct.');
 }

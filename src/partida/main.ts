@@ -441,7 +441,6 @@ function results(): void {
   const { winner, player, time } = match!;
   running = false;
   controls.stop();
-  document.exitPointerLock?.();
   const minutes = `${Math.floor(time / 60)}:${String(Math.floor(time % 60)).padStart(2, '0')}`;
   const title = winner === null ? 'Draw' : winner === player.team ? 'Victory' : 'Defeat';
   const text = winner === null ? 'The last two went down at the same time.' : `${TEAMS[winner].label} won in ${minutes}.`;

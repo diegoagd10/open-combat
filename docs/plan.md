@@ -200,13 +200,12 @@ A fourth option in Graphics quality, above High. Diego saw the prototype and ask
 - [x] Low mist over the ground.
 - [x] Finer shadows, and contact shadows where things meet.
 - [x] Finer stone up close, sharper textures, and detailed models up to 90 m.
-- [x] Keep 60 frames per second at 1080p on an RTX 4060 Ti. It draws about 100.
+- [x] Keep 60 frames per second at 1080p on an RTX 4060 Ti. [Measurements](juego.md#performance).
+- [x] Light the scene with the twelve nearest lamps instead of five.
+- [x] Carry the finer stone and the floor reflections to joined building materials, and to buildings that load during the match.
+- [x] Let neon lights glow, with a ceiling so that they do not cover the characters.
+- [x] Remove the reflections on the plain boxes, since every floor has its model.
+- [x] Prepare the visible parts of each building once per frame for the reflection and the main view.
 - [ ] Diego tries it and approves it.
-
-Waiting for Astra's pull requests of the plaza, the streets and the lights, because it changes the same files (`src/mundo.ts`, `src/modelos.ts`, `src/geometry.ts` and `src/zocalo.ts`):
-
-- [ ] More lamps that light the scene at once. Today there are five, as in the other qualities.
-- [ ] Adjust brightness and reflections to the new floors and lights.
-- [ ] Remove the reflections on the plain boxes once every floor has its model.
 
 The combat mechanics are in the [game design](juego.md).

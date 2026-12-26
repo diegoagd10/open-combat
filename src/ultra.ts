@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import type { Box } from './geometry';
+import type { MapScene } from './mundo';
 import type { View } from './vista';
 
 const CURB = 0.15;
@@ -61,9 +62,9 @@ vec3 mirrorLight(vec3 place, vec3 bump, float rough) {
   return min(sum, vec3(12.0)) * near * mirrorPower;
 }`;
 
-type Patch = { pars?: string; color?: string; bump?: string; light?: string };
+type Patch = { pars?: string; color?: string; bump?: string; light?: string; joined?: boolean };
 
-function patch(material: THREE.Material, key: string, { pars = '', color = '', bump = '', light = '' }: Patch): void {
+function patch(material: THREE.Material, key: string, { pars = '', color = '', bump = '', light = '', joined = false }: Patch): void {
   const compile = material.onBeforeCompile.bind(material);
   const fullKey = `${material.customProgramCacheKey()}/${key}`;
   material.customProgramCacheKey = () => fullKey;
@@ -72,89 +73,110 @@ function patch(material: THREE.Material, key: string, { pars = '', color = '', b
     compile(shader, renderer);
     Object.assign(shader.uniforms, shared);
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>\nvarying vec3 vPlace;`)
+      .replace('#include <common>', `#include <common>\nvarying vec3 vPlace;\n${joined ? 'attribute float kind;\nvarying float vKind;' : ''}`)
       .replace('#include <project_vertex>', `#include <project_vertex>
         vec4 placeAt = vec4(transformed, 1.0);
+        #ifdef USE_BATCHING
+          placeAt = batchingMatrix * placeAt;
+        #endif
         #ifdef USE_INSTANCING
           placeAt = instanceMatrix * placeAt;
         #endif
-        vPlace = (modelMatrix * placeAt).xyz;`);
+        vPlace = (modelMatrix * placeAt).xyz;
+        ${joined ? 'vKind = kind;' : ''}`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>\nvarying vec3 vPlace;\nfloat wetness = 0.0;\nvec3 bent = vec3(0.0);\n${NOISE}\n${pars}`)
+      .replace('#include <common>', `#include <common>
+        varying vec3 vPlace;
+        ${joined ? 'varying float vKind;' : ''}
+        float wetness = 0.0;
+        vec3 bent = vec3(0.0);
+        ${NOISE}
+        ${pars}`)
       .replace('#include <color_fragment>', `#include <color_fragment>\n${color}`)
-      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${bump}`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${joined ? '' : bump}`)
+      .replace('#include <lights_physical_fragment>', `${joined ? bump + SOFT_GLOW : ''}\n#include <lights_physical_fragment>`)
       .replace('#include <opaque_fragment>', `${light}\n#include <opaque_fragment>`);
   };
 }
 
-const REFLECT = /* glsl */ `
-  float grazing = pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), 4.0);
-  #ifdef STANDARD
-    outgoingLight -= reflectedLight.indirectSpecular * wetness * 0.85 * mirrorPower;
-  #endif
-  outgoingLight += mirrorLight(vPlace, bent, roughnessFactor) * mix(0.32, 1.15, grazing) * wetness;`;
+const GLOW = 1.7;
+const SOFT_GLOW = /* glsl */ `
+  totalEmissiveRadiance *= 1.6 / (1.0 + max(max(totalEmissiveRadiance.r, totalEmissiveRadiance.g), totalEmissiveRadiance.b) * 0.13);`;
+const PLAIN = 0;
+const STONE = 1;
+const FLOOR = 2;
 
-const done = new WeakSet<THREE.Material>();
-const FLOOR = /Losa|Mármol|Agua/;
-const PAVING = /^(piso|asfalto|aceras)/;
-const STONE = /Cantera|Caliza|Estuco|Tezontle|Portada|Azotea/;
+const kindOf = (name: string) =>
+  /Losa|Mármol|Agua|^Wet/.test(name) ? FLOOR
+    : /Cantera|Caliza|Estuco|Tezontle|Portada|Azotea|[Mm]asonry|[Bb]asalt|[Ll]imestone|[Ss]tone|plaster/.test(name) ? STONE
+      : PLAIN;
+
+const REFLECT = /* glsl */ `
+  if (wetness > 0.0) {
+    float grazing = pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), 4.0);
+    outgoingLight -= reflectedLight.indirectSpecular * wetness * 0.85 * mirrorPower;
+    outgoingLight += mirrorLight(vPlace, bent, roughnessFactor) * mix(0.32, 1.15, grazing) * wetness;
+  }`;
 
 const WET = /* glsl */ `
-  float pool = smoothstep(0.45, 0.62, cloud(vPlace.xz * 0.3 + 2.0));
-  vec3 facing = inverseTransformDirection(normal, viewMatrix);
-  bent = (facing - vec3(0, 1, 0)) * mix(0.5, 0.12, pool);
-  wetness = smoothstep(0.7, 0.9, facing.y) * mix(0.6, 1.0, pool);
-  roughnessFactor = mix(roughnessFactor, mix(min(roughnessFactor, 0.34), 0.08, pool), wetness);`;
+  {
+    float pool = smoothstep(0.45, 0.62, cloud(vPlace.xz * 0.3 + 2.0));
+    vec3 facing = inverseTransformDirection(normal, viewMatrix);
+    bent = (facing - vec3(0, 1, 0)) * mix(0.5, 0.12, pool);
+    wetness = smoothstep(0.7, 0.9, facing.y) * mix(0.6, 1.0, pool);
+    roughnessFactor = mix(roughnessFactor, mix(min(roughnessFactor, 0.34), 0.08, pool), wetness);
+  }`;
 
-function wetBoxes(material: THREE.MeshLambertMaterial): void {
-  if (done.has(material)) return;
-  done.add(material);
-  patch(material, 'ultra-boxes', {
-    pars: MIRROR,
-    bump: `float roughnessFactor = 0.4;\n${WET}\nwetness *= 1.0 - smoothstep(0.2, 0.45, abs(vPlace.y - mirrorHeight));\ndiffuseColor.rgb *= 1.0 - 0.7 * wetness * mirrorPower;`,
-    light: REFLECT,
-  });
-}
+const GRIT = /* glsl */ `
+  float grit(vec2 p) { return cloud(p * 14.0) * 0.012 + cloud(p * 47.0) * 0.004; }`;
 
-function refineMaterial(material: THREE.Material, anisotropy: number, paving: boolean): void {
+const FACE = /* glsl */ `
+  vec3 side = abs(normalize(cross(dFdx(vPlace), dFdy(vPlace))));
+  vec2 flatAt = side.y > 0.6 ? vPlace.xz : side.x > side.z ? vPlace.zy : vPlace.xy;
+  float gap = max(0.004, max(fwidth(flatAt.x), fwidth(flatAt.y)));
+  float damp = 0.0;`;
+
+const STAIN = /* glsl */ `
+  diffuseColor.rgb *= 0.78 + 0.45 * cloud(flatAt * 1.3);
+  damp = 1.0 - smoothstep(0.1, 1.4, vPlace.y - 0.15 + cloud(flatAt) * 0.7);
+  diffuseColor.rgb *= 1.0 - 0.35 * damp;`;
+
+const ROUGH = /* glsl */ `
+  {
+    float distant = 1.0 - smoothstep(0.01, 0.06, gap);
+    if (distant > 0.0) {
+      vec3 across = side.y > 0.6 ? vec3(1, 0, 0) : side.x > side.z ? vec3(0, 0, 1) : vec3(1, 0, 0);
+      vec3 along = side.y > 0.6 ? vec3(0, 0, 1) : vec3(0, 1, 0);
+      float base = grit(flatAt);
+      float dx = (grit(flatAt + vec2(gap, 0.0)) - base) / gap;
+      float dy = (grit(flatAt + vec2(0.0, gap)) - base) / gap;
+      normal = normalize(normal - (viewMatrix * vec4(across * dx + along * dy, 0.0)).xyz * distant);
+    }
+    roughnessFactor = clamp(roughnessFactor - 0.3 * damp, 0.1, 1.0);
+  }`;
+
+const only = (kind: number, code: string) => `if (abs(vKind - ${kind.toFixed(1)}) < 0.5) { ${code} }`;
+
+const done = new WeakSet<THREE.Material>();
+
+function refineMaterial(material: THREE.Material, anisotropy: number, paving = false): void {
   if (done.has(material) || !(material instanceof THREE.MeshStandardMaterial)) return;
   done.add(material);
-  for (const map of [material.map, material.normalMap, material.roughnessMap]) {
-    if (!map) continue;
-    map.anisotropy = anisotropy;
-    map.needsUpdate = true;
-  }
-  if (material.emissive.r + material.emissive.g + material.emissive.b > 0) material.emissiveIntensity *= 1.7;
-  if (paving || FLOOR.test(material.name)) {
-    patch(material, 'ultra-floor', { pars: MIRROR, bump: WET, light: REFLECT });
-  } else if (STONE.test(material.name)) {
-    patch(material, 'ultra-stone', {
-      pars: /* glsl */ `
-        float grit(vec2 p) { return cloud(p * 14.0) * 0.012 + cloud(p * 47.0) * 0.004; }`,
-      color: /* glsl */ `
-        vec3 plain = normalize(cross(dFdx(vPlace), dFdy(vPlace)));
-        vec3 side = abs(plain);
-        vec2 flatAt = side.y > 0.6 ? vPlace.xz : side.x > side.z ? vPlace.zy : vPlace.xy;
-        diffuseColor.rgb *= 0.78 + 0.45 * cloud(flatAt * 1.3);
-        float damp = 1.0 - smoothstep(0.1, 1.4, vPlace.y - 0.15 + cloud(flatAt) * 0.7);
-        diffuseColor.rgb *= 1.0 - 0.35 * damp;`,
-      bump: /* glsl */ `
-        {
-          float gap = max(0.004, max(fwidth(flatAt.x), fwidth(flatAt.y)));
-          float distant = 1.0 - smoothstep(0.01, 0.06, gap);
-          if (distant > 0.0) {
-            vec3 across = side.y > 0.6 ? vec3(1, 0, 0) : side.x > side.z ? vec3(0, 0, 1) : vec3(1, 0, 0);
-            vec3 along = side.y > 0.6 ? vec3(0, 0, 1) : vec3(0, 1, 0);
-            float base = grit(flatAt);
-            float dx = (grit(flatAt + vec2(gap, 0.0)) - base) / gap;
-            float dy = (grit(flatAt + vec2(0.0, gap)) - base) / gap;
-            normal = normalize(normal - (viewMatrix * vec4(across * dx + along * dy, 0.0)).xyz * distant);
-          }
-          roughnessFactor = clamp(roughnessFactor - 0.3 * damp, 0.1, 1.0);
-        }`,
+  for (const map of [material.map, material.normalMap, material.roughnessMap]) if (map) map.anisotropy = anisotropy;
+  if (material.userData.atlas) {
+    patch(material, 'ultra-atlas', {
+      joined: true,
+      pars: MIRROR + GRIT,
+      color: FACE + only(STONE, STAIN),
+      bump: only(FLOOR, WET) + only(STONE, ROUGH),
+      light: REFLECT,
     });
+    return;
   }
-  material.needsUpdate = true;
+  if (material.emissive.r + material.emissive.g + material.emissive.b > 0) material.emissiveIntensity *= GLOW;
+  const kind = paving ? FLOOR : kindOf(material.name);
+  if (kind === FLOOR) patch(material, 'ultra-floor', { pars: MIRROR, bump: WET, light: REFLECT });
+  if (kind === STONE) patch(material, 'ultra-stone', { pars: GRIT, color: FACE + STAIN, bump: ROUGH });
 }
 
 const FULL = /* glsl */ `
@@ -198,15 +220,25 @@ export class UltraView implements View {
 
   constructor(
     private readonly renderer: THREE.WebGLRenderer,
-    private readonly scene: THREE.Scene,
+    private readonly scene: MapScene,
     boxes: readonly Box[],
   ) {
     this.floors = boxes.filter(({ outlined, solid, y, height }) => !outlined && solid && Math.abs(y + height / 2 - CURB) < 0.1);
     this.lamps = scene.children.filter((item) => item instanceof THREE.PointLight);
     this.tints = this.lamps.map(() => new THREE.Color(0));
     this.light();
+    const anisotropy = renderer.capabilities.getMaxAnisotropy();
+    scene.finish = { kind: kindOf, refine: (material, paving) => refineMaterial(material, anisotropy, paving) };
     const half = { type: THREE.HalfFloatType };
     this.picture = new THREE.WebGLRenderTarget(1, 1, { ...half, samples: 4, depthTexture: new THREE.DepthTexture(1, 1, THREE.FloatType) });
+    const compile = renderer.compileAsync.bind(renderer);
+    renderer.compileAsync = (...args) => {
+      const target = renderer.getRenderTarget();
+      renderer.setRenderTarget(this.picture);
+      const compiled = compile(...args);
+      renderer.setRenderTarget(target);
+      return compiled;
+    };
     this.lit = new THREE.WebGLRenderTarget(1, 1, { ...half, depthBuffer: false });
     this.mirror = new THREE.WebGLRenderTarget(1, 1, { ...half, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
     this.shade = new THREE.WebGLRenderTarget(1, 1, { depthBuffer: false });
@@ -332,8 +364,7 @@ export class UltraView implements View {
     scene.traverse((item) => {
       if (!(item instanceof THREE.Mesh)) return;
       for (const material of [item.material].flat()) {
-        if (material instanceof THREE.MeshLambertMaterial && item instanceof THREE.InstancedMesh) wetBoxes(material);
-        refineMaterial(material, anisotropy, PAVING.test(item.name));
+        refineMaterial(material, anisotropy);
       }
       if (item.visible) return;
       hidden.push(item);
@@ -395,6 +426,7 @@ export class UltraView implements View {
     elements[14] = clip.w;
     mirrorCamera.projectionMatrixInverse.copy(mirrorCamera.projectionMatrix).invert();
     shared.mirrorMap.value = BLACK;
+    scene.views = [mirrorCamera, camera];
     renderer.setRenderTarget(this.mirror);
     renderer.clear();
     renderer.render(scene, mirrorCamera);
@@ -406,6 +438,7 @@ export class UltraView implements View {
 
   draw(camera: THREE.PerspectiveCamera): void {
     const { renderer, scene } = this;
+    scene.views = undefined;
     if (!scene.fog) {
       shared.mirrorPower.value = 0;
       renderer.render(scene, camera);

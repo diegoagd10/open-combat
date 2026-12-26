@@ -322,7 +322,7 @@ To reach those limits, the game already does this:
 - **Few lights.** A moonlight with shadows and the five nearest lights, without shadows. The lamps and neon lights glow with their own material.
 - **Progress bar** while the models and sounds load.
 
-Measured at 1080p on an RTX 4060 Ti, in 44 seconds of a match between bots: about 320 frames per second in Medium, 280 in High and 100 in Ultra. A laptop with integrated graphics still has to be measured.
+Measured at 1080p on an RTX 4060 Ti, in 44 seconds of a match between bots: about 320 frames per second in Medium and 280 in High. Walking 1,040 m through the finished map, where the frame rate includes the browser: 126 in High and 81 in Ultra, with no frame over 25 ms. A laptop with integrated graphics still has to be measured.
 
 ## Technical basis
 

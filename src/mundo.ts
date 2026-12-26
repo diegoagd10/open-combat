@@ -182,6 +182,7 @@ export class MapScene extends THREE.Scene {
 }
 
 export interface Finish {
+  load(): Promise<void>;
   kind(name: string): number;
   refine(material: THREE.MeshStandardMaterial, paving: boolean): void;
 }
@@ -514,6 +515,7 @@ export class World {
       Promise.all([...named(vehicles)].map(([name, places]) => flock(name, places, true))),
       Promise.all((Object.keys(LANDMARKS) as BuildingName[]).map(building)),
       flock('calavera-cubica', props.filter(({ name }) => name === 'calavera-cubica'), false),
+      this.scene.finish?.load().catch((error) => console.warn('Could not load the bounced light', error)),
       ...(Object.keys(this.map.kits) as KitName[]).map(kit),
       ...[...named(props.filter(({ name }) => name !== 'calavera-cubica'))].map(([name, places]) => flock(name, places, false)),
     ]);
@@ -602,7 +604,7 @@ export class World {
   private light(material: THREE.Material | THREE.Material[], wet = false): void {
     if (!(material instanceof THREE.MeshStandardMaterial) || this.shaded.has(material)) return;
     this.shaded.add(material);
-    nightMaterial(material, this.field, wet);
+    nightMaterial(material, this.field, wet, this.scene.finish !== undefined);
     this.scene.finish?.refine(material, wet);
   }
 

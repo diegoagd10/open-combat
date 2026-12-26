@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { MeshoptSimplifier } from 'meshoptimizer/simplifier';
+import { BOUNCE_END, BOUNCE_PARS, BOUNCE_START, bounceUniforms } from './bounce';
 import type { Part, Rect } from './geometry';
 
 export type VehicleName = 'auto' | 'taxi' | 'camion-caja' | 'camion-lona';
@@ -116,16 +117,22 @@ const localLights = THREE.ShaderChunk.lights_fragment_begin.replace(
   'RE_Direct( directLight,', 'if (directLight.visible) RE_Direct( directLight,',
 );
 
+const shadedLights = localLights.replace(
+  'getPointLightInfo( pointLight, geometryPosition, directLight );', '$&\ndirectLight.color *= lampShade;',
+);
+
 // Inject after the atlas has supplied the original material values. The
 // volume is sampled in world space, also on scaled and rotated instances.
-export function nightMaterial(material: THREE.MeshStandardMaterial, field: THREE.Data3DTexture, wet: boolean): void {
+export function nightMaterial(material: THREE.MeshStandardMaterial, field: THREE.Data3DTexture, wet: boolean, bounce = false): void {
   const compile = material.onBeforeCompile.bind(material);
-  const key = material.customProgramCacheKey() + (wet ? '/rain' : '/night');
+  const key = material.customProgramCacheKey() + (wet ? '/rain' : '/night') + (bounce ? '/bounce' : '');
   material.customProgramCacheKey = () => key;
   material.onBeforeCompile = (shader, renderer) => {
     compile(shader, renderer);
     shader.uniforms.spill = { value: field };
+    if (bounce) Object.assign(shader.uniforms, bounceUniforms);
     shader.fragmentShader = `
+      ${bounce ? BOUNCE_PARS : ''}
       uniform highp sampler3D spill;
       vec4 lightAt(vec3 p) {
         vec3 size = vec3(textureSize(spill, 0));
@@ -133,9 +140,10 @@ export function nightMaterial(material: THREE.MeshStandardMaterial, field: THREE
         vec2 border = min(p.xz, size.xy * 0.5 - p.xz);
         return texture(spill, uv) * (1. - smoothstep(0.86, 1., uv.z)) * smoothstep(-0.1, 0.32, min(border.x, border.y));
       }
-    ` + shader.fragmentShader.replace('#include <lights_fragment_begin>', localLights).replace('#include <opaque_fragment>', `
+    ` + shader.fragmentShader.replace('#include <lights_fragment_begin>', bounce ? BOUNCE_START + shadedLights : localLights)
+      .replace('#include <aomap_fragment>', `#include <aomap_fragment>${bounce ? BOUNCE_END : ''}`).replace('#include <opaque_fragment>', `
       vec3 spot = cameraPosition - (vec4(vViewPosition, 0.) * viewMatrix).xyz;
-      vec3 glow = lightAt(spot).rgb;
+      vec3 glow = lightAt(spot).rgb${bounce ? ' * (1.0 - bounced)' : ''};
       outgoingLight += vec3(0.005, 0.007, 0.014) + glow * (1.02 * diffuseColor.rgb + 0.028);
       ${wet ? `
         // Broken streaks on wet stone. Project the reflected ray through

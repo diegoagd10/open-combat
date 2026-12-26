@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { BOUNCE_SHARE, bounceUniforms, loadBounce } from './bounce';
 import type { Box } from './geometry';
 import type { MapScene } from './mundo';
 import type { View } from './vista';
@@ -71,7 +72,7 @@ function patch(material: THREE.Material, key: string, { pars = '', color = '', b
   material.needsUpdate = true;
   material.onBeforeCompile = (shader, renderer) => {
     compile(shader, renderer);
-    Object.assign(shader.uniforms, shared);
+    Object.assign(shader.uniforms, shared, bounceUniforms);
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>\nvarying vec3 vPlace;\n${joined ? 'attribute float kind;\nvarying float vKind;' : ''}`)
       .replace('#include <project_vertex>', `#include <project_vertex>
@@ -91,6 +92,8 @@ function patch(material: THREE.Material, key: string, { pars = '', color = '', b
         float wetness = 0.0;
         vec3 bent = vec3(0.0);
         ${NOISE}
+        ${BOUNCE_SHARE}
+        uniform sampler2D detailMap;
         ${pars}`)
       .replace('#include <color_fragment>', `#include <color_fragment>\n${color}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${joined ? '' : bump}`)
@@ -131,28 +134,87 @@ const GRIT = /* glsl */ `
   float grit(vec2 p) { return cloud(p * 14.0) * 0.012 + cloud(p * 47.0) * 0.004; }`;
 
 const FACE = /* glsl */ `
-  vec3 side = abs(normalize(cross(dFdx(vPlace), dFdy(vPlace))));
-  vec2 flatAt = side.y > 0.6 ? vPlace.xz : side.x > side.z ? vPlace.zy : vPlace.xy;
+  vec3 placeX = dFdx(vPlace);
+  vec3 placeY = dFdy(vPlace);
+  vec3 side = abs(normalize(cross(placeX, placeY)));
+  bool level = side.y > 0.6;
+  bool east = side.x > side.z;
+  vec2 flatAt = level ? vPlace.xz : east ? vPlace.zy : vPlace.xy;
+  vec2 flatX = level ? placeX.xz : east ? placeX.zy : placeX.xy;
+  vec2 flatY = level ? placeY.xz : east ? placeY.zy : placeY.xy;
   float gap = max(0.004, max(fwidth(flatAt.x), fwidth(flatAt.y)));
-  float damp = 0.0;`;
+  float damp = 0.0;
+  float rich = bounceShare(vPlace);
+  vec3 scan = vec3(0.5);
+  float broad = 0.5;
+  if (rich > 0.0) {
+    scan = textureGrad(detailMap, flatAt * 0.45, flatX * 0.45, flatY * 0.45).rgb;
+    broad = textureGrad(detailMap, flatAt.yx * 0.13 + 0.37, flatX.yx * 0.13, flatY.yx * 0.13).b;
+  }
+  vec3 across = level || !east ? vec3(1, 0, 0) : vec3(0, 0, 1);
+  vec3 along = level ? vec3(0, 0, 1) : vec3(0, 1, 0);`;
 
 const STAIN = /* glsl */ `
-  diffuseColor.rgb *= 0.78 + 0.45 * cloud(flatAt * 1.3);
-  damp = 1.0 - smoothstep(0.1, 1.4, vPlace.y - 0.15 + cloud(flatAt) * 0.7);
+  if (rich < 1.0) {
+    diffuseColor.rgb *= mix(0.78 + 0.45 * cloud(flatAt * 1.3), 1.0, rich);
+    damp = (1.0 - smoothstep(0.1, 1.4, vPlace.y - 0.15 + cloud(flatAt) * 0.7)) * (1.0 - rich);
+  }
+  if (rich > 0.0) {
+    diffuseColor.rgb *= mix(1.0, mix(0.72, 1.32, broad) * mix(0.68, 1.36, scan.b), rich);
+    damp += (1.0 - smoothstep(0.1, 1.4, vPlace.y - 0.15 + broad * 0.8)) * rich;
+  }
   diffuseColor.rgb *= 1.0 - 0.35 * damp;`;
 
 const ROUGH = /* glsl */ `
   {
     float distant = 1.0 - smoothstep(0.01, 0.06, gap);
-    if (distant > 0.0) {
-      vec3 across = side.y > 0.6 ? vec3(1, 0, 0) : side.x > side.z ? vec3(0, 0, 1) : vec3(1, 0, 0);
-      vec3 along = side.y > 0.6 ? vec3(0, 0, 1) : vec3(0, 1, 0);
+    if (distant > 0.0 && rich < 1.0) {
       float base = grit(flatAt);
       float dx = (grit(flatAt + vec2(gap, 0.0)) - base) / gap;
       float dy = (grit(flatAt + vec2(0.0, gap)) - base) / gap;
-      normal = normalize(normal - (viewMatrix * vec4(across * dx + along * dy, 0.0)).xyz * distant);
+      normal = normalize(normal - (viewMatrix * vec4(across * dx + along * dy, 0.0)).xyz * distant * (1.0 - rich));
     }
-    roughnessFactor = clamp(roughnessFactor - 0.3 * damp, 0.1, 1.0);
+    vec2 lean = (scan.xy - 0.5) * 6.5 * rich;
+    normal = normalize(normal + (viewMatrix * vec4(across * lean.x + along * lean.y, 0.0)).xyz);
+    roughnessFactor = clamp(roughnessFactor - 0.3 * damp + (scan.b - 0.5) * 0.3 * rich, 0.1, 1.0);
+  }`;
+
+const POLISH = /* glsl */ `
+  roughnessFactor = clamp(roughnessFactor + ((scan.b - 0.5) * 0.3 + (broad - 0.5) * 0.3) * rich, 0.12, 1.0);`;
+
+const SCUFF = /* glsl */ `
+  if (rich > 0.0) {
+    float worn = smoothstep(0.42, 0.75, broad * 0.6 + scan.b * 0.4) * rich;
+    wetness *= 1.0 - 0.55 * worn;
+    roughnessFactor = min(1.0, roughnessFactor + 0.16 * worn);
+    bent.xz += (scan.xy - 0.5) * 0.35 * rich;
+  }`;
+
+const RELIEF = /* glsl */ `
+  if (rich > 0.0 && vTile.z > 0.0) {
+    float depth = (1.0 - smoothstep(0.004, 0.014, gap)) * rich * 0.009 * (1.0 - 0.8 * metalnessFactor) * smoothstep(0.2, 0.5, roughnessFactor);
+    if (depth > 0.0) {
+      vec3 weigh = vec3(0.3, 0.59, 0.11);
+      vec2 wideX = dx * 2.5;
+      vec2 wideY = dy * 2.5;
+      float here = dot(textureGrad(map, uv, wideX, wideY).rgb, weigh);
+      float right = dot(textureGrad(map, vTile.xy + fract(vMapUv + dFdx(vMapUv)) * vTile.zw, wideX, wideY).rgb, weigh);
+      float up = dot(textureGrad(map, vTile.xy + fract(vMapUv + dFdy(vMapUv)) * vTile.zw, wideX, wideY).rgb, weigh);
+      vec3 alongX = dFdx(-vViewPosition);
+      vec3 alongY = dFdy(-vViewPosition);
+      vec3 first = cross(alongY, normal);
+      vec3 second = cross(normal, alongX);
+      float turn = dot(alongX, first) * faceDirection;
+      vec3 slope = sign(turn) * ((right - here) * first + (up - here) * second) * depth;
+      vec3 leaning = abs(turn) * normal - slope;
+      float size = length(leaning);
+      if (size > 1e-12) {
+        vec3 bumped = leaning / size;
+        float kept = dot(normal, bumped);
+        roughnessFactor = min(1.0, roughnessFactor + 0.8 * (1.0 - kept));
+        if (kept > 0.2) normal = bumped;
+      }
+    }
   }`;
 
 const only = (kind: number, code: string) => `if (abs(vKind - ${kind.toFixed(1)}) < 0.5) { ${code} }`;
@@ -168,14 +230,14 @@ function refineMaterial(material: THREE.Material, anisotropy: number, paving = f
       joined: true,
       pars: MIRROR + GRIT,
       color: FACE + only(STONE, STAIN),
-      bump: only(FLOOR, WET) + only(STONE, ROUGH),
+      bump: RELIEF + only(FLOOR, WET + SCUFF) + only(STONE, ROUGH) + only(PLAIN, POLISH),
       light: REFLECT,
     });
     return;
   }
   if (material.emissive.r + material.emissive.g + material.emissive.b > 0) material.emissiveIntensity *= GLOW;
   const kind = paving ? FLOOR : kindOf(material.name);
-  if (kind === FLOOR) patch(material, 'ultra-floor', { pars: MIRROR, bump: WET, light: REFLECT });
+  if (kind === FLOOR) patch(material, 'ultra-floor', { pars: MIRROR, color: FACE, bump: WET + SCUFF, light: REFLECT });
   if (kind === STONE) patch(material, 'ultra-stone', { pars: GRIT, color: FACE + STAIN, bump: ROUGH });
 }
 
@@ -228,7 +290,7 @@ export class UltraView implements View {
     this.tints = this.lamps.map(() => new THREE.Color(0));
     this.light();
     const anisotropy = renderer.capabilities.getMaxAnisotropy();
-    scene.finish = { kind: kindOf, refine: (material, paving) => refineMaterial(material, anisotropy, paving) };
+    scene.finish = { load: loadBounce, kind: kindOf, refine: (material, paving) => refineMaterial(material, anisotropy, paving) };
     const half = { type: THREE.HalfFloatType };
     this.picture = new THREE.WebGLRenderTarget(1, 1, { ...half, samples: 4, depthTexture: new THREE.DepthTexture(1, 1, THREE.FloatType) });
     const compile = renderer.compileAsync.bind(renderer);

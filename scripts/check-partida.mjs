@@ -170,6 +170,70 @@ async function frame() {
   console.log(`Cámara libre de muros en ${total} vistas: ${covered} con la espalda en la mira y ${hidden} sin personaje por falta de espacio.`);
 }
 
+// Walls, reloading in the middle of a sprint and the 2 s of protection, without a browser.
+async function movement() {
+  const { Fighter, still } = await server.ssrLoadModule('/src/partida/combatiente.ts');
+  const { SPEEDS } = await server.ssrLoadModule('/src/partida/datos.ts');
+  const { Match } = await server.ssrLoadModule('/src/partida/partida.ts');
+  const { buildZocalo, MAP_SIZE } = await server.ssrLoadModule('/src/zocalo.ts');
+  const { Solids } = await server.ssrLoadModule('/src/partida/solidos.ts');
+  const { Routes } = await server.ssrLoadModule('/src/partida/rutas.ts');
+  const solids = new Solids(buildZocalo().filter((box) => box.solid), MAP_SIZE.width, MAP_SIZE.depth);
+  const { buffer, byteOffset, length } = fs.readFileSync('src/partida/rutas.bin');
+  const { routes } = Routes.decode(buffer.slice(byteOffset, byteOffset + length));
+  const box = (x, y, z, width, height, depth) => ({ x, y, z, width, height, depth, yaw: 0, solid: true });
+  const floor = box(0, -0.5, 0, 200, 1, 200);
+  const run = (fighter, solids, seconds, yaw, reload = false) => {
+    for (let i = 0; i < seconds * 60; i++) {
+      fighter.intent = { ...still(), forward: 1, sprint: true, reload: reload && i === 0 };
+      fighter.look.yaw = yaw;
+      fighter.step(1 / 60, solids);
+    }
+    return Math.hypot(fighter.velocity.x, fighter.velocity.z);
+  };
+  const runner = (x, z, yaw) => {
+    const fighter = new Fighter(0, 'red', 'Test', ['colibri', 'jaguar']);
+    fighter.human = true;
+    fighter.place(x, 0, z, yaw);
+    return fighter;
+  };
+  const wall = [floor, box(0, 1.5, -3, 100, 3, 0.4)];
+  for (const degrees of [0, 10, 20]) {
+    const yaw = (degrees * Math.PI) / 180;
+    const fighter = runner(0, 0, yaw);
+    assert(run(fighter, wall, 2, yaw) < 0.05, `It drifts along a wall at ${degrees} degrees`);
+    assert(Math.abs(fighter.facing - yaw) < 0.05, 'It turns away from the wall');
+  }
+  assert(run(runner(0, 0, 1.05), wall, 2, 1.05) > 5, 'It does not run along a wall');
+  const door = [floor, box(-5.6, 1.5, -3, 10, 3, 0.4), box(5.6, 1.5, -3, 10, 3, 0.4)];
+  for (const x of [0, 0.3, 0.5]) {
+    const fighter = runner(x, 0, 0);
+    run(fighter, door, 2, 0);
+    assert(fighter.body.z < -4, `It gets stuck at the door, ${x} m from the middle`);
+  }
+  const loader = runner(0, 90, 0);
+  loader.ammo[0] = 3;
+  run(loader, [floor], 0.5, 0);
+  assert(Math.abs(run(loader, [floor], 1, 0, true) - SPEEDS.jog) < 0.1, 'It does not jog while it reloads');
+  assert(run(loader, [floor], 2.5, 0) > SPEEDS.sprint - 0.1 && loader.ammo[0] === 40, 'It does not sprint again after the reload');
+
+  const match = new Match(solids, routes, { team: 'red', weapons: ['colibri', 'jaguar'], difficulty: 'Normal', south: false, human: true });
+  const { player } = match;
+  const rival = match.fighters[4];
+  const shot = () => {
+    player.place(96, 0.15, 128, 0);
+    rival.place(96, 0.15, 122, Math.PI);
+    match.shoot(rival, new Set(match.fighters));
+    return player.health;
+  };
+  player.revive(96, 0.15, 128, 0);
+  for (let i = 0; i < 115; i++) player.step(1 / 60, solids.near(96, 128, 2.5));
+  assert.equal(shot(), 100, 'A shot hurts during the protection');
+  for (let i = 0; i < 10; i++) player.step(1 / 60, solids.near(96, 128, 2.5));
+  assert(shot() < 100, 'The protection lasts more than 2 s');
+  console.log('Walls, reload while sprinting and 2 s of protection correct.');
+}
+
 async function play() {
   browser = await chromium.launch({
     executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
@@ -261,11 +325,38 @@ async function play() {
   assert((await look()).crouched, 'No se agacha');
   await page.keyboard.press('KeyC');
   before = await look();
-  await page.keyboard.press('KeyD');
-  await page.keyboard.press('KeyD');
+  await page.keyboard.down('ControlLeft');
+  await hold(['KeyW'], 0.3);
+  assert((await look()).crouched, 'Control does not crouch');
+  await page.keyboard.down('KeyW');
+  await page.keyboard.up('ControlLeft');
+  await advance(0.2);
+  assert(!(await look()).crouched, 'It stays crouched after letting go of Control');
+  await page.keyboard.up('KeyW');
+  // Each Space with D hops to the right, also right after another hop and while aiming.
+  for (const aiming of [false, true]) {
+    if (aiming) await page.mouse.down({ button: 'right' });
+    await advance(0.5);
+    await page.keyboard.down('KeyD');
+    for (let i = 0; i < 3; i++) {
+      before = await look();
+      await page.keyboard.press('Space');
+      await advance(0.52);
+      now = await look();
+      assert(Math.abs(now.x - before.x - 3) < 0.4, `Hop ${i + 1}, aiming ${aiming}: ${now.x - before.x} m`);
+    }
+    await page.keyboard.up('KeyD');
+    if (aiming) await page.mouse.up({ button: 'right' });
+  }
+  // With W held too, it is a normal jump.
+  await page.keyboard.down('KeyW');
+  await page.keyboard.down('KeyD');
+  await page.keyboard.press('Space');
+  await advance(0.3);
+  assert((await look()).y > now.y + 0.8, 'W, D and Space do not jump');
+  await page.keyboard.up('KeyD');
+  await page.keyboard.up('KeyW');
   await advance(1);
-  now = await look();
-  assert(Math.abs(now.x - before.x - 3) < 0.4, `Esquive: ${now.x - before.x} m`);
 
   // Apunta a un rival y dispara hasta derribarlo.
   await page.evaluate(() => {
@@ -369,7 +460,7 @@ async function play() {
 }
 
 try {
-  await Promise.all([simulate(), crowd(), frame(), play()]);
+  await Promise.all([simulate(), crowd(), frame(), movement(), play()]);
 } finally {
   await browser?.close();
   await server.close();

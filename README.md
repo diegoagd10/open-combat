@@ -15,12 +15,15 @@ Everyone has two lives, and the surviving team wins.
 | R | Reload |
 | Wheel, 1 or 2 | Switch weapons |
 | Shift | Sprint |
-| C | Crouch |
+| Ctrl, held | Crouch |
+| C | Crouch until you press it again |
 | Space | Jump |
-| Double tap left or right | Dodge to that side |
+| Space with A or D | Hop to that side |
 | Tab | Scoreboard |
 | M | Map |
 | Esc | Pause |
+
+The game opens in full screen, because otherwise Ctrl + W would close the tab while you walk crouched. Chrome, Edge and Opera block that key there. Other browsers ask before closing.
 
 In free roam, V switches between first and third person, M shows the aerial view and R goes back to the start.
 

@@ -107,9 +107,11 @@ The night map uses the approved buildings, Ruinas and the new plaza and street m
 - [x] The characters can jump, and dodge with a hop to the left or to the right. They do not roll.
 - [x] Animate Luz with the 17 animations, including walking sideways and backward while aiming.
 - [x] Diego approved Luz's animations.
-- [x] Dodge with a double tap of the side key, with a 1 s wait between dodges. Diego decided this.
+- [x] Dodge with a double tap of the side key, with a 1 s wait between dodges. Diego decided this, and changed it on 2026-12-26 after playing.
 - [x] Add the dodge to the test map, with the 3 m and the timing of the animation. The values are together in `src/dodge.ts`.
 - [x] Diego tried the dodge and it feels good.
+- [x] Hop to one side with A or D and Space, crouch while Ctrl is held, stop at walls and reload in the middle of a sprint. Diego tried them in a prototype and approved them on 2026-12-26.
+- [x] Open the game in full screen, so that Ctrl + W does not close it. Diego decided this.
 - [x] Model El Patrón and show him to Diego before animating him. Diego asked for a slightly thinner neck, and it is already corrected.
 - [x] Animate El Patrón with the same 17 animations.
 - [x] Diego approved El Patrón.
@@ -175,7 +177,7 @@ The approved models replace the prototype's boxes in what is seen. The boxes sti
   - The collisions do not include the mirrors. The car and the trucks have one box for the hood and another for the rest.
   - Several were moved: five that did not fit at their real size, a car in the way of a Monte de Piedad door, a truck covering the east door of the Hotel and a taxi in the way of the west door of the Edificio gemelo.
 - [x] **Objects:** generators, batteries, cable reels, scales and skulls in the stalls and the plaza. The cube skull rests on a base.
-- [ ] Decide whether to close three shortcuts. From the roofs of the trucks at `15, 90`, `31, 134` and `165, 37` you can jump to an upper floor or a bridge. The bots do not use them.
+- [x] Keep three shortcuts, as Diego decided on 2026-12-26. From the roofs of the trucks at `15, 90`, `31, 134` and `165, 37` you can jump to an upper floor or a bridge. The bots do not use them.
 - [x] Add [Ruinas at night](../art/models/ruinas/noche.jpg), including the west bridge. With eight characters and shadows, the [scene check](../art/models/ruinas/README.md#scene-check) peaked at 1,150,580 triangles on Medium.
 - [x] Add the [plaza at night](../art/models/plaza/noche.jpg) and [walk the six routes](../art/models/plaza/recorrido.jpg). With eight characters and shadows, the [scene check](../art/models/plaza/README.md#scene-check) peaked at 1,181,130 triangles on Medium.
 - [x] Add the [street set](../art/models/calle/noche.jpg) and [walk both subway directions and the nine bridges](../art/models/calle/recorrido.jpg). The [scene check](../art/models/calle/README.md#scene-check) peaked at 1,219,382 triangles on Medium with eight characters and shadows.

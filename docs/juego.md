@@ -21,7 +21,8 @@ Everything that does not say “decided” is a proposal.
 - The magazine runs empty and you have to reload, but reserve ammo never runs out.
 - When you are shot, a red ring appears at the edge of the screen.
 - Third person.
-- Jumping, and dodging sideways with a double tap: 3 m, with a 1 s wait. There is no roll.
+- Jumping, and hopping sideways with A or D and Space: 3 m, as many times as you like, also while aiming. There is no roll.
+- From the roofs of three trucks you can jump to an upper floor or a bridge. It stays that way.
 - Both characters can use any weapon, and carry one in hand and another holstered.
 - Damage, fire rate, ammo and recoil of the [Jaguar](planos/index.html#modelo-jaguar) and the [Garza](planos/index.html#modelo-garza). Those of the [Colibrí](planos/index.html#mecanicas) are initial values. All three are tuned by playing.
 
@@ -37,7 +38,7 @@ The story is already in the document: after the blackout, Luz's faction, The Gri
 | Victory | The surviving team wins: the other one has nobody standing and no lives left to use. **Decided** |
 | Wait to respawn | 30 s. **Decided.** The proposal is to count them from the moment you go down |
 | If a whole team goes down while someone is waiting | The match goes on. Whoever has another life respawns when their countdown ends. The team only loses when nobody is standing or able to respawn |
-| Protection on respawning | 2 s, the length of `Aparecer`, or until your first shot |
+| Protection on respawning | **Decided.** 2 s, the length of `Aparecer`, or until your first shot |
 | Time limit | None. **Decided** |
 | The last two go down at the same time | Draw |
 | Friendly fire | Does no damage. **Decided** |
@@ -121,7 +122,10 @@ The speeds are those of the animations, also in free roam.
 
 - When not aiming, the body turns toward where it is walking. When aiming or firing, it turns toward where the camera is looking.
 - Firing without aiming uses the aiming speeds, because there are no animations for jogging sideways or backward. If it feels slow, they have to be made.
-- You cannot fire while sprinting, dodging or switching weapons. Sprinting cancels the reload if the magazine has not connected yet.
+- You cannot fire while sprinting, hopping or switching weapons.
+- If you press R while sprinting, you slow to a jog (4.3 m/s), reload, and sprint again if Shift is still held. Pressing Shift again cancels the reload if the magazine has not connected yet.
+- If you run into a wall almost head-on, you stop in front of it and keep facing it. At an angle you run along it. Next to a corner or a door you still slide through.
+- The hop leaves the ground at once and keeps the speed you had. With W held too, Space is a normal jump.
 - When crouched, the head goes down 0.35 m. You cannot stand up if there is a ceiling above.
 
 ### Torso and legs
@@ -168,19 +172,19 @@ It stays close to the right shoulder, like Leon's in Resident Evil Requiem. **Re
 | Reload | R | R goes back to the start |
 | Switch weapons | Wheel, 1 or 2 | Wheel, 1 or 2 |
 | Sprint | Shift | Same |
-| Crouch | C, toggles | Same |
+| Crouch | Ctrl while held, or C, which toggles | Same |
 | Jump | Space | Same |
-| Dodge | Double tap to one side | Same |
+| Hop to one side | A or D with Space | Same |
 | Switch teammate while waiting | Left or right click | Not available |
 | Scoreboard | Tab | Not available |
 | Map | M | Aerial view without roofs |
 | Pause | Esc | Same |
 
-Ctrl is not used because Ctrl + W closes the tab. First person and the aerial view stay only in free roam, because the match is in third person and rivals would be visible from above. The match map shows your position and that of your teammates.
+Ctrl + W closes the tab, so the game opens in full screen and locks the keyboard. Chrome, Edge and Opera allow it. In Firefox and Safari the browser asks before closing. First person and the aerial view stay only in free roam, because the match is in third person and rivals would be visible from above. The match map shows your position and that of your teammates.
 
 ## Bots
 
-The bots follow the same rules as you: health, speed, damage, ammo and reload time. They cannot see through walls either.
+The bots follow the same rules as you: health, speed, damage, ammo and reload time. They cannot see through walls either. Only the player stops at walls and reloads while jogging. The bots keep their 1 s wait between dodges.
 
 | State | What it does | When it changes |
 |---|---|---|

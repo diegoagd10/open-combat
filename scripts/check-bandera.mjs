@@ -8,7 +8,8 @@ const { buildZocalo, MAP_SIZE } = await load('/src/zocalo.ts');
 const { Solids } = await load('/src/partida/solidos.ts');
 const { Routes } = await load('/src/partida/rutas.ts');
 const { Match } = await load('/src/partida/partida.ts');
-const { BASES, CAPTURE, LANES } = await load('/src/partida/datos.ts');
+const { BASES, LANES } = await load('/src/partida/datos.ts');
+const AGREED = { hold: 120, limit: 600, lost: 30, respawnWait: 12 };
 const { buffer, byteOffset, length } = fs.readFileSync('src/partida/rutas.bin');
 const { routes } = Routes.decode(buffer.slice(byteOffset, byteOffset + length));
 const solids = new Solids(buildZocalo().filter((box) => box.solid), MAP_SIZE.width, MAP_SIZE.depth);
@@ -55,7 +56,7 @@ function rules() {
 
   let game = start();
   plant(game);
-  game.step(CAPTURE.hold - 1);
+  game.step(AGREED.hold - 1);
   assert.equal(game.match.phase, 'playing', 'It is won too early');
   game.step(1.2);
   assert.deepEqual([game.match.phase, game.match.winner], ['over', 'red'], 'Two minutes do not win');
@@ -74,7 +75,7 @@ function rules() {
   assert(game.match.objective.task(game.foe), 'Nothing explains why the flag cannot be taken');
   game.foe.hurt(100, 0);
   assert.equal(game.match.objective.task(game.foe), null, 'The notice stays while waiting to respawn');
-  game.step(CAPTURE.respawnWait + 0.1);
+  game.step(AGREED.respawnWait + 0.1);
   game.go(game.foe, game.serpiente.point);
   game.step(0.1);
   assert.deepEqual([game.serpiente.state, game.serpiente.carrier], ['carried', game.foe], 'The owner does not pick up the flag');
@@ -102,9 +103,13 @@ function rules() {
   game.step(0.1);
   assert.equal(game.serpiente.state, 'dropped', 'The carrier goes down and the flag does not drop');
   assert.equal(game.me.laden, false);
-  game.step(CAPTURE.respawnWait);
+  game.step(AGREED.respawnWait - 0.5);
+  assert(!game.me.alive, 'The carrier respawns too soon');
+  game.step(0.5);
   assert(game.me.alive && game.me.lives === Infinity, 'The carrier does not respawn');
-  game.step(CAPTURE.lost - CAPTURE.respawnWait);
+  game.step(AGREED.lost - AGREED.respawnWait - 1);
+  assert.equal(game.serpiente.state, 'dropped', 'A forgotten flag goes back too soon');
+  game.step(1);
   assert.equal(game.serpiente.state, 'home', 'A forgotten flag does not go back');
 
   game = start();
@@ -123,6 +128,21 @@ function rules() {
   game.go(game.foe, game.red.home);
   game.step(0.1);
   assert.equal(game.red.carrier, game.foe, 'After recovering yours, the rival flag stays locked');
+
+  game = start();
+  plant(game);
+  game.step(60);
+  game.go(game.me, [40, 0.15, 100]);
+  game.go(game.foe, game.serpiente.point);
+  game.step(0.1);
+  game.go(game.foe, game.serpiente.home);
+  game.step(0.1);
+  assert.equal(game.serpiente.state, 'home');
+  game.go(game.foe, [40, 0.15, 112]);
+  game.step(AGREED.limit - 1 - game.match.time);
+  assert.equal(game.match.phase, 'playing', 'The time limit comes too soon');
+  game.step(1.1);
+  assert.deepEqual([game.match.phase, game.match.winner], ['over', 'red'], 'At the limit, the longest hold does not win');
   console.log('Taking, carrying, dropping, returning, holding, locking and recovering correct.');
 }
 
@@ -134,7 +154,7 @@ function matches() {
       match.step();
       for (const event of match.events) if (event.type === 'news') count[event.news]++;
       match.events = [];
-      assert(match.time < CAPTURE.limit + 1, 'The match does not end');
+      assert(match.time < AGREED.limit + 1, 'The match does not end');
     }
     assert(count.taken > 0, `${size} vs ${size}: nobody takes a flag`);
     console.log(`${size} vs ${size}: ${match.winner ?? 'draw'} in ${match.time.toFixed(0)} s`, JSON.stringify(count));

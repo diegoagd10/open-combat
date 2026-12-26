@@ -5,7 +5,8 @@ Run `npm test` before and after a refactor. The fast suite runs the real match s
 | Command | Scope |
 | --- | --- |
 | `npm test` | Countdown, ammo, reload, cover, damage, respawn, victory and three seeded matches |
-| `npm run test:all` | Fast suite, production build, browser gameplay, menus and return from a match |
+| `npm run test:modes` | Rules of Capture the flag and Hotspot, and five bot matches of each |
+| `npm run test:all` | Fast suite, both modes, production build, browser gameplay, menus and return from a match |
 | `npm run test:stress` | 102 bot matches with repeatable seeds |
 | `npm run test:diagnostics` | Optional geometry, dodge, grenade, camera, movement and browser checks tied to engine details |
 | `npm run test:match` | Existing detailed match checks in Chromium alone |
@@ -23,11 +24,13 @@ The [replays](../../tests/replays.test.mjs) vary starting side, loadout, difficu
 MATCHES=102 node --test-name-pattern='seed 11050' tests/replays.test.mjs
 ```
 
+The [Capture the flag](../../scripts/check-bandera.mjs) and [Hotspot](../../scripts/check-punto.mjs) checks keep the numbers of their rules in `AGREED`, apart from the game's data. Shortening the two minutes, the time limit or a respawn breaks them. When a rule changes on purpose, change it there and in the [game design](../juego.md) too.
+
 Add a gameplay scenario when fixing a bug. Reproduce the player's actions, check the visible outcome, and run the unchanged scenario after the fix. Keep algorithm-specific comparisons in diagnostics.
 
 ## Review the browser run
 
-[GitHub Actions](../../.github/workflows/gameplay.yml) runs gameplay and browser checks for pull requests and main. The nightly and manual runs also exercise the larger seed set. The browser uses the production build, Playwright input and the game's manual clock. The HUD must spend ammunition, regain it on reload and open and close the scoreboard.
+[GitHub Actions](../../.github/workflows/gameplay.yml) runs gameplay, mode and browser checks for pull requests and main. The nightly and manual runs also exercise the larger seed set. The browser uses the production build, Playwright input and the game's manual clock. The HUD must spend ammunition, regain it on reload and open and close the scoreboard.
 
 Download the `gameplay-comparison` artifact for screenshots and `comparison.json`. On a PR the browser opens a separate build of the base commit first. Locally, set `BASE_DIST` to a previous build directory when running `npm run test:browser` after building the current version.
 

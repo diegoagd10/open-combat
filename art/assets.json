@@ -295,6 +295,34 @@
       "seconds": 1.0,
       "loop": false
     },
+    "player.hurt.barrio.1": {
+      "title": "Barrio grunt 1",
+      "wav": "art/audio/zocalo/dano-barrio-1.wav",
+      "mp3": "art/audio/zocalo/dano-barrio-1.mp3",
+      "seconds": 0.3,
+      "loop": false
+    },
+    "player.hurt.barrio.2": {
+      "title": "Barrio grunt 2",
+      "wav": "art/audio/zocalo/dano-barrio-2.wav",
+      "mp3": "art/audio/zocalo/dano-barrio-2.mp3",
+      "seconds": 0.3,
+      "loop": false
+    },
+    "player.hurt.barrio.3": {
+      "title": "Barrio grunt 3",
+      "wav": "art/audio/zocalo/dano-barrio-3.wav",
+      "mp3": "art/audio/zocalo/dano-barrio-3.mp3",
+      "seconds": 0.5,
+      "loop": false
+    },
+    "player.death.barrio": {
+      "title": "Barrio death",
+      "wav": "art/audio/zocalo/muerte-barrio.wav",
+      "mp3": "art/audio/zocalo/muerte-barrio.mp3",
+      "seconds": 1.0,
+      "loop": false
+    },
     "match.hit": {
       "title": "Hit",
       "wav": "art/audio/zocalo/acierto.wav",

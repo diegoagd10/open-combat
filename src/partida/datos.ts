@@ -101,6 +101,27 @@ export type Size = (typeof SIZES)[number];
 export const LIVES = [1, 2, 3, 4, 5] as const;
 export const STANDARD: { size: Size; lives: number } = { size: 4, lives: 2 };
 
+export const MODES = {
+  combate: { label: 'Team combat', brief: 'The surviving team wins.' },
+  bandera: { label: 'Capture the flag', brief: 'Take the rival flag to your base and hold it there for two minutes.' },
+} as const;
+export type ModeName = keyof typeof MODES;
+
+export const CAPTURE = {
+  hold: 120,
+  limit: 600,
+  recover: 4,
+  lost: 20,
+  respawnWait: 8,
+  touch: 1.6,
+  plantReach: 2.2,
+  trophy: 2.4,
+  rush: 22,
+  sight: 40,
+  guard: 11,
+  shift: 7,
+};
+
 export const RULES = {
   health: 100,
   recoveryWait: 30,
@@ -113,7 +134,7 @@ export const RULES = {
   lastStandNotice: 15,
 };
 
-export const SPEEDS = { jog: 4.3, sprint: 7.5, aimForward: 1.7, aimSide: 1.2, crouch: 1, busy: 1.7 };
+export const SPEEDS = { jog: 4.3, sprint: 7.5, aimForward: 1.7, aimSide: 1.2, crouch: 1, busy: 1.7, laden: 6 };
 export const CROUCH_DROP = 0.35;
 
 // Camera over the shoulder, in metres. `lens` is the vertical field of view, in degrees.
@@ -167,6 +188,10 @@ export const STARTS: readonly [north: readonly Spot[], south: readonly Spot[]] =
   [[96, 44], [92, 44], [99, 44], [104, 44], [92, 40], [96, 40], [100, 40], [104, 40]],
   [[95, 163], [92, 164], [98, 163], [101, 163], [93.5, 159], [96.5, 159], [99.5, 159], [102.5, 159]],
 ];
+
+export const BASES: readonly [north: Spot, south: Spot] = [[95, 42], [95, 161]];
+
+export const LANES: readonly (Spot | null)[] = [null, [44, 90], [140, 90]];
 
 export const RETURNS: readonly Spot[] = [
   [44, 18], [60, 42], [128, 42], [144, 20], [167, 16],

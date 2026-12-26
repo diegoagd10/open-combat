@@ -98,6 +98,9 @@ export class Fighter {
   dead: number | null = null;
   protection = 0;
   downs = 0;
+  scored = 0;
+  lapses = 0;
+  laden = false;
   hurtAge = Infinity;
   hurtAngle = 0;
   heard: (event: FighterEvent) => void = () => undefined;
@@ -256,6 +259,7 @@ export class Fighter {
     this.hurtAngle = angle;
     if (this.health > 0) return false;
     this.dead = 0;
+    this.lapses++;
     this.lives--;
     this.sprinting = this.trigger = false;
     this.reload = this.swap = this.toss = this.lob = null;
@@ -492,7 +496,7 @@ export class Fighter {
 
   private pace(forward: number): [ahead: number, aside: number] {
     if (this.crouched) return [SPEEDS.crouch, SPEEDS.crouch];
-    if (this.sprinting) return [SPEEDS.sprint, SPEEDS.sprint];
+    if (this.sprinting) return this.laden ? [SPEEDS.laden, SPEEDS.laden] : [SPEEDS.sprint, SPEEDS.sprint];
     if (this.toss) return [forward > 0 ? SPEEDS.jog : SPEEDS.aimSide, SPEEDS.aimSide];
     if (this.engaged || this.intent.fire) return [forward > 0 ? SPEEDS.aimForward : SPEEDS.aimSide, SPEEDS.aimSide];
     if (this.human && this.reload !== null && this.intent.sprint) return [SPEEDS.jog, SPEEDS.jog];

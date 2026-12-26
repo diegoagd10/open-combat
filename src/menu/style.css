@@ -108,6 +108,7 @@ button:focus,a:focus,a:hover,#inicio button,[data-first] {
 :focus-visible { outline: 2px solid white; outline-offset: 2px }
 #inicio button { width: min(300px,100%) }
 #partida label { padding: 8px 20px; margin: 4px 0 }
+#partida label[hidden] { display: none }
 #partida .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
 label { flex-wrap: wrap; font-size: 15px; gap: 8px }
 label:focus-within { border-color: var(--cyan) }

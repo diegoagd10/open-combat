@@ -47,6 +47,19 @@ p { margin: 0 }
 .team i.out { opacity: .25; text-decoration: line-through }
 .red { --team: var(--cyan) }
 .serpiente { --team: var(--pink) }
+#goal { position: absolute; top: 14px; left: 50%; translate: -50%; display: flex; align-items: start; gap: 14px }
+#goal section { position: relative; display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: baseline; gap: 2px 14px; width: 210px; padding: 6px 12px 8px; background: #050b19d0; border-bottom: 3px solid color-mix(in srgb,var(--team) 30%,transparent) }
+#goal b { color: var(--team); font: bold 13px monospace; text-transform: uppercase }
+#goal output { font: bold 24px/1 monospace; opacity: .6 }
+#goal small { grid-column: 1 / -1; color: #dbe4f2; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+#goal i { position: absolute; left: 0; bottom: -3px; width: 100%; height: 3px; background: var(--team); transform-origin: left }
+#goal .live output { opacity: 1; color: var(--team) }
+#goal time { padding-top: 8px; font: bold 15px monospace; color: #c7d3e4 }
+#marks span { position: absolute; left: 0; top: 0; display: grid; justify-items: center; color: var(--team,#ffd166); font: bold 13px system-ui; text-shadow: 0 1px 4px #000,0 0 2px #000; white-space: nowrap }
+#marks span::before { content: ""; width: 16px; height: 16px; margin-bottom: 4px; border: 2px solid #fff; background: var(--team,#ffd166); rotate: 45deg; box-shadow: 0 0 10px var(--team,#ffd166) }
+#marks small { color: #fff; font: bold 12px monospace }
+#task { position: absolute; left: 50%; top: 62%; translate: -50%; width: 280px; padding: 8px 14px; background: #050b19d6; text-align: center; font-weight: bold }
+#task i { display: block; height: 6px; margin-top: 6px; background: var(--cyan); transform-origin: left }
 #feed { position: absolute; top: 16px; right: 20px; margin: 0; padding: 0; list-style: none; text-align: right; font-size: 14px }
 #feed li { margin-bottom: 4px; padding: 3px 10px; background: #050b19b8 }
 #feed b { color: var(--team) }

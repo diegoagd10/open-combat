@@ -1,0 +1,11 @@
+Edit three images with your built-in image generation tool and save them as PNG in the current directory. Do nothing else: no code, no other files, no web search.
+
+The three attached images are the front, back and side views of one stylized game character. Keep everything below the neck exactly as it is: same pose, clothes, vest, armband, colours, framing, scale, lighting and flat grey background. Change only the head:
+
+An invented Mexican man of about forty, who does not exist and must not resemble any actor, singer or public figure. No beret, no hat. Thick dark brown hair combed back with some volume, short at the sides, no grey. Short, neat dark full beard and moustache. Strong square jaw. Warm light-brown skin, dark brown eyes, thick straight eyebrows, a slightly bent nose with a wide bridge, ears that stick out a little, a small diagonal scar across the left eyebrow. Serious, calm, mouth closed. Same stylized hand-painted 3D game look. Head size in natural proportion to the body, with a visible neck.
+
+1. capitan-frente.png: edit of attached image 1.
+2. capitan-espalda.png: edit of attached image 2, with the same head as in the new front view.
+3. capitan-perfil.png: edit of attached image 3, facing the left edge, with the same head as in the new front view.
+
+No text anywhere. Look at each image after making it.

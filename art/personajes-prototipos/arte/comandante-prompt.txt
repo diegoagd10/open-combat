@@ -1,0 +1,11 @@
+Generate three images with your built-in image generation tool and save them as PNG in the current directory. Do nothing else: no code, no other files, no web search.
+
+CHARACTER: A corrupt police commander in his fifties, an ordinary invented man, heavyset with a thick neck and a belly. Round jowly face, tan skin, double chin, bulbous nose, narrow tired eyes, grey-black walrus moustache, short grey hair at the sides. Stone-grey patrol cap with a plain dark graphite brim. Stone-grey tactical uniform shirt with full-length sleeves and stone-grey tactical trousers with cargo pockets, plain cloth, no camouflage. Dark graphite tactical vest with three front pouches and a radio on the left shoulder. On the vest chest, a small invented gold emblem: a coiled serpent inside a plain hexagon. Burgundy cloth band around the upper left arm. Signs of dirty money: thick gold chain over the collar, gold wristwatch, two gold rings. Black leather duty belt with a gold buckle, black tactical boots. No letters, no numbers, no flags, no real police or national guard insignia.
+
+STYLE AND POSE: Use the attached images only as reference for rendering style, camera, framing, lighting and grey background: same stylized hand-painted 3D game look, same realistic-heroic adult proportions, same flat grey background, orthographic view, full body from head to soles with a margin, square image. Strict T-pose: standing straight, legs slightly apart and straight, both arms perfectly horizontal, palms down, open hands with the fingers together and straight, thumb slightly forward. Neutral expression, mouth closed. Nothing in the hands, no weapons, no text anywhere.
+
+1. comandante-frente.png: front view, using the attached images as style reference.
+2. comandante-espalda.png: exact back view of the same character. Use image 1 as reference so that every garment, colour, pocket and proportion matches. Same scale and same framing.
+3. comandante-perfil.png: exact side view of the same character from his left side, so he faces the left edge of the image, with the arms still in T-pose, so the near arm points at the camera. Use image 1 as reference. Same height in the frame as image 1.
+
+Look at each image after making it. If the pose is not a T-pose or there is lettering, make that one again, once at most.

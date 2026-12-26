@@ -1,0 +1,11 @@
+Generate three images with your built-in image generation tool and save them as PNG in the current directory. Do nothing else: no code, no other files, no web search.
+
+CHARACTER: A masked operator, an original design. The whole face is covered by an original matte charcoal gas mask with a raven feeling: two large slanted almond-shaped lenses glowing soft cyan, a short central ridge that comes to a blunt beak-like filter housing with three vertical slots, and one small round filter canister on each cheek with a yellow ring. Hood up over the head, no helmet, no skin visible. Short slate-blue waxed-cloth hooded jacket with a diagonal zipper and yellow piping on the shoulders. Dark grey chest harness with two crossed straps and a small round cyan light in the centre. Charcoal trousers with segmented knee pads, a grey reflective band around each shin, black boots with yellow laces. Full black gloves. It must not look like any existing video game or film character: no red lenses, no combat helmet, no black SWAT suit. No letters, no numbers, no logos.
+
+STYLE AND POSE: Use the attached images only as reference for rendering style, camera, framing, lighting and grey background: same stylized hand-painted 3D game look, same realistic-heroic adult proportions, same flat grey background, orthographic view, full body from head to soles with a margin, square image. Strict T-pose: standing straight, legs slightly apart and straight, both arms perfectly horizontal, palms down, open hands with the fingers together and straight, thumb slightly forward. Neutral expression, mouth closed. Nothing in the hands, no weapons, no text anywhere.
+
+1. cuervo-frente.png: front view, using the attached images as style reference.
+2. cuervo-espalda.png: exact back view of the same character. Use image 1 as reference so that every garment, colour, pocket and proportion matches. Same scale and same framing.
+3. cuervo-perfil.png: exact side view of the same character from his left side, so he faces the left edge of the image, with the arms still in T-pose, so the near arm points at the camera. Use image 1 as reference. Same height in the frame as image 1.
+
+Look at each image after making it. If the pose is not a T-pose or there is lettering, make that one again, once at most.

@@ -1,0 +1,11 @@
+Generate three images with your built-in image generation tool and save them as PNG in the current directory. Do nothing else: no code, no other files, no web search.
+
+CHARACTER: A slim Mexican man in his early twenties, an ordinary invented person. Long narrow face, light brown skin, pointed chin, thin sparse moustache, slightly crooked nose, thick arched eyebrows, black hair in a short fade visible at the sides. A mustard-gold bandana with a simple white dot pattern tied flat across the top of his head and forehead, knotted at the back with two short tails. Early 1990s street clothes: oversized short-sleeve camp-collar shirt with wide vertical burgundy and cream stripes, worn open over a plain black T-shirt, sleeves reaching the elbow; baggy sand-coloured carpenter trousers with a black woven belt; chunky white and burgundy high-top sneakers. Thin gold chain with a small coiled snake pendant. Bare forearms, a black wristwatch on the left wrist. He must not look like any existing video game character: no white tank top, no blue jeans, no green clothes. No letters, no numbers, no brands.
+
+STYLE AND POSE: Use the attached images only as reference for rendering style, camera, framing, lighting and grey background: same stylized hand-painted 3D game look, same realistic-heroic adult proportions, same flat grey background, orthographic view, full body from head to soles with a margin, square image. Strict T-pose: standing straight, legs slightly apart and straight, both arms perfectly horizontal, palms down, open hands with the fingers together and straight, thumb slightly forward. Neutral expression, mouth closed. Nothing in the hands, no weapons, no text anywhere.
+
+1. compa-frente.png: front view, using the attached images as style reference.
+2. compa-espalda.png: exact back view of the same character. Use image 1 as reference so that every garment, colour, pocket and proportion matches. Same scale and same framing.
+3. compa-perfil.png: exact side view of the same character from his left side, so he faces the left edge of the image, with the arms still in T-pose, so the near arm points at the camera. Use image 1 as reference. Same height in the frame as image 1.
+
+Look at each image after making it. If the pose is not a T-pose or there is lettering, make that one again, once at most.

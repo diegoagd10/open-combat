@@ -69,7 +69,7 @@ const controls = new Controls(renderer.domElement, settings);
 const shoulder = new ShoulderCamera(camera, solids);
 const { team, weapons } = readChoice();
 const walker = new Fighter(0, team, 'You', weapons);
-walker.steady = true;
+walker.human = true;
 
 let figure: Figure | null = null;
 let running = false;
@@ -91,8 +91,8 @@ function respawn(): void {
 }
 
 function show(): void {
-  const walls = walker.steady ? 'Walls: new' : 'Walls: as in today’s game';
-  get('zone').textContent = running && !held ? `${walls} · Ctrl+W can close this tab` : walls;
+  const mode = walker.human ? 'New movement' : 'Walls and reload as in today’s game';
+  get('zone').textContent = running && !held ? `${mode} · Ctrl+W can close this tab` : mode;
 }
 
 controls.onPause = () => {
@@ -115,15 +115,17 @@ start.addEventListener('click', () => {
 
 window.addEventListener('keydown', ({ code, repeat }) => {
   if (!running || repeat) return;
-  if (code === 'KeyR') respawn();
+  if (code === 'KeyB') respawn();
   if (code === 'KeyT') {
-    walker.steady = !walker.steady;
+    walker.human = !walker.human;
     show();
   }
 });
 
 function step(): void {
-  walker.intent = { ...controls.read(walker), fire: false, reload: false };
+  walker.intent = { ...controls.read(walker), fire: false };
+  // There is nothing to shoot at here, so the magazine always has room for a reload.
+  if (walker.intent.reload) walker.ammo[walker.slot] = Math.min(walker.ammo[walker.slot], walker.weapon.magazine - 1);
   Object.assign(walker.look, { yaw: controls.yaw, pitch: controls.pitch });
   walker.step(TICK, solids.near(walker.body.x, walker.body.z, 2.5));
 }
@@ -147,6 +149,9 @@ function frame(seconds: number): void {
   const stance = shoulder.stance(walker.sprinting, walker.aim, VIEW.aim, seconds);
   const hidden = shoulder.follow(stance, seconds);
   if (figure) figure.root.visible = !hidden;
+  const share = walker.reload === null ? 1 : walker.reload / walker.weapon.reload;
+  get('reload').hidden = share === 1;
+  get<HTMLProgressElement>('loaded').value = share;
   camera.fov = stance.lens;
   camera.updateProjectionMatrix();
 }

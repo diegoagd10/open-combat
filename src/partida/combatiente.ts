@@ -58,8 +58,8 @@ export class Fighter {
   intent = still();
   facing = 0;
   slot: 0 | 1 = 0;
-  // For the player: stop in front of a wall instead of drifting along it.
-  steady = false;
+  // For the player, not the bots: stop in front of a wall instead of drifting along it, and reload without stopping the run.
+  human = false;
   // Against a wall, so it cannot sprint.
   pressed = false;
   crouched = false;
@@ -80,6 +80,7 @@ export class Fighter {
   hurtAngle = 0;
   heard: (event: FighterEvent) => void = () => undefined;
   private wait = 0;
+  private ran = false;
   private trigger = false;
   private loaded = false;
   private readonly trail = new Float32Array(MEMORY * 3);
@@ -298,8 +299,11 @@ export class Fighter {
 
     const length = Math.hypot(intent.forward, intent.right);
     const moving = length > 0.01;
+    // A reload asked for in the middle of a sprint wins. Pressing sprint again cancels it.
+    const loading = this.human && this.reload !== null && this.ran;
+    this.ran = intent.sprint;
     this.sprinting =
-      intent.sprint && intent.forward > 0.5 && !this.crouched && !intent.aim && !this.swap && !dodge.active && moving && !this.pressed;
+      intent.sprint && !loading && intent.forward > 0.5 && !this.crouched && !intent.aim && !this.swap && !dodge.active && moving && !this.pressed;
     if (this.sprinting && this.reload !== null) this.cancelReload();
 
     const { x, y, z } = body;
@@ -323,7 +327,7 @@ export class Fighter {
       const speedX = right * cos * aside - forward * sin * ahead;
       const speedZ = -right * sin * aside - forward * cos * ahead;
       move(body, speedX, speedZ, seconds, solids);
-      if (this.steady && moving) {
+      if (this.human && moving) {
         heading = Math.atan2(-speedX, -speedZ);
         if (wasGrounded && body.grounded && Math.abs(body.y - y) < 1e-3) this.press(x, z, speedX * seconds, speedZ * seconds, solids);
       }
@@ -378,6 +382,7 @@ export class Fighter {
     if (this.crouched) return [SPEEDS.crouch, SPEEDS.crouch];
     if (this.sprinting) return [SPEEDS.sprint, SPEEDS.sprint];
     if (this.engaged || this.intent.fire) return [forward > 0 ? SPEEDS.aimForward : SPEEDS.aimSide, SPEEDS.aimSide];
+    if (this.human && this.reload !== null && this.intent.sprint) return [SPEEDS.jog, SPEEDS.jog];
     if (this.reload !== null || this.swap) return [SPEEDS.busy, SPEEDS.busy];
     return [SPEEDS.jog, SPEEDS.jog];
   }

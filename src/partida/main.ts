@@ -558,7 +558,8 @@ function panel(kicker: string, title: string, text: string, button: string, help
   get('go').hidden = false;
   get('help').hidden = !help;
   get('panel').hidden = false;
-  get('go').focus();
+  get('go').focus({ preventScroll: true });
+  get('panel').scrollTop = 0;
 }
 
 function pause(): void {

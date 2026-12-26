@@ -1,4 +1,4 @@
-// Ejecutar con node scripts/check-partida.mjs. Juega partidas completas sin pantalla y luego una en Chromium.
+// Run with node scripts/check-partida.mjs. Plays whole matches without a screen and then one in Chromium.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { chromium } from 'playwright-core';
@@ -59,7 +59,7 @@ async function simulate() {
   }
 }
 
-// Los bots rodean al jugador y no se le enciman, ni quieto en la salida ni corriendo contra ellos.
+// Bots go around the player without overlapping, both when the player stands still at the start and when running into them.
 async function crowd() {
   const load = (path) => server.ssrLoadModule(path);
   const { buildZocalo, MAP_SIZE } = await load('/src/zocalo.ts');
@@ -102,7 +102,7 @@ async function crowd() {
   console.log(`Compañeros a ${least.toFixed(2)} m o más del jugador.`);
 }
 
-// Pone la cámara en todo el mapa y revisa que no entre en los muros ni quede detrás de la espalda.
+// Puts the camera all over the map and checks that it does not enter the walls or end up behind the back.
 async function frame() {
   const load = (path) => server.ssrLoadModule(path);
   const { buildZocalo, MAP_SIZE } = await load('/src/zocalo.ts');
@@ -120,7 +120,7 @@ async function frame() {
     const [cos, sin] = [Math.cos(box.yaw ?? 0), Math.sin(box.yaw ?? 0)];
     return Math.abs(dx * cos - dz * sin) < box.width / 2 && Math.abs(dx * sin + dz * cos) < box.depth / 2 && Math.abs(y - box.y) < box.height / 2;
   });
-  // Camina junto a las columnas de los Portales: no debe brincar de hombro en cada una.
+  // Walks along the columns of the Portales: it must not switch shoulders at each one.
   for (const x of [34.6, 34.2]) {
     shoulder.cut();
     let before = null;
@@ -263,7 +263,7 @@ async function play() {
     for (const key of keys) await page.keyboard.up(key);
   };
   await page.evaluate(() => prueba.manual());
-  // El ratón no mueve la vista hasta que el navegador responde, y si dice que no, el siguiente clic insiste.
+  // The mouse does not move the view until the browser answers, and if it says no, the next click asks again.
   await page.evaluate(() => {
     const canvas = document.querySelector('canvas');
     window.asked = 0;
@@ -292,7 +292,7 @@ async function play() {
   await advance(2.2);
   assert.equal((await look()).phase, 'playing');
 
-  // Los demás se quedan quietos para medir solo al jugador.
+  // The others stay still, to measure only the player.
   await page.evaluate(() => {
     const { match, controls } = prueba;
     match.brains.clear();
@@ -358,7 +358,7 @@ async function play() {
   await page.keyboard.up('KeyW');
   await advance(1);
 
-  // Apunta a un rival y dispara hasta derribarlo.
+  // Aims at a rival and shoots until they go down.
   await page.evaluate(() => {
     prueba.match.player.place(96, 0.15, 126, 0);
     prueba.controls.face(0);
@@ -403,7 +403,7 @@ async function play() {
   }
   await advance(0.3);
 
-  // Con un muro a la derecha la cámara cambia de hombro, y el tiro sigue pegando en la mira.
+  // With a wall on the right the camera switches shoulders, and the shot still lands on the crosshair.
   await page.evaluate(() => {
     const { match, controls } = prueba;
     match.player.place(114.65, 0.15, 118, 0);

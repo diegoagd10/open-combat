@@ -26,7 +26,7 @@ const FILES = {
 
 export type Quality = 'Baja' | 'Media' | 'Alta' | 'Ultra';
 
-// `detail`: ancho máximo de las texturas. `skin`: el de los personajes, que se ven más de cerca.
+// `detail`: maximum width of the textures. `skin`: that of the characters, which are seen from closer.
 export const QUALITY: Record<Quality, { ratio: number; shadow: number; near: number; detail: number; skin: number; lamps: number }> = {
   Baja: { ratio: 0.75, shadow: 0, near: 15, detail: 512, skin: 1024, lamps: 5 },
   Media: { ratio: 1, shadow: 2048, near: 26, detail: 1024, skin: 1024, lamps: 5 },
@@ -40,7 +40,7 @@ const PROP_REACH = 45;
 const LAMP_REACH = 40;
 const MOON = new THREE.Vector3(-70, 110, 60);
 
-// Faroles que ya se ven en los modelos. Solo los más cercanos alumbran.
+// Lamps already visible in the models. Only the nearest ones give light.
 const WARM = 0xffa451;
 const CYAN = 0x07dcff;
 const MAGENTA = 0xff079d;
@@ -107,7 +107,7 @@ function shrinkAside(image: ImageBitmap, options: ImageBitmapOptions): Promise<I
   });
 }
 
-// Reduce las texturas grandes antes de mandarlas a la tarjeta de video.
+// Shrinks the large textures before sending them to the graphics card.
 export class ModelLoader extends GLTFLoader {
   constructor(private readonly limit: number, private readonly background = false) {
     super();
@@ -263,7 +263,7 @@ const SPILL: readonly Lamp[] = [
   [71.9, -1.8, 128.2, MAGENTA, 7],
 ];
 
-// Store diffuse spill once, independent of the camera and the five active
+// Store diffuse spill once, independent of the camera and the active
 // point lights. Half-metre cells in plan and one metre per vertical slice.
 function bounce(sources: Lamp[], map: ZocaloMap): THREE.Data3DTexture {
   const width = MAP_SIZE.width * 2, depth = MAP_SIZE.depth * 2, height = 16;
@@ -411,7 +411,7 @@ export class World {
     this.setAerial(false);
   }
 
-  // Si un modelo no carga, se siguen viendo sus cajas.
+  // If a model does not load, its boxes stay visible.
   async load(loader: GLTFLoader, done: () => void): Promise<void> {
     const detailLoader = new ModelLoader(QUALITY[this.quality].detail, true);
     const get = async (path: string, reader = loader) => {
@@ -555,7 +555,7 @@ export class World {
     this.flagSeen = false;
     const { shadow } = QUALITY[this.quality];
     if (shadow) {
-      // Se mueve por pasos de un punto del mapa de sombras para que los bordes no tiemblen.
+      // It moves in steps of one shadow map texel so the edges do not shimmer.
       const grain = (SHADOW_REACH * 2) / shadow * 8;
       const x = Math.round(eye.x / grain) * grain;
       const z = Math.round(eye.z / grain) * grain;
@@ -567,7 +567,7 @@ export class World {
     if (this.aerial || eye.distanceToSquared(this.seen) < 0.0025) return;
     this.seen.copy(eye);
 
-    // Keep the five nearest lights and the distance to the next one. Fade
+    // Keep the nearest lights and the distance to the next one. Fade
     // each light to zero at that boundary so a swap does not flash on screen.
     const { distances, closest } = this;
     const count = this.lamps.length;

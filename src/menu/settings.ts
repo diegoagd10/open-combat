@@ -46,7 +46,7 @@ export function readChoice(): Choice {
     if (first in WEAPONS && second in WEAPONS && first !== second) choice.weapons = [first, second];
     if (Number.isInteger(data.played)) choice.played = data.played;
   } catch {
-    // Con datos dañados se usan los valores iniciales.
+    // With damaged data, the initial values are used.
   }
   return choice;
 }
@@ -55,6 +55,6 @@ export function saveChoice(choice: Choice): void {
   try {
     localStorage.setItem(choiceKey, JSON.stringify(choice));
   } catch {
-    // Sin almacenamiento, la partida usa los valores iniciales.
+    // Without storage, the match uses the initial values.
   }
 }

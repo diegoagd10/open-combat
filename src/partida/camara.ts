@@ -23,7 +23,7 @@ export function mix(from: Stance, to: Stance, share: number): Stance {
   return { distance: between('distance'), shoulder: between('shoulder'), lens: between('lens') };
 }
 
-// Cámara detrás del hombro. Las medidas están en VIEW, en datos.ts.
+// Camera behind the shoulder. The measurements are in VIEW, in datos.ts.
 export class ShoulderCamera {
   readonly eye = new THREE.Vector3();
   private crouch = 0;
@@ -41,13 +41,13 @@ export class ShoulderCamera {
     private readonly solids: Solids,
   ) {}
 
-  // Al correr se aleja un poco. `aim` va de 0 a 1.
+  // It moves back a little while sprinting. `aim` goes from 0 to 1.
   stance(sprinting: boolean, aim: number, aimed: Stance, seconds: number): Stance {
     this.run = THREE.MathUtils.damp(this.run, sprinting ? 1 : 0, 5, seconds);
     return mix(mix(VIEW.walk, VIEW.sprint, this.run), aimed, aim * aim * (3 - 2 * aim));
   }
 
-  // Altura de los ojos, que baja poco a poco al agacharse.
+  // Eye height, which goes down gradually when crouching.
   look(place: THREE.Vector3, yaw: number, pitch: number, crouched: boolean, seconds: number): void {
     this.crouch = THREE.MathUtils.damp(this.crouch, crouched ? CROUCH_DROP : 0, 14, seconds);
     this.camera.rotation.set(pitch, yaw, 0, 'YXZ');
@@ -57,7 +57,7 @@ export class ShoulderCamera {
     this.eye.set(place.x, place.y + VIEW.height - this.crouch, place.z);
   }
 
-  // Empieza de nuevo en otro lugar, sin deslizarse desde el anterior.
+  // Starts again in another place, without sliding from the previous one.
   cut(): void {
     this.offset = 0;
     this.distance = 0;
@@ -67,7 +67,7 @@ export class ShoulderCamera {
     this.fresh = true;
   }
 
-  // Devuelve si la cámara queda tan cerca que conviene ocultar al personaje.
+  // Returns whether the camera ends up so close that the character is better hidden.
   follow({ distance, shoulder }: Stance, seconds: number): boolean {
     const { camera, eye } = this;
     const right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
@@ -77,8 +77,8 @@ export class ShoulderCamera {
       const free = this.reach(right, up, back, shoulder);
       const other = this.reach(right.clone().negate(), up, back, shoulder);
       const next = this.soon(right, up, back, shoulder);
-      // Con un muro a la derecha pasa al otro hombro, para que la espalda no tape la mira.
-      // Regresa cuando lleva un rato con espacio, para no brincar en cada columna.
+      // With a wall on the right it moves to the other shoulder, so the back does not cover the crosshair.
+      // It returns after having space for a while, so it does not jump at every column.
       this.room = Math.min(free, next) > shoulder * RETURN ? this.room + seconds : 0;
       if (Math.min(free, next) < shoulder * LEAVE && other > Math.min(free, next)) this.left = true;
       else if (this.room >= CALM) this.left = false;
@@ -90,13 +90,13 @@ export class ShoulderCamera {
     eye.addScaledVector(right, this.offset);
 
     const free = this.reach(back, right, up, distance);
-    // Se acerca de golpe para no cruzar un muro, y se aleja con calma.
+    // It moves closer at once so it does not cross a wall, and moves away slowly.
     this.distance = this.distance ? Math.min(free, THREE.MathUtils.damp(this.distance, free, 9, seconds)) : free;
     camera.position.copy(eye).addScaledVector(back, this.distance);
     return this.distance < NEAREST;
   }
 
-  // Espacio a la derecha en el lugar al que está por llegar, para moverse antes de topar con un muro.
+  // Space on the right at the place it is about to reach, to move before running into a wall.
   private soon(right: THREE.Vector3, up: THREE.Vector3, back: THREE.Vector3, shoulder: number): number {
     const step = this.pace.length() * AHEAD;
     if (step < 0.05 || step > 3) return shoulder;
@@ -109,7 +109,7 @@ export class ShoulderCamera {
     return free;
   }
 
-  // Espacio libre desde los ojos, también para las esquinas de la imagen.
+  // Free space from the eyes, also for the corners of the image.
   private reach(way: THREE.Vector3, across: THREE.Vector3, along: THREE.Vector3, limit: number): number {
     let free = limit + WALL;
     for (const [a, b] of CORNERS) {

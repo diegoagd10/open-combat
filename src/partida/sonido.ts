@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { Fighter } from './combatiente';
 import type { WeaponName } from './datos';
 
-// Los ciclos cortos van en WAV: el MP3 deja un hueco al repetirse.
+// The short loops are WAV: MP3 leaves a gap when it repeats.
 const FILES = import.meta.glob<string>(
   [
     '../../art/audio/zocalo/{colibri,jaguar,garza,recarga-colibri,recarga-jaguar,recarga-garza,guardar,sacar,gatillo,salto,caida,esquive-lateral}.mp3',
@@ -69,7 +69,7 @@ export class Soundscape {
           const data = await (await fetch(url)).arrayBuffer();
           this.buffers.set(nameOf(path), await this.context.decodeAudioData(data));
         } catch {
-          // Sin este sonido la partida sigue.
+          // Without this sound the match goes on.
         }
         done();
       }),
@@ -98,13 +98,13 @@ export class Soundscape {
       listener.forwardY.value = front.y;
       listener.forwardZ.value = front.z;
     } else {
-      // Firefox todavía usa los métodos anteriores.
+      // Firefox still uses the older methods.
       listener.setPosition(this.ear.x, this.ear.y, this.ear.z);
       listener.setOrientation(front.x, front.y, front.z, 0, 1, 0);
     }
   }
 
-  // Suena igual en los dos oídos: interfaz y avisos.
+  // Sounds the same in both ears: interface and notices.
   play(name: string, volume = 1, delay = 0): AudioBufferSourceNode | null {
     return this.start(name, volume, this.flat, delay);
   }
@@ -133,7 +133,7 @@ export class Soundscape {
     this.at(`dano-${kind}-${pick}`, [x, y + 1.5, z], 0.8, 35);
   }
 
-  // Una sola pista por recarga o cambio. Se detiene si la acción se cancela.
+  // A single track per reload or switch. It stops if the action is cancelled.
   handling(fighter: Fighter, sounds: readonly (readonly [name: string, delay: number])[]): void {
     this.stopHandling(fighter);
     const { x, y, z } = fighter.body;

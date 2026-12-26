@@ -96,7 +96,7 @@ export class Board {
     this.notices.push({ text, seconds });
   }
 
-  // Un aviso que debe verse ya, como la cuenta de inicio.
+  // A notice that must be seen right away, like the starting countdown.
   now(text: string, seconds: number): void {
     this.notices = [];
     this.noticeLeft = 0;
@@ -121,8 +121,8 @@ export class Board {
     setTimeout(() => line.remove(), FEED_TIME);
   }
 
-  // `watched`: a quién sigue la cámara mientras esperas.
-  // `falling`: la cámara todavía muestra la caída.
+  // `watched`: who the camera follows while you wait.
+  // `falling`: the camera still shows the fall.
   waiting(match: Match, falling: boolean, watched: Fighter | null, killer: string): void {
     const { player } = match;
     const on = !player.alive && match.phase !== 'over';

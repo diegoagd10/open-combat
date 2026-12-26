@@ -1,5 +1,5 @@
-// Saca de los modelos de Blender las copias ligeras que usa la partida.
-// Volver a correrlo cuando cambien luz.glb, patron.glb o las armas: node scripts/aligerar.mjs
+// Extracts from the Blender models the light copies that the match uses.
+// Run it again when luz.glb, patron.glb or the weapons change: node scripts/aligerar.mjs
 import fs from 'node:fs';
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';

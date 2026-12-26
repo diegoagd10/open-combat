@@ -100,7 +100,7 @@ window.addEventListener('keydown', ({ code, repeat }) => {
 });
 
 function step(): void {
-  // Aquí se camina con el arma en las manos, pero no se dispara.
+  // Here you walk with the weapon in your hands, but you cannot shoot.
   walker.intent = { ...controls.read(walker), fire: false, aim: false, reload: false };
   Object.assign(walker.look, { yaw: view === 'aerial' ? 0 : controls.yaw, pitch: 0 });
   walker.step(TICK, solids.near(walker.body.x, walker.body.z, INTERACTION_RANGE));

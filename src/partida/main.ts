@@ -242,7 +242,7 @@ function watch(step: number): void {
   Object.assign(watchLook, { yaw: watched.look.yaw, pitch: watched.look.pitch });
 }
 
-// Oculta a un compañero que se mete entre la cámara y el personaje.
+// Hides a teammate who gets between the camera and the character.
 function clearView(subject: Fighter | null): void {
   const { x, z } = camera.position;
   const yaw = camera.rotation.y;
@@ -277,7 +277,7 @@ function placeCamera(seconds: number): void {
       goal = stance.lens;
       if (lens < 40) lens = goal;
     }
-    // El tiro usa esta misma cámara, así pega donde está la mira.
+    // The shot uses this same camera, so it lands where the crosshair is.
     const way = camera.getWorldDirection(new THREE.Vector3());
     match!.aimFrom = { origin: camera.position.toArray() as Point, direction: way.toArray() as Point };
   } else {
@@ -320,7 +320,7 @@ function showNames(): void {
   }
 }
 
-// ¿Algo cercano tapa el cañón aunque la mira esté libre?
+// Is something nearby blocking the barrel even though the crosshair is clear?
 function covered(): boolean {
   const { player, aimFrom } = match!;
   if (!player.alive || !aimFrom || player.sprinting) return false;
@@ -511,7 +511,7 @@ async function load(): Promise<void> {
 }
 
 const timer = new THREE.Timer();
-// No dibuja mientras carga: así la carga tarda menos.
+// Does not draw while loading: that way loading takes less time.
 let automatic = false;
 renderer.setAnimationLoop((time) => {
   timer.update(time);
@@ -525,7 +525,7 @@ load().catch((error) => {
   get('text').textContent = 'The match could not be loaded. Reload the page to try again.';
 });
 
-// Las pruebas avanzan el juego a mano, sin depender de la velocidad del equipo.
+// The tests advance the game by hand, without depending on the speed of the computer.
 if (new URLSearchParams(location.search).has('prueba')) {
   Object.assign(window, {
     prueba: {

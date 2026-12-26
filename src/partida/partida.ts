@@ -51,7 +51,7 @@ export class Match {
   readonly paths: PathFinder;
   readonly random: () => number;
   readonly skill;
-  // Último momento en que cada equipo vio u oyó a un rival.
+  // Last moment when each team saw or heard a rival.
   readonly contact: Record<TeamName, number> = { red: 0, serpiente: 0 };
   events: MatchEvent[] = [];
   phase: Phase = 'countdown';
@@ -117,7 +117,7 @@ export class Match {
       if (fighter.body.y < -20) this.rescue(fighter);
     }
     this.separate();
-    // Todos los tiros de este paso salen antes de contar quién cayó. Así puede haber empate.
+    // All the shots of this step are fired before counting who went down. That is how a draw is possible.
     const standing = new Set(this.fighters.filter(({ alive }) => alive));
     for (const fighter of fired) this.shoot(fighter, standing);
     if (playing) this.referee();
@@ -128,7 +128,7 @@ export class Match {
     fighter.place(x, y, z, fighter.look.yaw);
   }
 
-  // Nadie atraviesa a nadie. Entre un bot y el jugador se quita el bot, salvo que un muro no lo deje.
+  // Nobody passes through anybody. Between a bot and the player, the bot moves aside unless a wall prevents it.
   private separate(): void {
     const { fighters } = this;
     for (let i = 0; i < fighters.length; i++) {
@@ -144,7 +144,7 @@ export class Match {
     }
   }
 
-  // Aleja a `fighter` de `other` la parte indicada de lo que se enciman.
+  // Moves `fighter` away from `other` by the given share of their overlap.
   private nudge(fighter: Fighter, other: Fighter, share: number): void {
     const { body } = fighter;
     const dx = body.x - other.body.x;
@@ -161,13 +161,13 @@ export class Match {
     const view = shooter === this.player && this.aimFrom ? this.aimFrom : { origin: shooter.eye, direction: shooter.direction };
     const chest = shooter.chest;
     let muzzle = shooter.muzzle;
-    // Si el cañón queda del otro lado de un muro, el tiro sale desde el pecho.
+    // If the barrel is on the other side of a wall, the shot leaves from the chest.
     if (!this.solids.clear(chest, muzzle)) muzzle = chest;
     const impacts: Impact[] = [];
     const damage = new Map<Fighter, { total: number; head: boolean }>();
     for (let i = 0; i < weapon.pellets; i++) {
       const direction = this.scatter(view.direction, shooter.spread);
-      // La cámara va detrás: lo que quede entre ella y el personaje no cuenta.
+      // The camera is behind: whatever is between it and the character does not count.
       const skip = Math.max(0, along(view.origin, shooter.eye, direction)) + 0.3;
       const origin = ahead(view.origin, direction, skip);
       const seen = this.trace(shooter, origin, direction, REACH, standing);
@@ -200,7 +200,7 @@ export class Match {
     }
   }
 
-  // Primer choque de un tiro con el mapa o con alguien.
+  // First hit of a shot against the map or a fighter.
   trace(shooter: Fighter, origin: Point, direction: Point, limit: number, standing?: Set<Fighter>) {
     const wall = this.solids.ray(...origin, ...direction, limit);
     let distance = wall.distance;
@@ -252,7 +252,7 @@ export class Match {
     }
   }
 
-  // La dificultad limita cuántos bots te disparan a la vez.
+  // The difficulty limits how many bots shoot at you at once.
   mayAttack(bot: Fighter, target: Fighter): boolean {
     if (!this.setup.human || target !== this.player || this.attackers.has(bot)) return true;
     if (this.attackers.size >= this.skill.attackers) return false;
@@ -332,7 +332,7 @@ function sphere(origin: Point, direction: Point, center: Point, radius: number):
   return enter >= 0 ? enter : Infinity;
 }
 
-// Cápsula: el punto más cercano entre el tiro y el eje del cuerpo.
+// Capsule: the closest point between the shot and the axis of the body.
 function capsule(origin: Point, direction: Point, from: Point, to: Point, radius: number): number {
   const axis: Point = [to[0] - from[0], to[1] - from[1], to[2] - from[2]];
   const offset: Point = [origin[0] - from[0], origin[1] - from[1], origin[2] - from[2]];

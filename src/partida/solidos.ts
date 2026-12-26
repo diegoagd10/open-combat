@@ -11,7 +11,7 @@ export interface RayHit {
 const CELL = 4;
 const MARGIN = 0.5;
 
-// Reparte las cajas en una cuadrícula para que cada consulta revise solo las cercanas.
+// Spreads the boxes over a grid so each query checks only the nearby ones.
 export class Solids {
   private readonly cells: Box[][] = [];
   private readonly stamp = new Map<Box, number>();

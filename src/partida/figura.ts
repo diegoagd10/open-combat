@@ -29,7 +29,7 @@ const SUFFIX: Record<WeaponName, string> = { colibri: '', jaguar: 'Jaguar', garz
 const TITLE: Record<WeaponName, string> = { colibri: 'Colibri', jaguar: 'Jaguar', garza: 'Garza' };
 const SHOT_LENGTH: Record<WeaponName, number> = { colibri: 0, jaguar: 1, garza: 1.9 };
 
-// Metros por segundo de cada ciclo, para que los pies no resbalen.
+// Metres per second of each cycle, so the feet do not slide.
 const PACE: Record<string, number> = {
   Sigilo: SPEEDS.crouch,
   Caminar: SPEEDS.aimForward,
@@ -42,7 +42,7 @@ const PACE: Record<string, number> = {
 
 type Reader = (time: number) => ArrayLike<number>;
 
-// Los tipos de Three.js no declaran este método, que sí tienen todas las pistas.
+// The Three.js types do not declare this method, which every track does have.
 function reader(track: THREE.KeyframeTrack): Reader {
   const { createInterpolant } = track as unknown as { createInterpolant: (out: Float32Array) => THREE.Interpolant };
   const interpolant = createInterpolant.call(track, new Float32Array(4));
@@ -70,7 +70,7 @@ class Rail {
     this.sizes.push(size.x);
   }
 
-  // Los archivos guardan cada pieza a su propia escala. Aquí todas quedan a la del arma.
+  // The files store each part at its own scale. Here they all end up at the weapon's scale.
   normalize(size: number): this {
     const top = Math.max(...this.sizes);
     this.sizes.forEach((value, i) => (this.sizes[i] = (value / top) * size));
@@ -138,7 +138,7 @@ export class Kit {
         if (bone === 'mixamorigHips') legs.push(this.inPlace(clip, track));
       } else if (LEGS.test(bone)) legs.push(track);
       else if (bone === 'mixamorigSpine') {
-        // La primera vértebra se guarda sin el giro de la cadera, para poder mezclar cualquier torso con cualquier paso.
+        // The first vertebra is stored without the hip rotation, so any torso can be blended with any step.
         const free = track.clone();
         const spine = new THREE.Quaternion();
         const pelvis = new THREE.Quaternion();
@@ -159,7 +159,7 @@ export class Kit {
     };
   }
 
-  // Quita el avance que trae la captura: al personaje lo mueve el juego.
+  // Removes the forward motion that comes with the capture: the game moves the character.
   private inPlace(clip: THREE.AnimationClip, track: THREE.KeyframeTrack): THREE.KeyframeTrack {
     const free = track.clone();
     const values = Float32Array.from(track.values);
@@ -199,7 +199,7 @@ export class Kit {
     return free;
   }
 
-  // Lee de las animaciones dónde va cada arma: en la mano, en la espalda y al cambiarla.
+  // Reads from the animations where each weapon goes: in the hand, on the back and while switching.
   private measure(animations: THREE.AnimationClip[]): void {
     const model = clone(this.scene);
     const mixer = new THREE.AnimationMixer(model);
@@ -263,7 +263,7 @@ interface Entry {
   weight: number;
 }
 
-// Una capa es la mitad del cuerpo. Pasa de una animación a otra sin saltos.
+// A layer is half of the body. It goes from one animation to another without jumps.
 class Layer {
   private readonly entries = new Map<string, Entry>();
   current = '';
@@ -295,7 +295,7 @@ class Layer {
     for (const item of this.entries.values()) item.action.setEffectiveWeight(item.weight / total);
   }
 
-  // Los ciclos comparten la fase, así los pies no se cruzan al cambiar de paso.
+  // The cycles share their phase, so the feet do not cross when the step changes.
   keepPace(phase: number): void {
     for (const [name, { action, weight }] of this.entries) {
       if (weight > 0 && PACE[name]) action.time = phase * action.getClip().duration * 0.9999;
@@ -388,7 +388,7 @@ export class Figure {
     this.detail(true);
   }
 
-  // El arma se ve más pequeña que el cuerpo, así que cambia antes a su versión ligera.
+  // The weapon looks smaller than the body, so it switches to its light version sooner.
   detail(near: boolean, gunsNear = near): void {
     for (const item of this.near) item.visible = near;
     this.stand.use(near);
@@ -409,7 +409,7 @@ export class Figure {
     return this.guns[this.fighter.held].exit.getWorldPosition(out);
   }
 
-  // `share`: qué parte del siguiente paso ya pasó, para dibujar entre un paso y otro.
+  // `share`: how much of the next step has already passed, to draw between one step and the next.
   update(seconds: number, share = 1): void {
     const { fighter, root, model } = this;
     const { body, before } = fighter;
@@ -424,7 +424,7 @@ export class Figure {
     this.moveTorso(seconds);
     this.legs.keepPace(this.phase);
     this.torso.keepPace(this.phase);
-    // El mezclador sólo escribe los huesos que cambiaron, así que cada cuadro empieza sin la inclinación del anterior.
+    // The mixer only writes the bones that changed, so each frame starts without the lean of the previous one.
     for (const { bone, mixed } of this.back) bone.quaternion.copy(mixed);
     this.mixer.update(0);
     for (const { bone, mixed } of this.back) mixed.copy(bone.quaternion);
@@ -495,7 +495,7 @@ export class Figure {
     legs.play(name, this.phase * length, seconds);
   }
 
-  // La animación se hizo con la Colibrí en las manos.
+  // The animation was made with the Colibrí in the hands.
   private get rising(): boolean {
     return this.risen < RISE && this.fighter.held === 'colibri' && this.kit.has('Aparecer');
   }
@@ -532,7 +532,7 @@ export class Figure {
     } else torso.play(aim, 0, seconds);
   }
 
-  // Inclina el torso hacia donde se apunta, repartido entre las tres vértebras.
+  // Leans the torso towards where the character aims, spread over the three vertebrae.
   private bend(seconds: number): void {
     const { fighter } = this;
     const { hips, spine, spine1, spine2 } = this.bones;
@@ -553,7 +553,7 @@ export class Figure {
       .setFromAxisAngle(UP, twist / 3)
       .multiply(new THREE.Quaternion().setFromAxisAngle(SIDE, (pitch + breath + flinch * Math.cos(this.pushedFrom)) / 3))
       .multiply(new THREE.Quaternion().setFromAxisAngle(FRONT, (flinch * Math.sin(this.pushedFrom)) / 3));
-    // La mezcla deja la primera vértebra sin el giro de la cadera. Aquí se le devuelve su lugar.
+    // Blending leaves the first vertebra without the hip rotation. Here it gets its place back.
     const world = hips.quaternion.clone();
     const first = part.clone().multiply(spine.quaternion);
     spine.quaternion.copy(world.clone().invert().multiply(first));
@@ -622,7 +622,7 @@ export class Figure {
       root.matrix.decompose(place, turn, size);
       item.speed.y -= GRAVITY * 0.6 * seconds;
       place.addScaledVector(item.speed, seconds);
-      // Al caer se acuesta sobre su costado.
+      // When it falls, it comes to rest on its side.
       const flat = new THREE.Quaternion().setFromAxisAngle(UP, Math.atan2(-item.speed.z, item.speed.x)).multiply(new THREE.Quaternion().setFromAxisAngle(FRONT, Math.PI / 2));
       turn.slerp(flat, 1 - Math.exp(-item.spin * seconds));
       if (place.y < 0.06) {
@@ -636,7 +636,7 @@ export class Figure {
     }
   }
 
-  // Las zonas de impacto y la salida del disparo siguen a los huesos.
+  // The hit zones and the muzzle follow the bones.
   private share(): void {
     const { pose } = this.fighter;
     const { head, top, neck } = this.bones;

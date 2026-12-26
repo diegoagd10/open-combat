@@ -9,7 +9,7 @@ const NUDGE = 0.2;
 const WALK = 4.3;
 const HEADER = 3;
 
-// Ocho direcciones. La opuesta de i es i ^ 1.
+// Eight directions. The opposite of i is i ^ 1.
 const STEPS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]] as const;
 
 const top = (box: Box) => box.y + box.height / 2;
@@ -54,7 +54,7 @@ export class Routes {
     return this.cell.length;
   }
 
-  // El piso más alto al que se puede pasar caminando desde el nodo.
+  // The highest floor that can be reached on foot from the node.
   neighbor(node: number, direction: number): number {
     const [dx, dz] = STEPS[direction];
     const column = (this.cell[node] % this.columns) + dx;
@@ -71,7 +71,7 @@ export class Routes {
     return this.links[node * 8 + direction];
   }
 
-  // Un nodo con las ocho salidas tiene espacio alrededor.
+  // A node with all eight exits has space around it.
   open(node: number): boolean {
     return this.room[node] === 8;
   }
@@ -100,7 +100,7 @@ export class Routes {
     return best;
   }
 
-  // ¿Se puede ir en línea recta entre dos puntos sin salir de los nodos?
+  // Is it possible to go in a straight line between two points without leaving the nodes?
   straight(from: number, to: number): boolean {
     const length = Math.hypot(this.x[to] - this.x[from], this.z[to] - this.z[from]);
     let node = from;
@@ -132,7 +132,7 @@ export class Routes {
     const bytes = new Uint8Array(HEADER * 4 + size * 9);
     new Int32Array(bytes.buffer, 0, HEADER).set([signature, this.columns, size]);
     const view = new DataView(bytes.buffer);
-    // Cada campo va junto para que la compresión del servidor lo reduzca más.
+    // Each field is stored together so the server's compression shrinks it more.
     for (let i = 0; i < size; i++) {
       let mask = 0;
       for (let k = 0; k < 8; k++) if (this.links[i * 8 + k] >= 0) mask |= 1 << k;
@@ -164,7 +164,7 @@ export class Routes {
     return { routes: new Routes(columns, cell, x, y, z, new Uint8Array(buffer, base + size * 8, size)), signature };
   }
 
-  // Recorre el mapa con la misma física del juego. Tarda, así que se guarda en un archivo.
+  // Walks the map with the same physics as the game. It takes a while, so the result is saved to a file.
   static build(solids: Solids, width: number, depth: number, from: Body): Routes {
     const columns = Math.round(width / CELL);
     const rows = Math.round(depth / CELL);
@@ -239,7 +239,7 @@ export class Routes {
         queue.push(next);
       }
     }
-    // Se quitan los lugares a los que se cae y de los que no se puede volver.
+    // Remove the places that can be fallen into but not returned from.
     const kept = new Uint8Array(nodes.length);
     kept[first] = 1;
     queue.push(first);
@@ -254,7 +254,7 @@ export class Routes {
       for (let k = 0; k < 8; k++) if (mask[i] & (1 << k) && !kept[draft.neighbor(i, k)]) mask[i] &= ~(1 << k);
     }
     const routes = pack(nodes.filter((_, i) => kept[i]), mask.filter((_, i) => kept[i]));
-    // Al quitar nodos puede cambiar cuál es el vecino más alto. Esas uniones ya no se comprobaron, así que se sueltan.
+    // Removing nodes can change which neighbor is the highest. Those links were never checked, so they are dropped.
     const indices = nodes.flatMap((_, i) => (kept[i] ? [i] : []));
     for (let i = 0; i < routes.size; i++) {
       for (let k = 0; k < 8; k++) {
@@ -271,7 +271,7 @@ export interface Path {
   length: number;
 }
 
-// Busca una ruta a la vez y en partes, para no pasar del tiempo de cada cuadro.
+// Searches one route at a time and in parts, to stay within the time of each frame.
 export class PathFinder {
   private readonly cost: Float32Array;
   private readonly from: Int32Array;

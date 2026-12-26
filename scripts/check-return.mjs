@@ -1,4 +1,4 @@
-// Ejecutar con node scripts/check-return.mjs después de npm run build.
+// Run with node scripts/check-return.mjs after npm run build.
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { preview } from 'vite';
@@ -35,10 +35,10 @@ try {
   await page.locator('#principal').waitFor();
   assert(await page.locator('#principal button').first().evaluate(button => button === document.activeElement));
   await page.goto(new URL('mapa.html', server.resolvedUrls.local[0]).href);
-  // También se puede salir antes de entrar al mapa.
+  // It is also possible to leave before entering the map.
   await page.getByRole('link', { name: 'Back to main menu' }).click();
   await page.locator('#principal').waitFor();
-  // Si el navegador deniega la captura, Esc sigue abriendo la pausa.
+  // If the browser denies the capture, Esc still opens the pause.
   await page.addInitScript(() => {
     HTMLCanvasElement.prototype.requestPointerLock = () => Promise.reject(new Error('Sin captura'));
   });

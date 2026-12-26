@@ -29,7 +29,7 @@ function setMotion(enabled: boolean) {
   else scene.pause();
 }
 
-// El navegador permite iniciar el audio tras la primera interacción.
+// The browser allows audio to start after the first interaction.
 function startMusic() {
   if (music.paused) void music.play().catch(() => {});
 }
@@ -47,7 +47,7 @@ function openMenu() {
   items()[0].focus();
 }
 
-// La primera tecla arranca la entrada con su música. La segunda la salta.
+// The first key starts the intro with its music. The second one skips it.
 function advance() {
   startMusic();
   if (stage === 'entrance') openMenu();
@@ -61,7 +61,7 @@ function advance() {
   skip.hidden = false;
   scene.preload = 'auto';
   void entrance.play().catch(openMenu);
-  // Si el video no carga, no se queda esperando.
+  // If the video does not load, do not keep waiting.
   setTimeout(() => { if (stage === 'entrance' && !entrance.currentTime) openMenu(); }, 8000);
 }
 
@@ -149,7 +149,7 @@ for (const field of [team, difficulty, ...guns]) {
     const at = guns.indexOf(field);
     if (at >= 0) {
       const weapon = field.value as WeaponName;
-      // Si ya la llevas en el otro lugar, se intercambian.
+      // If you already carry it in the other slot, they are swapped.
       if (choice.weapons[1 - at] === weapon) choice.weapons[1 - at] = choice.weapons[at];
       choice.weapons[at] = weapon;
     }
@@ -233,7 +233,7 @@ function show(id: string) {
 
 for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-to]')) {
   button.onclick = () => show(button.dataset.to!);
-  // Al cambiar de pantalla, un ratón quieto queda sobre otro botón y no debe quitarle el lugar al teclado.
+  // When the screen changes, a still mouse ends up over another button and must not take the selection from the keyboard.
   button.onpointermove = () => {
     if (document.activeElement !== button) {
       button.focus({ preventScroll: true });

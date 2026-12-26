@@ -15,7 +15,7 @@ const EARLY = 0.25;
 const READY = 0.9;
 const MEMORY = 64;
 const RADIANS = Math.PI / 180;
-// Los disparos se espacian con cuadros de 1/60 s. El margen evita perder un cuadro por redondeo.
+// Shots are spaced in frames of 1/60 s. The margin avoids losing a frame to rounding.
 const SLACK = 1e-6;
 
 export interface Intent {
@@ -55,7 +55,7 @@ export class Fighter {
   readonly ammo: [number, number];
   readonly character: CharacterName;
   readonly height: number;
-  // Las escribe la figura con los huesos. Sin figura se calculan con la postura.
+  // The figure writes these from the bones. Without a figure they are calculated from the posture.
   readonly pose = { live: false, head: [0, 0, 0] as Point, neck: [0, 0, 0] as Point, muzzle: [0, 0, 0] as Point };
   intent = still();
   facing = 0;
@@ -171,7 +171,7 @@ export class Fighter {
     return [x - sin * ahead + cos * aside, y + this.height * share - (this.crouched ? CROUCH_DROP : 0), z - cos * ahead - sin * aside];
   }
 
-  // Dónde estaba hace unos segundos, para que los bots reaccionen tarde.
+  // Where it was a few seconds ago, so the bots react late.
   past(seconds: number): Point {
     const back = Math.min(this.ticks - 1, Math.round(seconds * 60), MEMORY - 1);
     if (back < 0) return [this.body.x, this.body.y, this.body.z];
@@ -219,7 +219,7 @@ export class Fighter {
     return true;
   }
 
-  // Avanza un paso. Devuelve verdadero si sale un disparo.
+  // Advances one step. Returns true if a shot is fired.
   step(seconds: number, solids: readonly Box[]): boolean {
     Object.assign(this.before, { x: this.body.x, y: this.body.y, z: this.body.z });
     this.shotAge += seconds;
@@ -415,7 +415,7 @@ export class Fighter {
     const { intent, weapon } = this;
     this.wait = Math.max(0, this.wait - seconds);
     const pulled = intent.fire && (weapon.automatic || !this.trigger);
-    // Un clic durante la espera se guarda mientras siga presionado.
+    // A click during the wait is kept while it stays pressed.
     const blocked = this.sprinting || this.dodge.active || (this.swap !== null && this.swap.time < SWAP.ready);
     if (!pulled) {
       this.trigger = intent.fire;

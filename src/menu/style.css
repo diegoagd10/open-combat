@@ -129,6 +129,7 @@ output,select { color: var(--cyan); font: bold 16px monospace }
 select { padding: 6px; background: #102239 }
 p { line-height: 1.45; padding: 12px 16px; background: #050b19dc }
 @media (max-width: 760px) {
+  #partida .pair:has(#team) { grid-template-columns: 1fr; gap: 0 }
   header span,footer b { display: none }
   small,footer { font-size: 11px }
   h1 { font-size: 16vw }

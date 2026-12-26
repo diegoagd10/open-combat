@@ -9,7 +9,7 @@ Open [the sound bank](../../docs/planos/index.html#sonido) in the browser. The [
 - Play `music.intro` once. Alternate `music.explore` and `music.combat` with a volume transition. Keep `ambience.plaza` on an independent channel. Do not let the music mask the footsteps.
 - Use `ui.move` when changing option, `ui.confirm` when accepting and `ui.back` when going back. Play the interface sounds without a spatial position.
 - Alternate `player.walk` and `player.run` when the speed changes. They are sequences of eight and twelve footsteps. Stop the sequence when the character leaves the ground, dodges, dies or stops.
-- Play `player.death` on death. It includes the fall and the shutdown, with no voice.
+- Play `player.death` on death. It includes the fall and the shutdown, with no voice. For Capitán MMGA, Cuervo, El Compa and El Comandante, start their death voice at the same time.
 - Play `weapon.colibri`, `weapon.jaguar` or `weapon.garza` for each shot actually fired, also in bursts. Place `hit.*` at the point of impact according to the material or character hit.
 
 <a id="audio-de-partida"></a>
@@ -28,6 +28,14 @@ Reload times are counted from the start of the animation. Play a single full WAV
 | `player.jump` / `player.land` | On takeoff and on touching the ground again. |
 | `player.dodge` | At the start of the 0.6 s side dodge, in any direction. The original roll is kept as `player.roll` in `rodar.wav` and `rodar.mp3`. |
 | `player.hurt.female.1` to `.3` / `player.hurt.male.1` to `.3` | On taking damage, choose one of the character's three variants and avoid repeating the previous one. |
+| `player.hurt.militar.1` to `.3` | The same, for Capitán MMGA. The files are about 5 dB louder than Luz's and El Patrón's, so the game plays them at 0.45 instead of 0.8. |
+| `player.hurt.operador.1` to `.3` | The same, for Cuervo. The files are about 5 dB louder than Luz's and El Patrón's, so the game plays them at 0.45 instead of 0.8. |
+| `player.hurt.barrio.1` to `.3` | The same, for El Compa. The files are about 5 dB louder than Luz's and El Patrón's, so the game plays them at 0.45 instead of 0.8. |
+| `player.hurt.policia.1` to `.3` | The same, for El Comandante. The files are about 5 dB louder than Luz's and El Patrón's, so the game plays them at 0.45 instead of 0.8. |
+| `player.death.militar` | When Capitán MMGA goes down, together with `player.death`, which has the fall. At 0.45, like the grunts. |
+| `player.death.operador` | When Cuervo goes down, together with `player.death`, which has the fall. At 0.45, like the grunts. |
+| `player.death.barrio` | When El Compa goes down, together with `player.death`, which has the fall. At 0.45, like the grunts. |
+| `player.death.policia` | When El Comandante goes down, together with `player.death`, which has the fall. At 0.45, like the grunts. |
 | `player.heartbeat` | At low health, repeat the heartbeat at low volume. Remove it on recovery or death. |
 | `match.start` | At the start of the match. |
 | `match.hit` / `match.elimination` | For the shooter: use the hit when damage is confirmed, or the elimination if it was the final blow. They are heard without a spatial position. |

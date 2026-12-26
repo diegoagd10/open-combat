@@ -1,5 +1,5 @@
 // Extracts from the Blender models the light copies that the match uses.
-// Run it again when luz.glb, patron.glb or the weapons change: node scripts/aligerar.mjs
+// Run it again when a character or a weapon changes: node scripts/aligerar.mjs [name...]
 import fs from 'node:fs';
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
@@ -9,8 +9,12 @@ import sharp from 'sharp';
 
 const FROM = 'art/modelos';
 const TO = `${FROM}/juego`;
+const NEAR_BODY = 22500;
 const FAR_BODY = 6000;
 const FAR_WEAPON = 3000;
+const MOVES = ['luz', 'patron'];
+const only = process.argv.slice(2);
+const wanted = (name) => !only.length || only.includes(name);
 const PROPS = ['Boca', 'Colibri', 'Gatillo', 'Tambor', 'TamborRepuesto1', 'TamborRepuesto2'];
 
 await Promise.all([MeshoptDecoder.ready, MeshoptEncoder.ready, MeshoptSimplifier.ready]);
@@ -25,12 +29,24 @@ const pack = (size) => [
   meshopt({ encoder: MeshoptEncoder, level: 'medium', quantizePosition: 16, quantizeNormal: 10 }),
 ];
 
-for (const name of ['luz', 'patron']) {
+for (const name of [...MOVES, 'capitan', 'cuervo', 'compa', 'comandante'].filter(wanted)) {
   const document = await io.read(`${FROM}/${name}.glb`);
   const root = document.getRoot();
   for (const node of root.listNodes()) if (PROPS.includes(node.getName())) node.setMesh(null);
+  for (const animation of root.listAnimations()) {
+    for (const channel of animation.listChannels()) {
+      if (MOVES.includes(name) && !still(channel)) continue;
+      channel.getSampler().dispose();
+      channel.dispose();
+    }
+    if (!animation.listChannels().length) animation.dispose();
+  }
   await document.transform(prune({ keepLeaves: true }), dedup(), weld());
   const body = root.listNodes().find((node) => node.getSkin() && node.getMesh());
+  const heavy = triangles(body.getMesh());
+  if (heavy > NEAR_BODY) {
+    for (const primitive of body.getMesh().listPrimitives()) simplifyPrimitive(primitive, { simplifier: MeshoptSimplifier, ratio: NEAR_BODY / heavy, error: 0.002 });
+  }
   const far = document.createMesh('Lejos');
   const ratio = FAR_BODY / triangles(body.getMesh());
   for (const primitive of body.getMesh().listPrimitives()) {
@@ -44,10 +60,10 @@ for (const name of ['luz', 'patron']) {
   else root.listScenes()[0].addChild(twin);
   await document.transform(resample(), prune({ keepLeaves: true }), ...pack(2048));
   await io.write(`${TO}/${name}.glb`, document);
-  report(name, triangles(far));
+  report(name, triangles(far), triangles(body.getMesh()));
 }
 
-for (const name of ['colibri', 'jaguar', 'garza']) {
+for (const name of ['colibri', 'jaguar', 'garza'].filter(wanted)) {
   const document = await io.read(`${FROM}/${name}.glb`);
   const root = document.getRoot();
   for (const animation of root.listAnimations()) animation.dispose();
@@ -64,7 +80,16 @@ for (const name of ['colibri', 'jaguar', 'garza']) {
   report(`${name}-lejos`, meshes.reduce((sum, mesh) => sum + triangles(mesh), 0));
 }
 
-function report(name, far) {
+function still(channel) {
+  const node = channel.getTargetNode();
+  const path = channel.getTargetPath();
+  if (!node.getName().startsWith('mixamorig') || path === 'rotation') return false;
+  const rest = path === 'scale' ? node.getScale() : node.getTranslation();
+  const values = channel.getSampler().getOutput().getArray();
+  return values.every((value, i) => Math.abs(value - rest[i % 3]) < 1e-4);
+}
+
+function report(name, far, near) {
   const size = fs.statSync(`${TO}/${name}.glb`).size / 1e6;
-  console.log(`${name}: ${size.toFixed(2)} MB, ${Math.round(far)} triangles from afar`);
+  console.log(`${name}: ${size.toFixed(2)} MB, ${Math.round(far)} triangles from afar${near ? `, ${Math.round(near)} up close` : ''}`);
 }

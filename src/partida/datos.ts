@@ -2,7 +2,8 @@ import type { Point } from './solidos';
 
 export type WeaponName = 'colibri' | 'jaguar' | 'garza';
 export type TeamName = 'red' | 'serpiente';
-export type CharacterName = 'luz' | 'patron';
+export type CharacterName = 'luz' | 'capitan' | 'cuervo' | 'patron' | 'compa' | 'comandante';
+export type Voice = 'mujer' | 'hombre' | 'militar' | 'operador' | 'barrio' | 'policia';
 export type Difficulty = 'Fácil' | 'Normal' | 'Difícil';
 
 type Falloff = readonly (readonly [distance: number, damage: number])[];
@@ -164,14 +165,18 @@ export const VIEW = {
 
 export const HITBOX = { head: 0.14, body: 0.28 };
 
-export const CHARACTERS: Record<CharacterName, { label: string; height: number }> = {
-  luz: { label: 'Luz', height: 1.73 },
-  patron: { label: 'El Patrón', height: 1.8 },
+export const CHARACTERS: Record<CharacterName, { label: string; height: number; voice: Voice; moves: CharacterName }> = {
+  luz: { label: 'Luz', height: 1.73, voice: 'mujer', moves: 'luz' },
+  capitan: { label: 'Capitán MMGA', height: 1.8, voice: 'militar', moves: 'patron' },
+  cuervo: { label: 'Cuervo', height: 1.8, voice: 'operador', moves: 'patron' },
+  patron: { label: 'El Patrón', height: 1.8, voice: 'hombre', moves: 'patron' },
+  compa: { label: 'El Compa', height: 1.8, voice: 'barrio', moves: 'patron' },
+  comandante: { label: 'El Comandante', height: 1.8, voice: 'policia', moves: 'patron' },
 };
 
-export const TEAMS: Record<TeamName, { label: string; character: CharacterName; color: number; names: readonly string[] }> = {
-  red: { label: 'The Grid', character: 'luz', color: 0x51ffea, names: ['Centella', 'Farol', 'Brasa', 'Destello', 'Chispa', 'Lucero', 'Fulgor', 'Candela'] },
-  serpiente: { label: 'The Serpent', character: 'patron', color: 0xff529d, names: ['Colmillo', 'Ceniza', 'Sombra', 'Escama', 'Veneno', 'Cascabel', 'Obsidiana', 'Ponzoña'] },
+export const TEAMS: Record<TeamName, { label: string; characters: readonly CharacterName[]; color: number; names: readonly string[] }> = {
+  red: { label: 'The Grid', characters: ['luz', 'capitan', 'cuervo'], color: 0x51ffea, names: ['Centella', 'Farol', 'Brasa', 'Destello', 'Chispa', 'Lucero', 'Fulgor', 'Candela'] },
+  serpiente: { label: 'The Serpent', characters: ['patron', 'compa', 'comandante'], color: 0xff529d, names: ['Colmillo', 'Ceniza', 'Sombra', 'Escama', 'Veneno', 'Cascabel', 'Obsidiana', 'Ponzoña'] },
 };
 
 // A team of four carries at least one of each weapon, and larger teams repeat the list. The player chooses the first pair.

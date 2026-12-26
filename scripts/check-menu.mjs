@@ -115,7 +115,12 @@ try {
   assert(await page.locator('#lives').isVisible());
   await page.locator('#size').selectOption('8');
   await page.locator('#lives').selectOption('5');
+  assert.deepEqual(await page.locator('#character option').allTextContents(), ['Luz', 'Capitán MMGA', 'Cuervo']);
+  await page.locator('#character').selectOption('capitan');
   await page.locator('#team').selectOption('serpiente');
+  assert.deepEqual(await page.locator('#character option').allTextContents(), ['El Patrón', 'El Compa', 'El Comandante']);
+  assert.equal(await page.locator('#character').inputValue(), 'patron');
+  await page.locator('#character').selectOption('comandante');
   await page.locator('#partida a').last().click();
   const root = server.resolvedUrls.local[0];
   await page.frameLocator('#game').locator('#start').waitFor();
@@ -127,6 +132,7 @@ try {
   await page.reload();
   await page.locator('[data-to="partida"]').click();
   assert.equal(await page.locator('#team').inputValue(), 'serpiente');
+  assert.equal(await page.locator('#character').inputValue(), 'comandante');
   assert.deepEqual([await page.locator('#size').inputValue(), await page.locator('#lives').inputValue()], ['8', '5']);
   await press('Enter');
   await page.frameLocator('#game').getByText('8 VS 8 MATCH').waitFor();

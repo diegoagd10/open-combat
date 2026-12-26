@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { Fighter } from './combatiente';
-import type { WeaponName } from './datos';
+import { CHARACTERS, type Voice, type WeaponName } from './datos';
 
 // The short loops are WAV: MP3 leaves a gap when it repeats.
 const FILES = import.meta.glob<string>(
@@ -8,6 +8,7 @@ const FILES = import.meta.glob<string>(
     '../../art/audio/zocalo/{colibri,jaguar,garza,recarga-colibri,recarga-jaguar,recarga-garza,guardar,sacar,gatillo,salto,caida,esquive-lateral}.mp3',
     '../../art/audio/zocalo/{impacto-muro,impacto-madera,impacto-metal,impacto-personaje,muerte,dano-hombre-1,dano-hombre-2,dano-hombre-3}.mp3',
     '../../art/audio/zocalo/{dano-mujer-1,dano-mujer-2,dano-mujer-3,inicio,acierto,baja,aliado,pulso,regreso,ultima}.mp3',
+    '../../art/audio/zocalo/{dano,muerte}-{militar,operador,barrio,policia}*.mp3',
     '../../art/audio/zocalo/{exploracion,combate,espera,victoria,derrota,intro,zocalo}.mp3',
     '../../art/audio/zocalo/{pasos,correr,latido}.wav',
     '../../art/audio/granadas/*.mp3',
@@ -19,6 +20,7 @@ type Song = 'intro' | 'exploracion' | 'combate' | 'espera' | 'victoria' | 'derro
 const LOOPED: readonly Song[] = ['exploracion', 'combate'];
 const STEPS_HEARD = 20;
 const SHOTS_HEARD = 80;
+const VOICE_VOLUME: Record<Voice, number> = { mujer: 0.8, hombre: 0.8, militar: 0.45, operador: 0.45, barrio: 0.45, policia: 0.45 };
 
 const nameOf = (path: string) => path.split('/').pop()!.split('.')[0];
 
@@ -129,9 +131,16 @@ export class Soundscape {
     if (now - (this.lastHurt.get(victim) ?? -1) < 0.45) return;
     this.lastHurt.set(victim, now);
     const { x, y, z } = victim.body;
-    const kind = victim.character === 'luz' ? 'mujer' : 'hombre';
+    const { voice } = CHARACTERS[victim.character];
     const pick = 1 + ((Math.floor(now * 7) + victim.id) % 3);
-    this.at(`dano-${kind}-${pick}`, [x, y + 1.5, z], 0.8, 35);
+    this.at(`dano-${voice}-${pick}`, [x, y + 1.5, z], VOICE_VOLUME[voice], 35);
+  }
+
+  death(victim: Fighter): void {
+    const { x, y, z } = victim.body;
+    const { voice } = CHARACTERS[victim.character];
+    this.at('muerte', [x, y + 1, z], 0.9, 45);
+    if (this.buffers.has(`muerte-${voice}`)) this.at(`muerte-${voice}`, [x, y + 1.5, z], VOICE_VOLUME[voice], 45);
   }
 
   // A single track per reload or switch. It stops if the action is cancelled.

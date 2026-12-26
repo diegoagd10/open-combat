@@ -4,7 +4,7 @@ import { Brain } from './bots';
 import { Fighter, type FighterEvent } from './combatiente';
 import {
   BASES, BLAST, HITBOX, LOADOUTS, PINATA, RETURNS, RETURN_DISTANCE, RULES, SENSES, SKILLS, STANDARD, STARTS, TEAMS,
-  type Difficulty, type ModeName, type Size, type TeamName, type WeaponName,
+  type CharacterName, type Difficulty, type ModeName, type Size, type TeamName, type WeaponName,
 } from './datos';
 import { blastDamage, exposed, fly, reachTo, toss, type Projectile } from './granadas';
 import { FlagObjective, type News, type Objective } from './modos';
@@ -42,6 +42,7 @@ export type MatchEvent =
 
 export interface Setup {
   team: TeamName;
+  character?: CharacterName;
   weapons: readonly [WeaponName, WeaponName];
   difficulty: Difficulty;
   mode?: ModeName;
@@ -92,10 +93,12 @@ export class Match {
     const own = setup.south ? 1 : 0;
     for (const team of [setup.team, rival(setup.team)]) {
       const side = team === setup.team ? own : 1 - own;
+      const { characters, names } = TEAMS[team];
+      const lead = team === setup.team && setup.character ? characters.indexOf(setup.character) : Math.floor(this.random() * characters.length);
       for (let i = 0; i < this.size; i++) {
         const mine = team === setup.team && i === 0;
-        const name = mine && setup.human ? 'You' : TEAMS[team].names[i];
-        const fighter = new Fighter(this.fighters.length, team, name, mine ? setup.weapons : LOADOUTS[i % LOADOUTS.length], this.lives);
+        const name = mine && setup.human ? 'You' : names[i];
+        const fighter = new Fighter(this.fighters.length, team, name, mine ? setup.weapons : LOADOUTS[i % LOADOUTS.length], this.lives, characters[(lead + i) % characters.length]);
         fighter.human = mine && setup.human;
         const [x, z] = STARTS[side][i];
         fighter.place(x, this.floor(x, z), z, side ? 0 : Math.PI);

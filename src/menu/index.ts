@@ -1,5 +1,5 @@
 import './style.css';
-import { LIVES, MODES, SIZES, SKILLS, WEAPONS, type Difficulty, type ModeName, type Size, type TeamName, type WeaponName } from '../partida/datos';
+import { CHARACTERS, LIVES, MODES, SIZES, SKILLS, TEAMS, WEAPONS, type CharacterName, type Difficulty, type ModeName, type Size, type TeamName, type WeaponName } from '../partida/datos';
 import { LEAVE } from '../frame';
 import { leaveFullscreen } from '../fullscreen';
 import { readChoice, readSettings, saveChoice, saveSettings } from './settings';
@@ -132,11 +132,13 @@ for (const key of ['volume', 'effects', 'speed', 'quality', 'layout'] as const) 
 const choice = readChoice();
 const pick = (id: string) => document.querySelector<HTMLSelectElement>('#' + id)!;
 const team = pick('team');
+const character = pick('character');
 const difficulty = pick('difficulty');
 const mode = pick('mode');
 const size = pick('size');
 const lives = pick('lives');
 const guns = [pick('first'), pick('second')];
+team.append(...Object.entries(TEAMS).map(([name, { label }]) => new Option(label, name)));
 difficulty.append(...Object.entries(SKILLS).map(([name, { label }]) => new Option(label, name)));
 mode.append(...Object.entries(MODES).map(([name, { label }]) => new Option(label, name)));
 size.append(...SIZES.map((count) => new Option(`${count} vs ${count}`, String(count))));
@@ -144,6 +146,8 @@ lives.append(...LIVES.map((count) => new Option(String(count))));
 for (const gun of guns) gun.append(...Object.entries(WEAPONS).map(([name, { label }]) => new Option(label, name)));
 function showChoice() {
   team.value = choice.team;
+  character.replaceChildren(...TEAMS[choice.team].characters.map((name) => new Option(CHARACTERS[name].label, name)));
+  character.value = choice.character;
   difficulty.value = choice.difficulty;
   mode.value = choice.mode;
   size.value = String(choice.size);
@@ -153,9 +157,12 @@ function showChoice() {
   guns.forEach((gun, i) => { gun.value = choice.weapons[i]; });
 }
 showChoice();
-for (const field of [mode, size, lives, team, difficulty, ...guns]) {
+for (const field of [mode, size, lives, team, character, difficulty, ...guns]) {
   field.onchange = () => {
     choice.team = team.value as TeamName;
+    const { characters } = TEAMS[choice.team];
+    const wanted = character.value as CharacterName;
+    choice.character = characters.includes(wanted) ? wanted : characters[0];
     choice.difficulty = difficulty.value as Difficulty;
     choice.mode = mode.value as ModeName;
     choice.size = Number(size.value) as Size;

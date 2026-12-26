@@ -12,7 +12,7 @@ import { MAP_SIZE, ZONES, buildMap } from '../zocalo';
 import { Armory } from './armas';
 import type { Fighter } from './combatiente';
 import { ShoulderCamera } from './camara';
-import { BLAST, CAPTURE, MODES, PINATA, RULES, SKILLS, SWAP, TEAMS, VIEW, WEAPONS } from './datos';
+import { BLAST, CAPTURE, CHARACTERS, MODES, PINATA, RULES, SKILLS, SWAP, TEAMS, VIEW, WEAPONS, type CharacterName } from './datos';
 import { Controls } from './entrada';
 import { Blasts } from './estallidos';
 import { Figure, Kit } from './figura';
@@ -72,7 +72,7 @@ const props = new Props();
 scene.add(props.root, particles.root, blasts.root, ...flashes.map(({ root }) => root));
 
 let routes: Routes;
-let kits: Record<'luz' | 'patron', Kit>;
+let kits: Record<CharacterName, Kit>;
 let match: Match | null = null;
 let figures = new Map<Fighter, Figure>();
 let watched: Fighter | null = null;
@@ -93,6 +93,7 @@ function begin(): void {
   for (const { root } of figures.values()) root.removeFromParent();
   match = new Match(solids, routes, {
     team: choice.team,
+    character: choice.character,
     weapons: choice.weapons,
     difficulty: choice.difficulty,
     mode: choice.mode,
@@ -257,9 +258,8 @@ function react(event: MatchEvent): void {
       break;
     case 'down': {
       const { victim, shooter, weapon } = event;
-      const { x, y, z } = victim.body;
       sounds.stopHandling(victim);
-      sounds.at('muerte', [x, y + 1, z], 0.9, 45);
+      sounds.death(victim);
       board.down(shooter, victim, (weapon === 'pinata' ? PINATA : WEAPONS[weapon]).label);
       if (shooter === player && victim !== player) {
         board.aim.hit('down');
@@ -623,22 +623,22 @@ resize();
 
 async function load(): Promise<void> {
   const progress = get<HTMLProgressElement>('progress');
-  progress.max = World.fileCount(map) + Armory.files + Soundscape.files + 3;
+  const names = Object.keys(CHARACTERS) as CharacterName[];
+  progress.max = World.fileCount(map) + Armory.files + Soundscape.files + 1 + Kit.files(names).length;
   const done = () => {
     progress.value++;
   };
   const loader = new ModelLoader(QUALITY[quality].detail);
   const skins = new ModelLoader(QUALITY[quality].skin);
-  const [data, luz, patron] = await Promise.all([
+  const [data, models] = await Promise.all([
     fetch(routesUrl).then((response) => response.arrayBuffer()),
-    Kit.load(skins, 'luz', done),
-    Kit.load(skins, 'patron', done),
+    Kit.load(skins, names, done),
     armory.load(loader, done),
     world.load(loader, done),
     sounds.load(done),
     blasts.load(loader, done),
   ]);
-  kits = { luz, patron };
+  kits = models;
   const saved = Routes.decode(data);
   if (import.meta.env.DEV && saved.signature !== mapSignature(solidBoxes)) {
     console.warn('The map changed. Run node scripts/rutas.mjs so the bots know it.');
@@ -650,11 +650,11 @@ async function load(): Promise<void> {
   await renderer.compileAsync(scene, camera);
   view.ready();
   progress.hidden = true;
-  const { team, difficulty, weapons, size, lives } = choice;
+  const { team, character, difficulty, weapons, size, lives } = choice;
   const count = lives === 1 ? 'one life' : `${lives} lives`;
   const rules = choice.mode === 'combate' ? `${size === 1 ? 'You both have' : 'Everyone has'} ${count}.` : MODES[choice.mode].brief;
   const pair = weapons.map((name) => WEAPONS[name].label).join(' and ');
-  panel(kicker, 'Zócalo', `You play for ${TEAMS[team].label} with ${pair}. Difficulty: ${SKILLS[difficulty].label.toLowerCase()}. ${rules}`, 'Start', true);
+  panel(kicker, 'Zócalo', `You play as ${CHARACTERS[character].label} for ${TEAMS[team].label} with ${pair}. Difficulty: ${SKILLS[difficulty].label.toLowerCase()}. ${rules}`, 'Start', true);
   automatic = true;
   document.body.dataset.ready = 'true';
 }

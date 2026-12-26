@@ -521,7 +521,7 @@ function frame(seconds: number): void {
     }
     placeCamera(seconds);
     deaf = Math.max(0, deaf - seconds);
-    props.update(match.objective, figures, seconds);
+    props.update(match.objective, figures, camera.position, seconds);
     blasts.aim(match.player);
     blasts.update(match.projectiles, seconds, rest / TICK, camera.position);
     dangers();

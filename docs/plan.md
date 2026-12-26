@@ -6,7 +6,7 @@
 
 | Status | What |
 |---|---|
-| Done | Menus and intro, dodge, Luz and El Patrón with their 40 animations, the three weapons and the weapon holster, vehicles, six objects, [effects demo](juego.md#how-it-is-made-effects-and-screen), Catedral, Palacio Nacional, Ayuntamiento, Portales, Monte de Piedad, Hotel, Edificio gemelo and Sagrario |
+| Done | Menus and intro, dodge, Luz and El Patrón with their 40 animations, four more characters, the three weapons and the weapon holster, vehicles, six objects, [effects demo](juego.md#how-it-is-made-effects-and-screen), Catedral, Palacio Nacional, Ayuntamiento, Portales, Monte de Piedad, Hotel, Edificio gemelo and Sagrario |
 | In the map | [Ruinas and west bridge](../art/models/ruinas) · [Festival plaza](../art/models/plaza) · [Streets, bridges and subway](../art/models/calle) · [Fixtures and night lighting](../art/models/luces) · [Map performance](../art/models/rendimiento). Diego approved merging them on 2026-12-25 |
 | In progress | [Building the game](juego.md#work-order). The [match](juego.md#how-it-turned-out) can already be played in three modes and four sizes. The tuning remains |
 
@@ -120,7 +120,14 @@ The night map uses the approved buildings, Ruinas and the new plaza and street m
 - [x] Diego approved the videos with the [Jaguar](planos/index.html#arma-jaguar), the [Garza](planos/index.html#arma-garza) and the [weapon switches](planos/index.html#portaarmas).
 - [x] Make the [eight animations the match needs](juego.md#how-it-is-made-animations): idle, respawn, hits from behind, from the left and from the right, forward fall, victory and defeat.
 - [x] Diego approved the videos of the [eight match animations](planos/index.html#animaciones).
-- [x] Lighten the files of both characters and make their distant version. The copies are in `art/modelos/juego` and weigh 3.9 and 3.5 MB.
+- [x] Lighten the files of both characters and make their distant version. The copies are in `art/modelos/juego` and weigh 2.9 and 2.5 MB.
+
+### More characters · [PR #70](https://github.com/diegoagd10/open-combat/pull/70)
+
+- [x] Make a prototype of Capitán MMGA, Cuervo, El Compa and El Comandante in Tripo and another in Blender. On 2026-12-26 Diego chose the Tripo version of the four.
+- [x] Correct the neck in Blender, because the skin stretched when the head turned. Diego approved it.
+- [x] Bring them into the match: three characters per team, a choice in New match, mixed bots, and their own grunts and death voices.
+- [ ] Diego plays with them and approves how they look and sound.
 
 ## 4. Weapons · [PR #15](https://github.com/diegoagd10/open-combat/pull/15) and [PR #19](https://github.com/diegoagd10/open-combat/pull/19)
 

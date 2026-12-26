@@ -1,7 +1,7 @@
-import bpy,sys,math,numpy as np
+import bpy,sys,os,math,numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
-quien,fuente=sys.argv[sys.argv.index('--')+1:][:2]; D='/home/dagd/projects/open-combat-3d/personajes/salida/'; W='/home/dagd/projects/open-combat/.claude/worktrees/personajes/art/modelos/'
+quien,fuente,trabajo=sys.argv[sys.argv.index('--')+1:][:3]; D=os.path.abspath(trabajo)+'/salida/'; AQUI=os.path.dirname(os.path.abspath(__file__)); W=os.path.abspath(AQUI+'/../..')+'/'
 bpy.ops.wm.open_mainfile(filepath=W+'patron.blend'); sc=bpy.context.scene; rig=bpy.data.objects['ElPatron']; viejo=bpy.data.objects['ElPatronCuerpo']; bones=[b.name for b in rig.data.bones]; ib={n:i for i,n in enumerate(bones)}; J={n.split(':')[1]:np.array(rig.data.bones[n].head_local) for n in bones}
 with bpy.data.libraries.load(D+f'{quien}_{"malla" if fuente=="blender" else "tripo"}.blend') as (a,b): b.objects=[n for n in a.objects if n.startswith('Cuerpo')]
 L=b.objects[0]; sc.collection.objects.link(L); L.name=quien.capitalize()+'Cuerpo'
@@ -69,5 +69,5 @@ L.vertex_groups.clear(); gs=[L.vertex_groups.new(name=b) for b in bones]
 for j in np.flatnonzero(w.any(0)):
     for i in np.flatnonzero(w[:,j]): gs[j].add([int(i)],float(w[i,j]),'REPLACE')
 L.parent=rig; L.matrix_parent_inverse=rig.matrix_world.inverted(); M=L.modifiers.new('Armature','ARMATURE'); M.object=rig; bpy.data.objects.remove(viejo)
-exec(open(D+'../arreglos.py').read())
+exec(open(AQUI+'/arreglos.py').read())
 bpy.ops.outliner.orphans_purge(do_recursive=True); bpy.ops.wm.save_as_mainfile(filepath=D+f'{quien}-{fuente}.blend',compress=True); print('MONTADO',quien,fuente,len(p))

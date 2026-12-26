@@ -12,7 +12,7 @@ All rights reserved. Read the [license](LICENSE.md) before using them. You can s
 | `patron-detallado.glb` | El Patrón in high resolution, without a skeleton. |
 | `capitan.glb`, `cuervo.glb` | Capitán MMGA and Cuervo, Luz's teammates, with El Patrón's skeleton, weapon holster and 40 animations. |
 | `compa.glb`, `comandante.glb` | El Compa and El Comandante, El Patrón's teammates, with the same. |
-| `fuentes/` | The Blender scripts used to make the eight match animations. They are for reference: running them needs the original captures and adjusted paths. `fuentes/pinata` has the ones for the Piñata and its four animations. `fuentes/personajes` has the ones that put El Patrón's skeleton, hands and holster on the four newest characters and export them. |
+| `fuentes/` | The Blender scripts used to make the eight match animations. They are for reference: running them needs the original captures and adjusted paths. `fuentes/pinata` has the ones for the Piñata and its four animations. `fuentes/personajes` has the ones that put El Patrón's skeleton, hands and holster on the four newest characters and export them. In order: `fija.py -- <name> <work folder>`, `monta.py -- <name> tripo <work folder>` and `exporta.py -- <name> <work folder>` in Blender, and `termina.mjs <exported file> <final file>` in Node. The work folder holds the original meshes, which are not in the repository. |
 | `colibri.blend` | The Colibrí in high resolution, with body, drum, trigger and muzzle separate. |
 | `colibri.glb` | The same in a light version of about 21,000 triangles, in meters and with the grip points, for Three.js. |
 | `jaguar.blend`, `garza.blend` | The shotgun and the rifle in high resolution, with the moving parts separate and the grip points. |

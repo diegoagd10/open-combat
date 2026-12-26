@@ -1,0 +1,15 @@
+name: Guard label
+# Only wakes the guard, which runs from main and reads the label by itself. Nothing here decides anything.
+on:
+  pull_request:
+    types: [labeled, unlabeled]
+
+permissions: {}
+
+jobs:
+  wake:
+    if: github.event.label.name == 'guard-change-approved'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo 'The guard looks at the label now'

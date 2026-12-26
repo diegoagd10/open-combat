@@ -1,6 +1,6 @@
-import bpy,sys,math,numpy as np
-sys.path[:0]=['/home/dagd/projects/open-combat-3d']; from mathutils import Vector
-q=sys.argv[sys.argv.index('--')+1]; D='/home/dagd/projects/open-combat-3d/personajes/salida/'; W='/home/dagd/projects/open-combat/.claude/worktrees/personajes/art/modelos/'; S='/tmp/claude-1000/s/079538161582/scratchpad/v/'
+import bpy,sys,os,math,numpy as np
+from mathutils import Vector
+q,trabajo=sys.argv[sys.argv.index('--')+1:][:2]; trabajo=os.path.abspath(trabajo); sys.path.insert(0,trabajo); D=trabajo+'/salida/'; S=trabajo+'/vistas/'; W=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../..')+'/'; os.makedirs(S,exist_ok=True)
 CORTE=dict(cuervo=.374,compa=.378,capitan=.392,comandante=.388)[q]; TRI=24500
 bpy.ops.wm.open_mainfile(filepath=W+'patron.blend'); J={b.name.split(':')[1]:np.array(b.head_local) for b in bpy.data.objects['ElPatron'].data.bones}
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene

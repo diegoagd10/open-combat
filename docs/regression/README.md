@@ -75,20 +75,14 @@ Comments and formatting do not count. It cannot tell a stricter expectation from
 
 To see the result before pushing, commit and run `node scripts/guard.mjs origin/main HEAD`.
 
-When it needs approval, `guard` stays pending. Diego opens its Details, reads the list in the summary and presses “Review deployments”. The approval covers that commit only. After another push it asks again.
+When it needs approval, `guard` is red and its Details list the changes. To approve, Diego adds the label `guard-change-approved` to the pull request, and `guard` turns green within about a minute. Only their label counts, not one that a GitHub App adds with their account. The approval covers that commit only: after another push the guard takes the label off and asks again. Taking the label off withdraws the approval.
 
 ### Setup
 
-Diego does this once in GitHub, in this order, with the guard already in main. Agents must not do it for them.
+Diego does this once in GitHub, with the guard already in main. Agents must not do it for them.
 
-1. **Approval.** In [Environments](https://github.com/diegoagd10/open-combat/settings/environments), create `owner-approval`. Tick “Required reviewers” and add `diegoagd10`. Leave “Prevent self-review” off, because the pull requests are also from that account. Turn off “Allow administrators to bypass configured protection rules”. Save.
-2. **Access for agents.** On each computer where agents work, replace the GitHub login with a [fine-grained token](https://github.com/settings/personal-access-tokens/new).
-   - **Repositories:** the token replaces the login for every project on that computer. Choose “All repositories”, or select each one that agents use there. In the others, `gh` stops working.
-   - **Expiration:** `gh` also stops when the token expires. Write the date down and create another one before then.
-   - **Permissions:** Contents, Pull requests and Issues with write access, Actions with read access, and nothing else. Without Deployments it cannot approve, without Administration it cannot change the protection, and without Workflows it cannot push changes to `.github/` over HTTPS.
-   - **Change it:** run `gh auth logout`, then `gh auth login --with-token`, and remove any other saved GitHub token. SSH keys can stay: they push branches, also with changes to `.github/`, but cannot approve or change settings.
-3. **Trial.** Before locking main, open a pull request that edits an existing test. Check that `guard` waits, approve it and check that it passes.
-4. **Protection.** In [Rulesets](https://github.com/diegoagd10/open-combat/settings/rules), choose “New ruleset”, “Import a ruleset” and [main-ruleset.json](main-ruleset.json). Create it. It has no exceptions, not even for administrators. Merge commits still work.
+1. **Trial.** Before locking main, open a pull request that edits an existing test. Check that `guard` is red, add the label and check that it turns green.
+2. **Protection.** In [Rulesets](https://github.com/diegoagd10/open-combat/settings/rules), choose “New ruleset”, “Import a ruleset” and [main-ruleset.json](main-ruleset.json). Create it. It has no exceptions, not even for administrators. Merge commits still work.
 
 Pull requests that were open before the guard reached main have no `guard` result. They stay blocked until their next push.
 
@@ -98,17 +92,18 @@ Pull requests that were open before the guard reached main have no `guard` resul
 
 This keeps an agent from loosening a check by accident or for convenience. It does not stop one that sets out to cheat.
 
-- **A full login of Diego's account** can approve and remove the protection. That is why step 2 matters. So can an agent that controls a browser where Diego is signed in.
+- **An agent on Diego's computer can add the label.** `gh` is logged in there as Diego, and GitHub cannot tell them apart. The rule in [AGENTS.md](../../AGENTS.md) forbids it, and the pull request shows when the label was added. That login can also remove the ruleset. So can an agent that controls a browser where Diego is signed in.
+  - Optional: replace that login with a [fine-grained token](https://github.com/settings/personal-access-tokens/new) without Administration access, and it can no longer change the ruleset. It can still add the label, because opening pull requests needs the same access as labels.
 - **The game code runs inside the tests,** and so do new tests. Code written to fool them can do it without asking.
-- **A false `guard` result.** A pull request that touches `.github/` could add a workflow that reports it. The real one still asks, but GitHub may accept the false one. Before merging a pull request that touches `.github/`, check in the guard run that Diego approved it. The token of step 2 does not cover pushes with an SSH key or from the cloud.
+- **A false `guard` result.** A pull request that touches `.github/` could add a workflow that reports it. The real one still asks, but GitHub may accept the false one. Before merging a pull request that touches `.github/`, check that Diego added the label.
 - **New tests can be useless.** The guard protects the ones that exist and does not judge the new ones.
 
-What is known about the access of Claude's cloud sessions, checked on 2026-12-26:
+Claude's cloud sessions act through the Claude GitHub App. Checked on 2026-12-26:
 
 | Action | Result |
 | --- | --- |
-| Approve | Refused. GitHub answered “Resource not accessible by integration”. It [requires](https://docs.github.com/en/rest/actions/workflow-runs) write access to Deployments |
-| Change or disable the ruleset | Not known. It [requires](https://docs.github.com/en/rest/repos/rules) write access to Administration. The session can read the protection of a branch, which [requires](https://docs.github.com/en/rest/branches/branch-protection) read access to Administration, but nobody has tried to write. Assume that it might be possible |
+| Approve | Does not count. GitHub records the app in a label that the session adds, also when it shows Diego's name |
+| Change or disable the ruleset | Not allowed. The app has only read access to Administration, and changing it [requires](https://docs.github.com/en/rest/repos/rules) write access |
 
 ## Review the browser run
 

@@ -132,11 +132,12 @@ section a{color:inherit;text-underline-offset:3px}
         <li>When you die you watch your teammates and then respawn: after 30 s in Team combat, 12 s in Capture the flag and 8 s in Hotspot.</li>
         <li>Health recovers on its own after 30 s without taking damage.</li>
         <li>Your teammates' bullets do not hurt you.</li>
-        <li>The narcos are El Patrón and the good guys are Luz.</li>
+        <li>The narcos are El Patrón, El Compa and El Comandante, and the good guys are Luz, Capitán MMGA and Cuervo. You choose yours in New match.</li>
+        <li>The only grenade is the Piñata, for you and for the bots. It bursts into confetti. Hold G to aim and release to throw.</li>
         <li>No pickups or medkits for now.</li>
         <li>A red ring at the edge of the screen when you are shot. It is brighter on the side the shot came from, and stays on faintly at low health.</li>
         <li>You have to reload, but reserve ammo never runs out.</li>
-        <li>Third person, with the camera close to the shoulder, a jump and a dodge. Both characters can use any weapon.</li>
+        <li>Third person, with the camera close to the shoulder, a jump and a dodge. All the characters can use any weapon.</li>
       </ul></div>
       <div><h3>Proposed</h3><ul>
         <li>If your whole team goes down while someone is waiting, the match goes on. You lose when nobody is standing or able to respawn.</li>
@@ -473,7 +474,7 @@ section a{color:inherit;text-underline-offset:3px}
   </section>
   <section id="animaciones">
     <h2>Luz's animations</h2>
-    <p>There are 36, and every character will have the same ones: 24 with the Colibrí, six with the Jaguar and the Garza, and six weapon switches. Here are the Colibrí ones and one switch. The rest are under <a href="#arma-jaguar">Jaguar</a>, <a href="#arma-garza">Garza</a> and <a href="#portaarmas">weapon holster</a>. Each video shows two angles at once. The movement and idle ones loop. The others stop at the end and can be replayed with the play button. They start muted. Turn the sound on in the ones marked “With sound”.</p>
+    <p>There are 40, and every character has the same ones: 24 with the Colibrí, six with the Jaguar and the Garza, six weapon switches and four for the Piñata. Here are the Colibrí ones and one switch. The Piñata ones have no video here. The rest are under <a href="#arma-jaguar">Jaguar</a>, <a href="#arma-garza">Garza</a> and <a href="#portaarmas">weapon holster</a>. Each video shows two angles at once. The movement and idle ones loop. The others stop at the end and can be replayed with the play button. They start muted. Turn the sound on in the ones marked “With sound”.</p>
     <p>Walking in every direction, crouch-walking and jogging are based on motion captured from real people. So is the stance for aiming, firing, reloading, crouching and switching weapons. In the weapon switches, the torso follows a person drawing a weapon. Dying uses a complete animation made for games, including arms and hands. The idle, getting up on respawn and the forward fall also come from captures. The fall is a person getting up, played in reverse. In the jump and the dodge, the capture drives the torso, and the legs were animated for the game's height and distance. In the others, the arms, hands and weapon were animated separately. Sources: <a href="https://zenodo.org/records/8127870">100STYLE</a>, by Ian Mason, Sebastian Starke and Taku Komura (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); <a href="https://accad.osu.edu/research/motion-lab/mocap-system-and-data">Open Motion Project</a>, by ACCAD, The Ohio State University (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>); <a href="http://mocap.cs.cmu.edu/">mocap.cs.cmu.edu</a>, by Carnegie Mellon University, created with funding from NSF EIA-0196217 (allowed in games; reselling the data is not allowed), and <a href="https://quaternius.com/packs/universalanimationlibrary.html">Universal Animation Library</a>, by Quaternius (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). All of them are <a href="../../art/modelos/README.md#captures-used">adapted to Luz</a>.</p>
     <div class="clips" id="clips"></div>
   </section>
@@ -494,7 +495,7 @@ section a{color:inherit;text-underline-offset:3px}
   </section>
   <section id="animaciones-patron">
     <h2>El Patrón's animations</h2>
-    <p>The same 36 as Luz, with the same speeds and <a href="#animaciones">the same sources</a>, adapted to his body. Victory and defeat have their own gestures. Here he carries the Colibrí. There are also videos of the <a href="#arma-jaguar">Jaguar</a>, <a href="#arma-garza">Garza</a> and <a href="#portaarmas">weapon holster</a>.</p>
+    <p>The same 40 as Luz, with the same speeds and <a href="#animaciones">the same sources</a>, adapted to his body. Victory and defeat have their own gestures. Here he carries the Colibrí. There are also videos of the <a href="#arma-jaguar">Jaguar</a>, <a href="#arma-garza">Garza</a> and <a href="#portaarmas">weapon holster</a>.</p>
     <div class="clips" id="clips-patron"></div>
   </section>
   <section id="modelo-colibri">
@@ -1177,6 +1178,7 @@ rows('porta',[['portaarmas-luz','Luz: Colibrí and Jaguar','Seen from behind and
 rows('lista',[
 ['Luz','Tripo, Blender and captures','Approved, with 40 animations',1],
 ['El Patrón','Tripo, Blender and captures','Approved, with the same 40 animations as Luz',1],
+['Capitán MMGA, Cuervo, El Compa and El Comandante','Tripo and Blender','In the game, with El Patrón’s animations',1],
 ['Dodge','Captures and Blender','Approved and in the game',1],
 ['Colibrí, submachine gun','Tripo and Blender','Ready, with a light version',1],
 ['Garza, rifle','Tripo and Blender','Approved, with a light version',1],

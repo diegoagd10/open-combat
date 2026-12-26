@@ -96,9 +96,12 @@ export const THROW = {
 };
 export const BLAST = { lethal: 1.5, reach: 5.5, strongest: 85, weakest: 12, stun: 0.8, reaction: 1.2, push: 4.5, lift: 3.6, heard: 60 };
 
+export const SIZES = [1, 2, 4, 8] as const;
+export type Size = (typeof SIZES)[number];
+export const LIVES = [1, 2, 3, 4, 5] as const;
+export const STANDARD: { size: Size; lives: number } = { size: 4, lives: 2 };
+
 export const RULES = {
-  size: 4,
-  lives: 2,
   health: 100,
   recoveryWait: 30,
   recoverySpeed: 25,
@@ -131,11 +134,11 @@ export const CHARACTERS: Record<CharacterName, { label: string; height: number }
 };
 
 export const TEAMS: Record<TeamName, { label: string; character: CharacterName; color: number; names: readonly string[] }> = {
-  red: { label: 'The Grid', character: 'luz', color: 0x51ffea, names: ['Centella', 'Farol', 'Brasa', 'Destello'] },
-  serpiente: { label: 'The Serpent', character: 'patron', color: 0xff529d, names: ['Colmillo', 'Ceniza', 'Sombra', 'Escama'] },
+  red: { label: 'The Grid', character: 'luz', color: 0x51ffea, names: ['Centella', 'Farol', 'Brasa', 'Destello', 'Chispa', 'Lucero', 'Fulgor', 'Candela'] },
+  serpiente: { label: 'The Serpent', character: 'patron', color: 0xff529d, names: ['Colmillo', 'Ceniza', 'Sombra', 'Escama', 'Veneno', 'Cascabel', 'Obsidiana', 'Ponzoña'] },
 };
 
-// Each team carries at least one of each weapon. The player chooses the first pair.
+// A team of four carries at least one of each weapon, and larger teams repeat the list. The player chooses the first pair.
 export const LOADOUTS: readonly (readonly [WeaponName, WeaponName])[] = [
   ['colibri', 'jaguar'],
   ['colibri', 'jaguar'],
@@ -161,8 +164,8 @@ export const SENSES = { sight: 60, angle: 120, shots: 40, sprint: 15 };
 type Spot = readonly [x: number, z: number];
 
 export const STARTS: readonly [north: readonly Spot[], south: readonly Spot[]] = [
-  [[96, 44], [92, 44], [99, 44], [104, 44]],
-  [[95, 163], [92, 164], [98, 163], [101, 163]],
+  [[96, 44], [92, 44], [99, 44], [104, 44], [92, 40], [96, 40], [100, 40], [104, 40]],
+  [[95, 163], [92, 164], [98, 163], [101, 163], [93.5, 159], [96.5, 159], [99.5, 159], [102.5, 159]],
 ];
 
 export const RETURNS: readonly Spot[] = [

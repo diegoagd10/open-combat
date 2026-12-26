@@ -39,6 +39,7 @@ export class Board {
     get('feed').replaceChildren();
     get('names').replaceChildren();
     get('teams').replaceChildren();
+    get('teams').classList.toggle('crowded', match.size > 4);
     this.badges.clear();
     this.labels.clear();
     this.notices = [];
@@ -150,7 +151,7 @@ export class Board {
     if (watched) put('watching', `Watching ${watched.name} · ${Math.ceil(watched.health)} health · click to switch`);
     else {
       const next = match.team(player.team).filter(({ dead, lives }) => dead !== null && lives > 0).sort((a, b) => b.dead! - a.dead!)[0];
-      put('watching', next && next !== player ? `Nobody standing. ${next.name} respawns in ${this.left(next)} s` : 'Nobody standing on your team');
+      put('watching', next && next !== player ? `Nobody standing. ${next.name} respawns in ${this.left(next)} s` : match.size === 1 ? '' : 'Nobody standing on your team');
     }
     const returning = player.lives > 0;
     show('count', returning);
@@ -173,15 +174,22 @@ export class Board {
     return this.labels.keys();
   }
 
-  table(match: Match): HTMLTableElement {
+  table(match: Match): HTMLElement {
+    const teams = [match.player.team, match.player.team === 'red' ? 'serpiente' : 'red'] as TeamName[];
+    if (match.size <= 4) return this.rows(match, teams);
+    const pair = item('div', '', 'tables');
+    pair.append(...teams.map((team) => this.rows(match, [team])));
+    return pair;
+  }
+
+  private rows(match: Match, teams: readonly TeamName[]): HTMLTableElement {
     const table = document.createElement('table');
-    const { player } = match;
-    for (const team of [player.team, player.team === 'red' ? 'serpiente' : 'red'] as TeamName[]) {
+    for (const team of teams) {
       const head = table.insertRow();
       for (const text of [TEAMS[team].label, 'Takedowns', 'Lives']) head.append(item('th', text));
       for (const fighter of match.team(team)) {
         const row = table.insertRow();
-        row.className = `${team}${fighter === player ? ' me' : ''}${fighter.out ? ' gone' : ''}`;
+        row.className = `${team}${fighter === match.player ? ' me' : ''}${fighter.out ? ' gone' : ''}`;
         for (const text of [fighter.name, fighter.downs, fighter.lives]) row.insertCell().textContent = String(text);
       }
     }

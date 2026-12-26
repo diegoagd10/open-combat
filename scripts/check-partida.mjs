@@ -1,6 +1,8 @@
 // Run with node scripts/check-partida.mjs. Plays whole matches without a screen and then one in Chromium.
 import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { PerspectiveCamera, Vector3 } from 'three';
 import { createServer } from 'vite';
@@ -16,7 +18,7 @@ async function simulate() {
   const { Solids } = await load('/src/partida/solidos.ts');
   const { Routes, mapSignature } = await load('/src/partida/rutas.ts');
   const { Match } = await load('/src/partida/partida.ts');
-  const { RETURNS, STARTS } = await load('/src/partida/datos.ts');
+  const { RETURNS, SIZES, STANDARD, STARTS } = await load('/src/partida/datos.ts');
   const boxes = buildZocalo().filter((box) => box.solid);
   const { buffer, byteOffset, length } = fs.readFileSync('src/partida/rutas.bin');
   const { routes, signature } = Routes.decode(buffer.slice(byteOffset, byteOffset + length));
@@ -24,13 +26,22 @@ async function simulate() {
   for (const [x, z] of [...STARTS.flat(), ...RETURNS]) assert(routes.nearest(x, 0.15, z) >= 0, `Isolated point: ${x}, ${z}`);
 
   const solids = new Solids(boxes, MAP_SIZE.width, MAP_SIZE.depth);
-  for (const [seed, difficulty] of ['Fácil', 'Normal', 'Difícil'].entries()) {
+  for (const [side, spots] of STARTS.entries()) {
+    assert.equal(spots.length, Math.max(...SIZES), `Side ${side} does not have a start for everyone`);
+    for (const [i, [x, z]] of spots.entries()) {
+      for (const [ox, oz] of spots.slice(i + 1)) assert(Math.hypot(x - ox, z - oz) > 1.6, `Two starts are too close: ${x}, ${z}`);
+    }
+  }
+  const matches = [['Fácil'], ['Normal'], ['Difícil'], ['Normal', 1, 1], ['Normal', 2, 3], ['Difícil', 8, 5]];
+  for (const [seed, [difficulty, size, lives = STANDARD.lives]] of matches.entries()) {
     let state = (seed + 1) * 7919;
     const random = () => {
       state = (state * 48271) % 2147483647;
       return state / 2147483647;
     };
-    const match = new Match(solids, routes, { team: 'red', weapons: ['colibri', 'jaguar'], difficulty, south: seed === 1, human: false, random });
+    const match = new Match(solids, routes, { team: 'red', weapons: ['colibri', 'jaguar'], difficulty, size, lives, south: seed % 2 === 1, human: false, random });
+    assert.equal(match.fighters.length, (size ?? STANDARD.size) * 2);
+    assert(new Set(match.fighters.map(({ name }) => name)).size === match.fighters.length, 'Two fighters share a name');
     let downs = 0;
     let moved = 0;
     const stays = match.fighters.map(() => ({ x: 0, z: 0, since: 0 }));
@@ -51,11 +62,11 @@ async function simulate() {
       match.events = [];
       assert(match.time < 900, `${difficulty}: the match does not end`);
     }
-    const lost = match.fighters.reduce((sum, { lives }) => sum + 2 - lives, 0);
+    const lost = match.fighters.reduce((sum, { lives }) => sum + match.lives - lives, 0);
     assert.equal(lost, downs, `${difficulty}: lives and takedowns do not match`);
     assert.equal(moved, 0, `${difficulty}: a bot got stuck`);
     if (match.winner) assert(match.fighters.filter(({ team }) => team !== match.winner).every(({ out }) => out));
-    console.log(`${difficulty}: winner ${match.winner ?? 'nobody'} in ${match.time.toFixed(0)} s with ${downs} takedowns.`);
+    console.log(`${match.size} vs ${match.size}, ${lives} lives, ${difficulty}: winner ${match.winner ?? 'nobody'} in ${match.time.toFixed(0)} s with ${downs} takedowns.`);
   }
 }
 
@@ -232,6 +243,14 @@ async function movement() {
   for (let i = 0; i < 10; i++) player.step(1 / 60, solids.near(96, 128, 2.5));
   assert(shot() < 100, 'The protection lasts more than 2 s');
   console.log('Walls, reload while sprinting and 2 s of protection correct.');
+}
+
+function apart() {
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [fileURLToPath(import.meta.url), 'play'], { stdio: 'inherit' });
+    child.on('error', reject);
+    child.on('exit', (code) => (code === 0 ? resolve() : reject(new Error('The match in Chromium fails'))));
+  });
 }
 
 async function play() {
@@ -484,6 +503,7 @@ async function play() {
     Object.defineProperty(navigator, 'keyboard', { value: undefined });
     Object.defineProperty(navigator, 'platform', { value: 'Win32' });
     localStorage.setItem('open-combat.settings', JSON.stringify({ quality: 'Baja' }));
+    localStorage.setItem('open-combat.partida', JSON.stringify({ size: 8, lives: 5 }));
   });
   await other.goto(`http://127.0.0.1:${port}/partida.html?prueba`);
   await other.locator('body[data-ready]').waitFor({ timeout: 90000 });
@@ -493,6 +513,8 @@ async function play() {
   await other.evaluate(() => {
     for (let i = 0; i < 240; i++) prueba.frame(1 / 60);
   });
+  assert.deepEqual(await other.evaluate(() => [prueba.match.fighters.length, prueba.match.player.lives, document.querySelectorAll('#teams i').length]), [16, 5, 16]);
+  assert.match(await other.locator('#kicker').textContent(), /8 VS 8/);
   for (const [key, crouched] of [['ControlLeft', false], ['KeyC', true]]) {
     await other.keyboard.down(key);
     assert.equal(await other.evaluate(() => {
@@ -501,12 +523,30 @@ async function play() {
     }), crouched, `${key} without keyboard lock`);
     await other.keyboard.up(key);
   }
+  await other.evaluate(() => {
+    for (const fighter of prueba.match.team('serpiente')) {
+      fighter.lives = 1;
+      fighter.protection = 0;
+      if (fighter.alive) fighter.hurt(100, 0);
+      fighter.lives = 0;
+    }
+    for (let i = 0; i < 300; i++) prueba.frame(1 / 60);
+  });
+  assert.equal(await other.locator('#title').textContent(), 'Victory');
+  for (const [width, height] of [[1280, 720], [1366, 650], [1440, 780], [1920, 1080]]) {
+    await other.setViewportSize({ width, height });
+    for (const id of ['#title', '#go']) {
+      const { y, height: tall } = await other.locator(id).boundingBox();
+      assert(y >= 0 && y + tall <= height, `${id} is out of sight at ${width} x ${height}`);
+    }
+  }
   assert.deepEqual(errors, []);
   console.log('Walking, sprinting, jumping, crouching, dodging, shooting, reloading, switching, pausing, dying, reviving and winning correct.');
 }
 
 try {
-  await Promise.all([simulate(), crowd(), frame(), movement(), play()]);
+  if (process.argv[2] === 'play') await play();
+  else await Promise.all([simulate(), crowd(), frame(), movement(), apart()]);
 } finally {
   await browser?.close();
   await server.close();

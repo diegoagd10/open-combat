@@ -97,6 +97,11 @@ try {
   await page.locator('#first').selectOption('garza');
   await page.locator('#second').selectOption('garza');
   assert.equal(await page.locator('#first').inputValue(), 'jaguar');
+  assert.deepEqual([await page.locator('#size').inputValue(), await page.locator('#lives').inputValue()], ['4', '2']);
+  assert.deepEqual(await page.locator('#size option').allTextContents(), ['1 vs 1', '2 vs 2', '4 vs 4', '8 vs 8']);
+  assert.deepEqual(await page.locator('#lives option').allTextContents(), ['1', '2', '3', '4', '5']);
+  await page.locator('#size').selectOption('8');
+  await page.locator('#lives').selectOption('5');
   await page.locator('#team').selectOption('serpiente');
   await page.locator('#partida a').last().click();
   const root = server.resolvedUrls.local[0];
@@ -109,8 +114,9 @@ try {
   await page.reload();
   await page.locator('[data-to="partida"]').click();
   assert.equal(await page.locator('#team').inputValue(), 'serpiente');
+  assert.deepEqual([await page.locator('#size').inputValue(), await page.locator('#lives').inputValue()], ['8', '5']);
   await press('Enter');
-  await page.frameLocator('#game').locator('#panel').waitFor();
+  await page.frameLocator('#game').getByText('8 VS 8 MATCH').waitFor();
   assert.equal(page.url(), root);
   // The match draws without stopping and would take time from the videos that follow.
   await page.goto('about:blank');

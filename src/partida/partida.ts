@@ -3,8 +3,8 @@ import { PLAYER_HEIGHT, move } from '../physics';
 import { Brain } from './bots';
 import { Fighter, type FighterEvent } from './combatiente';
 import {
-  BLAST, HITBOX, LOADOUTS, PINATA, RETURNS, RETURN_DISTANCE, RULES, SENSES, SKILLS, STARTS, TEAMS,
-  type Difficulty, type TeamName, type WeaponName,
+  BLAST, HITBOX, LOADOUTS, PINATA, RETURNS, RETURN_DISTANCE, RULES, SENSES, SKILLS, STANDARD, STARTS, TEAMS,
+  type Difficulty, type Size, type TeamName, type WeaponName,
 } from './datos';
 import { blastDamage, exposed, fly, reachTo, toss, type Projectile } from './granadas';
 import { PathFinder, type Routes } from './rutas';
@@ -41,6 +41,8 @@ export interface Setup {
   team: TeamName;
   weapons: readonly [WeaponName, WeaponName];
   difficulty: Difficulty;
+  size?: Size;
+  lives?: number;
   south: boolean;
   human: boolean;
   random?: () => number;
@@ -56,6 +58,8 @@ export class Match {
   readonly paths: PathFinder;
   readonly random: () => number;
   readonly skill;
+  readonly size: Size;
+  readonly lives: number;
   // Last moment when each team saw or heard a rival.
   readonly contact: Record<TeamName, number> = { red: 0, serpiente: 0 };
   events: MatchEvent[] = [];
@@ -76,13 +80,16 @@ export class Match {
   ) {
     this.random = setup.random ?? Math.random;
     this.skill = SKILLS[setup.difficulty];
+    this.size = setup.size ?? STANDARD.size;
+    this.lives = setup.lives ?? STANDARD.lives;
     this.paths = new PathFinder(routes);
     const own = setup.south ? 1 : 0;
     for (const team of [setup.team, rival(setup.team)]) {
       const side = team === setup.team ? own : 1 - own;
-      for (let i = 0; i < RULES.size; i++) {
+      for (let i = 0; i < this.size; i++) {
         const mine = team === setup.team && i === 0;
-        const fighter = new Fighter(this.fighters.length, team, mine && setup.human ? 'You' : TEAMS[team].names[i], mine ? setup.weapons : LOADOUTS[i]);
+        const name = mine && setup.human ? 'You' : TEAMS[team].names[i];
+        const fighter = new Fighter(this.fighters.length, team, name, mine ? setup.weapons : LOADOUTS[i % LOADOUTS.length], this.lives);
         fighter.human = mine && setup.human;
         const [x, z] = STARTS[side][i];
         fighter.place(x, this.floor(x, z), z, side ? 0 : Math.PI);
@@ -370,11 +377,12 @@ export class Match {
       const danger = nearest(enemies, x, z);
       const taken = nearest([...friends, ...enemies], x, z) < 2;
       const hidden = danger > RETURN_DISTANCE && !taken && enemies.every((enemy) => !this.solids.clear(enemy.eye, top));
-      return { point: [x, y, z] as Point, danger, hidden, company: friends.length ? nearest(friends, x, z) : -danger };
+      return { point: [x, y, z] as Point, danger, taken, hidden, company: friends.length ? nearest(friends, x, z) : -danger };
     });
     const safe = spots.filter(({ hidden }) => hidden);
     if (safe.length) return safe.reduce((a, b) => (b.company < a.company ? b : a)).point;
-    return spots.reduce((a, b) => (b.danger > a.danger ? b : a)).point;
+    const free = spots.filter(({ taken }) => !taken);
+    return (free.length ? free : spots).reduce((a, b) => (b.danger > a.danger ? b : a)).point;
   }
 }
 

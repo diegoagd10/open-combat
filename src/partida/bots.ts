@@ -76,7 +76,7 @@ export class Brain {
     private readonly index: number,
   ) {
     // Each bot looks in a different frame to spread the work.
-    this.lookIn = (self.id / 8) * LOOK_EVERY;
+    this.lookIn = (self.id / (match.size * 2)) * LOOK_EVERY;
   }
 
   reset(): void {

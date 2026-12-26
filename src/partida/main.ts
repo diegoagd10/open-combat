@@ -42,6 +42,8 @@ const settings = readSettings();
 const choice = readChoice();
 const quality = settings.quality as Quality;
 get('layout').textContent = settings.layout;
+const kicker = `${choice.size} VS ${choice.size} MATCH`;
+get('kicker').textContent = kicker;
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -89,6 +91,8 @@ function begin(): void {
     team: choice.team,
     weapons: choice.weapons,
     difficulty: choice.difficulty,
+    size: choice.size,
+    lives: choice.lives,
     south: choice.played % 2 === 1,
     human: true,
   });
@@ -237,6 +241,7 @@ function react(event: MatchEvent): void {
       burst(event);
       break;
     case 'lastStand':
+      if (match!.size === 1) break;
       sounds.play('ultima', 0.8);
       if (event.fighter.team === player.team) {
         board.notice(event.fighter === player ? 'You are the last one standing' : `Only ${event.fighter.name} is left`);
@@ -500,7 +505,8 @@ function panel(kicker: string, title: string, text: string, button: string, help
   get('go').hidden = false;
   get('help').hidden = !help;
   get('panel').hidden = false;
-  get('go').focus();
+  get('go').focus({ preventScroll: true });
+  get('panel').scrollTop = 0;
 }
 
 function pause(): void {
@@ -579,9 +585,9 @@ async function load(): Promise<void> {
   await renderer.compileAsync(scene, camera);
   view.ready();
   progress.hidden = true;
-  const { team, difficulty, weapons } = choice;
+  const { team, difficulty, weapons, size, lives } = choice;
   const pair = weapons.map((name) => WEAPONS[name].label).join(' and ');
-  panel('4 VS 4 MATCH', 'Zócalo', `You play for ${TEAMS[team].label} with ${pair}. Difficulty: ${SKILLS[difficulty].label.toLowerCase()}. Everyone has two lives.`, 'Start', true);
+  panel(kicker, 'Zócalo', `You play for ${TEAMS[team].label} with ${pair}. Difficulty: ${SKILLS[difficulty].label.toLowerCase()}. ${size === 1 ? 'You both have' : 'Everyone has'} ${lives === 1 ? 'one life' : `${lives} lives`}.`, 'Start', true);
   automatic = true;
   document.body.dataset.ready = 'true';
 }

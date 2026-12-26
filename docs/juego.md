@@ -10,8 +10,8 @@ Everything that does not say “decided” is a proposal.
 ## What is decided
 
 - Team versus team combat in the Zócalo, with bots: El Patrón's narcos against Luz's good guys. Multiplayer is left for later.
-- 4 vs 4. In the first version it is you and three bots against four bots.
-- Everyone has two lives. The surviving team wins.
+- Before playing you choose 1 vs 1, 2 vs 2, 4 vs 4 or 8 vs 8. It is you and bots against bots, and it starts at 4 vs 4.
+- You also choose from one to five lives for everyone. It starts at two. The surviving team wins.
 - When you die you watch your teammates for 30 s, and then respawn.
 - Health recovers on its own after 30 s without taking damage.
 - There is no time limit. The match ends when one team is eliminated.
@@ -34,8 +34,8 @@ The story is already in the document: after the blackout, Luz's faction, The Gri
 | Rule | Value |
 |---|---|
 | Teams | The Grid, with Luz, against The Serpent, with El Patrón. **Decided** |
-| Players | 4 vs 4: you and three bots against four bots. **Decided** |
-| Lives | 2 per person. **Decided** |
+| Players | 1 vs 1, 2 vs 2, 4 vs 4 or 8 vs 8, always with you on one team and bots in the other places. It starts at 4 vs 4. **Decided** |
+| Lives | From 1 to 5 per person, the same for everyone. It starts at 2. **Decided** |
 | Victory | The surviving team wins: the other one has nobody standing and no lives left to use. **Decided** |
 | Wait to respawn | 30 s. **Decided.** The proposal is to count them from the moment you go down |
 | If a whole team goes down while someone is waiting | The match goes on. Whoever has another life respawns when their countdown ends. The team only loses when nobody is standing or able to respawn |
@@ -44,7 +44,7 @@ The story is already in the document: after the blackout, Luz's faction, The Gri
 | The last two go down at the same time | Draw |
 | Friendly fire | Does no damage. **Decided** |
 
-- **How it starts:** in “New match” you choose a team, two of the three weapons and a difficulty. Free roam is kept as a separate option.
+- **How it starts:** in “New match” you choose the players, the lives, a team, two of the three weapons and a difficulty. Free roam is kept as a separate option.
 - **Starting points:** each team has its own, about 120 m from the other's, at these [coordinates](#start-and-respawn-points).
 - **Respawning:** a point more than 30 m from any rival and out of their sight is used, preferably near a teammate. If none qualifies, the one farthest from the rivals. All 16 are in the [list](#start-and-respawn-points).
 - **So the match does not stall:** the bots always [go looking](#bots) for the other team. Also, when a team has only one person left and no lives to use, the screen shows which zone they are in every 15 s.
@@ -56,8 +56,8 @@ They are map coordinates in meters, `x, z`. Each point was checked to have space
 
 | Use | Points |
 |---|---|
-| The Grid's start, in the forecourt | 92, 44 · 96, 44 · 99, 44 · 104, 44 |
-| The Serpent's start, on South Avenue | 92, 164 · 95, 163 · 98, 163 · 101, 163 |
+| The Grid's start, in the forecourt | 96, 44 · 92, 44 · 99, 44 · 104, 44. In 8 vs 8, also 92, 40 · 96, 40 · 100, 40 · 104, 40 |
+| The Serpent's start, on South Avenue | 95, 163 · 92, 164 · 98, 163 · 101, 163. In 8 vs 8, also 93.5, 159 · 96.5, 159 · 99.5, 159 · 102.5, 159 |
 | Respawn, north | 44, 18 · 60, 42 · 128, 42 · 144, 20 · 167, 16 |
 | Respawn, west | 42, 65 · 33, 88 · 44, 108 · 44, 154 |
 | Respawn, south | 71, 135 · 120, 135 · 139, 150 |
@@ -219,7 +219,7 @@ The bots follow the same rules as you: health, speed, damage, ammo and reload ti
 - **Aiming:** they track your speed and lead the shot. They notice a change of direction after their reaction time.
 - **Seeing:** up to 60 m, within a 120° angle, if there is nothing in between.
 - **Hearing:** shots up to 40 m, sprinting up to 15 m and a bursting Piñata up to 60 m. They go to where it burst, not to whoever threw it. They do not hear you when crouched.
-- **Weapons:** each team carries at least one Colibrí, one Jaguar and one Garza. Each bot looks for its weapon's distance: up to 8 m with the Jaguar, from 10 to 25 m with the Colibrí and more than 30 m with the Garza.
+- **Weapons:** from 4 vs 4 up, each team carries at least one Colibrí, one Jaguar and one Garza. Each bot looks for its weapon's distance: up to 8 m with the Jaguar, from 10 to 25 m with the Colibrí and more than 30 m with the Garza.
 - **Piñata:** they throw it at a rival between 7 and 21 m away, above all when the rival has just taken cover. Each bot waits at least 11 s between throws.
 - **Routes:** they are calculated with the map's collisions, including stairs, bridges and tunnel. They are saved in a file and generated again when the map changes.
 - **Stuck:** if a bot does not advance in 2 s, it calculates another route. If 10 s pass, it moves to the nearest free point out of everyone's sight, without losing a life.
@@ -237,7 +237,7 @@ The bots follow the same rules as you: health, speed, damage, ammo and reload ti
 - **Bottom left:** health and the lives you have left.
 - **Bottom right:** weapon, bullets in the magazine, with no reserve number, and the holstered weapon. A reload reminder below a quarter of the magazine. Next to them, the Piñatas left.
 - **Around the center:** an arrow and the distance to a Piñata that can hurt you, less than 8 m away.
-- **Top center:** the four on each team with their lives.
+- **Top center:** everyone on each team with their lives.
 - **Top right:** the last four takedowns.
 - **Teams:** rivals are recognized by their character. Your teammates have their name above them. The Grid uses cyan and The Serpent magenta, as in the art.
 
@@ -374,7 +374,7 @@ Steps 1 to 7 are already built. The tuning in step 8 remains. What was decided w
 | 3 | Colibrí: firing, reloading, damage and test targets | The times and the damage match its table |
 | 4 | Jaguar, Garza and weapon switching | All three match their tables, in hand and holstered |
 | 5 | Start and respawn points, and a bot that walks, searches, attacks and takes cover | It reaches every zone and fights without seeing through walls |
-| 6 | Team match: two lives, red ring, watching your teammates, respawning, winning or losing, screen and menu | A full match is played, from start to result |
+| 6 | Team match: the size and the lives you choose, red ring, watching your teammates, respawning, winning or losing, screen and menu | A full match is played, from start to result |
 | 7 | The remaining animations, effects and screens, all the sounds, and night lighting | Every action is seen and heard |
 | 8 | Tuning of difficulty, weapons and performance | Diego plays it and approves it |
 
@@ -391,6 +391,7 @@ The match lives in `src/partida` and is opened from the menu, in “New match”
 - **Appearing:** it is seen in full if you stand still with the Colibrí. It is cut short when you move, aim or fire, so it does not take away your control.
 - **Bots:** they prefer their main weapon and switch when the distance does not suit it. If something stops them, they follow the route point by point.
 - **Teammates:** the bots go around you at 1.2 m, and nobody passes through anyone. If you bump into one, it moves out of the way. If a teammate ends up between the camera and your character, it is not drawn at that moment.
+- **8 vs 8** runs slower than 4 vs 4. With everyone on screen in the plaza, at 1080p on the RTX 4060 Ti, it goes from 115 to 91 FPS on Medium, from 106 to 92 on High and from 62 to 52 on Ultra. In bot-only matches with two lives on Normal, 1 vs 1 lasted from 1.5 to 3 minutes and 8 vs 8 from 4 to 7.
 - **Music and effects** have separate volumes in Options.
 - The [night map benchmark](../scripts/medir-mapa.mjs) measures a different workload from the [44-second match](https://github.com/diegoagd10/open-combat/pull/50). It times close-range combat with all eight characters on screen across six runs per location. On Medium at 1080p, the RTX 4060 Ti reached 116.4 FPS in the plaza, 112.0 at the Catedral and 116.2 at the Sagrario. [Full results and bot timing](../art/models/rendimiento/README.md#combat-at-1080p).
 - [Scene budget](../art/models/rendimiento/README.md#scene-check) with all eight characters on Medium. The plaza peaked at 987,170 triangles with shadows. Across 20 locations, the peaks were 1,113,039 triangles with shadows and 250 draw calls excluding shadows. A [separate search over 986 camera positions](../art/models/rendimiento/camaras.csv) found a peak of 1,184,120 triangles. Characters and weapons use their light models for shadows. The map casts shadows from solid volumes inside the moon’s view.
@@ -403,7 +404,7 @@ The match lives in `src/partida` and is opened from the menu, in “New match”
 |---|---|
 | The map | `node scripts/rutas.mjs`, so the bots know it |
 | `luz.glb`, `patron.glb` or a weapon | `node scripts/aligerar.mjs`, which remakes the light copies in `art/modelos/juego` |
-| Any rule | `node scripts/check-partida.mjs`, which plays three matches without a screen and one in Chromium |
+| Any rule | `node scripts/check-partida.mjs`, which plays six matches of all four sizes without a screen and one in Chromium |
 | The Piñata or how the bots use it | `node scripts/check-granadas.mjs`, which checks 900 throws, the damage, the fleeing and five matches between bots |
 
 ### Still missing

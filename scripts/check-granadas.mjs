@@ -10,7 +10,7 @@ const { Routes } = await load('/src/partida/rutas.ts');
 const { Match } = await load('/src/partida/partida.ts');
 const { Brain } = await load('/src/partida/bots.ts');
 const { still } = await load('/src/partida/combatiente.ts');
-const { BLAST, PINATA, RULES, THROW } = await load('/src/partida/datos.ts');
+const { BLAST, PINATA, THROW } = await load('/src/partida/datos.ts');
 const { fly, toss, solveLob } = await load('/src/partida/granadas.ts');
 const { buffer, byteOffset, length } = fs.readFileSync('src/partida/rutas.bin');
 const { routes } = Routes.decode(buffer.slice(byteOffset, byteOffset + length));
@@ -185,7 +185,7 @@ function matches() {
       assert(match.time < 900, 'The match does not end');
     }
     assert(count.throw > 2, `The bots throw ${count.throw}`);
-    assert.equal(match.fighters.reduce((sum, { lives }) => sum + RULES.lives - lives, 0), count.down);
+    assert.equal(match.fighters.reduce((sum, { lives }) => sum + match.lives - lives, 0), count.down);
     console.log(`Match of ${match.time.toFixed(0)} s: ${count.throw} thrown, ${count.pinata} of ${count.down} takedowns with a Piñata (${count.own} own), slowest step ${slowest.toFixed(1)} ms.`);
   }
 }

@@ -1,7 +1,7 @@
 import type { Box } from '../geometry';
 import { Dodge, type Side } from '../dodge';
 import { JUMP_SPEED, PLAYER_HEIGHT, canStand, jump, move, type Body } from '../physics';
-import { BLAST, CHARACTERS, CROUCH_DROP, RULES, SPEEDS, SWAP, TEAMS, THROW, WEAPONS, type CharacterName, type TeamName, type Weapon, type WeaponName } from './datos';
+import { BLAST, CHARACTERS, CROUCH_DROP, RULES, SPEEDS, STANDARD, SWAP, TEAMS, THROW, WEAPONS, type CharacterName, type TeamName, type Weapon, type WeaponName } from './datos';
 import type { Point } from './solidos';
 
 const TURN = 14;
@@ -95,7 +95,6 @@ export class Fighter {
   blown = false;
   health = RULES.health;
   calm = Infinity;
-  lives = RULES.lives;
   dead: number | null = null;
   protection = 0;
   downs = 0;
@@ -118,6 +117,7 @@ export class Fighter {
     readonly team: TeamName,
     readonly name: string,
     readonly weapons: readonly [WeaponName, WeaponName],
+    public lives = STANDARD.lives,
   ) {
     this.character = TEAMS[team].character;
     this.height = CHARACTERS[this.character].height;

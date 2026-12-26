@@ -1,5 +1,5 @@
 import './style.css';
-import { SKILLS, WEAPONS, type Difficulty, type TeamName, type WeaponName } from '../partida/datos';
+import { LIVES, SIZES, SKILLS, WEAPONS, type Difficulty, type Size, type TeamName, type WeaponName } from '../partida/datos';
 import { LEAVE } from '../frame';
 import { leaveFullscreen } from '../fullscreen';
 import { readChoice, readSettings, saveChoice, saveSettings } from './settings';
@@ -133,19 +133,27 @@ const choice = readChoice();
 const pick = (id: string) => document.querySelector<HTMLSelectElement>('#' + id)!;
 const team = pick('team');
 const difficulty = pick('difficulty');
+const size = pick('size');
+const lives = pick('lives');
 const guns = [pick('first'), pick('second')];
 difficulty.append(...Object.entries(SKILLS).map(([name, { label }]) => new Option(label, name)));
+size.append(...SIZES.map((count) => new Option(`${count} vs ${count}`, String(count))));
+lives.append(...LIVES.map((count) => new Option(String(count))));
 for (const gun of guns) gun.append(...Object.entries(WEAPONS).map(([name, { label }]) => new Option(label, name)));
 function showChoice() {
   team.value = choice.team;
   difficulty.value = choice.difficulty;
+  size.value = String(choice.size);
+  lives.value = String(choice.lives);
   guns.forEach((gun, i) => { gun.value = choice.weapons[i]; });
 }
 showChoice();
-for (const field of [team, difficulty, ...guns]) {
+for (const field of [size, lives, team, difficulty, ...guns]) {
   field.onchange = () => {
     choice.team = team.value as TeamName;
     choice.difficulty = difficulty.value as Difficulty;
+    choice.size = Number(size.value) as Size;
+    choice.lives = Number(lives.value);
     const at = guns.indexOf(field);
     if (at >= 0) {
       const weapon = field.value as WeaponName;

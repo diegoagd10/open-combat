@@ -43,7 +43,7 @@ export function sequence(seed, length = 60) {
     const who = Math.floor(random() * setup.size * 2);
     const kind = random();
     if (kind < 0.06) actions.push({ pause: true });
-    else if (kind < 0.2) actions.push({ who, go: pick(['duel', 'duel', 'ambush', 'away', 'own', 'rival', 'goal']) });
+    else if (kind < 0.2) actions.push({ who, go: pick(['duel', 'duel', 'ambush', 'trap', 'away', 'own', 'rival', 'goal']) });
     else {
       const keys = [pick(Object.keys(KEYS))];
       while (random() < 0.5) keys.push(pick(Object.keys(KEYS)));
@@ -56,8 +56,19 @@ export function sequence(seed, length = 60) {
 
 const still = () => ({ forward: 0, right: 0, sprint: false, crouch: false, aim: false, fire: false, jump: false, dodge: 0, reload: false, swap: false, grenade: false });
 
-/** Plays a sequence. Returns { rule, action } at the first broken rule, or null. */
-export function play({ setup, actions }, alter = () => undefined) {
+/** Plays a sequence. Returns { rule, action } at the first broken rule or crash, or null. */
+export function play(given, alter = () => undefined) {
+  const progress = { action: -1 };
+  try {
+    run(given, alter, progress);
+    return null;
+  } catch (error) {
+    const { action } = progress;
+    return error.rule ? { rule: error.rule, action } : { rule: `The game crashed: ${error?.message ?? error}`, action, stack: error?.stack };
+  }
+}
+
+function run({ setup, actions }, alter, progress) {
   const { mode } = setup;
   const match = new Match(arena, routes, { ...setup, team: 'red', difficulty: 'Normal', human: true, random: generator(setup.seed + 1) });
   match.brains.clear();
@@ -65,9 +76,8 @@ export function play({ setup, actions }, alter = () => undefined) {
   const { fighters, objective } = match;
   const looks = fighters.map(() => 'rival');
   const intents = fighters.map(still);
-  let action = -1;
   const need = (ok, rule) => {
-    if (!ok) throw Object.assign(new Error(rule), { rule, action });
+    if (!ok) throw Object.assign(new Error(rule), { rule });
   };
 
   // The model: what each fighter must have, counted only from the events.
@@ -127,12 +137,14 @@ export function play({ setup, actions }, alter = () => undefined) {
         own.shot[event.weapon] = now;
         own.reload = null;
         need(--own.ammo[slot] >= 0, 'Nobody shoots without ammo');
+        need(event.shooter.protection === 0, 'The first shot or throw ends the protection');
       }
       if (event.type === 'throw') {
         const { projectile } = event;
         const { id } = projectile.owner;
         need(before.fighters[id].dead === null, 'A dead player cannot throw');
         need(!live.has(projectile) && --model[id].grenades >= 0, 'Two Piñatas per life');
+        need(projectile.owner.protection === 0, 'The first shot or throw ends the protection');
         model[id].reload = null;
         live.set(projectile, now);
       }
@@ -154,7 +166,8 @@ export function play({ setup, actions }, alter = () => undefined) {
       if (event.type === 'down') {
         const own = model[event.victim.id];
         need(own.dead === null, 'A takedown counts once');
-        refill(event.victim, event.victim.slot);
+        // The victim may shoot in this same step, and that shot is reported later.
+        refill(event.victim, event.victim.slot, of('shot').some(({ shooter }) => shooter === event.victim) ? 1 : 0);
         own.dead = now;
         own.lives--;
         own.reload = own.swap = null;
@@ -212,6 +225,7 @@ export function play({ setup, actions }, alter = () => undefined) {
       const gain = held - before.flags[i].held;
       need(gain <= TICK + 1e-9 && (gain <= 0 || before.flags[i].state === 'held'), 'The hold counts only while the flag is planted');
       need(gain >= 0 || state === 'home', 'The hold is lost only when the flag goes home');
+      need(state !== 'home' || held === 0, 'The hold starts over when the flag gets home');
       if (match.phase === 'over' && match.winner && match.time < 599) need(objective.banners[match.winner === 'red' ? 'serpiente' : 'red'].held >= AGREED.hold - 1e-6, 'Two minutes of hold win');
     }
     for (const fighter of fighters) need(fighter.laden === banners.some(({ carrier }) => carrier === fighter), 'Only the carrier carries');
@@ -267,6 +281,10 @@ export function play({ setup, actions }, alter = () => undefined) {
       if (!next.alive || !fighter.alive) return;
       rival = next;
     }
+    if (place === 'trap') {
+      trap(fighter);
+      return;
+    }
     let spot = [60 + fighter.id * 4, 0.15, 135];
     if (['duel', 'ambush'].includes(place) || (place !== 'away' && !objective)) spot = rival ? [rival.body.x + 3, rival.body.y + 0.05, rival.body.z] : spot;
     else if (objective?.banners && place === 'own') spot = objective.banners[own].home;
@@ -278,12 +296,30 @@ export function play({ setup, actions }, alter = () => undefined) {
     model[fighter.id].shot = {};
   }
 
+  // Throws a Piñata so that it bursts beside a rival who has just returned and is still protected.
+  function trap(fighter) {
+    const next = fighters.find((other) => other.team !== fighter.team && !other.alive && other.lives > 0);
+    if (!next) return;
+    const waiting = () => fighter.alive && !next.alive && match.phase === 'playing';
+    while (waiting() && AGREED.respawn[mode] - next.dead > AGREED.fuse - 0.5) step();
+    const known = new Set(live.keys());
+    const own = () => [...live.keys()].find((projectile) => projectile.owner === fighter && !known.has(projectile));
+    intents[fighter.id] = { ...still(), grenade: true };
+    if (waiting()) step();
+    intents[fighter.id] = still();
+    while (waiting()) step();
+    if (!next.alive || !own()) return;
+    const [x, y, z] = own().position;
+    const node = routes.nearest(x, y, z);
+    if (node >= 0) next.place(routes.x[node], routes.y[node], routes.z[node], next.look.yaw);
+  }
+
   const pressed = fighters.map(() => []);
   try {
     // Close to each other, so that something happens.
     fighters.forEach((fighter, i) => fighter.place(92 + i * 3, 0.15, 128, 0));
     for (const [i, next] of actions.entries()) {
-      action = i;
+      progress.action = i;
       if (next.pause) {
         // Pausing lets go of the keys. The game stops stepping, so nothing else may change.
         const before = JSON.stringify(facts());
@@ -309,10 +345,6 @@ export function play({ setup, actions }, alter = () => undefined) {
     // Lets the Piñatas in the air burst.
     intents.forEach((_, i) => (intents[i] = still()));
     for (let i = 0; i < 4 / TICK; i++) step();
-    return null;
-  } catch (error) {
-    if (!error.rule) throw error;
-    return { rule: error.rule, action: error.action };
   } finally {
     play.last = { seconds: now, over: over !== null };
   }
@@ -320,7 +352,7 @@ export function play({ setup, actions }, alter = () => undefined) {
 
 /** Shortest sequence found that still breaks the same rule. */
 export function reduce(failing, alter, limit = 1500) {
-  const { rule, action } = play(failing, alter);
+  const { rule, action, stack } = play(failing, alter);
   let best = { ...failing, actions: failing.actions.slice(0, action + 1) };
   let tries = 0;
   const attempt = (actions, setup = best.setup) => {
@@ -330,18 +362,38 @@ export function reduce(failing, alter, limit = 1500) {
     best = candidate;
     return true;
   };
-  for (let before = ''; before !== JSON.stringify(best) && tries < limit; ) {
-    before = JSON.stringify(best);
-    for (let size = Math.ceil(best.actions.length / 2); size >= 1; size = size > 1 ? Math.ceil(size / 2) : 0) {
-      for (let at = best.actions.length - size; at >= 0; at -= size) attempt(best.actions.filter((_, i) => i < at || i >= at + size));
-    }
-    for (let i = 0; i < best.actions.length; i++) {
-      const put = (change) => attempt(best.actions.map((item, j) => (j === i ? { ...item, ...change } : item)));
-      for (const key of best.actions[i].keys ?? []) put({ keys: best.actions[i].keys.filter((name) => name !== key) });
-      const [{ seconds }, after] = [best.actions[i], best.actions[i + 1]];
-      if (seconds && after?.seconds) attempt(best.actions.flatMap((item, j) => (j === i ? [] : j === i + 1 ? [{ ...item, seconds: Number((seconds + item.seconds).toFixed(2)) }] : [item])));
-      while (best.actions[i]?.seconds > 0.02 && put({ seconds: Number((best.actions[i].seconds / 2).toFixed(2)) }));
+  shorten();
+  // When no part can go but it is still long, a few new actions may break the same rule sooner.
+  const { size } = best.setup;
+  for (let seed = 1; best.actions.length > 4 && seed <= 300; seed++) {
+    const { actions } = sequence(seed, 4);
+    if (actions.every(({ who = 0 }) => who < size * 2) && play({ setup: best.setup, actions }, alter)?.rule === rule) {
+      best = { setup: best.setup, actions };
+      tries = 0;
+      shorten();
     }
   }
-  return { ...best, rule };
+  return { ...best, rule, stack };
+
+  function shorten() {
+    for (let before = ''; before !== JSON.stringify(best) && tries < limit; ) {
+      before = JSON.stringify(best);
+      for (let size = Math.ceil(best.actions.length / 2); size >= 1; size = size > 1 ? Math.ceil(size / 2) : 0) {
+        for (let at = best.actions.length - size; at >= 0; at -= size) attempt(best.actions.filter((_, i) => i < at || i >= at + size));
+      }
+      for (let i = 0; i < best.actions.length; i++) {
+        const put = (change) => attempt(best.actions.map((item, j) => (j === i ? { ...item, ...change } : item)));
+        for (const key of best.actions[i].keys ?? []) put({ keys: best.actions[i].keys.filter((name) => name !== key) });
+        // Another action takes over its time, for when only the wait matters.
+        for (let j = best.actions.length - 1; j >= 0; j--) {
+          const { seconds } = best.actions[i] ?? {};
+          if (!seconds || i === j || !best.actions[j]?.seconds) continue;
+          attempt(best.actions.map((item, k) => (k === j ? { ...item, seconds: Number((seconds + item.seconds).toFixed(2)) } : item)).filter((_, k) => k !== i));
+        }
+        if (best.actions[i]?.look && best.actions[i].look !== 'rival') put({ look: 'rival' });
+        if (best.actions[i]?.keys?.length) put({ keys: [] });
+        while (best.actions[i]?.seconds > 0.02 && put({ seconds: Number((best.actions[i].seconds / 2).toFixed(2)) }));
+      }
+    }
+  }
 }

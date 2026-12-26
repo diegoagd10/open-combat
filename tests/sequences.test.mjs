@@ -7,8 +7,8 @@ const first = Number(process.env.SEED ?? 1);
 assert(Number.isSafeInteger(count) && count > 0 && Number.isSafeInteger(first));
 
 function report(failing) {
-  const { rule, ...short } = reduce(failing);
-  return `${rule}\nPlay it again with:\nSEQUENCE='${JSON.stringify(short)}' node tests/sequences.test.mjs`;
+  const { rule, stack, ...short } = reduce(failing);
+  return `${rule}\n${stack ? `${stack}\n` : ''}Play it again with:\nSEQUENCE='${JSON.stringify(short)}' node tests/sequences.test.mjs`;
 }
 
 if (process.env.SEQUENCE) {

@@ -36,6 +36,8 @@ const SCOPED = 0.92;
 const SHAKE = 0.5;
 const DEAF = 1.6;
 const DANGER_REACH = 8;
+const OWN_DANGER = 0.8;
+const DRILL_SHORT = 3;
 
 const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const settings = readSettings();
@@ -386,8 +388,8 @@ function shake(seconds: number): void {
 function dangers(): void {
   const { player, projectiles } = match!;
   let nearest: { angle: number; distance: number } | null = null;
-  for (const { kind, position, owner } of projectiles) {
-    if (kind !== 'pinata' || (owner.team === player.team && owner !== player)) continue;
+  for (const { kind, position, owner, age } of projectiles) {
+    if (kind !== 'pinata' || (owner === player && age < OWN_DANGER) || (owner.team === player.team && owner !== player)) continue;
     const dx = position[0] - player.body.x;
     const dz = position[2] - player.body.z;
     const distance = Math.hypot(dx, position[1] - player.body.y, dz);
@@ -526,7 +528,12 @@ function askForGrenade(): void {
   const { x, y, z } = player.body;
   const near = [...brains].filter(([{ alive, dazed }]) => alive && !dazed);
   near.sort(([a], [b]) => Math.hypot(b.body.x - x, b.body.z - z) - Math.hypot(a.body.x - x, a.body.z - z));
-  if (!near.some(([, brain]) => brain.lobAt([x, y + 0.1, z]))) board.notice('No rival has a clear throw at you', 1.5);
+  const short = player.grenade === 'cempasuchil' ? DRILL_SHORT : 0;
+  const landing = ({ body }: Fighter): Point => {
+    const distance = Math.max(0.01, Math.hypot(body.x - x, body.z - z));
+    return [x + ((body.x - x) / distance) * short, y + 0.1, z + ((body.z - z) / distance) * short];
+  };
+  if (!near.some(([rival, brain]) => brain.lobAt(landing(rival)))) board.notice('No rival has a clear throw at you', 1.5);
 }
 
 function panel(kicker: string, title: string, text: string, button: string, help: boolean): void {

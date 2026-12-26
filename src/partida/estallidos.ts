@@ -17,9 +17,9 @@ const SCALE: Record<GrenadeName, number> = { pinata: 0.95, copal: 1.05, cempasuc
 const NEON = [0xff2f8e, 0x24e9ff, 0xffd02b, 0x9a4dff, 0x54ff7a];
 const PETALS = [0xff7a00, 0xff9a0a, 0xffbf1f, 0xff6200];
 const SHOWERS: Record<GrenadeName, Shower> = {
-  pinata: { colors: NEON, amount: 260, speed: 15, size: 0.075, long: 1.7, life: 4.5, fall: 1.5 },
+  pinata: { colors: NEON, amount: 340, speed: 21, size: 0.1, long: 1.7, life: 4.5, fall: 1.5 },
   copal: { colors: [0xff8a3c], amount: 0, speed: 0, size: 0, long: 1, life: 0, fall: 0 },
-  cempasuchil: { colors: PETALS, amount: 190, speed: 11, size: 0.085, long: 1.35, life: 5, fall: 0.9 },
+  cempasuchil: { colors: PETALS, amount: 260, speed: 17, size: 0.12, long: 1.35, life: 5, fall: 0.9 },
 };
 const HAND_BLEND = 0.18;
 const DOTS = 34;
@@ -33,9 +33,9 @@ interface Flash {
 }
 
 const FLASHES: Record<GrenadeName, Flash> = {
-  pinata: { age: 0, life: 0.5, size: 6.5, light: 260, color: 0xff7a3c },
+  pinata: { age: 0, life: 0.6, size: 8.5, light: 420, color: 0xff7a3c },
   copal: { age: 0, life: 0.35, size: 1.4, light: 14, color: 0xff8a3c },
-  cempasuchil: { age: 0, life: 0.7, size: 9, light: 420, color: 0xffd27a },
+  cempasuchil: { age: 0, life: 0.75, size: 12, light: 600, color: 0xffd27a },
 };
 
 function glowTexture(): THREE.CanvasTexture {
@@ -48,6 +48,19 @@ function glowTexture(): THREE.CanvasTexture {
   glow.addColorStop(0.45, 'rgba(255,255,255,.22)');
   glow.addColorStop(1, 'rgba(255,255,255,0)');
   paint.fillStyle = glow;
+  paint.fillRect(0, 0, 256, 256);
+  return new THREE.CanvasTexture(canvas);
+}
+
+function ringTexture(): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 256;
+  const paint = canvas.getContext('2d')!;
+  const ring = paint.createRadialGradient(128, 128, 0, 128, 128, 127);
+  ring.addColorStop(0.45, 'rgba(255,255,255,0)');
+  ring.addColorStop(0.86, 'rgba(255,255,255,.75)');
+  ring.addColorStop(1, 'rgba(255,255,255,0)');
+  paint.fillStyle = ring;
   paint.fillRect(0, 0, 256, 256);
   return new THREE.CanvasTexture(canvas);
 }
@@ -92,13 +105,14 @@ export class Blasts {
     this.embers.material.color.set(0xff6a1f);
     const additive = () =>
       new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
-    this.wave = new THREE.Mesh(new THREE.RingGeometry(0.82, 1, 64), additive());
+    this.wave = new THREE.Mesh(new THREE.RingGeometry(0, 1, 64), additive());
+    this.wave.material.map = ringTexture();
     this.wave.rotation.x = -Math.PI / 2;
     this.wave.visible = false;
     this.dots = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 8, 6), additive(), DOTS);
     this.dots.frustumCulled = false;
     this.dots.count = 0;
-    this.landing = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.28, 40), additive());
+    this.landing = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.42, 48), additive());
     this.landing.visible = false;
     this.smoke = new Smoke(SMOKE.radius, (from, way, limit) => solids.ray(from.x, from.y, from.z, way.x, way.y, way.z, limit).distance);
     this.root.add(this.confetti.mesh, this.smoke.mesh, this.glow, this.heart, this.embers, this.wave, this.light, this.dots, this.landing);
@@ -148,9 +162,9 @@ export class Blasts {
     const floor = position[1] - this.solids.ray(...position, 0, -1, 0, 12).distance;
     this.confetti.throw(place, floor, SHOWERS[kind]);
     if (kind === 'pinata') {
-      this.particles.burst(place, NEON, 130, 17, floor);
-      this.particles.burst(place, [0xffb35c, 0xfff0c0], 60, 11, floor);
-      for (let i = 0; i < 5; i++) this.particles.smoke(place, new THREE.Vector3((Math.random() - 0.5) * 2, 1, (Math.random() - 0.5) * 2), 7);
+      this.particles.burst(place, NEON, 170, 24, floor);
+      this.particles.burst(place, [0xffb35c, 0xfff0c0], 80, 15, floor);
+      for (let i = 0; i < 4; i++) this.particles.puff(place, 9);
     } else if (kind === 'cempasuchil') this.particles.burst(place, PETALS, 70, 12, floor);
     else this.particles.burst(place, [0xff8a3c, 0xffc46b], 26, 4, floor);
     this.flash = { ...FLASHES[kind] };
@@ -217,7 +231,8 @@ export class Blasts {
       model.rotation.y += spin.y * speed * seconds;
       model.rotation.z += spin.z * speed * seconds;
       if (place.distanceTo(before) > 0.05) {
-        this.particles.beam(before, place, GRENADES[projectile.kind].color, 0.035, 0.35);
+        const tail = place.clone().addScaledVector(place.clone().sub(before), -2.5);
+        this.particles.beam(tail, place, GRENADES[projectile.kind].color, 0.022, 0.28);
         before.copy(place);
       }
       if (projectile.kind === 'pinata') {
@@ -226,7 +241,7 @@ export class Blasts {
       }
     }
     this.burn(seconds);
-    this.confetti.update(seconds);
+    this.confetti.update(seconds, camera);
     this.smoke.update(
       match.clouds.map((cloud) => ({ id: cloud.id, center: cloud.center, share: cloudRadius(cloud) / SMOKE.radius, density: cloudDensity(cloud), age: cloud.age })),
       camera,

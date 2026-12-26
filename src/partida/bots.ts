@@ -288,8 +288,8 @@ export class Brain {
     const sweep = sees ? 0 : Math.sin(this.clock * 1.3 + this.index) * 0.7;
     const facing = this.last ?? [x, 0, z + 10];
     this.turn(Math.atan2(-(facing[0] - self.body.x), -(facing[2] - self.body.z)) + sweep, 0, seconds, sees ? 7 : 3);
-    self.intent.aim = sees && this.index % 2 === 0;
-    if (this.index % 2 === 0) return;
+    self.intent.aim = sees;
+    if (!sees || this.index % 2 === 0) return;
     if ((this.strafeIn -= seconds) <= 0) {
       this.strafeIn = 1.2 + match.random();
       this.strafe = this.strafe === 1 ? -1 : 1;

@@ -283,6 +283,21 @@ export class Particles {
     }
   }
 
+  puff(point: THREE.Vector3, amount: number): void {
+    for (let i = 0; i < amount; i++) {
+      this.dust.pool.add({
+        position: point.clone(),
+        velocity: scatter(new THREE.Vector3(0, 0.8, 0), 1, 1.5, 6),
+        color: i % 3 ? 0x4a3f5c : 0x8a5a6a,
+        life: between(0.8, 2),
+        size: between(0.5, 0.9),
+        growth: between(0.9, 1.7),
+        drag: 3,
+        alpha: 0.3,
+      });
+    }
+  }
+
   burst(point: THREE.Vector3, colors: readonly number[], amount: number, speed: number, floor: number): void {
     for (let i = 0; i < amount; i++) {
       this.sparks.pool.add({

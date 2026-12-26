@@ -141,3 +141,11 @@ There is no Mixamo material. The bones use the `mixamorig` names for compatibili
 | `CaerAdelante` | CMU, `139_16` | 452 to 110, in reverse |
 
 Changes to the captures: they were adapted to the proportions of Luz and El Patrón, the loops were closed, and the foot contact, the hip height, the torso and the gaze were adjusted. Except in `Morir`, the arms, the hands and the weapon were animated separately.
+
+## Grenade prototypes
+
+`granadas.blend` and `granadas.glb` hold `Pinata`, `Copal` and `Cempasuchil`, modeled and painted in Blender for this project with the scripts in [`fuentes/granadas`](fuentes/granadas).
+
+`juego/luz.glb` and `juego/patron.glb` add six animations: `LanzarGranada`, `ExplosionFrente`, `ExplosionEspalda`, `MorirExplosion`, `Toser` and `Cegado`. They were made in Blender on top of the existing stances. The full-size characters do not have them yet: they are waiting for the prototypes to be approved.
+
+Open `granadas.html` on the development server to play them. The damage, times and distances are proposals and live in `src/partida/datos.ts`.

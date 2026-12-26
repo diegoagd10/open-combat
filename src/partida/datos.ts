@@ -104,7 +104,7 @@ export const THROW = {
 export const BLAST = { lethal: 1.5, reach: 5.5, strongest: 85, weakest: 12, stun: 0.8, reaction: 1.2, push: 4.5, lift: 3.6, heard: 60 };
 export const SMOKE = { radius: 4.3, height: 1.2, grow: 1.1, lasts: 8, fade: 1.6, thickness: 1.8 };
 export const DAZZLE = { reach: 11, longest: 2.8, least: 0.5, behind: 0.2 };
-export const PRACTICE = { respawnWait: 3, rivals: [[92.5, 113], [98.5, 111], [95, 107], [102, 114]], player: [96, 125] } as const;
+export const PRACTICE = { respawnWait: 3, rivals: [[84.5, 127.5], [92.5, 127.5], [87, 123], [94, 122.5]], player: [88, 137] } as const;
 
 export const RULES = {
   size: 4,

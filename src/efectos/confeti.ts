@@ -26,6 +26,7 @@ export interface Shower {
 }
 
 const LIMIT = 900;
+const NEAR = 1.4;
 
 function petalGeometry(): THREE.BufferGeometry {
   const geometry = new THREE.PlaneGeometry(1, 1, 2, 2);
@@ -80,7 +81,7 @@ export class Confetti {
     }
   }
 
-  update(seconds: number): void {
+  update(seconds: number, camera: THREE.Vector3): void {
     const matrix = new THREE.Matrix4();
     const turn = new THREE.Quaternion();
     const size = new THREE.Vector3();
@@ -101,7 +102,7 @@ export class Confetti {
         position.z += Math.cos(flake.age * 2.6 + flake.sway) * sway;
         flake.turn += flake.spin * seconds;
       }
-      const shrink = Math.min(1, (flake.life - flake.age) / 0.5);
+      const shrink = Math.min(1, (flake.life - flake.age) / 0.5, Math.max(0, position.distanceTo(camera) - NEAR) / NEAR);
       turn.setFromAxisAngle(flake.axis, flake.turn);
       size.set(flake.size * shrink, flake.size * flake.long * shrink, flake.size * shrink);
       this.mesh.setMatrixAt(count, matrix.compose(position, turn, size));

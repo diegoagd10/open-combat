@@ -39,6 +39,7 @@ Reload times are counted from the start of the animation. Play a single full WAV
 
 ## Origin and permissions
 
+- The files in `granadas` were synthesized for this project with [`sintetiza.py`](granadas/sintetiza.py), without recordings or samples.
 - The 26 match audio files in the table were generated with ChatGPT's Sound, without external recordings or imitations. They include three instrumental pieces and six wordless grunts. The rail, movement and reload effects combine fragments of the takes from this session. Knocks, levels and fades were adjusted, with a crossfade between cycles for the heartbeat. The MP3 files were encoded from the stereo 16-bit, 48 kHz PCM WAV files.
 - Diego confirmed that the 18 original tracks came from ChatGPT. They are instrumental music, ambience and effects.
 - On Guard, the instrumental menu theme, was generated with the same sound tool, according to [its page](../menu/README.md). The same terms apply to it.

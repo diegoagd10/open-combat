@@ -323,6 +323,34 @@
       "seconds": 1.0,
       "loop": false
     },
+    "player.hurt.policia.1": {
+      "title": "Policía grunt 1",
+      "wav": "art/audio/zocalo/dano-policia-1.wav",
+      "mp3": "art/audio/zocalo/dano-policia-1.mp3",
+      "seconds": 0.3,
+      "loop": false
+    },
+    "player.hurt.policia.2": {
+      "title": "Policía grunt 2",
+      "wav": "art/audio/zocalo/dano-policia-2.wav",
+      "mp3": "art/audio/zocalo/dano-policia-2.mp3",
+      "seconds": 0.3,
+      "loop": false
+    },
+    "player.hurt.policia.3": {
+      "title": "Policía grunt 3",
+      "wav": "art/audio/zocalo/dano-policia-3.wav",
+      "mp3": "art/audio/zocalo/dano-policia-3.mp3",
+      "seconds": 0.5,
+      "loop": false
+    },
+    "player.death.policia": {
+      "title": "Policía death",
+      "wav": "art/audio/zocalo/muerte-policia.wav",
+      "mp3": "art/audio/zocalo/muerte-policia.mp3",
+      "seconds": 1.0,
+      "loop": false
+    },
     "match.hit": {
       "title": "Hit",
       "wav": "art/audio/zocalo/acierto.wav",

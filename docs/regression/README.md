@@ -28,6 +28,37 @@ The [Capture the flag](../../scripts/check-bandera.mjs) and [Hotspot](../../scri
 
 Add a gameplay scenario when fixing a bug. Reproduce the player's actions, check the visible outcome, and run the unchanged scenario after the fix. Keep algorithm-specific comparisons in diagnostics.
 
+## Protecting main
+
+Nothing merges into main until `rules`, `browser` and `guard` pass. The [guard](../../.github/workflows/guard.yml) runs its copy in main, so a pull request cannot change the rules that judge it. It reads the pull request as text and never runs it.
+
+| Change | Needs Diego's approval |
+| --- | --- |
+| Game code, models, sounds and documents | No |
+| A new test file, a new `test(...)` or import in an existing one, or another step at the end of a command | No |
+| Changing or removing existing code in `tests/` or `scripts/check-*.mjs`, including the adapter | Yes |
+| The `test` and `build` commands in `package.json`, `tsconfig.json`, `.github/`, the guard or the ruleset | Yes |
+
+It compares code, so comments and formatting do not count. It cannot tell a stricter expectation from a looser one: both ask. A changed number in the game's data does not ask, but the tests that know the agreed value fail.
+
+To see the result before pushing, commit and run `node scripts/guard.mjs origin/main HEAD`.
+
+When it needs approval, `guard` stays pending. Diego opens its Details, reads the list in the summary and presses “Review deployments”. The approval covers that commit only. After another push it asks again.
+
+### Setup
+
+Diego does this once in GitHub, in this order. Agents must not do it for them.
+
+1. **Approval.** In [Environments](https://github.com/diegoagd10/open-combat/settings/environments), create `owner-approval`. Tick “Required reviewers” and add `diegoagd10`. Leave “Prevent self-review” off, because the pull requests are also from that account. Turn off “Allow administrators to bypass configured protection rules”. Save.
+2. **Access for agents.** On each computer where agents work, replace the GitHub login with a [fine-grained token](https://github.com/settings/personal-access-tokens/new). Give it Contents, Pull requests and Issues with write access, Actions with read access, and nothing else. Without Deployments it cannot approve, and without Administration it cannot change the protection. Run `gh auth logout`, then `gh auth login --with-token`, and remove any other saved GitHub token.
+3. **Protection.** In [Rulesets](https://github.com/diegoagd10/open-combat/settings/rules), choose “New ruleset”, “Import a ruleset” and [main-ruleset.json](main-ruleset.json). Create it. It has no exceptions, not even for administrators. Merge commits still work.
+
+### What it does not stop
+
+- An agent with a full token of Diego's account can approve or remove the protection. That is why step 2 matters. So can an agent that controls a browser where Diego is signed in.
+- A pull request could add a workflow that reports a false `guard`. The real one still asks for approval, because `.github/` is protected, but GitHub may accept the false one. Do not merge a pull request that touches `.github/` without checking that Diego approved it in the guard run.
+- A new test can be useless. The guard protects the tests that exist, and does not judge the new ones.
+
 ## Review the browser run
 
 [GitHub Actions](../../.github/workflows/gameplay.yml) runs gameplay, mode and browser checks for pull requests and main. The nightly and manual runs also exercise the larger seed set. The browser uses the production build, Playwright input and the game's manual clock. The HUD must spend ammunition, regain it on reload and open and close the scoreboard.

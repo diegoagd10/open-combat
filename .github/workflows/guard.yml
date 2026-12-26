@@ -1,0 +1,89 @@
+name: Guard
+# Runs the copy of the guard in main, never the one in the pull request.
+on:
+  workflow_run:
+    workflows: [Gameplay]
+    types: [requested]
+
+permissions: {}
+
+concurrency:
+  group: guard-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: true
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  REPO: ${{ github.repository }}
+  HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+jobs:
+  inspect:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      statuses: write
+    outputs:
+      verdict: ${{ steps.compare.outputs.verdict }}
+    steps:
+      - run: >
+          gh api "repos/$REPO/statuses/$HEAD_SHA" -f context=guard -f state=pending
+          -f target_url="$RUN_URL" -f description='Looking for weakened checks. Open Details if it asks for approval' --silent
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      # The pull request is only read as text. Nothing from it is installed or run.
+      - run: git fetch origin "$HEAD_SHA"
+      - id: compare
+        run: node scripts/guard.mjs origin/main "$HEAD_SHA"
+
+  approval:
+    needs: inspect
+    if: needs.inspect.outputs.verdict == 'approval'
+    runs-on: ubuntu-latest
+    environment: owner-approval
+    permissions: {}
+    steps:
+      - run: echo "Approved for $HEAD_SHA"
+
+  report:
+    needs: [inspect, approval]
+    if: always() && github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      statuses: write
+    env:
+      VERDICT: ${{ needs.inspect.outputs.verdict }}
+      OWNER: ${{ github.repository_owner }}
+    steps:
+      # An environment without required reviewers lets the approval job through, so look for the owner's approval itself.
+      - run: |
+          state=failure
+          text='The guard could not finish'
+          if [ "$VERDICT" = clear ]; then
+            state=success
+            text='No existing check is weakened'
+          elif [ "$VERDICT" = approval ]; then
+            text='Changes to the checks need the approval of the owner'
+            approved=$(gh api "repos/$REPO/actions/runs/$GITHUB_RUN_ID/approvals" --jq \
+              'any(.[]; .state == "approved" and .user.login == env.OWNER and any(.environments[]; .name == "owner-approval"))')
+            if [ "$approved" = true ]; then
+              state=success
+              text="Approved by $OWNER"
+            fi
+          fi
+          gh api "repos/$REPO/statuses/$HEAD_SHA" -f context=guard -f state="$state" \
+            -f target_url="$RUN_URL" -f description="$text" --silent
+          echo "$text"
+          [ "$state" = success ]

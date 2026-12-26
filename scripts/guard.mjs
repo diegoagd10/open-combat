@@ -7,7 +7,7 @@ import { parseAst } from 'vite';
 // How the checks run. Any change asks, also a new file.
 const SETUP = /^(\.github\/|tsconfig[^/]*\.json$|vite\.config\.|docs\/regression\/main-ruleset\.json$)|(^|\/)\.npmrc$/;
 // What GitHub runs. The other scripts/check-*.mjs are diagnostics: they only ask when they are removed.
-const REQUIRED = /^(tests\/|scripts\/(guard|check-(bandera|punto|menu|return))\.mjs$)/;
+const REQUIRED = /^(tests\/|scripts\/(guard(-approval)?|check-(bandera|punto|menu|return))\.mjs$)/;
 const DIAGNOSTIC = /^scripts\/check-/;
 const COMMANDS = /^(test|build)(:|$)/;
 // npm runs these by itself.

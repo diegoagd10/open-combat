@@ -1,7 +1,7 @@
 import type { Box } from '../geometry';
 import { Dodge, type Side } from '../dodge';
 import { JUMP_SPEED, PLAYER_HEIGHT, canStand, jump, move, type Body } from '../physics';
-import { CHARACTERS, CROUCH_DROP, RULES, SPEEDS, SWAP, TEAMS, WEAPONS, type CharacterName, type TeamName, type Weapon, type WeaponName } from './datos';
+import { BLAST, CHARACTERS, CROUCH_DROP, RULES, SPEEDS, SWAP, TEAMS, THROW, WEAPONS, type CharacterName, type GrenadeName, type TeamName, type Weapon, type WeaponName } from './datos';
 import type { Point } from './solidos';
 
 const TURN = 14;
@@ -29,13 +29,25 @@ export interface Intent {
   dodge: Side | 0;
   reload: boolean;
   swap: boolean;
+  grenade: boolean;
 }
 
 export const still = (): Intent => ({
-  forward: 0, right: 0, sprint: false, crouch: false, aim: false, fire: false, jump: false, dodge: 0, reload: false, swap: false,
+  forward: 0, right: 0, sprint: false, crouch: false, aim: false, fire: false, jump: false, dodge: 0, reload: false, swap: false, grenade: false,
 });
 
-export type FighterEvent = 'jump' | 'land' | 'dodge' | 'reload' | 'reloadCancel' | 'swap' | 'empty';
+export type FighterEvent = 'jump' | 'land' | 'dodge' | 'reload' | 'reloadCancel' | 'swap' | 'empty' | 'toss';
+
+export interface Toss {
+  time: number;
+  aimed: boolean;
+}
+
+export interface Lob {
+  yaw: number;
+  pitch: number;
+  power: number;
+}
 
 export interface Swap {
   time: number;
@@ -74,6 +86,18 @@ export class Fighter {
   shots = 0;
   reload: number | null = null;
   swap: Swap | null = null;
+  grenade: GrenadeName | null = null;
+  grenades = 0;
+  toss: Toss | null = null;
+  lob: Lob | null = null;
+  thrown = false;
+  blastAge = Infinity;
+  blastAngle = 0;
+  blown = false;
+  blind = 0;
+  blindFor = 0;
+  blindAge = Infinity;
+  coughing = 0;
   health = RULES.health;
   calm = Infinity;
   lives = RULES.lives;
@@ -83,6 +107,8 @@ export class Fighter {
   hurtAge = Infinity;
   hurtAngle = 0;
   heard: (event: FighterEvent) => void = () => undefined;
+  private readonly launch = { x: 0, z: 0 };
+  private pinned = false;
   private wait = 0;
   private ran = false;
   private asked: Side | 0 = 0;
@@ -164,6 +190,17 @@ export class Fighter {
     return [x + dx * 0.6, y + dy * 0.6, z + dz * 0.6];
   }
 
+  get dazed(): boolean {
+    return this.blind > 0 || this.blastAge < BLAST.stun;
+  }
+
+  get hand(): Point {
+    const { x, y, z } = this.body;
+    const sin = Math.sin(this.look.yaw);
+    const cos = Math.cos(this.look.yaw);
+    return [x - sin * 0.35 - cos * 0.28, y + this.height * 0.98 - (this.crouched ? CROUCH_DROP : 0), z - cos * 0.35 + sin * 0.28];
+  }
+
   private at(share: number, ahead: number, aside: number): Point {
     const { x, y, z } = this.body;
     const sin = Math.sin(this.facing);
@@ -192,6 +229,8 @@ export class Fighter {
     this.crouched = this.sprinting = this.trigger = false;
     this.airTime = this.aim = this.wait = 0;
     this.pose.live = false;
+    this.toss = this.lob = null;
+    this.thrown = this.pinned = false;
   }
 
   revive(x: number, y: number, z: number, yaw: number): void {
@@ -199,10 +238,37 @@ export class Fighter {
     this.health = RULES.health;
     this.calm = this.shotAge = this.hurtAge = Infinity;
     this.dead = this.reload = this.swap = null;
+    this.blastAge = this.blindAge = Infinity;
+    this.blown = false;
+    this.blind = this.coughing = 0;
+    this.grenades = this.grenade ? THROW.perLife : 0;
     this.slot = 0;
     this.ammo[0] = WEAPONS[this.weapons[0]].magazine;
     this.ammo[1] = WEAPONS[this.weapons[1]].magazine;
     this.protection = RULES.protection;
+  }
+
+  arm(grenade: GrenadeName | null): void {
+    this.grenade = grenade;
+    this.grenades = grenade ? THROW.perLife : 0;
+  }
+
+  dazzle(seconds: number): void {
+    if (seconds <= this.blind) return;
+    this.blind = this.blindFor = seconds;
+    this.blindAge = 0;
+  }
+
+  blast(damage: number, angle: number, push: number): boolean {
+    this.blastAge = 0;
+    this.blastAngle = angle;
+    if (!this.hurt(damage, angle)) return false;
+    this.blown = true;
+    this.launch.x = Math.sin(angle) * push;
+    this.launch.z = Math.cos(angle) * push;
+    this.body.verticalSpeed = BLAST.lift;
+    this.body.grounded = false;
+    return true;
   }
 
   hurt(damage: number, angle: number): boolean {
@@ -213,7 +279,8 @@ export class Fighter {
     this.dead = 0;
     this.lives--;
     this.sprinting = this.trigger = false;
-    this.reload = this.swap = null;
+    this.reload = this.swap = this.toss = this.lob = null;
+    this.thrown = false;
     this.dodge.reset();
     this.body.height = PLAYER_HEIGHT;
     return true;
@@ -225,10 +292,12 @@ export class Fighter {
     this.shotAge += seconds;
     this.hurtAge += seconds;
     this.settle(seconds);
+    this.suffer(seconds);
     if (this.dead !== null) {
       this.dead += seconds;
       this.velocity.x = this.velocity.z = 0;
-      if (!this.body.grounded) move(this.body, 0, 0, seconds, solids);
+      if (!this.body.grounded) move(this.body, this.launch.x, this.launch.z, seconds, solids);
+      if (this.body.grounded) this.launch.x = this.launch.z = 0;
       return false;
     }
     this.protection = Math.max(0, this.protection - seconds);
@@ -237,6 +306,41 @@ export class Fighter {
     this.handle(seconds);
     this.walk(seconds, solids);
     return this.shoot(seconds);
+  }
+
+  private suffer(seconds: number): void {
+    this.blastAge += seconds;
+    this.blindAge += seconds;
+    this.blind = Math.max(0, this.blind - seconds);
+  }
+
+  private throwing(seconds: number): void {
+    const { intent } = this;
+    if (!intent.grenade) this.pinned = false;
+    if (!this.toss) {
+      if (!intent.grenade || this.pinned || this.grenades === 0 || this.swap) return;
+      this.pinned = true;
+      this.cancelReload();
+      this.toss = { time: 0, aimed: intent.aim };
+      this.heard('toss');
+      return;
+    }
+    const { toss } = this;
+    const before = toss.time;
+    const waiting = before <= THROW.hold;
+    if (waiting && intent.aim && !toss.aimed) {
+      this.toss = this.lob = null;
+      return;
+    }
+    toss.aimed = intent.aim;
+    toss.time += seconds;
+    if (waiting && toss.time > THROW.hold && intent.grenade) toss.time = THROW.hold;
+    if (before < THROW.release && toss.time >= THROW.release) {
+      this.grenades--;
+      this.thrown = true;
+      this.protection = 0;
+    }
+    if (toss.time >= THROW.duration) this.toss = null;
   }
 
   private settle(seconds: number): void {
@@ -249,8 +353,9 @@ export class Fighter {
 
   private handle(seconds: number): void {
     const { intent, weapon } = this;
-    const busy = this.reload !== null || this.swap !== null;
-    if (intent.swap && !this.swap) {
+    this.throwing(seconds);
+    const busy = this.reload !== null || this.swap !== null || this.toss !== null;
+    if (intent.swap && !this.swap && !this.toss) {
       this.cancelReload();
       this.swap = { time: 0, from: this.held, to: this.stored };
       this.heard('swap');
@@ -275,7 +380,7 @@ export class Fighter {
       }
       if (this.reload >= weapon.reload) this.reload = null;
     }
-    const raised = (intent.aim && !this.sprinting && this.reload === null && !this.swap && (this.human || !this.dodge.active)) as boolean;
+    const raised = (intent.aim && !this.sprinting && this.reload === null && !this.swap && !this.toss && (this.human || !this.dodge.active)) as boolean;
     this.aim = Math.min(1, Math.max(0, this.aim + (raised ? seconds : -seconds) / weapon.aimTime));
   }
 
@@ -309,7 +414,7 @@ export class Fighter {
     const loading = this.human && this.reload !== null && this.ran;
     this.ran = intent.sprint;
     this.sprinting =
-      intent.sprint && !loading && intent.forward > 0.5 && !this.crouched && !intent.aim && !this.swap && !dodge.active && moving && !this.pressed;
+      intent.sprint && !loading && intent.forward > 0.5 && !this.crouched && !intent.aim && !this.swap && !this.toss && !dodge.active && moving && !this.pressed;
     if (this.sprinting && this.reload !== null) this.cancelReload();
 
     const { x, y, z } = body;
@@ -350,8 +455,9 @@ export class Fighter {
     const speed = Math.hypot(this.velocity.x, this.velocity.z);
     const travel = speed > 0.4 ? Math.atan2(-this.velocity.x, -this.velocity.z) : (heading ?? this.facing);
     const off = heading === null ? 0 : Math.atan2(Math.sin(travel - heading), Math.cos(travel - heading));
-    if (!dodge.active || this.engaged || intent.fire) this.leaping = false;
-    const goal = this.leaping ? this.sideways(dodge.direction) : this.engaged || dodge.active || intent.fire ? look.yaw : heading === null ? travel : heading + Math.min(LEAN, Math.max(-LEAN, off));
+    const facesLook = this.engaged || intent.fire || this.toss !== null;
+    if (!dodge.active || facesLook) this.leaping = false;
+    const goal = this.leaping ? this.sideways(dodge.direction) : facesLook || dodge.active ? look.yaw : heading === null ? travel : heading + Math.min(LEAN, Math.max(-LEAN, off));
     this.facing = turnTo(this.facing, goal, 1 - Math.exp(-TURN * seconds));
 
     const at = (this.ticks++ % MEMORY) * 3;
@@ -405,6 +511,7 @@ export class Fighter {
   private pace(forward: number): [ahead: number, aside: number] {
     if (this.crouched) return [SPEEDS.crouch, SPEEDS.crouch];
     if (this.sprinting) return [SPEEDS.sprint, SPEEDS.sprint];
+    if (this.toss) return [forward > 0 ? SPEEDS.jog : SPEEDS.aimSide, SPEEDS.aimSide];
     if (this.engaged || this.intent.fire) return [forward > 0 ? SPEEDS.aimForward : SPEEDS.aimSide, SPEEDS.aimSide];
     if (this.human && this.reload !== null && this.intent.sprint) return [SPEEDS.jog, SPEEDS.jog];
     if (this.reload !== null || this.swap) return [SPEEDS.busy, SPEEDS.busy];
@@ -416,7 +523,7 @@ export class Fighter {
     this.wait = Math.max(0, this.wait - seconds);
     const pulled = intent.fire && (weapon.automatic || !this.trigger);
     // A click during the wait is kept while it stays pressed.
-    const blocked = this.sprinting || this.dodge.active || (this.swap !== null && this.swap.time < SWAP.ready);
+    const blocked = this.sprinting || this.toss !== null || this.dodge.active || (this.swap !== null && this.swap.time < SWAP.ready);
     if (!pulled) {
       this.trigger = intent.fire;
       return false;

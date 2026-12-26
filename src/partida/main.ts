@@ -12,9 +12,11 @@ import { MAP_SIZE, ZONES, buildMap } from '../zocalo';
 import { Armory } from './armas';
 import type { Fighter } from './combatiente';
 import { ShoulderCamera } from './camara';
-import { RULES, SKILLS, SWAP, TEAMS, VIEW, WEAPONS } from './datos';
+import { BLAST, GRENADES, RULES, SKILLS, SWAP, TEAMS, VIEW, WEAPONS, isGrenade } from './datos';
 import { Controls } from './entrada';
+import { Blasts } from './estallidos';
 import { Figure, Kit } from './figura';
+import { smokeAt } from './granadas';
 import { Match, TICK, type MatchEvent } from './partida';
 import { Plan } from './plano';
 import { Routes, mapSignature } from './rutas';
@@ -31,12 +33,20 @@ const CALM = 8;
 const NAMES_REACH = 70;
 const SPARKS_REACH = 60;
 const SCOPED = 0.92;
+const SHAKE = 0.5;
+const DEAF = 1.6;
+const DANGER_REACH = 8;
 
 const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const settings = readSettings();
 const choice = readChoice();
 const quality = settings.quality as Quality;
 get('layout').textContent = settings.layout;
+
+const asked = new URLSearchParams(location.search).get('granada') ?? '';
+const grenade = isGrenade(asked) ? asked : null;
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let practice = grenade !== null;
 
 const map = buildMap();
 const solidBoxes = map.boxes.filter((box) => box.solid);
@@ -51,10 +61,12 @@ const camera = new THREE.PerspectiveCamera(LENS, 1, 0.05, 400);
 const controls = new Controls(renderer.domElement, settings);
 const board = new Board();
 const plan = new Plan(solidBoxes);
-const sounds = new Soundscape(settings.volume / 100, settings.effects / 100);
+const sounds = new Soundscape(settings.volume / 100, settings.effects / 100, grenade !== null);
 const armory = new Armory();
 const particles = new Particles();
 const flashes = Array.from({ length: 6 }, (_, i) => new MuzzleFlash(particles, i === 0));
+const blasts = grenade ? new Blasts(particles, solids) : null;
+if (blasts) scene.add(blasts.root);
 scene.add(particles.root, ...flashes.map(({ root }) => root));
 
 let routes: Routes;
@@ -70,6 +82,8 @@ let overFor = 0;
 let lens = LENS;
 let counted = 0;
 let looked = 0;
+let shaken = 0;
+let deaf = 0;
 const shoulder = new ShoulderCamera(camera, solids);
 const watchLook = { yaw: 0, pitch: 0 };
 
@@ -81,9 +95,14 @@ function begin(): void {
     difficulty: choice.difficulty,
     south: choice.played % 2 === 1,
     human: true,
+    grenade,
+    practice,
   });
   figures = new Map(match.fighters.map((fighter) => [fighter, new Figure(kits[fighter.character], armory, fighter)]));
   for (const { root } of figures.values()) scene.add(root);
+  if (blasts && grenade) for (const figure of figures.values()) figure.hold(blasts.make(grenade));
+  blasts?.begin();
+  shaken = deaf = 0;
   watched = null;
   killer = '';
   clock = overFor = 0;
@@ -91,7 +110,7 @@ function begin(): void {
   counted = RULES.countdown + 1;
   controls.face(match.player.look.yaw);
   shoulder.cut();
-  board.begin(match);
+  board.begin(match, grenade);
   get('hud').hidden = false;
   sounds.muffled(false);
   sounds.heartbeat(false);
@@ -138,12 +157,32 @@ function shot(event: Extract<MatchEvent, { type: 'shot' }>): void {
   }
 }
 
+function thud(place: Point, strength: number): void {
+  const distance = camera.position.distanceTo(new THREE.Vector3(...place));
+  shaken = Math.max(shaken, strength * Math.max(0, 1 - distance / 26));
+}
+
+function burst(event: Extract<MatchEvent, { type: 'burst' }>): void {
+  const { kind, position } = event.projectile;
+  blasts!.burst(event.projectile);
+  const distance = camera.position.distanceTo(new THREE.Vector3(...position));
+  if (kind === 'pinata') {
+    sounds.at('pinata', position, 1.5, 110);
+    sounds.at('confeti', position, 0.7, 35, 0.12);
+    thud(position, 1);
+  } else if (kind === 'copal') sounds.at('copal', position, 1.1, 45);
+  else {
+    sounds.at('cempasuchil', position, 1.2, 80);
+    if (distance < 12) thud(position, 0.35);
+  }
+}
+
 function react(event: MatchEvent): void {
   const { player } = match!;
   switch (event.type) {
     case 'start':
       sounds.play('inicio');
-      board.now('Fight!', 1.4);
+      board.now(practice ? `Hold G, aim and release to throw ${GRENADES[grenade!].label}` : 'Fight!', practice ? 3.5 : 1.4);
       break;
     case 'shot': {
       shot(event);
@@ -155,8 +194,13 @@ function react(event: MatchEvent): void {
       if (event.victim === player) {
         board.ring.hit(controls.yaw - event.angle, event.damage);
         sounds.play('impacto-personaje', 0.7);
+        if (player.blastAge < 0.1) {
+          deaf = DEAF;
+          shaken = 1.3;
+          sounds.play('zumbido', 0.35);
+        }
       }
-      if (event.shooter === player && !event.down) {
+      if (event.shooter === player && event.victim !== player && !event.down) {
         board.aim.hit(event.head ? 'head' : 'body');
         sounds.play('acierto', 0.6);
       }
@@ -167,13 +211,13 @@ function react(event: MatchEvent): void {
       const { x, y, z } = victim.body;
       sounds.stopHandling(victim);
       sounds.at('muerte', [x, y + 1, z], 0.9, 45);
-      board.down(shooter, victim, WEAPONS[weapon].label);
-      if (shooter === player) {
+      board.down(shooter, victim, (isGrenade(weapon) ? GRENADES[weapon] : WEAPONS[weapon]).label);
+      if (shooter === player && victim !== player) {
         board.aim.hit('down');
         sounds.play('baja', 0.8);
       }
       if (victim === player) {
-        killer = shooter.name;
+        killer = shooter === player ? `your own ${GRENADES[grenade!].label}` : shooter.name;
         controls.release();
       } else if (victim.team === player.team) sounds.play('aliado', 0.6);
       break;
@@ -192,6 +236,29 @@ function react(event: MatchEvent): void {
       if (player.lives === 1) sounds.play('ultima', 0.9, 0.6);
       break;
     }
+    case 'throw':
+      blasts!.thrown(event.projectile, figures);
+      sounds.at('lanzar', event.projectile.position, 0.8, 25);
+      break;
+    case 'bounce':
+      sounds.at('rebote', event.projectile.position, Math.min(0.9, event.speed / 9), 30);
+      break;
+    case 'beep':
+      if (event.projectile.kind === 'pinata') sounds.at('mecha', event.projectile.position, 0.55, 28);
+      break;
+    case 'burst':
+      burst(event);
+      break;
+    case 'dazzled':
+      if (event.victim === player) {
+        board.dazzle(event.seconds, calm.matches);
+        deaf = Math.max(deaf, event.seconds * 0.6);
+        sounds.play('zumbido', 0.5);
+      } else if (event.shooter === player) {
+        board.aim.hit('body');
+        sounds.play('acierto', 0.6);
+      }
+      break;
     case 'lastStand':
       sounds.play('ultima', 0.8);
       if (event.fighter.team === player.team) {
@@ -213,6 +280,9 @@ function react(event: MatchEvent): void {
       sounds.handling(event.fighter, HANDLING[event.type](event.fighter));
       break;
     case 'reloadCancel':
+      sounds.stopHandling(event.fighter);
+      break;
+    case 'toss':
       sounds.stopHandling(event.fighter);
       break;
     default: {
@@ -304,6 +374,29 @@ function placeCamera(seconds: number): void {
   }
 }
 
+function shake(seconds: number): void {
+  shaken = Math.max(0, shaken - seconds / SHAKE);
+  if (!shaken || calm.matches) return;
+  const force = shaken ** 2 * 0.045;
+  camera.rotation.x += Math.sin(clock * 71) * force;
+  camera.rotation.y += Math.sin(clock * 59 + 1) * force * 0.7;
+  camera.rotation.z += Math.sin(clock * 47 + 2) * force * 0.6;
+}
+
+function dangers(): void {
+  const { player, projectiles } = match!;
+  let nearest: { angle: number; distance: number } | null = null;
+  for (const { kind, position, owner } of projectiles) {
+    if (kind !== 'pinata' || (owner.team === player.team && owner !== player)) continue;
+    const dx = position[0] - player.body.x;
+    const dz = position[2] - player.body.z;
+    const distance = Math.hypot(dx, position[1] - player.body.y, dz);
+    if (distance > DANGER_REACH || (nearest && distance > nearest.distance)) continue;
+    nearest = { angle: controls.yaw - Math.atan2(-dx, -dz), distance };
+  }
+  board.danger(player.alive ? nearest : null, BLAST.reach);
+}
+
 function showNames(): void {
   const { player } = match!;
   const spot = new THREE.Vector3();
@@ -361,7 +454,7 @@ function mood(): void {
   const { player, phase } = match!;
   if (phase === 'over') return;
   const waiting = !player.alive && player.dead! > FALL_VIEW;
-  sounds.muffled(waiting);
+  sounds.muffled(waiting || deaf > 0);
   sounds.heartbeat(player.alive && player.health < RULES.lowHealth);
   if (waiting && player.lives > 0) {
     sounds.music('espera');
@@ -392,8 +485,17 @@ function frame(seconds: number): void {
       const distance = figure.root.position.distanceTo(camera.position);
       figure.detail(distance < reach, distance < reach / 3);
       if (fighter.alive || fighter.dead! < 1) sounds.walk(fighter);
+      if (blasts && fighter.alive) sounds.cough(fighter, figure.coughing);
     }
     placeCamera(seconds);
+    if (blasts) {
+      deaf = Math.max(0, deaf - seconds);
+      blasts.aim(match.player);
+      blasts.update(match, seconds, rest / TICK, camera.position);
+      dangers();
+      board.haze(smokeAt(match.clouds, camera.position.toArray() as Point));
+      shake(seconds);
+    }
     for (const flash of flashes) flash.update(seconds);
     particles.update(seconds, renderer.domElement.height);
     sounds.listen(camera);
@@ -411,10 +513,20 @@ function frame(seconds: number): void {
     plan.update(match.player, match.team(match.player.team));
     const score = get('score');
     if (score.hidden === controls.score) score.hidden = !controls.score;
+    if (practice && controls.readAsk()) askForGrenade();
     if (controls.score) score.replaceChildren(board.table(match));
     if (match.phase === 'over' && (overFor += seconds) > RESULTS_WAIT) results();
   }
   world.update(camera.position, scoped() ? 3 : 1, seconds);
+}
+
+function askForGrenade(): void {
+  const { player, brains, projectiles } = match!;
+  if (!player.alive || projectiles.length) return;
+  const { x, y, z } = player.body;
+  const near = [...brains].filter(([{ alive, dazed }]) => alive && !dazed);
+  near.sort(([a], [b]) => Math.hypot(b.body.x - x, b.body.z - z) - Math.hypot(a.body.x - x, a.body.z - z));
+  if (!near.some(([, brain]) => brain.lobAt([x, y + 0.1, z]))) board.notice('No rival has a clear throw at you', 1.5);
 }
 
 function panel(kicker: string, title: string, text: string, button: string, help: boolean): void {
@@ -423,6 +535,7 @@ function panel(kicker: string, title: string, text: string, button: string, help
   get('text').textContent = text;
   get('go').textContent = button;
   get('go').hidden = false;
+  get('other').hidden = !grenade || running || match !== null;
   get('help').hidden = !help;
   get('panel').hidden = false;
   get('go').focus();
@@ -450,10 +563,10 @@ function results(): void {
   get('results').hidden = false;
   get('hud').hidden = get('score').hidden = true;
   match = null;
-  panel('MATCH OVER', title, text, 'Play again', false);
+  panel('MATCH OVER', title, text, grenade ? 'Practice' : 'Play again', false);
 }
 
-get('go').addEventListener('click', () => {
+function play(): void {
   if (!match) begin();
   get('panel').hidden = true;
   running = true;
@@ -461,6 +574,14 @@ get('go').addEventListener('click', () => {
   sounds.resume();
   controls.start();
   enterFullscreen();
+}
+get('go').addEventListener('click', () => {
+  if (grenade && !match) practice = true;
+  play();
+});
+get('other').addEventListener('click', () => {
+  practice = false;
+  play();
 });
 controls.onPause = pause;
 
@@ -476,7 +597,7 @@ resize();
 
 async function load(): Promise<void> {
   const progress = get<HTMLProgressElement>('progress');
-  progress.max = World.fileCount(map) + Armory.files + Soundscape.files + 2;
+  progress.max = World.fileCount(map) + Armory.files + sounds.files + (blasts ? 3 : 2);
   const done = () => {
     progress.value++;
   };
@@ -489,6 +610,7 @@ async function load(): Promise<void> {
     armory.load(loader, done),
     world.load(loader, done),
     sounds.load(done),
+    blasts?.load(loader, done),
   ]);
   kits = { luz, patron };
   const saved = Routes.decode(data);
@@ -505,6 +627,20 @@ async function load(): Promise<void> {
   const { team, difficulty, weapons } = choice;
   const pair = weapons.map((name) => WEAPONS[name].label).join(' and ');
   panel('4 VS 4 MATCH', 'Zócalo', `You play for ${TEAMS[team].label} with ${pair}. Difficulty: ${SKILLS[difficulty].label.toLowerCase()}. Everyone has two lives.`, 'Start', true);
+  if (grenade) {
+    const { label, role } = GRENADES[grenade];
+    document.title = `Open Combat · ${label}`;
+    get<HTMLAnchorElement>('back').href = './granadas.html';
+    get('back').textContent = 'Other grenades';
+    get('throwing').hidden = false;
+    panel(
+      `GRENADE PROTOTYPE · ${role.toUpperCase()}`,
+      label,
+      `Practice: endless grenades and four rivals who react but do not shoot. Press T and one of them throws a ${label} at you. Match: 4 vs 4, two grenades per life, and the bots throw them too.`,
+      'Practice',
+      true,
+    );
+  }
   automatic = true;
   document.body.dataset.ready = 'true';
 }
@@ -534,6 +670,8 @@ if (new URLSearchParams(location.search).has('prueba')) {
       camera,
       controls,
       renderer,
+      sounds,
+      board,
       figures: () => figures,
       manual: () => (automatic = false),
       frame,

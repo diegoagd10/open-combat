@@ -1,11 +1,12 @@
 import type { Side } from '../dodge';
 import { still, type Fighter } from './combatiente';
-import { PATROL, SENSES, WEAPONS } from './datos';
+import { BLAST, GRENADES, PATROL, SENSES, WEAPONS } from './datos';
+import { solveLob, type Projectile } from './granadas';
 import type { Match } from './partida';
 import type { Path } from './rutas';
 import type { Point } from './solidos';
 
-type State = 'patrol' | 'search' | 'attack' | 'cover';
+type State = 'patrol' | 'search' | 'attack' | 'cover' | 'flee';
 
 const LOOK_EVERY = 0.1;
 const SEARCH_TIME = 8;
@@ -24,6 +25,12 @@ const SNAGGED = 0.4;
 // Seconds without advancing along the route before giving up shortcuts, and points it continues that way.
 const STALLED = 1.5;
 const CAREFUL = 8;
+const FLEE_REACH = 7;
+const LOB_EVERY = 0.6;
+const LOB_WAIT = 11;
+const LOB_NEAR = 7;
+const LOB_FAR = 21;
+const LOB_MISS = { pinata: 2.2, copal: 3, cempasuchil: 4 };
 const HALF_SIGHT = (SENSES.angle / 2) * (Math.PI / 180);
 const RADIANS = Math.PI / 180;
 
@@ -57,6 +64,12 @@ export class Brain {
   private dodgeIn = 0;
   private crouching = false;
   private lineClear = false;
+  private fled = -1;
+  private fear: { projectile: Projectile; since: number } | null = null;
+  private lobIn = 2;
+  private lobbed = -Infinity;
+  private wander: Side = 1;
+  private asking = false;
 
   constructor(
     private readonly self: Fighter,
@@ -75,11 +88,13 @@ export class Brain {
     this.covered = -Infinity;
     this.pending = false;
     this.anchorAge = this.frozen = 0;
+    this.fear = null;
+    this.lobIn = 1 + this.index * 0.4;
   }
 
   hear(source: Fighter): void {
     this.match.contact[this.self.team] = this.match.time;
-    if (this.state === 'attack' || this.state === 'cover') return;
+    if (this.state === 'attack' || this.state === 'cover' || this.state === 'flee') return;
     this.last = [source.body.x, source.body.y, source.body.z];
     this.enter('search');
   }
@@ -92,12 +107,26 @@ export class Brain {
     if (this.dodgeIn <= 0 && match.random() < 0.45) this.dodgeIn = 0.1 + match.random() * 0.2;
   }
 
+  dazzled(): void {
+    this.target = this.path = null;
+    this.seenFor = 0;
+    this.unseen = Infinity;
+    this.wander = this.match.random() < 0.5 ? -1 : 1;
+    this.match.release(this.self);
+    this.enter(this.last ? 'search' : 'patrol');
+  }
+
   think(seconds: number): void {
     const { self } = this;
     this.clock += seconds;
     this.stateTime += seconds;
     this.unseen += seconds;
     const intent = (self.intent = still());
+    if (this.match.setup.grenade && this.endure(seconds)) return;
+    if (this.match.setup.practice) {
+      this.drill(seconds);
+      return;
+    }
     if ((this.lookIn -= seconds) <= 0) {
       this.lookIn += LOOK_EVERY;
       this.perceive();
@@ -117,6 +146,155 @@ export class Brain {
     }
     if (this.dodgeIn < 0) this.dodgeIn = Math.min(0, this.dodgeIn + seconds / 3);
     this.unstick(seconds);
+  }
+
+  private endure(seconds: number): boolean {
+    const { self, match } = this;
+    if (self.blastAge < BLAST.stun) return true;
+    if (self.lob && !self.toss) {
+      if (this.asking) {
+        this.asking = false;
+        self.intent.grenade = true;
+        return true;
+      }
+      self.lob = null;
+    }
+    if (self.blind > 0) {
+      if (self.blind > 0.6 && this.gap((-this.wander * Math.PI) / 2, 0.8)) self.intent.right = this.wander * 0.5;
+      return true;
+    }
+    this.watchGround();
+    if (this.state === 'flee') {
+      const live = this.fear && match.projectiles.includes(this.fear.projectile);
+      if (!live || this.stateTime > 4) {
+        this.fear = null;
+        this.enter(this.last ? 'search' : 'patrol');
+        return false;
+      }
+      if (this.path) {
+        this.follow(true);
+        self.intent.sprint = Math.abs(self.intent.right) < 0.5;
+      } else if (!this.pending) self.intent.crouch = true;
+      return true;
+    }
+    if (self.toss) {
+      const { lob } = self;
+      if (lob) this.turn(lob.yaw, lob.pitch, seconds, 12);
+      return true;
+    }
+    if (!match.setup.practice) this.considerLob(seconds);
+    return Boolean(self.lob);
+  }
+
+  private watchGround(): void {
+    const { self, match } = this;
+    if (this.state === 'flee' || self.toss) return;
+    const danger = match.projectiles.find(({ id, kind, owner, position }) => {
+      if (kind !== 'pinata' || id === this.fled || (owner.team === self.team && owner !== self)) return false;
+      const { x, y, z } = self.body;
+      return Math.hypot(position[0] - x, position[2] - z) < FLEE_REACH && Math.abs(position[1] - y) < 3 && match.sees(position, self.eye);
+    });
+    if (!danger) {
+      this.fear = null;
+      return;
+    }
+    if (this.fear?.projectile !== danger) this.fear = { projectile: danger, since: this.clock };
+    if (this.clock - this.fear.since < match.skill.reaction + 0.25) return;
+    this.fled = danger.id;
+    this.flee(danger);
+  }
+
+  private flee({ position }: Projectile): void {
+    const { self, match } = this;
+    const { routes, solids } = match;
+    const { x, y, z } = self.body;
+    const away = Math.atan2(z - position[2], x - position[0]);
+    let best = -1;
+    let most = -Infinity;
+    for (let i = 0; i < 15; i++) {
+      const turn = away + ((i % 2 ? 1 : -1) * Math.ceil(i / 2) * Math.PI) / 9;
+      for (const reach of [3, 6]) {
+        const node = routes.nearest(x + Math.cos(turn) * reach, y, z + Math.sin(turn) * reach, 1);
+        if (node < 0 || Math.abs(routes.y[node] - y) > 1) continue;
+        const place: Point = [routes.x[node], routes.y[node] + 1, routes.z[node]];
+        const safe = !solids.clear([position[0], position[1] + 0.2, position[2]], place);
+        const score = Math.min(8, Math.hypot(place[0] - position[0], place[2] - position[2])) + (safe ? 5 : 0) - Math.hypot(place[0] - x, place[2] - z) * 0.4;
+        if (score <= most) continue;
+        most = score;
+        best = node;
+      }
+    }
+    this.enter('flee');
+    if (best >= 0) this.goNode(best);
+  }
+
+  private considerLob(seconds: number): void {
+    const { self, match, target, last } = this;
+    if ((this.lobIn -= seconds) > 0) return;
+    this.lobIn = LOB_EVERY;
+    const { grenade } = self;
+    if (!grenade || !self.grenades || self.swap || !self.body.grounded || !last || !target?.alive) return;
+    if (this.clock - this.lobbed < LOB_WAIT || self.coughing > 0) return;
+    const away = Math.hypot(last[0] - self.body.x, last[2] - self.body.z);
+    if (away < LOB_NEAR || away > LOB_FAR) return;
+    const hidden = this.unseen > 0.5 && this.unseen < 5;
+    const wants = {
+      pinata: hidden ? 0.8 : away > 9 ? 0.12 : 0,
+      copal: self.health < 60 ? 0.8 : self.reload !== null ? 0.4 : 0.05,
+      cempasuchil: hidden ? 0.6 : 0.18,
+    }[grenade];
+    if (match.random() > wants) return;
+    const share = grenade === 'copal' ? 0.6 : 1;
+    this.lobAt([self.body.x + (last[0] - self.body.x) * share, last[1] + 0.1, self.body.z + (last[2] - self.body.z) * share]);
+  }
+
+  lobAt(target: Point): boolean {
+    const { self, match } = this;
+    const { grenade } = self;
+    if (!grenade || self.toss || !self.alive) return false;
+    const yaw = Math.atan2(-(target[0] - self.body.x), -(target[2] - self.body.z));
+    const before = self.look.yaw;
+    self.look.yaw = yaw;
+    const from = self.hand;
+    self.look.yaw = before;
+    if (!match.solids.clear(self.eye, from)) return false;
+    const { pitch, power, miss } = solveLob(from, target, GRENADES[grenade].fuse, match.solids);
+    if (miss > LOB_MISS[grenade]) return false;
+    self.lob = { yaw: Math.atan2(-(target[0] - from[0]), -(target[2] - from[2])), pitch, power };
+    self.intent.grenade = this.asking = true;
+    this.lobbed = this.clock;
+    this.path = null;
+    return true;
+  }
+
+  private drill(seconds: number): void {
+    const { self, match } = this;
+    const { player } = match;
+    const [x, z] = match.home(self);
+    const sees = player.alive && match.sees(self.eye, player.chest);
+    if (sees) {
+      this.last = [player.body.x, player.body.y, player.body.z];
+      this.unseen = 0;
+    }
+    const strayed = Math.hypot(self.body.x - x, self.body.z - z);
+    if (this.path) {
+      this.follow(false);
+      return;
+    }
+    if (strayed > 2.6 && !this.pending) {
+      this.go([x, self.body.y, z]);
+      return;
+    }
+    const sweep = sees ? 0 : Math.sin(this.clock * 1.3 + this.index) * 0.7;
+    const facing = this.last ?? [x, 0, z + 10];
+    this.turn(Math.atan2(-(facing[0] - self.body.x), -(facing[2] - self.body.z)) + sweep, 0, seconds, sees ? 7 : 3);
+    self.intent.aim = sees && this.index % 2 === 0;
+    if (this.index % 2 === 0) return;
+    if ((this.strafeIn -= seconds) <= 0) {
+      this.strafeIn = 1.2 + match.random();
+      this.strafe = this.strafe === 1 ? -1 : 1;
+    }
+    if (this.strafe && this.room(this.strafe, 1)) self.intent.right = this.strafe;
   }
 
   private enter(state: State): void {
@@ -139,7 +317,7 @@ export class Brain {
       if (distance > SENSES.sight) continue;
       const known = other === this.target && this.unseen < 1;
       if (!known && distance > 1.5 && Math.abs(wrap(Math.atan2(-dx, -dz) - self.look.yaw)) > HALF_SIGHT) continue;
-      if (!match.solids.clear(eye, other.head) && !match.solids.clear(eye, other.chest)) continue;
+      if (!match.sees(eye, other.head) && !match.sees(eye, other.chest)) continue;
       const score = distance * (other === this.target ? 0.7 : 1);
       if (score < least) {
         least = score;

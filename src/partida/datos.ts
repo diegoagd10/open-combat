@@ -1,6 +1,7 @@
 import type { Point } from './solidos';
 
 export type WeaponName = 'colibri' | 'jaguar' | 'garza';
+export type GrenadeName = 'pinata' | 'copal' | 'cempasuchil';
 export type TeamName = 'red' | 'serpiente';
 export type CharacterName = 'luz' | 'patron';
 export type Difficulty = 'Fácil' | 'Normal' | 'Difícil';
@@ -78,6 +79,32 @@ export const WEAPONS: Record<WeaponName, Weapon> = {
 };
 
 export const SWAP = { duration: 2.1, change: 0.6, ready: 1.5 };
+
+export const GRENADES: Record<GrenadeName, { label: string; role: string; fuse: number; color: number }> = {
+  pinata: { label: 'Piñata', role: 'Explosive', fuse: 3, color: 0xff2f8e },
+  copal: { label: 'Copal', role: 'Smoke', fuse: 1.6, color: 0xc9a7ff },
+  cempasuchil: { label: 'Cempasúchil', role: 'Flash', fuse: 1.5, color: 0xffa21f },
+};
+
+export const isGrenade = (name: string): name is GrenadeName => name in GRENADES;
+
+export const THROW = {
+  perLife: 2,
+  speed: 16,
+  lift: 13,
+  gravity: 14,
+  bounce: 0.42,
+  grip: 0.72,
+  radius: 0.08,
+  grab: 0.2,
+  hold: 0.47,
+  release: 0.62,
+  duration: 1.18,
+};
+export const BLAST = { lethal: 1.5, reach: 5.5, strongest: 85, weakest: 12, stun: 0.8, reaction: 1.2, push: 4.5, lift: 3.6, heard: 60 };
+export const SMOKE = { radius: 4.3, height: 1.2, grow: 1.1, lasts: 8, fade: 1.6, thickness: 1.8 };
+export const DAZZLE = { reach: 11, longest: 2.8, least: 0.5, behind: 0.2 };
+export const PRACTICE = { respawnWait: 3, rivals: [[92.5, 113], [98.5, 111], [95, 107], [102, 114]], player: [96, 125] } as const;
 
 export const RULES = {
   size: 4,

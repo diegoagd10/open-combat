@@ -5,7 +5,7 @@ import { DODGE, dodgeProgress } from '../dodge';
 import { GRAVITY, JUMP_SPEED } from '../physics';
 import { Stand, type Armory, type Gun } from './armas';
 import type { Fighter } from './combatiente';
-import { CHARACTERS, RULES, SPEEDS, TEAMS, type CharacterName, type WeaponName } from './datos';
+import { BLAST, CHARACTERS, RULES, SPEEDS, TEAMS, THROW, type CharacterName, type WeaponName } from './datos';
 import type { Point } from './solidos';
 
 const FILES = import.meta.glob<string>('../../art/modelos/juego/{luz,patron}.glb', { query: '?url', import: 'default', eager: true });
@@ -23,6 +23,11 @@ const LOOK_UP = 50 * THREE.MathUtils.DEG2RAD;
 const LOOK_DOWN = 40 * THREE.MathUtils.DEG2RAD;
 const TWIST = 60 * THREE.MathUtils.DEG2RAD;
 const FLINCH = 0.3;
+const BLAST_FELT = 0.45;
+const BLIND_HOLD = [0.5, 1.7] as const;
+const BLIND_LENGTH = 2.8;
+const COUGH_AFTER = 0.35;
+const PALM = new THREE.Vector3(0, 0.09, 0.05);
 const RISE = 1.9;
 
 const SUFFIX: Record<WeaponName, string> = { colibri: '', jaguar: 'Jaguar', garza: 'Garza' };
@@ -316,12 +321,16 @@ export class Figure {
   private readonly mixer: THREE.AnimationMixer;
   private readonly legs: Layer;
   private readonly torso: Layer;
-  private readonly bones: Record<'hips' | 'spine' | 'spine1' | 'spine2' | 'neck' | 'head' | 'top' | 'hand', THREE.Object3D>;
+  private readonly bones: Record<'hips' | 'spine' | 'spine1' | 'spine2' | 'neck' | 'head' | 'top' | 'hand' | 'leftHand', THREE.Object3D>;
   private readonly near: THREE.Object3D[] = [];
   private readonly far: THREE.Object3D[] = [];
   private readonly stand: Stand;
   private readonly glow: THREE.SkinnedMesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
   private readonly loose: Loose[] = [];
+  private held: THREE.Object3D | null = null;
+  private gesture: { name: string; time: number } | null = null;
+  private coughTime = 0;
+  private coughLeft = 0;
   private phase = 0;
   private raise = 0;
   private smoothY = NaN;
@@ -348,7 +357,7 @@ export class Figure {
     const bone = (name: string) => this.model.getObjectByName(`mixamorig${name}`)!;
     this.bones = {
       hips: bone('Hips'), spine: bone('Spine'), spine1: bone('Spine1'), spine2: bone('Spine2'),
-      neck: bone('Neck'), head: bone('Head'), top: bone('HeadTop_End'), hand: bone('RightHand'),
+      neck: bone('Neck'), head: bone('Head'), top: bone('HeadTop_End'), hand: bone('RightHand'), leftHand: bone('LeftHand'),
     };
     this.back = [this.bones.spine, this.bones.spine1, this.bones.spine2].map((bone) => ({ bone, mixed: bone.quaternion.clone() }));
     let distant: THREE.SkinnedMesh | undefined;
@@ -395,6 +404,22 @@ export class Figure {
     for (const gun of Object.values(this.guns)) gun.detail(gunsNear);
   }
 
+  hold(grenade: THREE.Object3D): void {
+    this.held = grenade;
+    grenade.visible = false;
+    grenade.scale.multiplyScalar(1 / this.kit.height);
+    this.bones.leftHand.add(grenade);
+    grenade.position.copy(PALM).divideScalar(this.kit.height);
+  }
+
+  get coughing(): boolean {
+    return this.gesture?.name === 'Toser';
+  }
+
+  release(out: THREE.Vector3): THREE.Vector3 {
+    return this.held!.getWorldPosition(out);
+  }
+
   finish(won: boolean): void {
     this.ending = won ? 'Victoria' : 'Derrota';
     this.endTime = 0;
@@ -420,6 +445,9 @@ export class Figure {
     root.visible = fighter.dead === null || (fighter.dead < RULES.bodyStays && fighter.dead >= 0);
 
     const speed = Math.hypot(fighter.velocity.x, fighter.velocity.z);
+    this.gesture = this.express(seconds);
+    const grip = fighter.toss?.time ?? 0;
+    if (this.held) this.held.visible = fighter.alive && grip > THROW.grab && grip < THROW.release;
     this.moveLegs(seconds, speed);
     this.moveTorso(seconds);
     this.legs.keepPace(this.phase);
@@ -439,11 +467,39 @@ export class Figure {
     this.glow.material.opacity = shine * 0.35;
   }
 
+  private express(seconds: number): { name: string; time: number } | null {
+    const { fighter } = this;
+    const { toss, blastAge, blind, blindAge, blindFor, coughing } = fighter;
+    this.coughLeft = coughing > COUGH_AFTER ? 0.5 : Math.max(0, this.coughLeft - seconds);
+    this.coughTime = this.coughLeft > 0 ? (this.coughTime + seconds) % 2.4 : 0;
+    if (!fighter.alive || !fighter.grenade || this.ending || fighter.dodge.active) return null;
+    if (toss) return { name: 'LanzarGranada', time: toss.time };
+    const { fire, aim } = fighter.intent;
+    const busy = fighter.human && (fire || aim || fighter.shotAge < 0.6 || fighter.reload !== null || fighter.swap !== null);
+    if (blastAge < BLAST.reaction && !(busy && blastAge > BLAST_FELT)) {
+      const front = Math.cos(fighter.blastAngle - fighter.facing) > 0;
+      return { name: front ? 'ExplosionFrente' : 'ExplosionEspalda', time: blastAge };
+    }
+    if (busy) return null;
+    const [from, to] = BLIND_HOLD;
+    const leaving = BLIND_LENGTH - to;
+    if (blindAge < blindFor + leaving * 0.5) {
+      const left = blindFor + leaving * 0.5 - blindAge;
+      const time = left < leaving ? BLIND_LENGTH - left : blindAge < from ? blindAge : from + ((blindAge - from) % (to - from));
+      return { name: 'Cegado', time };
+    }
+    return blind <= 0 && this.coughLeft > 0 ? { name: 'Toser', time: this.coughTime } : null;
+  }
+
   private moveLegs(seconds: number, speed: number): void {
     const { fighter, legs } = this;
     const { body, velocity, facing } = fighter;
     if (fighter.dead !== null) {
       const behind = Math.cos(fighter.hurtAngle - facing) < -0.4;
+      if (fighter.blown && !behind) {
+        legs.play('MorirExplosion', fighter.dead, seconds, 0.08);
+        return;
+      }
       legs.play(behind && this.kit.has('CaerAdelante') ? 'CaerAdelante' : legs.current.startsWith('Caer') ? legs.current : 'Morir', fighter.dead, seconds, 0.1);
       return;
     }
@@ -452,7 +508,7 @@ export class Figure {
       legs.play(this.ending, this.endTime, seconds, 0.3);
       return;
     }
-    this.risen = speed > 0.35 || !body.grounded || fighter.intent.aim || fighter.intent.fire || fighter.swap ? Infinity : this.risen + seconds;
+    this.risen = speed > 0.35 || !body.grounded || fighter.intent.aim || fighter.intent.fire || fighter.swap || this.gesture ? Infinity : this.risen + seconds;
     if (this.rising) {
       legs.play('Aparecer', this.risen, seconds, 0.1);
       return;
@@ -475,7 +531,8 @@ export class Figure {
     }
     if (speed < 0.35) {
       this.phase = 0;
-      if (this.landed < 0.6 && !fighter.crouched) legs.play('Saltar', TAKEOFF + AIRBORNE + this.landed, seconds, 0.08);
+      if (this.gesture && !fighter.crouched) legs.play(this.gesture.name, this.gesture.time, seconds, 0.12);
+      else if (this.landed < 0.6 && !fighter.crouched) legs.play('Saltar', TAKEOFF + AIRBORNE + this.landed, seconds, 0.08);
       else if (fighter.crouched) legs.play('Agacharse', CROUCHED_AT, seconds, 0.2);
       else if (this.kit.has('Reposo')) legs.play('Reposo', this.rest(seconds), seconds, 0.2);
       else legs.play('Apuntar', 0, seconds, 0.2);
@@ -513,11 +570,15 @@ export class Figure {
   private moveTorso(seconds: number): void {
     const { fighter, torso, legs } = this;
     const { held, swap, reload } = fighter;
-    const raised = fighter.engaged || fighter.intent.fire;
+    const raised = (fighter.engaged || fighter.intent.fire) && !this.gesture;
     this.raise = THREE.MathUtils.clamp(this.raise + (raised ? seconds / 0.16 : -seconds / 0.3), 0, 1);
     if (!fighter.alive || (fighter.dodge.active && !this.steady) || this.rising || (this.ending && this.kit.has(this.ending))) {
       const time = fighter.dead ?? (this.ending ? this.endTime : this.rising ? this.risen : fighter.dodge.elapsed);
       torso.play(legs.current, time, seconds, fighter.alive ? 0.08 : 0.1);
+      return;
+    }
+    if (this.gesture) {
+      torso.play(this.gesture.name, this.gesture.time, seconds, 0.12);
       return;
     }
     const aim = `Apuntar${SUFFIX[held]}`;
@@ -538,7 +599,7 @@ export class Figure {
     const { hips, spine, spine1, spine2 } = this.bones;
     this.clock += seconds;
     this.pushed += seconds;
-    if (fighter.hurtAge < seconds * 1.5 && this.pushed > 1) {
+    if (fighter.hurtAge < seconds * 1.5 && this.pushed > 1 && fighter.blastAge > 0.1) {
       this.pushed = 0;
       this.pushedFrom = fighter.hurtAngle - fighter.facing;
     }
@@ -600,6 +661,7 @@ export class Figure {
       return;
     }
     const { fighter } = this;
+    const force = fighter.blown ? 2.2 : 1;
     for (const [i, name] of ([fighter.held, fighter.stored] as const).entries()) {
       const gun = this.guns[name];
       const { matrixWorld } = gun.root;
@@ -608,7 +670,7 @@ export class Figure {
       this.root.add(gun.root);
       gun.setLoad(null);
       const turn = Math.random() * Math.PI * 2;
-      this.loose.push({ gun, speed: new THREE.Vector3(Math.cos(turn) * 0.7, i ? 0.4 : 1.3, Math.sin(turn) * 0.7), spin: 5 });
+      this.loose.push({ gun, speed: new THREE.Vector3(Math.cos(turn) * 0.7 * force, (i ? 0.4 : 1.3) * force, Math.sin(turn) * 0.7 * force), spin: 5 });
     }
   }
 

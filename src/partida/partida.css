@@ -11,7 +11,7 @@ body {
 }
 canvas { display: block }
 p { margin: 0 }
-#damage,#names,#hud,#scope { position: fixed; inset: 0; pointer-events: none; overflow: hidden }
+#damage,#names,#hud,#scope,#haze,#dazzle { position: fixed; inset: 0; pointer-events: none; overflow: hidden }
 #hud { text-shadow: 0 1px 4px #000c }
 #aim { position: absolute; left: 50%; top: 50% }
 #aim .cross { transition: scale .08s }
@@ -58,6 +58,52 @@ p { margin: 0 }
 #gun b { font-size: 18px }
 #ammo { font: bold 40px/1 monospace }
 #gun.low #ammo,#gun.low p { color: #ffb84d }
+#haze {
+  opacity: 0;
+  background: radial-gradient(circle at 42% 38%,#8f82b8,#5b5080 45%,#2d2547 100%);
+}
+#dazzle {
+  opacity: 0;
+  background: radial-gradient(circle at 50% 45%,#fffdf4 0 34%,#ffedbd 62%,#ffbe55 100%);
+}
+#grenade {
+  position: absolute;
+  right: 190px;
+  bottom: 22px;
+  display: grid;
+  grid-template-columns: 38px auto;
+  align-items: center;
+  column-gap: 10px;
+}
+#grenade svg { grid-row: 1 / 3; width: 38px; height: 38px; fill: none; stroke: var(--kind); stroke-width: 2; stroke-linejoin: round; filter: drop-shadow(0 0 6px var(--kind)) }
+#grenade b { font-size: 14px }
+#grenade output { font: bold 26px/1 monospace }
+#grenade small { grid-column: 1 / -1; color: #c7d3e4; white-space: nowrap; text-align: right }
+#grenade.none { opacity: .45 }
+#danger {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  color: #ffb84d;
+  font: bold 13px monospace;
+}
+#danger.close { color: #ff4a5c }
+#danger i {
+  position: absolute;
+  left: -17px;
+  top: -17px;
+  border: 17px solid transparent;
+  border-top: 0;
+  border-bottom: 15px solid currentcolor;
+  transform: translateY(8px) rotate(var(--turn)) translateY(-128px);
+  filter: drop-shadow(0 0 4px #000);
+}
+#danger b,#danger span { position: absolute; translate: -50% -50%; white-space: nowrap; text-shadow: 0 1px 4px #000 }
+#danger b { font-size: 26px; transform: translate(calc(98px * sin(var(--turn))),calc(-98px * cos(var(--turn)))) }
+#danger span { transform: translate(calc(70px * sin(var(--turn))),calc(-70px * cos(var(--turn)))) }
+#throwing { max-width: 720px; color: var(--cyan); font-size: 15px }
 #notice {
   position: absolute;
   top: 21%;
@@ -126,6 +172,7 @@ progress { width: min(420px,84vw); accent-color: var(--cyan) }
   letter-spacing: .05em;
   cursor: pointer;
 }
+#panel #other { background: #12324a; color: inherit; border-color: var(--cyan) }
 #panel button { background: var(--cyan); border-color: white; color: #06101a }
 #panel a:hover,#panel a:focus { background: var(--cyan); color: #06101a }
 :focus-visible { outline: 2px solid white; outline-offset: 2px }

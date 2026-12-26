@@ -1,6 +1,6 @@
 import { Aim, DamageRing } from '../efectos/pantalla';
 import type { Fighter } from './combatiente';
-import { RULES, TEAMS, WEAPONS, type TeamName } from './datos';
+import { GRENADES, RULES, TEAMS, THROW, WEAPONS, type GrenadeName, type TeamName } from './datos';
 import type { Match } from './partida';
 
 const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -23,6 +23,12 @@ function item(tag: string, text: string, className = ''): HTMLElement {
   return element;
 }
 
+const ICONS: Record<GrenadeName, string> = {
+  pinata: '<path d="M16 1l4 9 10-3-6 9 6 9-10-3-4 9-4-9-10 3 6-9-6-9 10 3z"/><circle cx="16" cy="16" r="4"/>',
+  copal: '<path d="M6 14h20c0 6-4 9-7 10l3 6H10l3-6c-3-1-7-4-7-10z"/><path d="M12 11c-3-4 3-5 0-9M20 11c-3-4 3-5 0-9"/>',
+  cempasuchil: '<circle cx="16" cy="16" r="4"/><path d="M16 12c-5-4-4-9 0-10 4 1 5 6 0 10zM16 20c-5 4-4 9 0 10 4-1 5-6 0-10zM12 16c-4-5-9-4-10 0 1 4 6 5 10 0zM20 16c4-5 9-4 10 0-1 4-6 5-10 0zM13 13C7 13 4 9 6 6c3-2 7 1 7 7zM19 13c6 0 9-4 7-7-3-2-7 1-7 7zM13 19c-6 0-9 4-7 7 3 2 7-1 7-7zM19 19c6 0 9 4 7 7-3 2-7-1-7-7z"/>',
+};
+
 export const livesLeft = (count: number) => (count === 1 ? '1 life left' : `${count} lives left`);
 
 export class Board {
@@ -32,9 +38,21 @@ export class Board {
   private readonly labels = new Map<Fighter, HTMLElement>();
   private notices: { text: string; seconds: number }[] = [];
   private noticeLeft = 0;
+  private respawnWait = RULES.respawnWait;
 
-  begin(match: Match): void {
+  begin(match: Match, grenade: GrenadeName | null = null): void {
+    get('dazzle').getAnimations().forEach((animation) => animation.cancel());
+    this.haze(0);
+    this.danger(null, 1);
+    show('grenade', grenade !== null);
+    if (grenade) {
+      const color = `#${GRENADES[grenade].color.toString(16).padStart(6, '0')}`;
+      get('grenade').style.setProperty('--kind', color);
+      get('grenade').querySelector('svg')!.innerHTML = ICONS[grenade];
+      put('grenade-name', GRENADES[grenade].label);
+    }
     const { player } = match;
+    this.respawnWait = match.respawnWait;
     get('feed').replaceChildren();
     get('names').replaceChildren();
     get('teams').replaceChildren();
@@ -76,6 +94,13 @@ export class Board {
     show('life', player.alive);
     show('gun', player.alive);
     show('aim', player.alive);
+    if (player.grenade) {
+      show('grenade', player.alive);
+      put('grenade-count', match.setup.practice ? '∞' : String(player.grenades));
+      get('grenade').classList.toggle('none', player.grenades === 0);
+      const holding = player.toss !== null && player.toss.time <= THROW.hold;
+      put('grenade-hint', player.grenades === 0 && !player.toss ? 'None left' : holding ? 'Release to throw · right click cancels' : 'Hold G');
+    }
     get('aim').querySelector<SVGElement>('.cross')!.style.scale = String(0.6 + player.spread * 0.22);
     for (const [fighter, badge] of this.badges) {
       const text = fighter.out ? '✕' : String(fighter.lives);
@@ -103,6 +128,34 @@ export class Board {
     this.notice(text, seconds);
   }
 
+  dazzle(seconds: number, gentle: boolean): void {
+    const element = get('dazzle');
+    const peak = gentle ? 0.8 : 1;
+    element.getAnimations().forEach((animation) => animation.cancel());
+    element.animate(
+      [
+        { opacity: 0, easing: 'ease-out' },
+        { opacity: peak, offset: gentle ? 0.12 : 0.03 },
+        { opacity: peak * 0.96, offset: 0.4, easing: 'ease-in-out' },
+        { opacity: 0 },
+      ],
+      { duration: seconds * 1000 + 300 },
+    );
+  }
+
+  haze(amount: number): void {
+    get('haze').style.opacity = String(Math.round(amount * 88) / 100);
+  }
+
+  danger(near: { angle: number; distance: number } | null, reach: number): void {
+    show('danger', near !== null);
+    if (!near) return;
+    const element = get('danger');
+    element.style.setProperty('--turn', `${near.angle}rad`);
+    element.classList.toggle('close', near.distance < reach);
+    put('danger-far', `${Math.max(1, Math.round(near.distance))} m`);
+  }
+
   covered(on: boolean): void {
     show('covered', on);
   }
@@ -114,7 +167,9 @@ export class Board {
 
   down(shooter: Fighter, victim: Fighter, weapon: string): void {
     const line = document.createElement('li');
-    line.append(item('b', shooter.name, shooter.team), ` ${weapon} `, item('b', victim.name, victim.team));
+    const fallen = item('b', victim.name, victim.team);
+    if (shooter === victim) line.append(fallen, ` · own ${weapon}`);
+    else line.append(item('b', shooter.name, shooter.team), ` ${weapon} `, fallen);
     const feed = get('feed');
     feed.prepend(line);
     while (feed.children.length > FEED) feed.lastElementChild!.remove();
@@ -142,7 +197,7 @@ export class Board {
   }
 
   left(fighter: Fighter): number {
-    return Math.max(0, Math.ceil(RULES.respawnWait - (fighter.dead ?? 0)));
+    return Math.max(0, Math.ceil(this.respawnWait - (fighter.dead ?? 0)));
   }
 
   label(fighter: Fighter, place: { x: number; y: number } | null): void {

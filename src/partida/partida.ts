@@ -3,9 +3,10 @@ import { PLAYER_HEIGHT, move } from '../physics';
 import { Brain } from './bots';
 import { Fighter, type FighterEvent } from './combatiente';
 import {
-  HITBOX, LOADOUTS, RETURNS, RETURN_DISTANCE, RULES, SENSES, SKILLS, STARTS, TEAMS,
-  type Difficulty, type TeamName, type WeaponName,
+  BLAST, GRENADES, HITBOX, LOADOUTS, PRACTICE, RETURNS, RETURN_DISTANCE, RULES, SENSES, SKILLS, SMOKE, STARTS, TEAMS,
+  type Difficulty, type GrenadeName, type TeamName, type WeaponName,
 } from './datos';
+import { blastDamage, cloudEnds, dazzleTime, exposed, fly, reachTo, smokeAt, smoked, toss, type Cloud, type Projectile } from './granadas';
 import { PathFinder, type Routes } from './rutas';
 import type { Point, Solids } from './solidos';
 
@@ -25,7 +26,12 @@ export type MatchEvent =
   | { type: 'start' }
   | { type: 'shot'; shooter: Fighter; weapon: WeaponName; muzzle: Point; impacts: Impact[] }
   | { type: 'hurt'; victim: Fighter; shooter: Fighter; damage: number; angle: number; head: boolean; down: boolean }
-  | { type: 'down'; victim: Fighter; shooter: Fighter; weapon: WeaponName; head: boolean }
+  | { type: 'down'; victim: Fighter; shooter: Fighter; weapon: WeaponName | GrenadeName; head: boolean }
+  | { type: 'throw'; projectile: Projectile }
+  | { type: 'bounce'; projectile: Projectile; speed: number }
+  | { type: 'beep'; projectile: Projectile; left: number }
+  | { type: 'burst'; projectile: Projectile }
+  | { type: 'dazzled'; victim: Fighter; shooter: Fighter; seconds: number }
   | { type: 'respawn'; fighter: Fighter }
   | { type: 'lastStand'; fighter: Fighter }
   | { type: 'reveal'; fighter: Fighter }
@@ -39,6 +45,8 @@ export interface Setup {
   south: boolean;
   human: boolean;
   random?: () => number;
+  grenade?: GrenadeName | null;
+  practice?: boolean;
 }
 
 export type Phase = 'countdown' | 'playing' | 'over';
@@ -58,6 +66,10 @@ export class Match {
   time = -RULES.countdown;
   winner: TeamName | null = null;
   aimFrom: { origin: Point; direction: Point } | null = null;
+  readonly projectiles: Projectile[] = [];
+  readonly clouds: Cloud[] = [];
+  readonly respawnWait: number;
+  private launched = 0;
   readonly brains = new Map<Fighter, Brain>();
   private readonly attackers = new Set<Fighter>();
   private readonly noticed: Record<TeamName, number> = { red: -Infinity, serpiente: -Infinity };
@@ -70,21 +82,32 @@ export class Match {
     this.random = setup.random ?? Math.random;
     this.skill = SKILLS[setup.difficulty];
     this.paths = new PathFinder(routes);
+    this.respawnWait = setup.practice ? PRACTICE.respawnWait : RULES.respawnWait;
     const own = setup.south ? 1 : 0;
     for (const team of [setup.team, rival(setup.team)]) {
       const side = team === setup.team ? own : 1 - own;
-      for (let i = 0; i < RULES.size; i++) {
+      const size = setup.practice && team === setup.team ? 1 : RULES.size;
+      for (let i = 0; i < size; i++) {
         const mine = team === setup.team && i === 0;
         const fighter = new Fighter(this.fighters.length, team, mine && setup.human ? 'You' : TEAMS[team].names[i], mine ? setup.weapons : LOADOUTS[i]);
         fighter.human = mine && setup.human;
-        const [x, z] = STARTS[side][i];
-        fighter.place(x, this.floor(x, z), z, side ? 0 : Math.PI);
+        const [x, z] = setup.practice ? this.home(fighter) : STARTS[side][i];
+        fighter.place(x, this.floor(x, z), z, setup.practice ? (team === setup.team ? 0 : Math.PI) : side ? 0 : Math.PI);
+        fighter.arm(setup.grenade ?? null);
         fighter.heard = (type) => this.events.push({ type, fighter });
         this.fighters.push(fighter);
         if (!mine || !setup.human) this.brains.set(fighter, new Brain(fighter, this, i));
       }
     }
     this.player = this.fighters[0];
+  }
+
+  home(fighter: Fighter): readonly [x: number, z: number] {
+    return fighter.team === this.setup.team ? PRACTICE.player : PRACTICE.rivals[(fighter.id - 1) % PRACTICE.rivals.length];
+  }
+
+  sees(from: Point, to: Point): boolean {
+    return this.solids.clear(from, to) && !smoked(this.clouds, from, to);
   }
 
   private floor(x: number, z: number): number {
@@ -108,7 +131,7 @@ export class Match {
     this.paths.work(PATH_WORK);
     for (const fighter of this.fighters) {
       if (playing && fighter.alive) this.brains.get(fighter)?.think(TICK);
-      else if (!playing) fighter.intent = { ...fighter.intent, forward: 0, right: 0, fire: false, jump: false, dodge: 0, sprint: false, aim: false };
+      else if (!playing) fighter.intent = { ...fighter.intent, forward: 0, right: 0, fire: false, jump: false, dodge: 0, sprint: false, aim: false, grenade: false };
     }
     const fired: Fighter[] = [];
     for (const fighter of this.fighters) {
@@ -120,7 +143,94 @@ export class Match {
     // All the shots of this step are fired before counting who went down. That is how a draw is possible.
     const standing = new Set(this.fighters.filter(({ alive }) => alive));
     for (const fighter of fired) this.shoot(fighter, standing);
+    this.lobs(playing);
     if (playing) this.referee();
+  }
+
+  private lobs(playing: boolean): void {
+    for (const fighter of this.fighters) {
+      if (!fighter.thrown) continue;
+      fighter.thrown = false;
+      this.launch(fighter);
+    }
+    for (const cloud of this.clouds) cloud.age += TICK;
+    while (this.clouds.length && this.clouds[0].age > cloudEnds) this.clouds.shift();
+    if (this.setup.grenade) {
+      for (const fighter of this.fighters) {
+        const choking = fighter.alive && smokeAt(this.clouds, fighter.head) > 0.4;
+        fighter.coughing = choking ? fighter.coughing + TICK : 0;
+      }
+    }
+    const burst: Projectile[] = [];
+    for (const projectile of this.projectiles) {
+      projectile.age += TICK;
+      const bounce = fly(projectile, TICK, this.solids);
+      if (bounce && bounce.speed > 0) this.events.push({ type: 'bounce', projectile, speed: bounce.speed });
+      const left = GRENADES[projectile.kind].fuse - projectile.age;
+      projectile.beep -= TICK;
+      if (projectile.beep <= 0 && left > 0) {
+        projectile.beep = Math.max(0.09, Math.min(0.5, left * 0.22));
+        this.events.push({ type: 'beep', projectile, left });
+      }
+      if (left <= 0 || projectile.position[1] < -20) burst.push(projectile);
+    }
+    if (!burst.length) return;
+    this.projectiles.splice(0, Infinity, ...this.projectiles.filter((projectile) => !burst.includes(projectile)));
+    for (const projectile of burst) this.burst(projectile, playing);
+  }
+
+  private launch(fighter: Fighter): void {
+    if (!fighter.grenade) return;
+    const { eye, hand, lob, look } = fighter;
+    const from = this.solids.clear(eye, hand) ? hand : eye;
+    const flight = toss(from, lob?.yaw ?? look.yaw, lob?.pitch ?? look.pitch, lob?.power);
+    fighter.lob = null;
+    const projectile: Projectile = { ...flight, id: this.launched++, kind: fighter.grenade, owner: fighter, age: 0, beep: 0 };
+    this.projectiles.push(projectile);
+    if (this.setup.practice) fighter.arm(fighter.grenade);
+    this.events.push({ type: 'throw', projectile });
+  }
+
+  private burst(projectile: Projectile, playing: boolean): void {
+    const { kind, owner, position } = projectile;
+    this.events.push({ type: 'burst', projectile });
+    if (kind === 'copal') {
+      const center: Point = [position[0], position[1] + SMOKE.height, position[2]];
+      this.clouds.push({ id: projectile.id, center, floor: position[1], age: 0 });
+      return;
+    }
+    if (!playing) return;
+    const near = this.fighters.filter((fighter) => fighter.alive && fighter.protection <= 0 && (fighter === owner || fighter.team !== owner.team));
+    if (kind === 'cempasuchil') {
+      const source: Point = [position[0], position[1] + 0.3, position[2]];
+      for (const victim of near) {
+        const seconds = dazzleTime(source, victim);
+        if (!seconds || !this.sees(source, victim.eye)) continue;
+        victim.dazzle(seconds);
+        this.brains.get(victim)?.dazzled();
+        this.events.push({ type: 'dazzled', victim, shooter: owner, seconds });
+      }
+      return;
+    }
+    this.noise(owner, BLAST.heard);
+    for (const victim of near) {
+      const distance = reachTo(position, victim);
+      const damage = blastDamage(distance);
+      if (!damage || !exposed(position, victim, this.solids)) continue;
+      const { x, z } = victim.body;
+      const angle = Math.atan2(-(position[0] - x), -(position[2] - z));
+      const down = victim.blast(damage, angle, BLAST.push * (1 - (0.6 * distance) / BLAST.reach));
+      this.wounded(victim, owner, damage, angle, false, down, kind);
+    }
+  }
+
+  private wounded(victim: Fighter, shooter: Fighter, damage: number, angle: number, head: boolean, down: boolean, weapon: WeaponName | GrenadeName): void {
+    this.events.push({ type: 'hurt', victim, shooter, damage, angle, head, down });
+    if (shooter !== victim) this.brains.get(victim)?.attacked(shooter);
+    if (!down) return;
+    if (shooter !== victim) shooter.downs++;
+    this.release(victim);
+    this.events.push({ type: 'down', victim, shooter, weapon, head });
   }
 
   private rescue(fighter: Fighter): void {
@@ -191,12 +301,7 @@ export class Match {
       if (!victim.alive) continue;
       const angle = Math.atan2(-(shooter.body.x - victim.body.x), -(shooter.body.z - victim.body.z));
       const down = victim.hurt(total, angle);
-      this.events.push({ type: 'hurt', victim, shooter, damage: total, angle, head, down });
-      this.brains.get(victim)?.attacked(shooter);
-      if (!down) continue;
-      shooter.downs++;
-      this.release(victim);
-      this.events.push({ type: 'down', victim, shooter, weapon: held, head });
+      this.wounded(victim, shooter, total, angle, head, down, held);
     }
   }
 
@@ -266,7 +371,7 @@ export class Match {
 
   private referee(): void {
     for (const fighter of this.fighters) {
-      if (fighter.dead !== null && fighter.lives > 0 && fighter.dead >= RULES.respawnWait) this.respawn(fighter);
+      if (fighter.dead !== null && fighter.lives > 0 && fighter.dead >= this.respawnWait) this.respawn(fighter);
     }
     const lost = (['red', 'serpiente'] as const).filter((name) => this.team(name).every(({ out }) => out));
     if (lost.length) {
@@ -286,13 +391,19 @@ export class Match {
   }
 
   private respawn(fighter: Fighter): void {
-    const [x, y, z] = this.returnPoint(fighter);
+    const [x, y, z] = this.setup.practice ? this.homePoint(fighter) : this.returnPoint(fighter);
+    if (this.setup.practice) fighter.lives = RULES.lives;
     const enemies = this.team(rival(fighter.team)).filter(({ alive }) => alive);
     const near = enemies.sort((a, b) => Math.hypot(a.body.x - x, a.body.z - z) - Math.hypot(b.body.x - x, b.body.z - z))[0];
     const [tx, tz] = near ? [near.body.x, near.body.z] : [96, 90];
     fighter.revive(x, y, z, Math.atan2(-(tx - x), -(tz - z)));
     this.brains.get(fighter)?.reset();
     this.events.push({ type: 'respawn', fighter });
+  }
+
+  private homePoint(fighter: Fighter): Point {
+    const [x, z] = this.home(fighter);
+    return [x, this.floor(x, z), z];
   }
 
   private returnPoint(fighter: Fighter): Point {

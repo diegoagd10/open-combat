@@ -14,6 +14,8 @@ const FILES = import.meta.glob<string>(
   { query: '?url', import: 'default', eager: true },
 );
 
+const GRENADE_FILES = import.meta.glob<string>('../../art/audio/granadas/*.mp3', { query: '?url', import: 'default', eager: true });
+
 type Song = 'intro' | 'exploracion' | 'combate' | 'espera' | 'victoria' | 'derrota';
 const LOOPED: readonly Song[] = ['exploracion', 'combate'];
 const STEPS_HEARD = 20;
@@ -43,9 +45,11 @@ export class Soundscape {
   private heart: { source: AudioBufferSourceNode; gain: GainNode } | null = null;
   private readonly ear = new THREE.Vector3();
 
-  static readonly files = Object.keys(FILES).length;
+  private readonly coughs = new Map<Fighter, number>();
+  private readonly sources: Record<string, string>;
 
-  constructor(music: number, effects: number) {
+  constructor(music: number, effects: number, grenades = false) {
+    this.sources = grenades ? { ...FILES, ...GRENADE_FILES } : FILES;
     const { context } = this;
     const bus = (volume: number, to: AudioNode) => {
       const gain = context.createGain();
@@ -62,9 +66,13 @@ export class Soundscape {
     this.songs = bus(music * 0.55, context.destination);
   }
 
+  get files(): number {
+    return Object.keys(this.sources).length;
+  }
+
   async load(done: () => void): Promise<void> {
     await Promise.all(
-      Object.entries(FILES).map(async ([path, url]) => {
+      Object.entries(this.sources).map(async ([path, url]) => {
         try {
           const data = await (await fetch(url)).arrayBuffer();
           this.buffers.set(nameOf(path), await this.context.decodeAudioData(data));
@@ -131,6 +139,18 @@ export class Soundscape {
     const kind = victim.character === 'luz' ? 'mujer' : 'hombre';
     const pick = 1 + ((Math.floor(now * 7) + victim.id) % 3);
     this.at(`dano-${kind}-${pick}`, [x, y + 1.5, z], 0.8, 35);
+  }
+
+  cough(fighter: Fighter, on: boolean): void {
+    if (!on) {
+      this.coughs.delete(fighter);
+      return;
+    }
+    const now = this.context.currentTime;
+    if (now < (this.coughs.get(fighter) ?? 0)) return;
+    this.coughs.set(fighter, now + 2.4);
+    const { x, y, z } = fighter.body;
+    this.at(fighter.character === 'luz' ? 'tos-mujer' : 'tos-hombre', [x, y + 1.5, z], 0.75, 30);
   }
 
   // A single track per reload or switch. It stops if the action is cancelled.

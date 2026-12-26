@@ -4,7 +4,7 @@ An open source third-person shooter that runs in the browser.
 Built with TypeScript, Three.js and Vite.
 
 You can already play a match with bots, from 1 vs 1 to 8 vs 8, in the Zócalo at night, or roam the map without rivals. The [map](art/models/rendimiento) includes the festival plaza, Ruinas, elevated crossings and subway.
-You choose from one to five lives for everyone, and the surviving team wins.
+There are three modes: [Team combat](docs/juego.md#match), where you choose from one to five lives and the surviving team wins, [Capture the flag](docs/juego.md#capture-the-flag) and [Hotspot](docs/juego.md#hotspot).
 
 | Key | Action |
 | --- | --- |

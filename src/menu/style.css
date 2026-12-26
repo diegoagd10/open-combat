@@ -109,7 +109,9 @@ button:focus,a:focus,a:hover,#inicio button,[data-first] {
 #inicio button { width: min(300px,100%) }
 #partida label { padding: 8px 20px; margin: 4px 0 }
 #partida label[hidden] { display: none }
+#brief { margin: 0 0 4px; padding: 8px 20px; font-size: 14px }
 #partida .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+#partida .pair label:has(+ [hidden]) { grid-column: 1 / -1 }
 label { flex-wrap: wrap; font-size: 15px; gap: 8px }
 label:focus-within { border-color: var(--cyan) }
 input { width: 100%; accent-color: var(--cyan); cursor: pointer }

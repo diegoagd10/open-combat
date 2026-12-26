@@ -8,7 +8,7 @@
 |---|---|
 | Done | Menus and intro, dodge, Luz and El Patrón with their 40 animations, the three weapons and the weapon holster, vehicles, six objects, [effects demo](juego.md#how-it-is-made-effects-and-screen), Catedral, Palacio Nacional, Ayuntamiento, Portales, Monte de Piedad, Hotel, Edificio gemelo and Sagrario |
 | In the map | [Ruinas and west bridge](../art/models/ruinas) · [Festival plaza](../art/models/plaza) · [Streets, bridges and subway](../art/models/calle) · [Fixtures and night lighting](../art/models/luces) · [Map performance](../art/models/rendimiento). Diego approved merging them on 2026-12-25 |
-| In progress | [Building the game](juego.md#work-order). The [4 vs 4 match](juego.md#how-it-turned-out) can already be played. The tuning remains |
+| In progress | [Building the game](juego.md#work-order). The [match](juego.md#how-it-turned-out) can already be played in three modes and four sizes. The tuning remains |
 
 The [game design](juego.md) says how the game is played and in what order it is built. It also describes [a match from start to finish](juego.md#a-match-from-start-to-finish). The effects, the screens, the [sounds and the music](planos/index.html#sonido) are already in the game.
 
@@ -139,6 +139,14 @@ The night map uses the approved buildings, Ruinas and the new plaza and street m
 - [x] Model it in Blender and add the throw, the two blast reactions and the thrown fall to Luz and El Patrón. No credits were used.
 - [x] Bring it into the match for the player and the bots, with its [rules](juego.md#piñata), effects, sounds and screen.
 - [ ] Diego plays it and approves its values.
+
+### Match modes · [PR #66](https://github.com/diegoagd10/open-combat/pull/66)
+
+- [x] Choose from 1 vs 1 to 8 vs 8 and from one to five lives, in [PR #61](https://github.com/diegoagd10/open-combat/pull/61).
+- [x] Make playable prototypes of [Capture the flag](juego.md#capture-the-flag) and [Hotspot](juego.md#hotspot).
+- [x] Lock the rival flag while your own is away. Diego asked for this rule after seeing the first prototype.
+- [x] Diego approved both modes on 2026-12-26.
+- [x] Bring them into the game, with their bots, markers, scoreboard and menu.
 
 ## 5. Vehicles · [PR #16](https://github.com/diegoagd10/open-combat/pull/16) and [PR #19](https://github.com/diegoagd10/open-combat/pull/19)
 

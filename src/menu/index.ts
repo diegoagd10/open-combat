@@ -148,6 +148,7 @@ function showChoice() {
   mode.value = choice.mode;
   size.value = String(choice.size);
   lives.closest('label')!.hidden = choice.mode !== 'combate';
+  document.querySelector('#brief')!.textContent = MODES[choice.mode].brief;
   lives.value = String(choice.lives);
   guns.forEach((gun, i) => { gun.value = choice.weapons[i]; });
 }

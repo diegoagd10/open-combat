@@ -6,7 +6,7 @@
 
 | Status | What |
 |---|---|
-| Done | Menus and intro, dodge, Luz and El Patrón with their 36 animations, the three weapons and the weapon holster, vehicles, six objects, [effects demo](juego.md#how-it-is-made-effects-and-screen), Catedral, Palacio Nacional, Ayuntamiento, Portales, Monte de Piedad, Hotel, Edificio gemelo and Sagrario |
+| Done | Menus and intro, dodge, Luz and El Patrón with their 40 animations, the three weapons and the weapon holster, vehicles, six objects, [effects demo](juego.md#how-it-is-made-effects-and-screen), Catedral, Palacio Nacional, Ayuntamiento, Portales, Monte de Piedad, Hotel, Edificio gemelo and Sagrario |
 | In the map | [Ruinas and west bridge](../art/models/ruinas) · [Festival plaza](../art/models/plaza) · [Streets, bridges and subway](../art/models/calle) · [Fixtures and night lighting](../art/models/luces) · [Map performance](../art/models/rendimiento). Diego approved merging them on 2026-12-25 |
 | In progress | [Building the game](juego.md#work-order). The [4 vs 4 match](juego.md#how-it-turned-out) can already be played. The tuning remains |
 
@@ -120,7 +120,7 @@ The night map uses the approved buildings, Ruinas and the new plaza and street m
 - [x] Diego approved the videos with the [Jaguar](planos/index.html#arma-jaguar), the [Garza](planos/index.html#arma-garza) and the [weapon switches](planos/index.html#portaarmas).
 - [x] Make the [eight animations the match needs](juego.md#how-it-is-made-animations): idle, respawn, hits from behind, from the left and from the right, forward fall, victory and defeat.
 - [x] Diego approved the videos of the [eight match animations](planos/index.html#animaciones).
-- [x] Lighten the files of both characters and make their distant version. The copies are in `art/modelos/juego` and weigh 3.7 and 3.3 MB.
+- [x] Lighten the files of both characters and make their distant version. The copies are in `art/modelos/juego` and weigh 3.9 and 3.5 MB.
 
 ## 4. Weapons · [PR #15](https://github.com/diegoagd10/open-combat/pull/15) and [PR #19](https://github.com/diegoagd10/open-combat/pull/19)
 
@@ -132,6 +132,13 @@ The night map uses the approved buildings, Ruinas and the new plaza and street m
 - [x] Diego approved the proposed mechanics of the [Jaguar](planos/index.html#modelo-jaguar) and the [Garza](planos/index.html#modelo-garza).
 - [x] Put the weapon holster in the Luz and El Patrón files, in place of the gray block.
 - [x] Make a weapon switch for each of the six combinations, with the hands on each weapon. The earlier videos had a mistake: the new weapon crossed the torso. [How to place them in the game](../art/modelos/README.md#how-to-attach-the-weapons-to-the-character).
+
+### Piñata · [PR #60](https://github.com/diegoagd10/open-combat/pull/60)
+
+- [x] Make three playable grenade prototypes. On 2026-12-26 Diego chose only the Piñata.
+- [x] Model it in Blender and add the throw, the two blast reactions and the thrown fall to Luz and El Patrón. No credits were used.
+- [x] Bring it into the match for the player and the bots, with its [rules](juego.md#piñata), effects, sounds and screen.
+- [ ] Diego plays it and approves its values.
 
 ## 5. Vehicles · [PR #16](https://github.com/diegoagd10/open-combat/pull/16) and [PR #19](https://github.com/diegoagd10/open-combat/pull/19)
 

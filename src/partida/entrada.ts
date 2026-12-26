@@ -14,11 +14,13 @@ export class Controls {
   zoom = 1;
   plan = false;
   onPause: () => void = () => undefined;
+  onRelease: () => void = () => undefined;
   private active = false;
   private asking = false;
   private crouch = false;
   private jump = 0;
   private reload = false;
+  private toss = false;
   private swap: 0 | 1 | 'next' | null = null;
   private change = 0;
   private clicked = false;
@@ -104,10 +106,11 @@ export class Controls {
   release(): void {
     this.keys.clear();
     this.buttons.clear();
-    this.crouch = this.reload = this.clicked = false;
+    this.crouch = this.reload = this.toss = this.clicked = false;
     this.jump = 0;
     this.swap = null;
     this.change = 0;
+    this.onRelease();
   }
 
   // What is asked for in this step. Single presses are used up when they are read.
@@ -131,11 +134,12 @@ export class Controls {
     intent.aim = this.buttons.has(2);
     intent.fire = this.buttons.has(0) || this.clicked;
     intent.reload = this.reload;
+    intent.grenade = this.toss || this.keys.has('KeyG');
     // Jumping to one side dodges. Going forward as well, it is a normal jump.
     if (jumping && intent.right !== 0 && intent.forward <= 0) intent.dodge = intent.right > 0 ? 1 : -1;
     if (this.swap !== null) intent.swap = this.swap === 'next' || this.swap !== player.slot;
     if (jumping) this.jump = 0;
-    this.reload = this.clicked = false;
+    this.reload = this.toss = this.clicked = false;
     this.swap = null;
     this.change = 0;
     return intent;
@@ -162,6 +166,7 @@ export class Controls {
     if (code === 'Space') this.jump = TOGETHER;
     if (code === 'KeyC') this.crouch = !this.crouch;
     if (code === 'KeyR') this.reload = true;
+    if (code === 'KeyG') this.toss = true;
     if (code === 'KeyM') this.plan = !this.plan;
     if (code === 'Digit1') this.swap = 0;
     if (code === 'Digit2') this.swap = 1;

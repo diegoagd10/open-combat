@@ -4,13 +4,13 @@ All rights reserved. Read the [license](LICENSE.md) before using them. You can s
 
 | File | Contents |
 |---|---|
-| `luz.blend` | Luz for the game, with skeleton, weapon holster, Colibrí in hand and 36 animations. Editable in Blender 5.3. |
+| `luz.blend` | Luz for the game, with skeleton, weapon holster, Colibrí in hand and 40 animations. Editable in Blender 5.3. |
 | `luz.glb` | The same, ready for Three.js. |
 | `luz-detallada.glb` | Luz in high resolution, without a skeleton. |
-| `patron.blend` | El Patrón for the game, with skeleton, weapon holster, Colibrí in hand and the same 36 animations. |
+| `patron.blend` | El Patrón for the game, with skeleton, weapon holster, Colibrí in hand and the same 40 animations. |
 | `patron.glb` | The same, ready for Three.js. |
 | `patron-detallado.glb` | El Patrón in high resolution, without a skeleton. |
-| `fuentes/` | The Blender scripts used to make the eight match animations. They are for reference: running them needs the original captures and adjusted paths. |
+| `fuentes/` | The Blender scripts used to make the eight match animations. They are for reference: running them needs the original captures and adjusted paths. `fuentes/pinata` has the ones for the Piñata and its four animations. |
 | `colibri.blend` | The Colibrí in high resolution, with body, drum, trigger and muzzle separate. |
 | `colibri.glb` | The same in a light version of about 21,000 triangles, in meters and with the grip points, for Three.js. |
 | `jaguar.blend`, `garza.blend` | The shotgun and the rifle in high resolution, with the moving parts separate and the grip points. |
@@ -23,6 +23,7 @@ All rights reserved. Read the [license](LICENSE.md) before using them. You can s
 | `bateria.glb`, `carrete.glb`, `bascula.glb`, `calavera-cubica.glb` | Objects for the game made in Blender, in meters, with the origin on the ground and the front toward +X. |
 | `bateria.blend`, `carrete.blend`, `bascula.blend` | The editable originals, with separate pieces and Blender materials. |
 | `calavera-cubica.blend` | The editable original, in a single mesh and with the paint included. |
+| `pinata.blend`, `pinata.glb` | The Piñata grenade, in meters, with the origin at its center. |
 | `generador.glb`, `calavera.glb` | Objects for the game generated in Tripo, also in meters and with the front toward +X. |
 | `generador-detallado.glb`, `calavera-detallada.glb` | The same two objects in high resolution. |
 
@@ -50,6 +51,9 @@ Both have the same ones, at 30 frames per second. Each model is almost 1 unit ta
 | `GolpeEspalda`, `GolpeIzquierda`, `GolpeDerecha` | No | 0.4 s, from and back to the `Apuntar` stance. The name says where the shot comes from |
 | `Aparecer` | No | 2 s. Starts with one knee down and ends on the first frame of `Reposo` |
 | `CaerAdelante` | No | 2.4 s, from the `Apuntar` stance. Drops the Colibrí at 0.33 s |
+| `LanzarGranada` | No | 1.2 s, from and back to the `Apuntar` stance, with the left hand. The arm is back at 0.47 s and the grenade leaves at 0.62 s |
+| `ExplosionFrente`, `ExplosionEspalda` | No | 1.2 s, from and back to the `Apuntar` stance. The name says where the blast comes from |
+| `MorirExplosion` | No | 1.8 s, from the `Apuntar` stance. The body is thrown backward |
 | `Victoria`, `Derrota` | No | 3.2 s, from the first frame of `Reposo`. Hold the last frame. Each character has their own gesture |
 
 The movement animations advance along the X axis in Blender, the dodges and side steps go along the Y axis and the jump rises along the Z axis. When you add them to the game, remove that displacement from the hips and move the character from the game.
@@ -103,13 +107,13 @@ The Luz and El Patrón files have the weapon holster at the waist, attached to t
 | Part | Where it comes from |
 |---|---|
 | Meshes, textures and skeleton | Tripo, paid plan |
-| Battery, cable reel, scale and cube skull | Modeled and painted in Blender from the project's art |
+| Battery, cable reel, scale, cube skull and Piñata | Modeled and painted in Blender from the project's art |
 | Legs and body of `Caminar`, `Sigilo`, `Retroceder`, `CaminarIzquierda` and `CaminarDerecha` | Motion capture from [100STYLE](https://zenodo.org/records/8127870), by Ian Mason, Sebastian Starke and Taku Komura, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Standing stance and sway of `Agacharse`, of the weapon switches and of `Apuntar`, `Disparar` and `Recargar` with the three weapons, and starting stance of `Morir` | Motion capture from 100STYLE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Standing stance and torso of `Saltar`, `EsquivarIzquierda` and `EsquivarDerecha` | Motion capture from 100STYLE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The legs and the trajectory were made in Blender |
 | Legs and body of `Trotar` | Motion capture from the [Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data), by ACCAD, The Ohio State University, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | Torso of the weapon switches | Motion capture from [CMU Graphics Lab](http://mocap.cs.cmu.edu/), Carnegie Mellon University. Use in games is allowed, including commercial ones. Reselling the data is not allowed, even in converted form. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. |
-| Full body of `Morir`, with arms and hands | `Death01` animation from the [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html), by Quaternius, [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Full body of `Morir`, with arms and hands, and the fall in `MorirExplosion` | `Death01` animation from the [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html), by Quaternius, [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Feet and hips of `Esprintar` | Tripo preset animation, applied to Luz, corrected in Blender and adapted to El Patrón |
 | Base gesture of `RecibirDano` | Tripo preset animation, applied to Luz, corrected in Blender and adapted to El Patrón |
 | Sway of `Reposo`, `Victoria` and `Derrota` | Motion capture from 100STYLE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The gestures of `Victoria` and `Derrota` were made in Blender |

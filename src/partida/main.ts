@@ -12,8 +12,9 @@ import { MAP_SIZE, ZONES, buildMap } from '../zocalo';
 import { Armory } from './armas';
 import type { Fighter } from './combatiente';
 import { ShoulderCamera } from './camara';
-import { RULES, SKILLS, SWAP, TEAMS, VIEW, WEAPONS } from './datos';
+import { BLAST, PINATA, RULES, SKILLS, SWAP, TEAMS, VIEW, WEAPONS } from './datos';
 import { Controls } from './entrada';
+import { Blasts } from './estallidos';
 import { Figure, Kit } from './figura';
 import { Match, TICK, type MatchEvent } from './partida';
 import { Plan } from './plano';
@@ -31,12 +32,18 @@ const CALM = 8;
 const NAMES_REACH = 70;
 const SPARKS_REACH = 60;
 const SCOPED = 0.92;
+const SHAKE = 0.5;
+const DEAF = 1.6;
+const DANGER_REACH = 8;
+const OWN_DANGER = 0.8;
 
 const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const settings = readSettings();
 const choice = readChoice();
 const quality = settings.quality as Quality;
 get('layout').textContent = settings.layout;
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 const map = buildMap();
 const solidBoxes = map.boxes.filter((box) => box.solid);
@@ -55,7 +62,8 @@ const sounds = new Soundscape(settings.volume / 100, settings.effects / 100);
 const armory = new Armory();
 const particles = new Particles();
 const flashes = Array.from({ length: 6 }, (_, i) => new MuzzleFlash(particles, i === 0));
-scene.add(particles.root, ...flashes.map(({ root }) => root));
+const blasts = new Blasts(particles, solids);
+scene.add(particles.root, blasts.root, ...flashes.map(({ root }) => root));
 
 let routes: Routes;
 let kits: Record<'luz' | 'patron', Kit>;
@@ -70,6 +78,8 @@ let overFor = 0;
 let lens = LENS;
 let counted = 0;
 let looked = 0;
+let shaken = 0;
+let deaf = 0;
 const shoulder = new ShoulderCamera(camera, solids);
 const watchLook = { yaw: 0, pitch: 0 };
 
@@ -84,6 +94,9 @@ function begin(): void {
   });
   figures = new Map(match.fighters.map((fighter) => [fighter, new Figure(kits[fighter.character], armory, fighter)]));
   for (const { root } of figures.values()) scene.add(root);
+  for (const figure of figures.values()) figure.hold(blasts.make());
+  blasts.begin();
+  shaken = deaf = 0;
   watched = null;
   killer = '';
   clock = overFor = 0;
@@ -138,6 +151,19 @@ function shot(event: Extract<MatchEvent, { type: 'shot' }>): void {
   }
 }
 
+function thud(place: Point): void {
+  const distance = camera.position.distanceTo(new THREE.Vector3(...place));
+  shaken = Math.max(shaken, 1 - distance / 26);
+}
+
+function burst(event: Extract<MatchEvent, { type: 'burst' }>): void {
+  const { position } = event.projectile;
+  blasts.burst(event.projectile);
+  sounds.at('pinata', position, 1.5, 110);
+  sounds.at('confeti', position, 0.7, 35, 0.12);
+  thud(position);
+}
+
 function react(event: MatchEvent): void {
   const { player } = match!;
   switch (event.type) {
@@ -155,8 +181,13 @@ function react(event: MatchEvent): void {
       if (event.victim === player) {
         board.ring.hit(controls.yaw - event.angle, event.damage);
         sounds.play('impacto-personaje', 0.7);
+        if (player.blastAge < 0.1) {
+          deaf = DEAF;
+          shaken = 1.3;
+          sounds.play('zumbido', 0.35);
+        }
       }
-      if (event.shooter === player && !event.down) {
+      if (event.shooter === player && event.victim !== player && !event.down) {
         board.aim.hit(event.head ? 'head' : 'body');
         sounds.play('acierto', 0.6);
       }
@@ -167,13 +198,13 @@ function react(event: MatchEvent): void {
       const { x, y, z } = victim.body;
       sounds.stopHandling(victim);
       sounds.at('muerte', [x, y + 1, z], 0.9, 45);
-      board.down(shooter, victim, WEAPONS[weapon].label);
-      if (shooter === player) {
+      board.down(shooter, victim, (weapon === 'pinata' ? PINATA : WEAPONS[weapon]).label);
+      if (shooter === player && victim !== player) {
         board.aim.hit('down');
         sounds.play('baja', 0.8);
       }
       if (victim === player) {
-        killer = shooter.name;
+        killer = shooter === player ? `your own ${PINATA.label}` : shooter.name;
         controls.release();
       } else if (victim.team === player.team) sounds.play('aliado', 0.6);
       break;
@@ -192,6 +223,19 @@ function react(event: MatchEvent): void {
       if (player.lives === 1) sounds.play('ultima', 0.9, 0.6);
       break;
     }
+    case 'throw':
+      blasts.thrown(event.projectile, figures);
+      sounds.at('lanzar', event.projectile.position, 0.8, 25);
+      break;
+    case 'bounce':
+      sounds.at('rebote', event.projectile.position, Math.min(0.9, event.speed / 9), 30);
+      break;
+    case 'beep':
+      sounds.at('mecha', event.projectile.position, 0.55, 28);
+      break;
+    case 'burst':
+      burst(event);
+      break;
     case 'lastStand':
       sounds.play('ultima', 0.8);
       if (event.fighter.team === player.team) {
@@ -213,6 +257,9 @@ function react(event: MatchEvent): void {
       sounds.handling(event.fighter, HANDLING[event.type](event.fighter));
       break;
     case 'reloadCancel':
+      sounds.stopHandling(event.fighter);
+      break;
+    case 'toss':
       sounds.stopHandling(event.fighter);
       break;
     default: {
@@ -304,6 +351,29 @@ function placeCamera(seconds: number): void {
   }
 }
 
+function shake(seconds: number): void {
+  shaken = Math.max(0, shaken - seconds / SHAKE);
+  if (!shaken || calm.matches) return;
+  const force = shaken ** 2 * 0.045;
+  camera.rotation.x += Math.sin(clock * 71) * force;
+  camera.rotation.y += Math.sin(clock * 59 + 1) * force * 0.7;
+  camera.rotation.z += Math.sin(clock * 47 + 2) * force * 0.6;
+}
+
+function dangers(): void {
+  const { player, projectiles } = match!;
+  let nearest: { angle: number; distance: number } | null = null;
+  for (const { position, owner, age } of projectiles) {
+    if ((owner === player && age < OWN_DANGER) || (owner.team === player.team && owner !== player)) continue;
+    const dx = position[0] - player.body.x;
+    const dz = position[2] - player.body.z;
+    const distance = Math.hypot(dx, position[1] - player.body.y, dz);
+    if (distance > DANGER_REACH || (nearest && distance > nearest.distance)) continue;
+    nearest = { angle: controls.yaw - Math.atan2(-dx, -dz), distance };
+  }
+  board.danger(player.alive ? nearest : null, BLAST.reach);
+}
+
 function showNames(): void {
   const { player } = match!;
   const spot = new THREE.Vector3();
@@ -361,7 +431,7 @@ function mood(): void {
   const { player, phase } = match!;
   if (phase === 'over') return;
   const waiting = !player.alive && player.dead! > FALL_VIEW;
-  sounds.muffled(waiting);
+  sounds.muffled(waiting || deaf > 0);
   sounds.heartbeat(player.alive && player.health < RULES.lowHealth);
   if (waiting && player.lives > 0) {
     sounds.music('espera');
@@ -394,6 +464,11 @@ function frame(seconds: number): void {
       if (fighter.alive || fighter.dead! < 1) sounds.walk(fighter);
     }
     placeCamera(seconds);
+    deaf = Math.max(0, deaf - seconds);
+    blasts.aim(match.player);
+    blasts.update(match.projectiles, seconds, rest / TICK, camera.position);
+    dangers();
+    shake(seconds);
     for (const flash of flashes) flash.update(seconds);
     particles.update(seconds, renderer.domElement.height);
     sounds.listen(camera);
@@ -463,6 +538,7 @@ get('go').addEventListener('click', () => {
   enterFullscreen();
 });
 controls.onPause = pause;
+controls.onRelease = () => match?.player.lower();
 
 function resize(): void {
   camera.aspect = window.innerWidth / window.innerHeight;
@@ -476,7 +552,7 @@ resize();
 
 async function load(): Promise<void> {
   const progress = get<HTMLProgressElement>('progress');
-  progress.max = World.fileCount(map) + Armory.files + Soundscape.files + 2;
+  progress.max = World.fileCount(map) + Armory.files + Soundscape.files + 3;
   const done = () => {
     progress.value++;
   };
@@ -489,6 +565,7 @@ async function load(): Promise<void> {
     armory.load(loader, done),
     world.load(loader, done),
     sounds.load(done),
+    blasts.load(loader, done),
   ]);
   kits = { luz, patron };
   const saved = Routes.decode(data);
@@ -534,6 +611,8 @@ if (new URLSearchParams(location.search).has('prueba')) {
       camera,
       controls,
       renderer,
+      sounds,
+      board,
       figures: () => figures,
       manual: () => (automatic = false),
       frame,

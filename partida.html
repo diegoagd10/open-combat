@@ -21,6 +21,8 @@
     <ol id="feed"></ol>
     <div id="life"><span id="lives"></span><meter id="health" min="0" max="100" low="30" value="100"></meter><output id="points">100</output></div>
     <div id="gun"><small id="stored"></small><b id="held"></b><output id="ammo"></output><p id="reload" hidden>R to reload</p></div>
+    <div id="grenade"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1l4 9 10-3-6 9 6 9-10-3-4 9-4-9-10 3 6-9-6-9 10 3z"/><circle cx="16" cy="16" r="4"/></svg><b>Piñata</b><output id="grenade-count"></output><small id="grenade-hint">Hold G</small></div>
+    <div id="danger" hidden><i></i><b>!</b><span id="danger-far"></span></div>
     <p id="notice" role="status"></p>
     <div id="wait" hidden><small id="fallen"></small><p id="watching"></p><output id="count"></output><p id="left"></p></div>
   </div>
@@ -35,7 +37,7 @@
     <button id="go" type="button" hidden>Start</button>
     <a href="./#principal">Back to menu</a>
     <p class="touch">Played with keyboard and mouse. There are no touch controls yet.</p>
-    <p id="help"><span id="layout">WASD</span> move · Shift sprint · Space jump · <span data-control>hold Ctrl or </span>press C to crouch · A or D with Space hops to that side · left click fire · right click aim · R reload · wheel, 1 or 2 switch weapons · Tab scoreboard · M map · Esc pause</p>
+    <p id="help"><span id="layout">WASD</span> move · Shift sprint · Space jump · <span data-control>hold Ctrl or </span>press C to crouch · A or D with Space hops to that side · left click fire · right click aim · R reload · wheel, 1 or 2 switch weapons · hold G to aim the Piñata, release to throw, right click cancels · Tab scoreboard · M map · Esc pause</p>
   </main>
   <script type="module" src="/src/partida/main.ts"></script>
 </body>

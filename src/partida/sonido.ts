@@ -10,6 +10,7 @@ const FILES = import.meta.glob<string>(
     '../../art/audio/zocalo/{dano-mujer-1,dano-mujer-2,dano-mujer-3,inicio,acierto,baja,aliado,pulso,regreso,ultima}.mp3',
     '../../art/audio/zocalo/{exploracion,combate,espera,victoria,derrota,intro,zocalo}.mp3',
     '../../art/audio/zocalo/{pasos,correr,latido}.wav',
+    '../../art/audio/granadas/*.mp3',
   ],
   { query: '?url', import: 'default', eager: true },
 );

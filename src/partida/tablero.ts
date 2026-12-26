@@ -1,6 +1,6 @@
 import { Aim, DamageRing } from '../efectos/pantalla';
 import type { Fighter } from './combatiente';
-import { RULES, TEAMS, WEAPONS, type TeamName } from './datos';
+import { RULES, TEAMS, THROW, WEAPONS, type TeamName } from './datos';
 import type { Match } from './partida';
 
 const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -34,6 +34,7 @@ export class Board {
   private noticeLeft = 0;
 
   begin(match: Match): void {
+    this.danger(null, 1);
     const { player } = match;
     get('feed').replaceChildren();
     get('names').replaceChildren();
@@ -76,6 +77,11 @@ export class Board {
     show('life', player.alive);
     show('gun', player.alive);
     show('aim', player.alive);
+    show('grenade', player.alive);
+    put('grenade-count', String(player.grenades));
+    get('grenade').classList.toggle('none', player.grenades === 0);
+    const holding = player.toss !== null && player.toss.time <= THROW.hold;
+    put('grenade-hint', player.grenades === 0 && !player.toss ? 'None left' : holding ? 'Release to throw · right click cancels' : 'Hold G');
     get('aim').querySelector<SVGElement>('.cross')!.style.scale = String(0.6 + player.spread * 0.22);
     for (const [fighter, badge] of this.badges) {
       const text = fighter.out ? '✕' : String(fighter.lives);
@@ -103,6 +109,15 @@ export class Board {
     this.notice(text, seconds);
   }
 
+  danger(near: { angle: number; distance: number } | null, reach: number): void {
+    show('danger', near !== null);
+    if (!near) return;
+    const element = get('danger');
+    element.style.setProperty('--turn', `${near.angle}rad`);
+    element.classList.toggle('close', near.distance < reach);
+    put('danger-far', `${Math.max(1, Math.round(near.distance))} m`);
+  }
+
   covered(on: boolean): void {
     show('covered', on);
   }
@@ -114,7 +129,9 @@ export class Board {
 
   down(shooter: Fighter, victim: Fighter, weapon: string): void {
     const line = document.createElement('li');
-    line.append(item('b', shooter.name, shooter.team), ` ${weapon} `, item('b', victim.name, victim.team));
+    const fallen = item('b', victim.name, victim.team);
+    if (shooter === victim) line.append(fallen, ` · own ${weapon}`);
+    else line.append(item('b', shooter.name, shooter.team), ` ${weapon} `, fallen);
     const feed = get('feed');
     feed.prepend(line);
     while (feed.children.length > FEED) feed.lastElementChild!.remove();

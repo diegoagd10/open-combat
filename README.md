@@ -23,7 +23,7 @@ Everyone has two lives, and the surviving team wins.
 | M | Map |
 | Esc | Pause |
 
-The game opens in full screen, because otherwise Ctrl + W would close the tab while you walk crouched. Chrome, Edge and Opera block that key there. Other browsers ask before closing.
+The game opens in full screen, because otherwise Ctrl + W would close the tab while you walk crouched. Chrome, Edge and Opera block that key there. Other browsers ask before closing, but Firefox closes anyway if W stays pressed: crouch with C there.
 
 In free roam, V switches between first and third person, M shows the aerial view and R goes back to the start.
 

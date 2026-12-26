@@ -1,3 +1,4 @@
+import { watchPage } from '../fullscreen';
 import type { readSettings } from '../menu/settings';
 import { still, type Fighter, type Intent } from './combatiente';
 
@@ -67,8 +68,7 @@ export class Controls {
         if (this.active) this.onPause();
       } else if (!this.active) document.exitPointerLock();
     });
-    // Outside full screen the page cannot stop Ctrl+W, so the browser asks before closing the game.
-    window.addEventListener('beforeunload', (event) => this.active && event.preventDefault());
+    watchPage(() => this.active, () => this.onPause());
     document.addEventListener('pointerlockerror', () => (this.asking = false));
   }
 
@@ -98,6 +98,7 @@ export class Controls {
   stop(): void {
     this.active = this.asking = false;
     this.release();
+    if (document.pointerLockElement) document.exitPointerLock();
   }
 
   release(): void {

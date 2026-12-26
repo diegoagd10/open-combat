@@ -269,7 +269,11 @@ function bounce(sources: Lamp[], map: ZocaloMap): THREE.Data3DTexture {
   const width = MAP_SIZE.width * 2, depth = MAP_SIZE.depth * 2, height = 16;
   const pixels = new Uint8Array(width * depth * height * 4);
   const tint = new THREE.Color();
-  for (const [x, y, z, color = WARM, power = 26] of sources) {
+  for (const lamp of sources) {
+    // WebKit (Safari) can fail with "undefined is not a function" when an array with fewer items
+    // is unpacked in a busy loop, as in [x, y, z, color, power]. Then the game never loads.
+    const [x, y, z] = lamp;
+    const { 3: color = WARM, 4: power = 26 } = lamp;
     tint.set(color);
     const radius = Math.min(8, 3 + Math.sqrt(power));
     const x0 = Math.max(0, Math.floor((x - radius) * 2)), x1 = Math.min(width, Math.ceil((x + radius) * 2));
@@ -586,7 +590,8 @@ export class World {
     }
     const limit = Math.sqrt(distances[count]);
     this.lamps.forEach((light, i) => {
-      const [x, y, z, color = WARM, power = 26] = closest[i];
+      const [x, y, z] = closest[i];
+      const { 3: color = WARM, 4: power = 26 } = closest[i];
       const distance = Math.sqrt(distances[i]);
       light.position.set(x, y, z);
       light.color.set(color);

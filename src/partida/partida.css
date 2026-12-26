@@ -57,6 +57,8 @@ p { margin: 0 }
 #goal time { padding-top: 8px; font: bold 15px monospace; color: #c7d3e4 }
 #marks span { position: absolute; left: 0; top: 0; display: grid; justify-items: center; color: var(--team,#ffd166); font: bold 13px system-ui; text-shadow: 0 1px 4px #000,0 0 2px #000; white-space: nowrap }
 #marks span::before { content: ""; width: 16px; height: 16px; margin-bottom: 4px; border: 2px solid #fff; background: var(--team,#ffd166); rotate: 45deg; box-shadow: 0 0 10px var(--team,#ffd166) }
+#marks .locked { --team: #dbe4f2 }
+#marks .locked::before { border-color: #8b94a5; background: #050b19 }
 #marks b,#marks small { padding: 0 6px; background: #050b19b8 }
 #marks small { color: #fff; font: bold 12px monospace }
 #task { position: absolute; left: 50%; top: 62%; translate: -50%; width: 280px; padding: 8px 14px; background: #050b19d6; text-align: center; font-weight: bold }

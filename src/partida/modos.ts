@@ -1,5 +1,5 @@
 import type { Fighter } from './combatiente';
-import { CAPTURE, LANES, TEAMS, type ModeName, type TeamName } from './datos';
+import { CAPTURE, LANES, type ModeName, type TeamName } from './datos';
 import type { Match } from './partida';
 import type { Point } from './solidos';
 
@@ -13,6 +13,7 @@ export interface Mark {
   team: TeamName | null;
   text: string;
   point: Point;
+  locked?: boolean;
 }
 
 export interface Standing {
@@ -27,7 +28,7 @@ export interface Task {
   share: number;
 }
 
-export type News = 'taken' | 'dropped' | 'planted' | 'recovered' | 'returned';
+export type News = 'taken' | 'dropped' | 'planted' | 'rescued' | 'recovered' | 'returned';
 
 export interface Objective {
   readonly name: ModeName;
@@ -53,8 +54,6 @@ export interface Banner {
   left: number;
   held: number;
   best: number;
-  recovering: number;
-  rescuer: Fighter | null;
 }
 
 const SIDES = ['red', 'serpiente'] as const;
@@ -75,7 +74,7 @@ export class FlagObjective implements Objective {
 
   constructor(private readonly match: Match, homes: Record<TeamName, Point>) {
     const banner = (team: TeamName): Banner => ({
-      team, home: homes[team], point: homes[team], state: 'home', carrier: null, left: 0, held: 0, best: 0, recovering: 0, rescuer: null,
+      team, home: homes[team], point: homes[team], state: 'home', carrier: null, left: 0, held: 0, best: 0,
     });
     this.banners = { red: banner('red'), serpiente: banner('serpiente') };
   }
@@ -90,7 +89,6 @@ export class FlagObjective implements Objective {
   }
 
   private follow(banner: Banner, seconds: number): void {
-    const { match } = this;
     const { carrier } = banner;
     if (carrier) {
       if (!carrier.alive) {
@@ -99,41 +97,38 @@ export class FlagObjective implements Objective {
       }
       const { x, y, z } = carrier.body;
       banner.point = [x, y, z];
-      if (within(carrier, this.stand(carrier.team), CAPTURE.plantReach)) this.plant(banner, carrier);
+      const rescue = carrier.team === banner.team;
+      if (!within(carrier, rescue ? banner.home : this.stand(carrier.team), CAPTURE.plantReach)) return;
+      if (rescue) this.restore(banner, 'recovered', carrier);
+      else this.plant(banner, carrier);
       return;
     }
     if (banner.state === 'held') {
       banner.held += seconds;
       banner.best = Math.max(banner.best, banner.held);
     }
-    if (banner.state !== 'home') {
-      const owner = this.closest(banner, banner.team);
-      if (owner && banner.state === 'dropped') {
-        this.restore(banner, 'recovered', owner);
-        return;
-      }
-      banner.rescuer = owner;
-      banner.recovering = owner ? banner.recovering + seconds : 0;
-      if (banner.recovering >= CAPTURE.recover) {
-        this.restore(banner, 'recovered', owner);
-        return;
-      }
-    }
     if (banner.state === 'dropped' && (banner.left -= seconds) <= 0) {
       this.restore(banner, 'returned', null);
       return;
     }
-    const thief = banner.state === 'held' ? null : this.closest(banner, other(banner.team));
-    if (!thief) return;
+    const taker = this.taker(banner);
+    if (!taker) return;
     banner.state = 'carried';
-    banner.carrier = thief;
-    thief.laden = true;
-    match.tell('taken', banner.team, thief);
+    banner.carrier = taker;
+    taker.laden = true;
+    this.match.tell(taker.team === banner.team ? 'rescued' : 'taken', banner.team, taker);
   }
 
-  private closest(banner: Banner, team: TeamName): Fighter | null {
-    const near = this.match.team(team).filter((fighter) => fighter.alive && !fighter.laden && within(fighter, banner.point, CAPTURE.touch));
-    return near.sort((a, b) => away(a, banner.point) - away(b, banner.point))[0] ?? null;
+  private taker({ team, state, point }: Banner): Fighter | null {
+    const near = this.match.fighters.filter((fighter) => {
+      if (!fighter.alive || fighter.laden || !within(fighter, point, CAPTURE.touch)) return false;
+      return fighter.team === team ? state !== 'home' : state !== 'held' && !this.locked(fighter.team);
+    });
+    return near.sort((a, b) => away(a, point) - away(b, point))[0] ?? null;
+  }
+
+  locked(team: TeamName): boolean {
+    return this.banners[team].state !== 'home';
   }
 
   private drop(banner: Banner, carrier: Fighter): void {
@@ -151,7 +146,7 @@ export class FlagObjective implements Objective {
   private plant(banner: Banner, carrier: Fighter): void {
     banner.point = this.stand(carrier.team);
     banner.state = 'held';
-    banner.held = banner.recovering = 0;
+    if (!CAPTURE.resume) banner.held = 0;
     banner.carrier = null;
     carrier.laden = false;
     carrier.scored++;
@@ -159,7 +154,8 @@ export class FlagObjective implements Objective {
   }
 
   private restore(banner: Banner, news: News, fighter: Fighter | null): void {
-    Object.assign(banner, { state: 'home', point: banner.home, held: 0, recovering: 0, carrier: null, rescuer: null });
+    if (banner.carrier) banner.carrier.laden = false;
+    Object.assign(banner, { state: 'home', point: banner.home, held: 0, carrier: null, left: 0 });
     this.match.tell(news, banner.team, fighter);
   }
 
@@ -177,20 +173,18 @@ export class FlagObjective implements Objective {
     const own = this.banners[team];
     const prize = this.banners[other(team)];
     const to = (point: Point, urgent = false): Order => ({ point, urgent });
+    if (own.carrier === fighter) return to(own.home, true);
     if (prize.carrier === fighter) return to(this.stand(team), true);
-    const near = (banner: Banner) => away(fighter, banner.point);
-    if (own.state === 'dropped' && near(own) < CAPTURE.rush) return to(own.point, true);
-    if (own.state === 'held' && near(own) < CAPTURE.rush) return to(own.point, true);
-    if ((prize.state === 'home' || prize.state === 'dropped') && near(prize) < CAPTURE.rush) return to(prize.point, true);
-    const raid = () => to(this.approach(fighter, index, prize.point));
     const guard = () => to(this.around(own.home, index));
-    const lost = own.state !== 'home';
-    if (prize.state === 'held') {
-      if (lost) return index % 2 ? guard() : to(own.point);
-      return index % 4 === 3 ? to(this.around(prize.home, index)) : guard();
+    if (own.state !== 'home') {
+      if (own.carrier?.team === team) return index % 2 ? to(own.point) : guard();
+      const close = away(fighter, own.point) < CAPTURE.rush;
+      return close ? to(own.point, true) : to(this.approach(fighter, index, own.point));
     }
-    if (lost) return index % 2 ? raid() : to(own.point);
-    return index % 4 === 1 ? guard() : raid();
+    if (prize.state === 'held') return guard();
+    if (prize.carrier) return index % 2 || prize.carrier.team !== team ? to(prize.point) : guard();
+    if (away(fighter, prize.point) < CAPTURE.rush) return to(prize.point, true);
+    return index % 4 === 1 ? guard() : to(this.approach(fighter, index, prize.point));
   }
 
   private approach(fighter: Fighter, index: number, goal: Point): Point {
@@ -210,9 +204,10 @@ export class FlagObjective implements Objective {
 
   standing(team: TeamName): Standing {
     const { state, carrier, left, held } = this.banners[other(team)];
+    const holder = `${carrier?.name} ${carrier?.human ? 'have' : 'has'}`;
     const text = {
-      home: 'No flag yet',
-      carried: `${carrier?.name} ${carrier?.human ? 'have' : 'has'} the flag`,
+      home: this.locked(team) ? 'Must recover its flag' : 'No flag yet',
+      carried: carrier?.team === team ? `${holder} the flag` : `${carrier?.name} took it back`,
       dropped: `Flag on the ground · ${Math.ceil(left)} s`,
       held: 'Holding the flag',
     }[state];
@@ -220,25 +215,25 @@ export class FlagObjective implements Objective {
   }
 
   marks(viewer: Fighter): Mark[] {
-    const own = this.banners[viewer.team];
-    const prize = this.banners[other(viewer.team)];
-    const marks: Mark[] = [];
-    if (prize.carrier === viewer) marks.push({ id: 'base', team: viewer.team, text: 'Bring it here', point: this.stand(viewer.team) });
-    else {
-      const text = { home: 'Take', carried: 'Escort', dropped: 'Pick up', held: 'Hold' }[prize.state];
-      marks.push({ id: prize.team, team: prize.team, text, point: prize.point });
-    }
-    if (prize.carrier === viewer && own.state === 'home') return marks;
-    const text = { home: 'Defend', carried: 'Stop', dropped: 'Recover', held: 'Recover' }[own.state];
-    marks.push({ id: own.team, team: own.team, text, point: own.point });
-    return marks;
+    const { team } = viewer;
+    const own = this.banners[team];
+    const prize = this.banners[other(team)];
+    if (prize.carrier === viewer) return [{ id: 'base', team, text: 'Bring it here', point: this.stand(team) }];
+    if (own.carrier === viewer) return [{ id: 'base', team, text: 'Take it home', point: own.home }];
+    const rescue = own.carrier?.team === team;
+    const mine = { home: 'Defend', carried: rescue ? 'Escort' : 'Stop', dropped: 'Recover', held: 'Recover' }[own.state];
+    const theirs = { home: 'Take', carried: prize.carrier?.team === team ? 'Escort' : 'Stop', dropped: 'Pick up', held: 'Hold' }[prize.state];
+    const locked = this.locked(team);
+    return [
+      { id: prize.team, team: prize.team, text: locked ? 'Locked: recover yours first' : theirs, point: prize.point, locked },
+      { id: own.team, team, text: mine, point: own.point },
+    ];
   }
 
   task(viewer: Fighter): Task | null {
-    const own = this.banners[viewer.team];
-    const prize = this.banners[other(viewer.team)];
-    if (own.rescuer === viewer && own.state === 'held') return { text: 'Recovering your flag', share: own.recovering / CAPTURE.recover };
-    if (prize.rescuer && prize.state === 'held') return { text: `${TEAMS[prize.team].label} is recovering its flag`, share: prize.recovering / CAPTURE.recover };
-    return null;
+    const { team } = viewer;
+    const prize = this.banners[other(team)];
+    if (!this.locked(team) || !within(viewer, prize.point, CAPTURE.warn)) return null;
+    return { text: 'You cannot take it: your flag is away', share: 0 };
   }
 }

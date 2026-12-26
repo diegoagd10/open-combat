@@ -140,7 +140,7 @@ export class Board {
     bar.style.transform = `scaleX(${Math.min(1, task.share)})`;
   }
 
-  pin({ id, team, text }: Mark, place: { x: number; y: number }, distance: number): void {
+  pin({ id, team, text, locked = false }: Mark, place: { x: number; y: number }, distance: number): void {
     let pin = this.pins.get(id);
     if (!pin) {
       pin = item('span', '');
@@ -148,7 +148,7 @@ export class Board {
       this.pins.set(id, pin);
       get('marks').append(pin);
     }
-    pin.className = team ?? '';
+    pin.className = `${team ?? ''}${locked ? ' locked' : ''}`;
     pin.hidden = false;
     pin.children[0].textContent = text;
     pin.children[1].textContent = `${Math.round(distance)} m`;

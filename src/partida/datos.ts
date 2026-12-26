@@ -103,21 +103,22 @@ export const STANDARD: { size: Size; lives: number } = { size: 4, lives: 2 };
 
 export const MODES = {
   combate: { label: 'Team combat', brief: 'The surviving team wins.' },
-  bandera: { label: 'Capture the flag', brief: 'Take the rival flag to your base and hold it there for two minutes.' },
+  bandera: { label: 'Capture the flag', brief: 'Take the rival flag to your base and hold it there for two minutes. If yours is away, bring it home first.' },
 } as const;
 export type ModeName = keyof typeof MODES;
 
 export const CAPTURE = {
   hold: 120,
   limit: 600,
-  recover: 4,
-  lost: 20,
-  respawnWait: 8,
+  resume: true,
+  lost: 30,
+  respawnWait: 12,
   touch: 1.6,
+  warn: 5,
   plantReach: 2.2,
   trophy: 2.4,
   rush: 22,
-  sight: 40,
+  sight: 22,
   guard: 11,
   shift: 7,
 };
@@ -134,7 +135,7 @@ export const RULES = {
   lastStandNotice: 15,
 };
 
-export const SPEEDS = { jog: 4.3, sprint: 7.5, aimForward: 1.7, aimSide: 1.2, crouch: 1, busy: 1.7, laden: 6 };
+export const SPEEDS = { jog: 4.3, sprint: 7.5, aimForward: 1.7, aimSide: 1.2, crouch: 1, busy: 1.7, laden: 7 };
 export const CROUCH_DROP = 0.35;
 
 // Camera over the shoulder, in metres. `lens` is the vertical field of view, in degrees.

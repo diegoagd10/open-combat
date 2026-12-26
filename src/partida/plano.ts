@@ -48,8 +48,8 @@ export class Plan {
     if (!this.open) return;
     const { paint } = this;
     paint.drawImage(this.base, 0, 0);
-    for (const { team: owner, text, point: [x, , z] } of marks) {
-      paint.fillStyle = owner ? `#${TEAMS[owner].color.toString(16).padStart(6, '0')}` : '#ffd166';
+    for (const { team: owner, text, locked, point: [x, , z] } of marks) {
+      paint.fillStyle = locked ? '#8b94a5' : owner ? `#${TEAMS[owner].color.toString(16).padStart(6, '0')}` : '#ffd166';
       paint.fillRect(x * SCALE - 9, z * SCALE - 9, 18, 18);
       paint.font = 'bold 18px system-ui';
       paint.fillText(text, x * SCALE + 16, z * SCALE - 8);

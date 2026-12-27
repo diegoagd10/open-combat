@@ -4,7 +4,7 @@ Run `npm test` before and after a refactor. The fast suite runs the real match s
 
 | Command | Scope |
 | --- | --- |
-| `npm test` | Every `tests/*.test.mjs`: countdown, ammo, reload, cover, damage, respawn, victory, three seeded matches, 150 random action sequences and the guard |
+| `npm test` | Every `tests/*.test.mjs`: countdown, ammo, reload, cover, damage, respawn, victory, three seeded matches, 150 random action sequences, the map, the models and sounds, and the guard |
 | `npm run test:browser` | The browser run below and every `tests/browser/*.test.mjs`, after `npm run build` |
 | `npm run test:modes` | Rules of Capture the flag and Hotspot, and five bot matches of each |
 | `npm run test:all` | Fast suite, both modes, production build, browser gameplay, menus and return from a match |
@@ -48,6 +48,15 @@ SEQUENCE='{"setup":…,"actions":[…]}' node tests/sequences.test.mjs
 
 Pull requests always play the same 150. The nightly run plays 2,000 new ones and prints its first seed. To repeat them, use `SEQUENCES=2000 SEED=…`. The numbers of the rules are in `AGREED`, apart from the game's data. The players are moved without walking, and the bots do not think: the [replays](../../tests/replays.test.mjs) cover that. The real pause has its own [browser test](../../tests/browser/pause.test.mjs).
 
+## Map and assets
+
+Many missing files do not stop the match: a building turns into gray blocks, and a sound is silent. These tests make it visible.
+
+- [Map](../../tests/map.test.mjs): the bot routes in `rutas.bin` are the ones that today's map and physics give. Every start, respawn point, flag base, hotspot and patrol point can be reached on foot and left again. Every zone can be entered.
+- [Assets](../../tests/assets.test.mjs): every file that the code asks for exists, and every model opens. Each character has its bones and the whole list of animations, each weapon its muzzle and magazine, and everything placed on the map its near and far models. Each sound that the match plays is there and is audio.
+
+If the routes fail after changing the map or the physics, run `node scripts/rutas.mjs` and commit the file. Making them again takes about 20 s, the longest part of `npm test`. These tests do not check how a model looks or how a sound is heard.
+
 ## Protecting main
 
 Nothing merges into main until `rules`, `browser` and `guard` pass. The [guard](../../.github/workflows/guard.yml) runs its copy in main, so a pull request cannot change the rules that judge it. It reads the pull request as text and never runs it.
@@ -72,7 +81,7 @@ When it needs approval, `guard` is red and its Details list the changes. To appr
 
 Diego does this once in GitHub, with the guard already in main. Agents must not do it for them.
 
-1. **Trial.** Before locking main, open a pull request that edits an existing test. Check that `guard` is red, add the label and check that it turns green.
+1. **Trial.** Before locking main, open a pull request that edits an existing test. Check that `guard` is red, add the label and check that it turns green. Nobody has tried it from the GitHub phone app: if the guard takes the label off, add it in a browser.
 2. **Protection.** In [Rulesets](https://github.com/diegoagd10/open-combat/settings/rules), choose “New ruleset”, “Import a ruleset” and [main-ruleset.json](main-ruleset.json). Create it. It has no exceptions, not even for administrators. Merge commits still work.
 
 Pull requests that were open before the guard reached main have no `guard` result. They stay blocked until their next push.
@@ -84,7 +93,7 @@ Pull requests that were open before the guard reached main have no `guard` resul
 This keeps an agent from loosening a check by accident or for convenience. It does not stop one that sets out to cheat.
 
 - **An agent on Diego's computer can add the label.** `gh` is logged in there as Diego, and GitHub cannot tell them apart. The rule in [AGENTS.md](../../AGENTS.md) forbids it, and the pull request shows when the label was added. That login can also remove the ruleset. So can an agent that controls a browser where Diego is signed in.
-  - Optional: replace that login with a [fine-grained token](https://github.com/settings/personal-access-tokens/new) without Administration access, and it can no longer change the ruleset. It can still add the label, because opening pull requests needs the same access as labels.
+  - Optional: replace that login with a [fine-grained token](https://github.com/settings/personal-access-tokens/new) without Administration access, and it can no longer change the ruleset. It can still add the label, because opening pull requests needs the same access as labels. The token replaces the login for every project on that computer, so include each repository that agents use there. It also expires: `gh` stops until there is a new one.
 - **The game code runs inside the tests,** and so do new tests. Code written to fool them can do it without asking.
 - **A false `guard` result.** A pull request that touches `.github/` could add a workflow that reports it. The real one still asks, but GitHub may accept the false one. Before merging a pull request that touches `.github/`, check that Diego added the label.
 - **New tests can be useless.** The guard protects the ones that exist and does not judge the new ones.
@@ -93,7 +102,7 @@ Claude's cloud sessions act through the Claude GitHub App. Checked on 2026-12-26
 
 | Action | Result |
 | --- | --- |
-| Approve | Does not count. GitHub records the app in a label that the session adds, also when it shows Diego's name |
+| Approve | Does not count. GitHub recorded the app in all three ways that a session can add a label over REST, also when it shows Diego's name. GraphQL is not available there |
 | Change or disable the ruleset | Not allowed. The app has only read access to Administration, and changing it [requires](https://docs.github.com/en/rest/repos/rules) write access |
 
 ## Review the browser run

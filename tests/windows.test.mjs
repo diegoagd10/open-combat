@@ -79,8 +79,9 @@ test('The near and far models leave every window open', () => {
   for (const { part, file, model } of models) {
     for (const exit of exits.filter((exit) => exit.part === part)) {
       const [x0, z0, x1, z1] = exit.area;
-      const slack = 0.04;
-      const found = inside(model, [x0 + slack, exit.low + slack, z0 + slack], [x1 - slack, exit.high - slack, z1 - slack]);
+      // Across the wall it goes past both faces, where a thin leftover could lie.
+      const [slackX, slackZ] = OUT[exit.side][0] ? [-0.02, 0.04] : [0.04, -0.02];
+      const found = inside(model, [x0 + slackX, exit.low + 0.04, z0 + slackZ], [x1 - slackX, exit.high - 0.04, z1 - slackZ]);
       if (found.size) failed.push(`${file}.glb covers ${name(exit)} with ${[...found.keys()].join(', ')}`);
     }
   }
@@ -94,8 +95,8 @@ function front({ side, area: [x0, z0, x1, z1], low, high }, towards) {
   const hi = [x1 - slack, high - slack, z1 - slack];
   const axis = OUT[side][0] ? 0 : 2;
   const [least, most] = axis ? [z0, z1] : [x0, x1];
-  if ((OUT[side][0] || OUT[side][1]) * towards > 0) [lo[axis], hi[axis]] = [most + slack, most + AGREED.clear];
-  else [lo[axis], hi[axis]] = [least - AGREED.clear, least - slack];
+  if ((OUT[side][0] || OUT[side][1]) * towards > 0) [lo[axis], hi[axis]] = [most + 0.02, most + AGREED.clear];
+  else [lo[axis], hi[axis]] = [least - AGREED.clear, least - 0.02];
   return [lo, hi];
 }
 

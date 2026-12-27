@@ -6,8 +6,8 @@
 
 | Model for Three.js | Triangles | Size | Materials | Bytes |
 | --- | ---: | ---: | ---: | ---: |
-| [Walkable](palacio-nacional.glb) | 61,029 | 2.93 MB | 18 | 2,925,320 |
-| [Distant](palacio-nacional-lejos.glb) | 21,004 | 0.53 MB | 13 | 533,896 |
+| [Walkable](palacio-nacional.glb) | 60,961 | 2.92 MB | 18 | 2,924,304 |
+| [Distant](palacio-nacional-lejos.glb) | 20,936 | 0.53 MB | 13 | 533,352 |
 
 The upper windows were enlarged later, from 2 × 1.70 m to 2.40 × 2.20 m, so that players can jump out. The upper inner walls that crossed a window were moved to the solid wall beside it. The four openings that faced a corner tower were closed on the inside. The Blender file has the same change. The images, videos and reviews on this page are from before it. The [window test](../../../tests/windows.test.mjs) checks the result.
 

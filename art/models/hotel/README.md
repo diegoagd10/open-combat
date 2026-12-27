@@ -8,8 +8,8 @@ The Hotel occupies the southwest corner of the map. It has two entrances to the 
 
 | Model for Three.js | Triangles | Size | Materials | Bytes |
 | --- | ---: | ---: | ---: | ---: |
-| [Full](hotel.glb) | 58,571 | 2.97 MB | 35 | 2,974,476 |
-| [Distant](hotel-lejos.glb) | 20,093 | 0.74 MB | 33 | 738,696 |
+| [Full](hotel.glb) | 58,688 | 2.98 MB | 35 | 2,975,128 |
+| [Distant](hotel-lejos.glb) | 20,206 | 0.74 MB | 33 | 739,368 |
 
 The upper windows were enlarged later, from 2 × 1.70 m to 2.40 × 2.20 m, so that players can jump out. The upper inner walls that crossed a window were moved to the solid wall beside it. The Blender file has the same change. The images, videos and reviews on this page are from before it. The [window test](../../../tests/windows.test.mjs) checks the result.
 
@@ -71,7 +71,7 @@ The [24-second video](paseo.mp4) gathers eight shots with supporting light. The 
 
 The Hotel was modeled in Blender with **0 Tripo credits**. Arches, windows, balconies and lanterns from the Portales and the Monte de Piedad were adapted. The stone, the checkerboard floor, the wood and the ironwork come from the project. The awnings, the signs, the carpets and the key board were prepared for the Hotel.
 
-The [Blender file](hotel.blend) holds 33 packed images and 203 objects that use 120 meshes. The eight exterior wall lamps share a mesh. The `Presentación · solo Blender` collection contains the lights and the 56 review cameras.
+The [Blender file](hotel.blend) holds 33 packed images and 203 objects that use 100 meshes. The eight exterior wall lamps share a mesh. The `Presentación · solo Blender` collection contains the lights and the 56 review cameras.
 
 The architecture views were rendered in Cycles. The [15-second turntable](giro.mp4), the floor plans and the distance comparison show the GLBs in Three.js. Both videos are 1280 × 720 H.264 at 24 frames per second.
 

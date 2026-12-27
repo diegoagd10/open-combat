@@ -8,8 +8,8 @@ Each file contains **both blocks**. The two galleries face east, toward the plaz
 
 | Model for Three.js | Triangles | Size | Materials | Bytes |
 | --- | ---: | ---: | ---: | ---: |
-| [Full](portales.glb) | 60,533 | 2.88 MB | 22 | 2,880,468 |
-| [Distant](portales-lejos.glb) | 20,123 | 0.55 MB | 22 | 546,136 |
+| [Full](portales.glb) | 60,533 | 2.88 MB | 22 | 2,880,040 |
+| [Distant](portales-lejos.glb) | 19,975 | 0.54 MB | 22 | 544,044 |
 
 The upper windows were enlarged later, from 2 × 1.70 m to 2.40 × 2.20 m, so that players can jump out. The upper inner walls that crossed a window were moved to the solid wall beside it. The Blender file has the same change. The images, videos and reviews on this page are from before it. The [window test](../../../tests/windows.test.mjs) checks the result.
 
@@ -67,7 +67,7 @@ Each stone arch ring forms a closed piece from springing to springing. The linte
 
 The architecture, the arches, the balconies, the woodwork and the furniture were modeled in Blender. The project's stone, cedar, glass and ceramic materials were reused. The stucco, the checkerboard floor, the fabrics, the ironwork and the display case motifs were prepared for these Portales. **0 Tripo credits**.
 
-The [Blender file](portales.blend) holds 19 packed images and 223 geometry objects that use 89 meshes. The 24 arches share the `03 · Arco corrido` mesh. Each of the 14 balconies has its own copy of `13 · Ventana al Zócalo`. The `Presentación · solo Blender` collection groups the lights and the 31 cameras, among them `Vista · arco-abajo`, `Vista · balcon-abajo` and `Vista · techo`.
+The [Blender file](portales.blend) holds 19 packed images and 223 geometry objects that use 63 meshes. The 24 arches share the `03 · Arco corrido` mesh. Each of the 14 balconies has its own copy of `13 · Ventana al Zócalo`. The `Presentación · solo Blender` collection groups the lights and the 31 cameras, among them `Vista · arco-abajo`, `Vista · balcon-abajo` and `Vista · techo`.
 
 Both GLBs use embedded WebP textures, quantization and Meshopt compression, like the Catedral. In Three.js they load with `GLTFLoader` and `MeshoptDecoder`. The Khronos validator reported zero errors and zero warnings in both files.
 

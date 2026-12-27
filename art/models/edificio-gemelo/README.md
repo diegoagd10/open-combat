@@ -8,8 +8,8 @@ The central arch leads into a courtyard with galleries on two floors. The stairc
 
 | Model for Three.js | Triangles | Size | Materials | Bytes |
 | --- | ---: | ---: | ---: | ---: |
-| [Full](edificio-gemelo.glb) | 59,713 | 2.79 MB | 32 | 2,788,232 |
-| [Distant](edificio-gemelo-lejos.glb) | 20,095 | 0.70 MB | 30 | 702,116 |
+| [Full](edificio-gemelo.glb) | 59,879 | 2.79 MB | 32 | 2,790,640 |
+| [Distant](edificio-gemelo-lejos.glb) | 20,241 | 0.70 MB | 30 | 704,292 |
 
 The upper windows were enlarged later, from 2 × 1.70 m to 2.40 × 2.20 m, so that players can jump out. The Blender file has the same change. The images, videos and reviews on this page are from before it. The [window test](../../../tests/windows.test.mjs) checks the result.
 
@@ -75,7 +75,7 @@ The [24-second video](paseo.mp4) gathers nine shots with supporting light. The [
 
 The Edificio gemelo was modeled in Blender with **0 Tripo credits**. The doors and the arcade of the Ayuntamiento, the frames, lanterns and balconies of the Hotel, and the project's stone, wood, tile and ironwork materials were adapted. The plan, the book spines and the enameled plates were prepared for the archive.
 
-The [Blender file](edificio-gemelo.blend) holds 29 packed images and 243 mesh objects that use 129 meshes. The `Presentación · solo Blender` collection contains the lights and 43 review cameras.
+The [Blender file](edificio-gemelo.blend) holds 29 packed images and 243 mesh objects that use 99 meshes. The `Presentación · solo Blender` collection contains the lights and 43 review cameras.
 
 The architecture views were rendered in Cycles. The [15-second turntable](giro.mp4), the floor plans and the distance comparison show the GLBs in Three.js. Both videos are 1280 × 720 H.264 at 24 frames per second.
 

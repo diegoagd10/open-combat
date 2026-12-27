@@ -8,8 +8,8 @@ The south door opens onto the forecourt. From the nave you can leave to the nort
 
 | Model for Three.js | Triangles | Size | Materials | Bytes |
 | --- | ---: | ---: | ---: | ---: |
-| [Full](sagrario.glb) | 60,074 | 2.83 MB | 24 | 2,825,776 |
-| [Distant](sagrario-lejos.glb) | 19,696 | 0.68 MB | 22 | 678,712 |
+| [Full](sagrario.glb) | 60,109 | 2.83 MB | 24 | 2,826,032 |
+| [Distant](sagrario-lejos.glb) | 19,706 | 0.68 MB | 22 | 678,496 |
 
 The upper windows were enlarged later, from 2 × 1.70 m to 2.40 × 2.20 m, so that players can jump out. The Blender file has the same change. The images, videos and reviews on this page are from before it. The [window test](../../../tests/windows.test.mjs) checks the result.
 
@@ -88,7 +88,7 @@ The Sagrario was modeled in Blender with **0 additional Tripo credits**. The rel
 
 The stone, the stained glass and the carpet of the Catedral were reused. The frames, the arches, the ironwork, the lanterns and the vines were adapted from the earlier buildings. The Talavera of the dome, the chests and the two altarpieces were prepared for the Sagrario.
 
-The [Blender file](sagrario.blend) includes 22 packed images. The building's 152 objects are grouped in nine collections and use 70 meshes. The `Presentación · solo Blender` collection holds the lights and 28 review cameras.
+The [Blender file](sagrario.blend) includes 22 packed images. The building's 152 objects are grouped in nine collections and use 60 meshes. The `Presentación · solo Blender` collection holds the lights and 28 review cameras.
 
 The architecture views were rendered in Cycles. The [15-second turntable](giro.mp4), the floor plans and the distance comparison show the GLBs in Three.js. Both videos are 1280 × 720 H.264 at 24 frames per second.
 

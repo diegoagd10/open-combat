@@ -6,8 +6,8 @@
 
 | Model for Three.js | Triangles | Size | Materials | Bytes |
 | --- | ---: | ---: | ---: | ---: |
-| [Walkable](ayuntamiento.glb) | 60,761 | 2.92 MB | 19 | 2,915,332 |
-| [Distant](ayuntamiento-lejos.glb) | 20,725 | 0.57 MB | 17 | 571,440 |
+| [Walkable](ayuntamiento.glb) | 60,761 | 2.92 MB | 19 | 2,915,096 |
+| [Distant](ayuntamiento-lejos.glb) | 20,725 | 0.57 MB | 17 | 571,368 |
 
 The upper windows were enlarged later, from 2 × 1.70 m to 2.40 × 2.20 m, so that players can jump out. The upper inner walls that crossed a window were moved to the solid wall beside it. The Blender file has the same change. The images, videos and reviews on this page are from before it. The [window test](../../../tests/windows.test.mjs) checks the result.
 
@@ -76,7 +76,7 @@ The full GLB was loaded in Chromium in a temporary build of the map. Only the vi
 
 ## Files and origin
 
-The [Blender file](ayuntamiento.blend) contains 199 mesh objects that use 97 meshes, and 17 packed images. It reuses modules for arches, pillars, windows, balconies and lanterns. The stone, the cedar, the floor slabs and other finishes come from the [Catedral](../catedral) and [Palacio Nacional](../palacio-nacional). The stucco, the flag and the checkerboard floor were prepared for the Ayuntamiento.
+The [Blender file](ayuntamiento.blend) contains 199 mesh objects that use 58 meshes, and 17 packed images. It reuses modules for arches, pillars, windows, balconies and lanterns. The stone, the cedar, the floor slabs and other finishes come from the [Catedral](../catedral) and [Palacio Nacional](../palacio-nacional). The stucco, the flag and the checkerboard floor were prepared for the Ayuntamiento.
 
 The only Tripo mesh is the Palacio Nacional bell, generated there with Tripo HD v3.5 from the project's art and reduced in Blender. It keeps 3,098 triangles in the full model and 308 in the distant one. The files preserve its origin identifiers. The Ayuntamiento used **0 new credits**. The bell's 40 were already counted in the Palacio.
 

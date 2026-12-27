@@ -162,6 +162,7 @@ The speeds are those of the animations, also in free roam.
 - If you press R while sprinting, you slow to a jog (4.3 m/s), reload, and sprint again if Shift is still held. Pressing Shift again cancels the reload if the magazine has not connected yet.
 - If you run into a wall almost head-on, you stop in front of it and keep facing it. At an angle you run along it. Next to a corner or a door you still slide through.
 - The hop leaves the ground at once and keeps the speed you had. With W held too, Space is a normal jump.
+- A gap where you do not fit is a wall, also in the air. You stop in front of it and nothing throws you out.
 - When crouched, the head goes down 0.35 m. You cannot stand up if there is a ceiling above.
 
 ### Torso and legs

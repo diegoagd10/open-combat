@@ -14,6 +14,19 @@ const POSTURES = {
 // In the quickest jumps a few pass beside it.
 const ENOUGH = { posture: 0.75, character: 0.9, fired: 0.95 };
 
+// The postures of heads.json: the keys held, and the keys pressed once.
+const aim = { aim: true };
+const PLACES = [
+  [{}], [aim], [{ crouch: true }], [{ crouch: true, aim: true }],
+  [{ forward: 1 }], [{ forward: 1, sprint: true }], [{ crouch: true, forward: 1 }], [{ crouch: true, forward: 1, aim: true }],
+  [{ forward: 1, aim: true }], [{ forward: -1, aim: true }], [{ right: 1, aim: true }], [{ right: -1, aim: true }],
+  [{}, { jump: true }], [aim, { jump: true }], [{}, { dodge: 1 }], [{}, { dodge: -1 }], [aim, { dodge: 1 }], [aim, { dodge: -1 }], [{ right: 1 }, { dodge: 1 }],
+  [aim, {}, 0.5], [aim, {}, -0.5],
+];
+// How far the head and the neck of the rules may be from the drawn ones, in metres, in the middle frame of each posture.
+// It is up to 2 cm looking ahead, and up to 7 cm looking up or down, where the rules bend the body in a simpler way.
+const NEAR = { level: 0.03, tilted: 0.08 };
+
 // Runs in the page. Plays each posture twice: once drawn, once with the rules alone.
 function measure(postures) {
   const { match, camera, figures, frame } = window.prueba;
@@ -103,6 +116,47 @@ function measure(postures) {
   return results;
 }
 
+// Runs in the page. Returns, for each posture of each character with each weapon, how far the drawn head and neck are from the rules.
+function compare(scenes) {
+  const { match, camera, figures, frame } = window.prueba;
+  match.brains.clear();
+  const Vector = camera.position.constructor;
+  const still = { forward: 0, right: 0, sprint: false, crouch: false, aim: false, fire: false, jump: false, dodge: 0, reload: false, swap: false, grenade: false };
+  const seen = {};
+  const others = match.fighters.filter((fighter) => fighter !== match.player);
+  others.forEach((other, i) => other.place(60 + i * 2, 0.15, 100, 0));
+  for (const character of new Set(others.map((fighter) => fighter.character))) {
+    const fighter = others.find((one) => one.character === character);
+    const figure = figures().get(fighter);
+    const bone = (name) => figure.root.getObjectByName(`mixamorig${name}`).getWorldPosition(new Vector());
+    fighter.human = true;
+    for (let weapon = 0; weapon < 2; weapon++) {
+      for (const [keys, press, pitch = 0] of scenes) {
+        fighter.revive(96, 0.15, 140, 0);
+        figure.phase = 0;
+        for (let i = 0; i < 100; i++) {
+          fighter.intent = { ...still, ...(i >= 10 ? keys : {}), ...(i === 40 ? press : {}) };
+          fighter.look.pitch = pitch;
+          frame(1 / 60);
+          if (i < 40) continue;
+          const { step, share } = match.aimFrom.drawn;
+          const { head, neck } = fighter.zonesAgo(match.steps - step, share);
+          // The same points that scripts/heads.mjs measures.
+          const drawn = [bone('Head').lerp(bone('HeadTop_End'), 0.45), bone('Neck')];
+          const far = Math.max(...[head, neck].map((zone, j) => drawn[j].distanceTo({ x: zone[0], y: zone[1], z: zone[2] })));
+          const name = `${character} with ${fighter.held}, ${fighter.posture.name}${pitch ? `, looking ${pitch > 0 ? 'up' : 'down'}` : ''}`;
+          (seen[name] ??= []).push(far);
+        }
+      }
+      fighter.weapons = [...fighter.weapons].reverse();
+    }
+    fighter.human = false;
+    fighter.place(60 + others.indexOf(fighter) * 2, 0.15, 100, 0);
+  }
+  // A handful of frames is only the way into another posture.
+  return Object.entries(seen).filter(([, all]) => all.length >= 15).map(([name, all]) => ({ name, far: all.sort((a, b) => a - b)[all.length >> 1] }));
+}
+
 // Runs in the page. The player fires, without spread, at the head that the last frame shows.
 function shoot(postures) {
   const { match, camera, figures, frame } = window.prueba;
@@ -185,6 +239,12 @@ test('The rules decide where the head is and the drawing agrees', async (t) => {
         assert(all > ENOUGH.character, `Only ${Math.round(all * 100)} % of the shots at the middle of the drawn head count`);
       });
     }
+    await t.test('the head and the neck of the rules are on the drawn ones', async () => {
+      const places = await page.evaluate(compare, PLACES);
+      assert(places.length > 270, `Only ${places.length} postures`);
+      const off = places.filter(({ name, far }) => far > (name.includes('looking') ? NEAR.tilted : NEAR.level));
+      assert.deepEqual(off.map(({ name, far }) => `${name}: ${Math.round(far * 100)} cm`), [], 'If a character or an animation changed, run scripts/heads.mjs');
+    });
     await t.test('the player hits the head of who moves', async () => {
       const { fired, heads } = await page.evaluate(shoot, POSTURES);
       assert(fired > 150, `Only ${fired} shots`);

@@ -59,7 +59,7 @@ Pull requests always play the same 150. The nightly run plays 2,000 new ones and
 
 It moves the clock by hand and puts the players in their places, so every run is the same. It does not say if an animation looks natural or if a sound is pleasant. Add new characters to its list.
 
-`tests/roster.test.mjs` fails if a character of the game is missing from that test. `tests/browser/weapon.test.mjs` checks that each character holds each weapon with both hands and points it where it looks. `tests/browser/head.test.mjs` checks that each head is hit in the same place with and without a drawing, and that it is drawn there.
+`tests/roster.test.mjs` fails if a character of the game is missing from that test. `tests/browser/weapon.test.mjs` checks that each character holds each weapon with both hands and points it where it looks. `tests/browser/head.test.mjs` checks that each head is hit in the same place with and without a drawing, and that a shot at the head on the screen counts, also when the rival moves. If it fails after changing a character or an animation, run `npm run build` and `node scripts/heads.mjs`, and commit `heads.json`.
 
 ## Map and assets
 

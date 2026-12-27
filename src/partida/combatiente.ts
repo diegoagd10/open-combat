@@ -16,6 +16,8 @@ const REACH = 0.45;
 const EARLY = 0.25;
 const READY = 0.9;
 const MEMORY = 64;
+// Steps remembered to check a shot against what was on the screen. A frame takes at most 5.
+const SEEN = 8;
 const RADIANS = Math.PI / 180;
 // Shots are spaced in frames of 1/60 s. The margin avoids losing a frame to rounding.
 const SLACK = 1e-6;
@@ -49,6 +51,13 @@ export interface Lob {
   yaw: number;
   pitch: number;
   power: number;
+}
+
+// What a shot can hit: where the feet, the head and the neck are.
+export interface Zones {
+  spot: Point;
+  head: Point;
+  neck: Point;
 }
 
 export interface Swap {
@@ -110,6 +119,7 @@ export class Fighter {
   private trigger = false;
   private readonly trail = new Float32Array(MEMORY * 3);
   private ticks = 0;
+  private readonly seen: (Zones & { moved: Point })[] = [];
 
   constructor(
     readonly id: number,
@@ -177,11 +187,11 @@ export class Fighter {
   }
 
   get head(): Point {
-    return this.at(...this.posture.crown);
+    return this.at(...this.posture.head);
   }
 
   get neck(): Point {
-    return this.at(...this.posture.nape);
+    return this.at(...this.posture.neck);
   }
 
   get chest(): Point {
@@ -213,6 +223,29 @@ export class Fighter {
     return [x - sin * ahead + cos * aside, y + up, z - cos * ahead - sin * aside];
   }
 
+  get zones(): Zones {
+    const { spot, head, neck } = this;
+    return { spot, head, neck };
+  }
+
+  // Closes a step, with the body already in its final place.
+  remember(): void {
+    const { x, y, z } = this.body;
+    const { before } = this;
+    // On the ground the height does not wait for the step: the posture already smooths it.
+    this.seen.unshift({ ...this.zones, moved: [x - before.x, this.body.grounded ? 0 : y - before.y, z - before.z] });
+    this.seen.length = Math.min(this.seen.length, SEEN);
+  }
+
+  // The zones as they were drawn `steps` steps ago: the posture of that step, with the body `share` of the way to its place.
+  zonesAgo(steps: number, share: number): Zones {
+    const { seen } = this;
+    if (!seen.length) return this.zones;
+    const { spot, head, neck, moved } = seen[Math.min(seen.length - 1, steps)];
+    const back = (point: Point) => point.map((value, i) => value - moved[i] * (1 - share)) as Point;
+    return { spot: back(spot), head: back(head), neck: back(neck) };
+  }
+
   // Where it was up to about a second ago, so the bots react late.
   past(seconds: number): Point {
     const back = Math.min(this.ticks - 1, Math.round(seconds * 60), MEMORY - 1);
@@ -234,6 +267,7 @@ export class Fighter {
     this.crouched = this.sprinting = this.trigger = false;
     this.airTime = this.aim = this.wait = 0;
     this.posture.reset();
+    this.seen.length = 0;
     if (this.toss) this.hands.drop();
     this.hands.pinReady = true;
     this.lob = null;

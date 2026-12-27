@@ -1,7 +1,8 @@
 import type { Box } from '../geometry';
 import { Dodge, type Side } from '../dodge';
 import { JUMP_SPEED, PLAYER_HEIGHT, canStand, jump, move, type Body } from '../physics';
-import { BLAST, CHARACTERS, CROUCH_DROP, RULES, SPEEDS, STANDARD, SWAP, TEAMS, THROW, WEAPONS, type CharacterName, type TeamName, type Weapon, type WeaponName } from './datos';
+import { BLAST, CHARACTERS, CROUCH_DROP, RULES, SPEEDS, STANDARD, TEAMS, THROW, WEAPONS, type CharacterName, type TeamName, type Weapon, type WeaponName } from './datos';
+import { Hands, Ready, Reloading, Swapping, Throwing } from './hands';
 import type { Point } from './solidos';
 
 const TURN = 14;
@@ -64,6 +65,7 @@ export class Fighter {
   readonly look = { yaw: 0, pitch: 0 };
   readonly kick = { yaw: 0, pitch: 0 };
   readonly dodge = new Dodge();
+  readonly hands = new Hands(this);
   readonly ammo: [number, number];
   readonly height: number;
   // The figure writes these from the bones. Without a figure they are calculated from the posture.
@@ -83,10 +85,7 @@ export class Fighter {
   aim = 0;
   shotAge = Infinity;
   shots = 0;
-  reload: number | null = null;
-  swap: Swap | null = null;
   grenades = THROW.perLife;
-  toss: Toss | null = null;
   lob: Lob | null = null;
   thrown = false;
   blastAge = Infinity;
@@ -104,13 +103,11 @@ export class Fighter {
   hurtAngle = 0;
   heard: (event: FighterEvent) => void = () => undefined;
   private readonly launch = { x: 0, z: 0 };
-  private pinned = false;
   private wait = 0;
   private ran = false;
   private asked: Side | 0 = 0;
   private askedFor = 0;
   private trigger = false;
-  private loaded = false;
   private readonly trail = new Float32Array(MEMORY * 3);
   private ticks = 0;
 
@@ -124,6 +121,19 @@ export class Fighter {
   ) {
     this.height = CHARACTERS[character].height;
     this.ammo = [WEAPONS[weapons[0]].magazine, WEAPONS[weapons[1]].magazine];
+  }
+
+  // Seconds of what the hands are doing, or null if they do something else.
+  get reload(): number | null {
+    return this.hands.state instanceof Reloading ? this.hands.state.time : null;
+  }
+
+  get swap(): Swap | null {
+    return this.hands.state instanceof Swapping ? this.hands.state : null;
+  }
+
+  get toss(): Toss | null {
+    return this.hands.state instanceof Throwing ? this.hands.state : null;
   }
 
   get held(): WeaponName {
@@ -222,15 +232,18 @@ export class Fighter {
     this.crouched = this.sprinting = this.trigger = false;
     this.airTime = this.aim = this.wait = 0;
     this.pose.live = false;
-    this.toss = this.lob = null;
-    this.thrown = this.pinned = false;
+    if (this.toss) this.hands.drop();
+    this.hands.pinReady = true;
+    this.lob = null;
+    this.thrown = false;
   }
 
   revive(x: number, y: number, z: number, yaw: number): void {
     this.place(x, y, z, yaw);
     this.health = RULES.health;
     this.calm = this.shotAge = this.hurtAge = Infinity;
-    this.dead = this.reload = this.swap = null;
+    this.dead = null;
+    this.hands.drop();
     this.blastAge = Infinity;
     this.blown = false;
     this.grenades = THROW.perLife;
@@ -261,7 +274,8 @@ export class Fighter {
     this.lapses++;
     this.lives--;
     this.sprinting = this.trigger = false;
-    this.reload = this.swap = this.toss = this.lob = null;
+    this.hands.drop();
+    this.lob = null;
     this.thrown = false;
     this.dodge.reset();
     this.body.height = PLAYER_HEIGHT;
@@ -296,36 +310,23 @@ export class Fighter {
   }
 
   lower(): void {
-    if (this.toss && this.toss.time <= THROW.hold) this.toss = this.lob = null;
+    const { state } = this.hands;
+    if (!(state instanceof Throwing) || !state.waiting) return;
+    this.hands.drop();
+    this.lob = null;
   }
 
-  private throwing(seconds: number): void {
-    const { intent } = this;
-    if (!intent.grenade) this.pinned = false;
-    if (!this.toss) {
-      if (!intent.grenade || this.pinned || this.grenades === 0 || this.swap) return;
-      this.pinned = true;
-      this.cancelReload();
-      this.toss = { time: 0, aimed: intent.aim };
-      this.heard('toss');
-      return;
-    }
-    const { toss } = this;
-    const before = toss.time;
-    const waiting = before <= THROW.hold;
-    if (waiting && intent.aim && !toss.aimed) {
-      this.toss = this.lob = null;
-      return;
-    }
-    toss.aimed = intent.aim;
-    toss.time += seconds;
-    if (waiting && toss.time > THROW.hold && intent.grenade) toss.time = THROW.hold;
-    if (before < THROW.release && toss.time >= THROW.release) {
-      this.grenades--;
-      this.thrown = true;
-      this.protection = 0;
-    }
-    if (toss.time >= THROW.duration) this.toss = null;
+  release(): void {
+    this.grenades--;
+    this.thrown = true;
+    this.protection = 0;
+  }
+
+  changeWeapon(): void {
+    this.slot = this.slot ? 0 : 1;
+    this.shotAge = Infinity;
+    this.wait = 0;
+    Object.assign(this.kick, { yaw: 0, pitch: 0 });
   }
 
   private settle(seconds: number): void {
@@ -338,47 +339,10 @@ export class Fighter {
 
   private handle(seconds: number): void {
     const { intent, weapon } = this;
-    this.throwing(seconds);
-    const busy = this.reload !== null || this.swap !== null || this.toss !== null;
-    if (intent.swap && !this.swap && !this.toss) {
-      this.cancelReload();
-      this.swap = { time: 0, from: this.held, to: this.stored };
-      this.heard('swap');
-    } else if (intent.reload && !busy && this.ammo[this.slot] < weapon.magazine) this.startReload();
-
-    if (this.swap) {
-      const before = this.swap.time;
-      this.swap.time += seconds;
-      if (before < SWAP.change && this.swap.time >= SWAP.change) {
-        this.slot = this.slot ? 0 : 1;
-        this.shotAge = Infinity;
-        this.wait = 0;
-        Object.assign(this.kick, { yaw: 0, pitch: 0 });
-      }
-      if (this.swap.time >= SWAP.duration) this.swap = null;
-    }
-    if (this.reload !== null) {
-      this.reload += seconds;
-      if (!this.loaded && this.reload >= weapon.loadedAt) {
-        this.loaded = true;
-        this.ammo[this.slot] = weapon.magazine;
-      }
-      if (this.reload >= weapon.reload) this.reload = null;
-    }
-    const raised = (intent.aim && !this.sprinting && this.reload === null && !this.swap && !this.toss && (this.human || !this.dodge.active)) as boolean;
+    this.hands.step(seconds);
+    const free = this.hands.state instanceof Ready;
+    const raised = intent.aim && !this.sprinting && free && (this.human || !this.dodge.active);
     this.aim = Math.min(1, Math.max(0, this.aim + (raised ? seconds : -seconds) / weapon.aimTime));
-  }
-
-  private startReload(): void {
-    this.reload = 0;
-    this.loaded = false;
-    this.heard('reload');
-  }
-
-  private cancelReload(): void {
-    if (this.reload === null) return;
-    this.reload = null;
-    if (!this.loaded) this.heard('reloadCancel');
   }
 
   private walk(seconds: number, solids: readonly Box[]): void {
@@ -400,7 +364,7 @@ export class Fighter {
     this.ran = intent.sprint;
     this.sprinting =
       intent.sprint && !loading && intent.forward > 0.5 && !this.crouched && !intent.aim && !this.swap && !this.toss && !dodge.active && moving && !this.pressed;
-    if (this.sprinting && this.reload !== null) this.cancelReload();
+    if (this.sprinting && this.reload !== null) this.hands.go(new Ready());
 
     const { x, y, z } = body;
     const wasGrounded = body.grounded;
@@ -508,23 +472,21 @@ export class Fighter {
     this.wait = Math.max(0, this.wait - seconds);
     const pulled = intent.fire && (weapon.automatic || !this.trigger);
     // A click during the wait is kept while it stays pressed.
-    const blocked = this.sprinting || this.toss !== null || this.dodge.active || (this.swap !== null && this.swap.time < SWAP.ready);
+    const blocked = this.sprinting || this.hands.state.blocksShots || this.dodge.active;
     if (!pulled) {
       this.trigger = intent.fire;
       return false;
     }
     if (blocked || this.wait > SLACK) return false;
-    if (this.reload !== null) {
-      if (!this.loaded) return false;
-      this.reload = null;
-    }
+    const { hands } = this;
+    if (hands.state instanceof Reloading && !hands.state.loaded) return false;
     if (this.ammo[this.slot] === 0) {
       if (!this.trigger) this.heard('empty');
       this.trigger = true;
-      this.startReload();
+      hands.go(new Reloading());
       return false;
     }
-    this.swap = null;
+    hands.go(new Ready());
     this.trigger = true;
     this.ammo[this.slot]--;
     this.wait = weapon.wait;

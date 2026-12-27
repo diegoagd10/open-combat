@@ -48,6 +48,17 @@ SEQUENCE='{"setup":…,"actions":[…]}' node tests/sequences.test.mjs
 
 Pull requests always play the same 150. The nightly run plays 2,000 new ones and prints its first seed. To repeat them, use `SEQUENCES=2000 SEED=…`. The numbers of the rules are in `AGREED`, apart from the game's data. The players are moved without walking, and the bots do not think: the [replays](../../tests/replays.test.mjs) cover that. The real pause has its own [browser test](../../tests/browser/pause.test.mjs).
 
+## The six characters
+
+[Characters](../../tests/browser/characters.test.mjs) plays the real match in Chromium as each of the six, with the keyboard and the mouse. All of them go through the same script and the same numbers: speed, rounds, reload, switch, Piñata, damage, respawn and protection. It also looks at what is drawn:
+
+- Each one has its own height and stands on the ground.
+- A shot at the middle of the drawn head counts as the head while standing, aiming, crouched, jogging and sprinting.
+- The weapon stays in the hand, and the hands move to reload, switch and throw.
+- Each one complains with its own voice.
+
+It moves the clock by hand and puts the players in their places, so every run is the same. It does not say if an animation looks natural or if a sound is pleasant. Add new characters to its list.
+
 ## Map and assets
 
 Many missing files do not stop the match: a building turns into gray blocks, and a sound is silent. These tests make it visible.

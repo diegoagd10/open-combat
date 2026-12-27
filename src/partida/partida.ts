@@ -263,22 +263,50 @@ export class Match {
     move(body, x, z, TICK, this.solids.near(body.x, body.z, 2.5));
   }
 
+  private view(shooter: Fighter): { origin: Point; direction: Point; drawn?: Drawn } {
+    return shooter === this.player && this.aimFrom ? this.aimFrom : { origin: shooter.eye, direction: shooter.direction };
+  }
+
+  // What is under the crosshair.
+  private pointed(shooter: Fighter, from: Point, direction: Point, standing?: Set<Fighter>, drawn?: Drawn): Point {
+    // The camera is behind: whatever is between it and the character does not count.
+    const skip = Math.max(0, along(from, shooter.eye, direction)) + 0.3;
+    return this.trace(shooter, ahead(from, direction, skip), direction, REACH, standing, drawn).point;
+  }
+
+  // Where the shot leaves from. If something covers the barrel, it leaves from another part of the body with a clear line
+  // to the crosshair: the eyes, or the side of the head or the shoulder closest to the camera. All of them are inside the
+  // hit zones, so whoever shoots over cover can also be hit over it.
+  origin(shooter: Fighter): Point {
+    const { eye, chest, muzzle, head, neck } = shooter;
+    const view = this.view(shooter);
+    const target = this.pointed(shooter, view.origin, view.direction, undefined, view.drawn);
+    const { yaw } = shooter.look;
+    const right: Point = [Math.cos(yaw), 0, -Math.sin(yaw)];
+    const side = Math.sign(along(eye, view.origin, right)) || 1;
+    const beside = ([x, y, z]: Point, reach: number): Point => [x + right[0] * side * reach, y, z + right[2] * side * reach];
+    const free = this.solids.clear(chest, muzzle) || this.solids.clear(eye, muzzle);
+    const shoulder: Point = [neck[0], neck[1] - HITBOX.body * 0.6, neck[2]];
+    const places = [...(free ? [muzzle] : []), eye, beside(head, HITBOX.head), beside(shoulder, HITBOX.body)];
+    const clear = places.find((place, i) => ((i === 0 && free) || this.solids.clear(eye, place)) && this.arrives(place, target));
+    // Without a clear line, the shot hits the cover. With the barrel on the other side of a wall, it leaves from the chest.
+    return clear ?? (free ? muzzle : chest);
+  }
+
+  private arrives(from: Point, to: Point): boolean {
+    const reach = Math.hypot(to[0] - from[0], to[1] - from[1], to[2] - from[2]);
+    const way: Point = [(to[0] - from[0]) / reach, (to[1] - from[1]) / reach, (to[2] - from[2]) / reach];
+    return this.solids.ray(...from, ...way, reach, true).distance > reach - 0.3;
+  }
+
   private shoot(shooter: Fighter, standing: Set<Fighter>): void {
     const { weapon, held } = shooter;
-    const view = shooter === this.player && this.aimFrom ? this.aimFrom : { origin: shooter.eye, direction: shooter.direction, drawn: undefined };
-    const chest = shooter.chest;
-    let muzzle = shooter.muzzle;
-    // If the barrel is on the other side of a wall, the shot leaves from the chest.
-    if (!this.solids.clear(chest, muzzle)) muzzle = chest;
+    const view = this.view(shooter);
+    const muzzle = this.origin(shooter);
     const impacts: Impact[] = [];
     const damage = new Map<Fighter, { total: number; head: boolean }>();
     for (let i = 0; i < weapon.pellets; i++) {
-      const direction = this.scatter(view.direction, shooter.spread);
-      // The camera is behind: whatever is between it and the character does not count.
-      const skip = Math.max(0, along(view.origin, shooter.eye, direction)) + 0.3;
-      const origin = ahead(view.origin, direction, skip);
-      const seen = this.trace(shooter, origin, direction, REACH, standing, view.drawn);
-      const target = seen.fighter || seen.surface ? seen.point : ahead(origin, direction, REACH);
+      const target = this.pointed(shooter, view.origin, this.scatter(view.direction, shooter.spread), standing, view.drawn);
       const reach = Math.hypot(target[0] - muzzle[0], target[1] - muzzle[1], target[2] - muzzle[2]);
       const straight: Point = [(target[0] - muzzle[0]) / reach, (target[1] - muzzle[1]) / reach, (target[2] - muzzle[2]) / reach];
       const hit = this.trace(shooter, muzzle, straight, reach + 0.1, standing, view.drawn);
@@ -305,7 +333,7 @@ export class Match {
   // First hit of a shot against the map or a fighter. The player shoots at what the last frame showed, so with `drawn` the
   // fighters are where they were drawn.
   trace(shooter: Fighter, origin: Point, direction: Point, limit: number, standing?: Set<Fighter>, drawn?: Drawn) {
-    const wall = this.solids.ray(...origin, ...direction, limit);
+    const wall = this.solids.ray(...origin, ...direction, limit, true);
     let distance = wall.distance;
     let found: Fighter | null = null;
     let head = false;

@@ -193,6 +193,7 @@ A piñata that bursts into confetti. Diego chose it among three prototypes. **De
 - **Throwing:** hold G and the arm stays back while a dotted arc shows the path and where it lands. Release to throw. Right click cancels, and so does pausing or leaving the window. A quick tap throws as soon as the arm is back.
 - It bounces on floors, walls and vehicles, and never goes through them.
 - You cannot fire, reload or switch weapons while throwing.
+- The hands do one thing at a time: reload, switch weapon or throw. Clicking with an empty weapon at the end of a switch ends the switch and starts the reload.
 - **When it hits you,** the body reacts according to the side the blast came from, and the screen shakes. With reduced motion it does not shake.
 - An own Piñata costs a life, but it is not a takedown for anyone.
 

@@ -41,7 +41,7 @@ export interface Choice {
 const choiceKey = 'open-combat.partida';
 
 export function readChoice(): Choice {
-  const choice: Choice = { team: 'red', character: 'luz', weapons: ['colibri', 'jaguar'], difficulty: 'Normal', mode: 'combate', ...STANDARD, played: 0 };
+  const choice: Choice = { team: 'red', character: TEAMS.red.characters[0], weapons: ['colibri', 'jaguar'], difficulty: 'Normal', mode: 'combate', ...STANDARD, played: 0 };
   try {
     const data = JSON.parse(localStorage.getItem(choiceKey) ?? '{}');
     if (data.team === 'serpiente') choice.team = data.team;

@@ -165,13 +165,14 @@ export const VIEW = {
 
 export const HITBOX = { head: 0.14, body: 0.28 };
 
-export const CHARACTERS: Record<CharacterName, { label: string; height: number; voice: Voice; moves: CharacterName }> = {
-  luz: { label: 'Luz', height: 1.73, voice: 'mujer', moves: 'luz' },
-  capitan: { label: 'Capitán MMGA', height: 1.8, voice: 'militar', moves: 'patron' },
-  cuervo: { label: 'Cuervo', height: 1.8, voice: 'operador', moves: 'patron' },
-  patron: { label: 'El Patrón', height: 1.8, voice: 'hombre', moves: 'patron' },
-  compa: { label: 'El Compa', height: 1.8, voice: 'barrio', moves: 'patron' },
-  comandante: { label: 'El Comandante', height: 1.8, voice: 'policia', moves: 'patron' },
+// `moves` says whose animations it uses, and `walk` how many seconds a cycle of their walk lasts.
+export const CHARACTERS: Record<CharacterName, { label: string; height: number; voice: Voice; moves: CharacterName; walk: number }> = {
+  luz: { label: 'Luz', height: 1.73, voice: 'mujer', moves: 'luz', walk: 14 / 15 },
+  capitan: { label: 'Capitán MMGA', height: 1.8, voice: 'militar', moves: 'patron', walk: 0.9 },
+  cuervo: { label: 'Cuervo', height: 1.8, voice: 'operador', moves: 'patron', walk: 0.9 },
+  patron: { label: 'El Patrón', height: 1.8, voice: 'hombre', moves: 'patron', walk: 0.9 },
+  compa: { label: 'El Compa', height: 1.8, voice: 'barrio', moves: 'patron', walk: 0.9 },
+  comandante: { label: 'El Comandante', height: 1.8, voice: 'policia', moves: 'patron', walk: 0.9 },
 };
 
 export const TEAMS: Record<TeamName, { label: string; characters: readonly CharacterName[]; color: number; names: readonly string[] }> = {

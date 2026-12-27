@@ -75,6 +75,10 @@ If a new character fails the first check, run `node art/modelos/fuentes/personaj
 
 [Flag](../../tests/browser/flag.test.mjs) takes the rival flag as each of the six characters and looks at how it is drawn while standing, aiming, crouched, jogging in the four directions, sprinting, hopping, reloading and switching weapon. The pole stays within 8 cm of the body and does not slide over it. It does not go through the weapon on the back, and the flag never covers the crosshair. Between them, the characters put the three weapons on the back.
 
+## Architecture
+
+[Architecture](../../tests/architecture.test.mjs) and [Drawing](../../tests/browser/drawing.test.mjs) check the [rules of the code](../architecture.md): what each file may know about the others, and that drawing never changes the match.
+
 ## Map and assets
 
 Many missing files do not stop the match: a building turns into gray blocks, and a sound is silent. These tests make it visible.

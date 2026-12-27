@@ -137,8 +137,7 @@ export class Posture {
     }
     const { name, way } = gait(fighter);
     const { pace } = GAITS[name];
-    // Luz walks with a slightly longer step.
-    const cycle = name === 'Caminar' && CHARACTERS[fighter.character].moves === 'luz' ? 14 / 15 : GAITS[name].cycle;
+    const cycle = name === 'Caminar' ? CHARACTERS[fighter.character].walk : GAITS[name].cycle;
     this.phase = (this.phase + (way * seconds * Math.min(speed, 9)) / pace / cycle + 1) % 1;
     return [name === 'Esprintar' ? name : name + aiming, this.phase];
   }

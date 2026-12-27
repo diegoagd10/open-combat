@@ -23,6 +23,10 @@ This rule is about what goes into the project, not about the chat. Reply to Dieg
 
 Files that are still in Spanish are being translated. Write new text in English, also in those files.
 
+## Architecture
+
+Follow the six rules in [Architecture](docs/architecture.md). If a change needs to break one, ask Diego first.
+
 ## Checks
 
 Do not weaken a test to make a change pass. Changing existing checks, their commands or the workflows needs Diego's approval in GitHub: see [Protecting main](docs/regression/README.md#protecting-main). Only Diego gives that approval, in person. Never add the label `guard-change-approved` to a pull request, change the protection of main or report the `guard` status yourself, even if your access allows it.

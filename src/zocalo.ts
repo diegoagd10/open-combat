@@ -1,5 +1,5 @@
 import {
-  BLACK, DARK, DECK, EAVES, GROUND, LIGHT, MIDDLE, UPPER, WHITE, createBuilder, type Opening, type Span,
+  BLACK, DARK, DECK, EAVES, GROUND, LIGHT, MIDDLE, UPPER, WHITE, createBuilder, type Exit, type Opening, type Span,
 } from './builder';
 import type { Box, KitName, Rect } from './geometry';
 import { FOOTPRINTS, type BuildingName, type Fixture, type Placement } from './modelos';
@@ -54,6 +54,7 @@ export const ZONES: readonly { name: string; area: Rect; underground?: boolean }
 
 export interface ZocaloMap {
   boxes: Box[];
+  exits: Exit[];
   vehicles: Placement[];
   props: Placement[];
   kits: Record<KitName, Fixture[]>;
@@ -64,7 +65,7 @@ export const buildZocalo = (): Box[] => buildMap().boxes;
 
 export function buildMap(): ZocaloMap {
   const {
-    boxes, vehicles, props, at, part, prop, block, turnedBlock, slab, walls, partition, steps, facadeWindows, building, bridge,
+    boxes, exits, vehicles, props, at, part, prop, block, turnedBlock, slab, walls, partition, steps, facadeWindows, building, bridge,
     tree, crates, furniture, planter, vehicle, kiosk: kioskBoxes, stall: stallBoxes,
   } = createBuilder();
 
@@ -131,7 +132,7 @@ export function buildMap(): ZocaloMap {
     });
     partition([1, 28.6, 20, 29], 'lower', [[4, 6.5], [14, 16.5]]);
     partition([25.4, 1, 25.8, 11], 'lower', [[4, 7]]);
-    partition([28, 26, 28.4, 37], 'upper', [[29, 31.5]]);
+    partition([29.65, 26, 30.05, 37], 'upper', [[29, 31.5]]);
     partition([1, 26.6, 12, 27], 'upper', [[4, 6.5]]);
     crates('lower', [[30, 8], [31, 24], [6, 32], [20, 33], [4, 18], [17, 18]]);
     crates('upper', [[31, 12], [18, 30], [5, 20], [28, 4], [17, 5]]);
@@ -154,8 +155,8 @@ export function buildMap(): ZocaloMap {
     partition([11.6, z0 + 1, 12, z1 - 1], 'lower', [[z0 + 6, z0 + 8.5], [z0 + 19, z0 + 21.5], [z0 + 30, z0 + 32.5]]);
     partition([12, z0 + 12.3, 29, z0 + 12.7], 'lower', [[24, 26.5]]);
     partition([12, z0 + 25.3, 29, z0 + 25.7], 'lower', [[15, 17.5]]);
-    partition([1, z0 + 12.3, 35, z0 + 12.7], 'upper', [[7, 9.5], [29, 32]]);
-    partition([1, z0 + 25.3, 35, z0 + 25.7], 'upper', [[4, 6.5], [18, 20.5]]);
+    partition([1, z0 + 11.7, 35, z0 + 12.1], 'upper', [[7, 9.5], [29, 32]]);
+    partition([1, z0 + 25.9, 35, z0 + 26.3], 'upper', [[4, 6.5], [18, 20.5]]);
     furniture('lower', 1.1, [[17, z0 + 6, 22, z0 + 7.1], [18, z0 + 18, 19.1, z0 + 23], [20, z0 + 30, 25, z0 + 31.1]]);
     crates('lower', [[26, z0 + 9], [8, z0 + 10], [25, z0 + 22], [7, z0 + 27], [14, z0 + 34]]);
     furniture('upper', 1.1, [[12, z0 + 5, 17, z0 + 6.1], [24, z0 + 18, 25.1, z0 + 22], [26, z0 + 31, 31, z0 + 32.1]]);
@@ -189,8 +190,8 @@ export function buildMap(): ZocaloMap {
     });
     partition([1, 153.8, 35, 154.2], 'lower', [[4, 6.5], [22, 25]]);
     partition([17.8, 139, 18.2, 153.8], 'lower', [[145, 147.5]]);
-    partition([1, 149.8, 35, 150.2], 'upper', [[8, 10.5], [28, 31]]);
-    partition([17.8, 150.2, 18.2, 169], 'upper', [[160, 162.5]]);
+    partition([1, 149.5, 35, 149.9], 'upper', [[8, 10.5], [28, 31]]);
+    partition([17.8, 149.9, 18.2, 169], 'upper', [[160, 162.5]]);
     furniture('lower', 1.1, [[24, 146, 29, 147.1], [8, 158, 9.1, 163]]);
     crates('lower', [[10, 144], [30, 158], [20, 163], [14, 150]]);
     crates('upper', [[12, 143], [30, 145], [27, 162], [6, 156], [22, 155]]);
@@ -207,7 +208,7 @@ export function buildMap(): ZocaloMap {
       stairs: [{ axis: 'x', start: 72, end: 66, across: [166.6, 168.8] }],
     });
     partition([60, 147, 60.4, 169], 'lower', [[149, 151.5], [163, 166]]);
-    partition([80, 147, 80.4, 169], 'upper', [[148, 150.5], [164, 167]]);
+    partition([81.7, 147, 82.1, 169], 'upper', [[148, 150.5], [164, 167]]);
     planter([68, 156.5, 72, 160.5], true);
     crates('lower', [[55, 157], [83, 150], [78, 165], [62, 148.5]]);
     crates('upper', [[56, 150], [84, 162], [61, 160], [70, 149]]);
@@ -371,6 +372,7 @@ export function buildMap(): ZocaloMap {
       doors,
       gates: [['N', 171.3, 173.8], ['W', 147.4, 149.9], ['W', 98.5, 101.5], ['W', 66, 68], ['W', 132, 134]],
       windows: 'W',
+      blind: [['W', 40, 50], ['W', 150, 160]],
       patios: [[166, 54, 186, 72], [164, 84, 190, 116], [166, 128, 186, 146]],
       stairs: [
         { axis: 'x', start: 184, end: 178, across: [42, 44.4] },
@@ -410,12 +412,12 @@ export function buildMap(): ZocaloMap {
 
     partition([151, 77.8, 199, 78.2], 'lower', [[154, 157], [192, 195]]);
     partition([151, 121.8, 199, 122.2], 'lower', [[158, 161], [192, 195]]);
-    partition([151, 77.8, 199, 78.2], 'upper', [[158, 161], [194, 197]]);
-    partition([151, 121.8, 199, 122.2], 'upper', [[154, 157], [192, 195]]);
+    partition([151, 75.7, 199, 76.1], 'upper', [[158, 161], [194, 197]]);
+    partition([151, 120.9, 199, 121.3], 'upper', [[154, 157], [192, 195]]);
     for (const [wall, gap] of [[62, 160], [74, 153], [90, 160], [110, 153], [127, 160], [139, 153]]) {
       partition([151, wall, 163.5, wall + 0.4], 'lower', [[gap, gap + 2.5]]);
     }
-    for (const [wall, gap] of [[58, 153], [72, 160], [92, 153], [108, 160], [128, 153], [140, 160]]) {
+    for (const [wall, gap] of [[58.9, 153], [70.7, 160], [90.7, 153], [108.9, 160], [128.9, 153], [140, 160]]) {
       partition([151, wall, 163.5, wall + 0.4], 'upper', [[gap, gap + 2.5]]);
     }
     for (const [wall, gap] of [[62, 194], [100, 195], [137, 194]]) {
@@ -741,5 +743,5 @@ export function buildMap(): ZocaloMap {
   part('calle', streets);
   part('calle', tunnel);
   fixtures();
-  return { boxes, vehicles, props, kits, openings: GROUND_HOLES };
+  return { boxes, exits, vehicles, props, kits, openings: GROUND_HOLES };
 }

@@ -8,8 +8,10 @@ Each file contains **both blocks**. The two galleries face east, toward the plaz
 
 | Model for Three.js | Triangles | Size | Materials | Bytes |
 | --- | ---: | ---: | ---: | ---: |
-| [Full](portales.glb) | 59,738 | 2.87 MB | 22 | 2,870,876 |
-| [Distant](portales-lejos.glb) | 19,578 | 0.54 MB | 22 | 538,572 |
+| [Full](portales.glb) | 60,533 | 2.88 MB | 22 | 2,880,468 |
+| [Distant](portales-lejos.glb) | 20,123 | 0.55 MB | 22 | 546,136 |
+
+The upper windows were enlarged later, from 2 × 1.70 m to 2.40 × 2.20 m, so that players can jump out. The upper inner walls that crossed a window were moved to the solid wall beside it. The Blender file has the same change. The images, videos and reviews on this page are from before it. The [window test](../../../tests/windows.test.mjs) checks the result.
 
 The [comparison of the two GLBs](distancias.jpg) uses the same cameras in Three.js. The distant version keeps the silhouette, the two floors, the openings, the staircases, the counters and the crates. It reduces the segments of the arches and simplifies moldings, beams, lanterns and display cases. It is best to switch to the full model when approaching the shops.
 
@@ -38,7 +40,7 @@ The [view of both floors with the collisions overlaid](plantas.jpg) shows how th
 The [shops kit](../../concept/zocalo/noche/kit-comercio.png) shows three arches and a shop. The facade repeats the module until it completes the two galleries of the plan. The upper floor follows the balconies of the [walls kit](../../concept/zocalo/noche/kit-muros.png). The checkerboard floor, the cedar and the light tubes also draw on the [shop interior reference](../../concept/zocalo/noche/04-monte-de-piedad.png).
 
 - The top of the clear passage of each arch is stepped on the map. The stone curve keeps all that space. The capitals widen from 2.75 m up. The height at the center of the curve is 3.566 m and the central collision starts at 3.45 m.
-- The display cases and the large Talavera planters are built into the walls, out of the corridor. The railings are below the 14 open windows and the glass fanlights above them. Each window leaves 2 × 1.70 m clear. The lit windows on the other sides are blind where the map has a wall.
+- The display cases and the large Talavera planters are built into the walls, out of the corridor. The railings are below the 14 open windows and the glass fanlights above them. Each window leaves 2.40 × 2.20 m clear. The lit windows on the other sides are blind where the map has a wall.
 - The shops kit has lanterns, without a bell or a coat of arms. The light fixtures hang from the beams and the ivy hangs from the cornices.
 
 ![Reference and model of the galleries, the shops and the whole](comparacion.jpg)
@@ -65,7 +67,7 @@ Each stone arch ring forms a closed piece from springing to springing. The linte
 
 The architecture, the arches, the balconies, the woodwork and the furniture were modeled in Blender. The project's stone, cedar, glass and ceramic materials were reused. The stucco, the checkerboard floor, the fabrics, the ironwork and the display case motifs were prepared for these Portales. **0 Tripo credits**.
 
-The [Blender file](portales.blend) holds 19 packed images and 223 geometry objects that share 33 meshes. The 24 arches share the `03 · Arco corrido` mesh. The 14 balconies use `13 · Ventana al Zócalo`. The `Presentación · solo Blender` collection groups the lights and the 31 cameras, among them `Vista · arco-abajo`, `Vista · balcon-abajo` and `Vista · techo`.
+The [Blender file](portales.blend) holds 19 packed images and 223 geometry objects that use 89 meshes. The 24 arches share the `03 · Arco corrido` mesh. Each of the 14 balconies has its own copy of `13 · Ventana al Zócalo`. The `Presentación · solo Blender` collection groups the lights and the 31 cameras, among them `Vista · arco-abajo`, `Vista · balcon-abajo` and `Vista · techo`.
 
 Both GLBs use embedded WebP textures, quantization and Meshopt compression, like the Catedral. In Three.js they load with `GLTFLoader` and `MeshoptDecoder`. The Khronos validator reported zero errors and zero warnings in both files.
 

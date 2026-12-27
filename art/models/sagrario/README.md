@@ -8,8 +8,10 @@ The south door opens onto the forecourt. From the nave you can leave to the nort
 
 | Model for Three.js | Triangles | Size | Materials | Bytes |
 | --- | ---: | ---: | ---: | ---: |
-| [Full](sagrario.glb) | 59,830 | 2.82 MB | 24 | 2,824,812 |
-| [Distant](sagrario-lejos.glb) | 19,424 | 0.67 MB | 22 | 674,420 |
+| [Full](sagrario.glb) | 60,074 | 2.83 MB | 24 | 2,825,776 |
+| [Distant](sagrario-lejos.glb) | 19,696 | 0.68 MB | 22 | 678,712 |
+
+The upper windows were enlarged later, from 2 × 1.70 m to 2.40 × 2.20 m, so that players can jump out. The Blender file has the same change. The images, videos and reviews on this page are from before it. The [window test](../../../tests/windows.test.mjs) checks the result.
 
 The [comparison of both GLBs](distancias.jpg) shows five pairs of views with the same camera and lighting. From a distance, the carvings, the moldings and the altarpieces are simplified. The silhouette, the twelve stained glass windows of the dome and all the map's passages and supports are kept.
 
@@ -40,7 +42,7 @@ The measurements come from [the Sagrario function](../../../src/zocalo.ts#L268-L
 | Stairwell | Z 30–36.50, at X 115.20–117.40 | 6.50 × 2.20 m, three railings 1 m high |
 | Catedral bridge | West, X 112–114, Z 20–23 | 3 × 2.70 m passage, 2 m bridge |
 | Bridge to Ruinas | East, X 130–171, Z 14.60–17.40 | 2.80 × 2.70 m passage, 41 m bridge |
-| Open windows | Three to the south and five to the east, from 5.05 to 6.75 in height | 2 × 1.70 m each |
+| Open windows | Three to the south and five to the east, from 5.05 to 7.25 in height | 2.40 × 2.20 m each |
 | Dome | Centered at X 122, Z 23 | Volumes of 8 × 8 m up to 12 m and of 5 × 5 m up to 14 m |
 
 The round profile of the dome fits within the map's two rectangular volumes. At a height of 12 m, the ribs fit within the square of 5 m per side. The cross reaches 14 m.
@@ -86,7 +88,7 @@ The Sagrario was modeled in Blender with **0 additional Tripo credits**. The rel
 
 The stone, the stained glass and the carpet of the Catedral were reused. The frames, the arches, the ironwork, the lanterns and the vines were adapted from the earlier buildings. The Talavera of the dome, the chests and the two altarpieces were prepared for the Sagrario.
 
-The [Blender file](sagrario.blend) includes 22 packed images. The building's 152 objects are grouped in nine collections and share 53 meshes. The `Presentación · solo Blender` collection holds the lights and 28 review cameras.
+The [Blender file](sagrario.blend) includes 22 packed images. The building's 152 objects are grouped in nine collections and use 70 meshes. The `Presentación · solo Blender` collection holds the lights and 28 review cameras.
 
 The architecture views were rendered in Cycles. The [15-second turntable](giro.mp4), the floor plans and the distance comparison show the GLBs in Three.js. Both videos are 1280 × 720 H.264 at 24 frames per second.
 

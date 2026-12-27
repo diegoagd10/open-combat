@@ -24,6 +24,7 @@ Everything that does not say “decided” is a proposal.
 - Third person.
 - Jumping, and hopping sideways with A or D and Space: 3 m, as many times as you like, also while aiming. There is no roll.
 - From the roofs of three trucks you can jump to an upper floor or a bridge. It stays that way.
+- Out of any of the 83 upper windows, jogging or sprinting. Each one measures 2.40 × 2.20 m, with the sill at 0.90 m so that it still gives cover. No wall may cross a window.
 - The only grenade is the [Piñata](#piñata), for you and for the bots.
 - All six characters can use any weapon, and carry one in hand and another holstered.
 - Damage, fire rate, ammo and recoil of the [Jaguar](planos/index.html#modelo-jaguar) and the [Garza](planos/index.html#modelo-garza). Those of the [Colibrí](planos/index.html#mecanicas) are initial values. All three are tuned by playing.

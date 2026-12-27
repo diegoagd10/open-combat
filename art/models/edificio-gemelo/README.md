@@ -8,8 +8,10 @@ The central arch leads into a courtyard with galleries on two floors. The stairc
 
 | Model for Three.js | Triangles | Size | Materials | Bytes |
 | --- | ---: | ---: | ---: | ---: |
-| [Full](edificio-gemelo.glb) | 59,470 | 2.79 MB | 32 | 2,787,284 |
-| [Distant](edificio-gemelo-lejos.glb) | 19,870 | 0.70 MB | 30 | 699,040 |
+| [Full](edificio-gemelo.glb) | 59,713 | 2.79 MB | 32 | 2,788,232 |
+| [Distant](edificio-gemelo-lejos.glb) | 20,095 | 0.70 MB | 30 | 702,116 |
+
+The upper windows were enlarged later, from 2 × 1.70 m to 2.40 × 2.20 m, so that players can jump out. The Blender file has the same change. The images, videos and reviews on this page are from before it. The [window test](../../../tests/windows.test.mjs) checks the result.
 
 The [comparison of both GLBs](distancias.jpg) shows five views with the same camera and light. From a distance, the antennas, the arches, the openings, the staircase, the cover and the bridge signs are kept. The moldings, the ironwork, the lanterns and the furniture were simplified.
 
@@ -40,7 +42,7 @@ The dimensions come from [the Edificio gemelo function](../../../src/zocalo.ts#L
 | Stairwell | X 115–121.50, Z 166.60–168.80 | 6.50 × 2.20 m, 1 m railing |
 | Ayuntamiento bridge | West, X 88–104, Z 152–155 | 3 × 2.70 m passage, 16 m bridge |
 | Palacio Nacional bridge | East, X 132–150, Z 147.40–149.90 | 2.50 × 2.70 m passage, 17.30 m span and 0.70 m link |
-| Open windows | Five to the north and three per side, from 5.05 to 6.75 in height | 2 × 1.70 m each |
+| Open windows | Five to the north and three per side, from 5.05 to 7.25 in height | 2.40 × 2.20 m each |
 
 The ground floor partition is between X 126 and 126.40 and leaves passages at Z 153–155.50 and 164–166.50. The upper one is between X 108.60 and 109 and leaves passages at Z 148–150.50 and 163–166. All four are 2.90 m high.
 
@@ -73,7 +75,7 @@ The [24-second video](paseo.mp4) gathers nine shots with supporting light. The [
 
 The Edificio gemelo was modeled in Blender with **0 Tripo credits**. The doors and the arcade of the Ayuntamiento, the frames, lanterns and balconies of the Hotel, and the project's stone, wood, tile and ironwork materials were adapted. The plan, the book spines and the enameled plates were prepared for the archive.
 
-The [Blender file](edificio-gemelo.blend) holds 29 packed images and 243 mesh objects that share 73 meshes. The `Presentación · solo Blender` collection contains the lights and 43 review cameras.
+The [Blender file](edificio-gemelo.blend) holds 29 packed images and 243 mesh objects that use 129 meshes. The `Presentación · solo Blender` collection contains the lights and 43 review cameras.
 
 The architecture views were rendered in Cycles. The [15-second turntable](giro.mp4), the floor plans and the distance comparison show the GLBs in Three.js. Both videos are 1280 × 720 H.264 at 24 frames per second.
 

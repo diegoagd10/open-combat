@@ -8,8 +8,10 @@ The building occupies the northwest corner of the map. The plaza entrance leads 
 
 | Model for Three.js | Triangles | Size | Materials | Bytes |
 | --- | ---: | ---: | ---: | ---: |
-| [Full](monte-de-piedad.glb) | 59,953 | 2.87 MB | 36 | 2,866,824 |
-| [Distant](monte-de-piedad-lejos.glb) | 19,751 | 0.67 MB | 33 | 672,920 |
+| [Full](monte-de-piedad.glb) | 60,720 | 2.88 MB | 36 | 2,877,288 |
+| [Distant](monte-de-piedad-lejos.glb) | 20,493 | 0.68 MB | 33 | 684,912 |
+
+The upper windows were enlarged later, from 2 × 1.70 m to 2.40 × 2.20 m, so that players can jump out. The upper inner walls that crossed a window were moved to the solid wall beside it. The Blender file has the same change. The images, videos and reviews on this page are from before it. The [window test](../../../tests/windows.test.mjs) checks the result.
 
 The [comparison of the two GLBs](distancias.jpg) shows the same four framings in Three.js. The distant one keeps both floors, the passages, the windows, the 14 steps and the 11 pieces of cover. It simplifies the moldings, the arches, the ironwork and the inside of the display cases.
 
@@ -32,7 +34,7 @@ The dimensions come from [the function that generates the Monte de Piedad](../..
 
 - The ground floor goes from 0.15 to 3.85 m, the upper floor from 4.15 to 8.80 m, and the rooftop is at 9.20 m. The railing around the courtyard is 1 m high.
 - The 14 pillars on each floor have 0.80 × 0.80 m bases. The six arches to the north and south leave 3.533 m between bases. The eight to the east and west leave 2.70 m.
-- On the upper floor there are six open windows to the south and six to the east. Each one leaves 2 × 1.70 m clear between heights 5.05 and 6.75 m. The interior partitions have three passages on the ground floor and two on the upper one.
+- On the upper floor there are six open windows to the south and six to the east. Each one leaves 2.40 × 2.20 m clear between heights 5.05 and 7.25 m. The interior partitions have three passages on the ground floor and two on the upper one.
 
 The [view of both floors](plantas.jpg) overlays the game's collisions on the model. The bridges and the sidewalk belong to the map. When replacing the visible geometry, keep the outer edge of the sidewalk and avoid duplicating its surface under the floor.
 
@@ -68,7 +70,7 @@ The rose window has twelve petals carved in relief. The arch rings are continuou
 
 The architecture, the reliefs, the fountain and the furniture were modeled in Blender. The windows, the arches and the balconies of the Portales were adapted and project materials were reused, among them the stone, the cedar, the checkerboard floor and the ironwork. The illustrations in the display cases, the gallery canvas and the sign were prepared for this building. **0 Tripo credits**.
 
-The [Blender file](monte-de-piedad.blend) holds 31 packed images and 322 geometry objects that share 64 meshes. The 28 courtyard arches use four variants of the same piece and the 12 balconies share a mesh. The `Presentación · solo Blender` collection contains the lights and the 43 review cameras.
+The [Blender file](monte-de-piedad.blend) holds 31 packed images and 322 geometry objects that use 114 meshes. The 28 courtyard arches use four variants of the same piece and each of the 12 balconies has its own copy of one mesh. The `Presentación · solo Blender` collection contains the lights and the 43 review cameras.
 
 Both GLBs have embedded WebP textures, quantization and Meshopt compression, like the Catedral. They load with `GLTFLoader` and `MeshoptDecoder`. The Khronos validator reported zero errors and zero warnings in both files.
 

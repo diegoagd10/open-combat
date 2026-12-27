@@ -61,6 +61,10 @@ It moves the clock by hand and puts the players in their places, so every run is
 
 `tests/roster.test.mjs` fails if a character of the game is missing from that test. `tests/browser/weapon.test.mjs` checks that each character holds each weapon with both hands and points it where it looks.
 
+[Arms](../../tests/arms.test.mjs) runs without a browser. It plays the six weapon switches of each character and measures the drawn forearm between the elbow and the wrist. It has to keep at least 88% of its thickness in every frame: less means that the skin follows the wrong bone and wrings like a cloth. It also measures how long each forearm is turned more than 100 degrees on itself against the upper arm. A limit of 0.07 s lets it pass through that position, but not stay there. Luz has her own limit because her sleeve ends at the elbow and hides it.
+
+If a new character fails the first check, run `node art/modelos/fuentes/personajes/brazos.mjs <name>`. If new animations fail the second one, run `node art/modelos/fuentes/personajes/giros.mjs <name>`. Then run `node scripts/aligerar.mjs <name>`.
+
 ## The flag on the back
 
 [Flag](../../tests/browser/flag.test.mjs) takes the rival flag as each of the six characters and looks at how it is drawn while standing, aiming, crouched, jogging in the four directions, sprinting, hopping, reloading and switching weapon. The pole stays within 8 cm of the body and does not slide over it. It does not go through the weapon on the back, and the flag never covers the crosshair. Between them, the characters put the three weapons on the back.

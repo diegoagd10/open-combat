@@ -6,7 +6,6 @@ import { GRAVITY, JUMP_SPEED } from '../physics';
 import { Stand, type Armory, type Gun } from './armas';
 import type { Fighter } from './combatiente';
 import { BLAST, CHARACTERS, RULES, SPEEDS, TEAMS, THROW, type CharacterName, type WeaponName } from './datos';
-import type { Point } from './solidos';
 
 const FILES = import.meta.glob<string>('../../art/modelos/juego/{luz,capitan,cuervo,patron,compa,comandante}.glb', { query: '?url', import: 'default', eager: true });
 
@@ -336,7 +335,7 @@ export class Figure {
   private readonly mixer: THREE.AnimationMixer;
   private readonly legs: Layer;
   private readonly torso: Layer;
-  private readonly bones: Record<'hips' | 'spine' | 'spine1' | 'spine2' | 'neck' | 'head' | 'top' | 'hand' | 'leftHand', THREE.Object3D>;
+  private readonly bones: Record<'hips' | 'spine' | 'spine1' | 'spine2' | 'hand' | 'leftHand', THREE.Object3D>;
   private readonly near: THREE.Object3D[] = [];
   private readonly far: THREE.Object3D[] = [];
   private readonly stand: Stand;
@@ -370,7 +369,7 @@ export class Figure {
     const bone = (name: string) => this.model.getObjectByName(`mixamorig${name}`)!;
     this.bones = {
       hips: bone('Hips'), spine: bone('Spine'), spine1: bone('Spine1'), spine2: bone('Spine2'),
-      neck: bone('Neck'), head: bone('Head'), top: bone('HeadTop_End'), hand: bone('RightHand'), leftHand: bone('LeftHand'),
+      hand: bone('RightHand'), leftHand: bone('LeftHand'),
     };
     this.back = [this.bones.spine, this.bones.spine1, this.bones.spine2].map((bone) => ({ bone, mixed: bone.quaternion.clone() }));
     let distant: THREE.SkinnedMesh | undefined;
@@ -469,7 +468,6 @@ export class Figure {
     this.holdGuns();
     root.updateMatrixWorld(true);
     this.dropGuns(seconds);
-    this.share();
 
     const shine = fighter.alive ? Math.min(1, fighter.protection / 0.5) : 0;
     this.glow.visible = shine > 0;
@@ -693,22 +691,5 @@ export class Figure {
       root.matrix.compose(place, turn, UNIT);
       root.updateMatrixWorld(true);
     }
-  }
-
-  // The hit zones and the muzzle follow the bones.
-  private share(): void {
-    const { pose } = this.fighter;
-    const { head, top, neck } = this.bones;
-    const read = (item: THREE.Object3D, out: Point) => {
-      const { elements } = item.matrixWorld;
-      [out[0], out[1], out[2]] = [elements[12], elements[13], elements[14]];
-    };
-    const crown: Point = [0, 0, 0];
-    read(head, pose.head);
-    read(top, crown);
-    for (const i of [0, 1, 2] as const) pose.head[i] += (crown[i] - pose.head[i]) * 0.45;
-    read(neck, pose.neck);
-    read(this.guns[this.fighter.held].exit, pose.muzzle);
-    pose.live = this.fighter.alive;
   }
 }

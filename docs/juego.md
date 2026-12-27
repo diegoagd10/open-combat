@@ -131,12 +131,12 @@ A red glow surrounds the edge of the screen without covering the center. **Decid
 
 ### Hit zones
 
-Today the character is a single cylinder 0.35 m in radius and 1.8 m tall. That one stays, for colliding with walls. Two zones that follow the bones are added for shots, so they also go down when crouching and lean when dodging.
+Today the character is a single cylinder 0.35 m in radius and 1.8 m tall. That one stays, for colliding with walls. Two zones that follow the posture are added for shots, so they also go down when crouching and lean when dodging.
 
 | Zone | Standing | Crouched |
 |---|---|---|
-| Head | Sphere 0.14 m in radius, attached to the head bone | The same |
-| Body | Capsule 0.28 m in radius, from the feet to the neck | The same, shorter: it follows the hips and the neck |
+| Head | Sphere 0.14 m in radius, where the posture puts it: the same for all the characters, with or without a drawing | The same |
+| Body | Capsule 0.28 m in radius, from the feet to the neck | The same, shorter: it ends lower, at the neck |
 
 The sizes are adjusted to Luz, at 1.73 m, and El Patrón, at 1.80 m like the other four. All must offer nearly the same target, so that choosing a team or a character gives no advantage.
 

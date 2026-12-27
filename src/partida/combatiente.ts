@@ -3,6 +3,7 @@ import { Dodge, type Side } from '../dodge';
 import { JUMP_SPEED, PLAYER_HEIGHT, canStand, jump, move, type Body } from '../physics';
 import { BLAST, CHARACTERS, CROUCH_DROP, RULES, SPEEDS, STANDARD, TEAMS, THROW, WEAPONS, type CharacterName, type TeamName, type Weapon, type WeaponName } from './datos';
 import { Hands, Ready, Reloading, Swapping, Throwing } from './hands';
+import { Posture } from './posture';
 import type { Point } from './solidos';
 
 const TURN = 14;
@@ -68,8 +69,7 @@ export class Fighter {
   readonly hands = new Hands(this);
   readonly ammo: [number, number];
   readonly height: number;
-  // The figure writes these from the bones. Without a figure they are calculated from the posture.
-  readonly pose = { live: false, head: [0, 0, 0] as Point, neck: [0, 0, 0] as Point, muzzle: [0, 0, 0] as Point };
+  readonly posture = new Posture(this);
   intent = still();
   facing = 0;
   slot: 0 | 1 = 0;
@@ -177,11 +177,11 @@ export class Fighter {
   }
 
   get head(): Point {
-    return this.pose.live ? this.pose.head : this.at(0.93, 0.08, 0);
+    return this.at(...this.posture.crown);
   }
 
   get neck(): Point {
-    return this.pose.live ? this.pose.neck : this.at(0.82, 0.05, 0);
+    return this.at(...this.posture.nape);
   }
 
   get chest(): Point {
@@ -191,10 +191,11 @@ export class Fighter {
   }
 
   get muzzle(): Point {
-    if (this.pose.live && this.aim > 0.8) return this.pose.muzzle;
     const [dx, dy, dz] = this.direction;
-    const [x, y, z] = this.at(0.8, 0, 0.12);
-    return [x + dx * 0.6, y + dy * 0.6, z + dz * 0.6];
+    const [x, y, z] = this.at(this.height * 0.8 - (this.crouched ? CROUCH_DROP : 0), 0, 0.12);
+    // Aiming, the barrel is further ahead.
+    const reach = 0.6 + 0.3 * this.aim;
+    return [x + dx * reach, y + dy * reach, z + dz * reach];
   }
 
   get hand(): Point {
@@ -204,11 +205,12 @@ export class Fighter {
     return [x - sin * 0.35 - cos * 0.28, y + this.height * 0.98 - (this.crouched ? CROUCH_DROP : 0), z - cos * 0.35 + sin * 0.28];
   }
 
-  private at(share: number, ahead: number, aside: number): Point {
+  // `up` is in metres above the feet.
+  private at(up: number, ahead: number, aside: number): Point {
     const { x, y, z } = this.body;
     const sin = Math.sin(this.facing);
     const cos = Math.cos(this.facing);
-    return [x - sin * ahead + cos * aside, y + this.height * share - (this.crouched ? CROUCH_DROP : 0), z - cos * ahead - sin * aside];
+    return [x - sin * ahead + cos * aside, y + up, z - cos * ahead - sin * aside];
   }
 
   // Where it was up to about a second ago, so the bots react late.
@@ -231,7 +233,7 @@ export class Fighter {
     this.ticks = 0;
     this.crouched = this.sprinting = this.trigger = false;
     this.airTime = this.aim = this.wait = 0;
-    this.pose.live = false;
+    this.posture.reset();
     if (this.toss) this.hands.drop();
     this.hands.pinReady = true;
     this.lob = null;
@@ -301,6 +303,7 @@ export class Fighter {
     if (this.calm > RULES.recoveryWait) this.health = Math.min(RULES.health, this.health + RULES.recoverySpeed * seconds);
     this.handle(seconds);
     this.walk(seconds, solids);
+    this.posture.step(seconds);
     return this.shoot(seconds);
   }
 

@@ -60,13 +60,28 @@ function pushOut(body: Body, box: Box): void {
   body.z += worldZ;
 }
 
-function resolveWalls(body: Body, solids: readonly Box[]): void {
+function resolveWalls(body: Body, fromX: number, fromZ: number, solids: readonly Box[]): void {
   for (let pass = 0; pass < 3; pass++) {
     for (const box of solids) {
       if (top(box) > body.y + STEP_HEIGHT && bottom(box) < body.y + heightOf(body)) {
         pushOut(body, box);
       }
     }
+    closeGap(body, fromX, fromZ, solids);
+  }
+}
+
+// A gap where the body does not fit is a wall. As in Godot's body_test_motion, the place is tested before the body stays in it.
+// Without this, a jump takes the body into a low window and the sill then throws it out.
+function closeGap(body: Body, fromX: number, fromZ: number, solids: readonly Box[]): void {
+  const height = heightOf(body);
+  const floor = floorBelow(body, solids);
+  if (floor <= body.y || ceilingAbove(body, solids) >= floor + height - 1e-3) return;
+  for (const box of solids) {
+    const step = top(box) > body.y + 1e-3 && top(box) <= body.y + STEP_HEIGHT;
+    const lintel = bottom(box) >= body.y + height - 1e-3 && bottom(box) < floor + height;
+    // Only what it has just reached. Whoever is already inside is not moved.
+    if ((step || lintel) && !overlapsCircle(box, fromX, fromZ)) pushOut(body, box);
   }
 }
 
@@ -116,9 +131,10 @@ export function move(
   );
   const dt = seconds / strides;
   for (let i = 0; i < strides; i++) {
+    const { x, z } = body;
     body.x += speedX * dt;
     body.z += speedZ * dt;
-    resolveWalls(body, solids);
+    resolveWalls(body, x, z, solids);
 
     const floor = floorBelow(body, solids);
     if (body.grounded && body.y - floor <= STEP_HEIGHT) {

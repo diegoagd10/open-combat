@@ -53,6 +53,9 @@ Pull requests always play the same 150. The nightly run plays 2,000 new ones and
 [Shots](../../tests/shots.test.mjs) shoots from 6,000 places of the map, with the camera of the game, and compares each bullet with the models as they are drawn. It limits the share of bullets that stop more than a metre short of the crosshair, that stop with nothing drawn within 15 cm, and that leave from somebody who cannot be hit from the target. It also compares the shape that stops the bullets of each vehicle with its model.
 
 [Bullets and cover](../../tests/browser/shots.test.mjs) plays six cases in Chromium with the mouse: beside a truck, over a crate and fully hidden. Both turn the spread off, so that each bullet has one place to go.
+## Collisions
+
+[Collisions](../../tests/collisions.test.mjs) runs and jumps from 4,000 places of the map. After every step it checks that nobody is thrown to another place, ends inside a wall or a ceiling, crosses a wall or falls out of the map. A small course checks the agreed measurements: the 45 cm step, the height of a jump, the narrowest door and the beam that only a crouched body goes under. It also compares shots with a search over every box, and rolls Piñatas against the walls. It computes the overlaps by itself, apart from the game's code. `SEED=…` tries other places.
 
 ## The six characters
 

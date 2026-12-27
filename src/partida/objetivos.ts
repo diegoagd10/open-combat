@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Cloth } from '../flag/cloth';
+import { CarriedFlag, Sheet } from './carried';
 import type { Fighter } from './combatiente';
 import { CAPTURE, HOTSPOT, TEAMS, type TeamName } from './datos';
 import type { Figure } from './figura';
@@ -9,8 +9,6 @@ import type { Point } from './solidos';
 
 const POLE = 2.5;
 const SHEET = { width: 1.5, height: 0.95 };
-const BACK = { lean: 0.22, scale: 0.72, lift: 0.95, behind: 0.26 };
-const OWN = 0.46;
 const BEAM = 7;
 const FENCE = 2.6;
 const NEUTRAL = 0xffd166;
@@ -44,34 +42,27 @@ function emblem(team: TeamName): THREE.CanvasTexture {
 
 class Standard {
   readonly root = new THREE.Group();
-  private readonly cloth = new Cloth(SHEET.width, SHEET.height, 12, 8);
-  private readonly geometry = new THREE.BufferGeometry();
+  readonly carried: CarriedFlag;
+  private readonly sheet: Sheet;
 
   constructor(readonly team: TeamName) {
-    const { cloth, geometry } = this;
-    cloth.wind.speed = 5;
-    const moving = (data: Float32Array) => new THREE.BufferAttribute(data, 3).setUsage(THREE.DynamicDrawUsage);
-    geometry.setAttribute('position', moving(cloth.positions));
-    geometry.setAttribute('normal', moving(cloth.normals));
-    geometry.setAttribute('uv', new THREE.BufferAttribute(cloth.uvs, 2));
-    geometry.setIndex(new THREE.BufferAttribute(cloth.indices, 1));
     const map = emblem(team);
-    const sheet = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ map, side: THREE.DoubleSide }));
-    sheet.position.y = POLE;
-    sheet.frustumCulled = false;
+    this.carried = new CarriedFlag(team, map);
+    this.sheet = new Sheet(SHEET.width, SHEET.height, new THREE.MeshBasicMaterial({ map, side: THREE.DoubleSide }));
+    this.sheet.cloth.wind.speed = 5;
+    this.sheet.position.y = POLE;
     const pole = new THREE.Mesh(
       new THREE.CylinderGeometry(0.03, 0.035, POLE + 0.08, 8).translate(0, POLE / 2, 0),
       new THREE.MeshStandardMaterial({ color: 0xc9a25a, metalness: 0.7, roughness: 0.35 }),
     );
+    pole.name = 'FlagPole';
     const tip = new THREE.Mesh(new THREE.OctahedronGeometry(0.09).translate(0, POLE + 0.12, 0), new THREE.MeshBasicMaterial({ color: TEAMS[team].color }));
-    this.root.add(sheet, pole, tip);
-    for (let i = 0; i < 90; i++) cloth.step();
+    this.root.add(this.sheet, pole, tip);
+    this.sheet.settle(90);
   }
 
   update(seconds: number): void {
-    this.cloth.update(seconds);
-    this.geometry.attributes.position.needsUpdate = true;
-    this.geometry.attributes.normal.needsUpdate = true;
+    this.sheet.update(seconds);
   }
 }
 
@@ -118,6 +109,7 @@ export class Props {
   begin(objective: Objective | null): void {
     this.root.visible = objective !== null;
     for (const { root } of [...this.flags, ...this.rings.values()]) root.visible = objective?.name === 'bandera';
+    for (const { carried } of this.flags) carried.leave();
     for (const { root } of this.zones) root.visible = false;
     if (objective?.name === 'punto' && !this.zones.length) {
       for (let i = 0; i < 2; i++) this.zones.push(new Ring(NEUTRAL, HOTSPOT.radius, FENCE));
@@ -131,7 +123,7 @@ export class Props {
         const flag = new Standard(team);
         this.rings.set(team, ring);
         this.flags.push(flag);
-        this.root.add(ring.root, flag.root);
+        this.root.add(ring.root, flag.root, flag.carried.root);
       }
       this.rings.get(team)!.place(banners[team].home);
     }
@@ -145,21 +137,15 @@ export class Props {
     for (const flag of this.flags) {
       const { state, carrier, point } = banners[flag.team];
       const { root } = flag;
-      root.rotation.set(0, 0, 0);
-      root.scale.setScalar(1);
       if (carrier) {
-        const { position } = figures.get(carrier)!.root;
-        const { facing } = carrier;
-        const drop = carrier.crouched ? 0.35 : 0;
-        root.rotation.set(-BACK.lean, facing + Math.PI, 0, 'YXZ');
-        root.position.set(position.x + Math.sin(facing) * BACK.behind, position.y + BACK.lift - drop, position.z + Math.cos(facing) * BACK.behind);
-        root.scale.setScalar(carrier.human ? OWN : BACK.scale);
-        root.visible = figures.get(carrier)!.root.visible;
-      } else {
-        root.position.set(...point);
-        if (state === 'dropped') root.rotation.set(0, 0, -0.35);
-        root.visible = Math.hypot(point[0] - eye.x, point[2] - eye.z) > SHEET.width + 0.5;
+        root.visible = false;
+        flag.carried.carry(figures.get(carrier)!, seconds);
+        continue;
       }
+      flag.carried.leave();
+      root.position.set(...point);
+      root.rotation.set(0, 0, state === 'dropped' ? -0.35 : 0);
+      root.visible = Math.hypot(point[0] - eye.x, point[2] - eye.z) > SHEET.width + 0.5;
       flag.update(seconds);
     }
     for (const [, ring] of this.rings) ring.pulse(0.17 + Math.sin(this.clock * 2.2) * 0.04);

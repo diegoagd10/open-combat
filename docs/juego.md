@@ -64,7 +64,7 @@ Take the rival flag to your base and hold it there for two minutes. The rules ar
 | Recovering it | Touch it and carry it home. It counts on arrival |
 | The two minutes | They stop while the owners carry the flag, go on if it is planted again and start over once it gets home |
 | The carrier goes down | The flag stays on the ground. Either team can pick it up, and it goes back by itself after 30 s |
-| Carrying | You can shoot, and you sprint at 7 m/s instead of 7.5 |
+| Carrying | The flag goes on your back, in a holder that moves with the body, so both hands stay free. You can shoot, and you sprint at 7 m/s instead of 7.5 |
 | Lives and respawn | No limit. You respawn after 12 s, near your base |
 | Time limit | 10 minutes. The team with the longest hold wins, and it is a draw if they are equal |
 
@@ -441,6 +441,7 @@ The match lives in `src/partida` and is opened from the menu, in “New match”
 | A character or a weapon | `node scripts/aligerar.mjs`, with its name to do only that one, which remakes the light copies in `art/modelos/juego` |
 | Any rule | `node scripts/check-partida.mjs`, which plays six matches of all four sizes without a screen and one in Chromium |
 | Capture the flag | `node scripts/check-bandera.mjs`, which checks its rules and plays five matches between bots |
+| How the flag is carried | `node --test tests/browser/flag.test.mjs` after `npm run build`, which looks at it on the six characters |
 | Hotspot | `node scripts/check-punto.mjs`, which does the same with its own |
 | The Piñata or how the bots use it | `node scripts/check-granadas.mjs`, which checks 900 throws, the damage, the fleeing and five matches between bots |
 

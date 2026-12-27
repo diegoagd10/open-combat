@@ -139,7 +139,24 @@ export class Kit {
   }
 
   private dress(scene: THREE.Group): Kit {
-    return Object.assign(Object.create(Kit.prototype) as Kit, this, { scene });
+    return Object.assign(Object.create(Kit.prototype) as Kit, this, { scene, thickness: 0 });
+  }
+
+  private thickness = 0;
+
+  /** Metres from the middle of the chest to the surface of the back, where the flag goes. */
+  get depth(): number {
+    if (this.thickness) return this.thickness;
+    const { skeleton, bindMatrix, geometry } = this.scene.getObjectByName('Lejos') as THREE.SkinnedMesh;
+    const chest = skeleton.bones.findIndex(({ name }) => name === 'mixamorigSpine2');
+    const toChest = skeleton.boneInverses[chest].clone().multiply(bindMatrix);
+    const position = geometry.attributes.position as THREE.BufferAttribute;
+    const point = new THREE.Vector3();
+    for (let i = 0; i < position.count; i++) {
+      const { x, y, z } = point.fromBufferAttribute(position, i).applyMatrix4(toChest).multiplyScalar(this.height);
+      if (Math.abs(z - 0.03) < 0.06 && y > -0.12 && y < 0.14) this.thickness = Math.max(this.thickness, -x);
+    }
+    return this.thickness;
   }
 
   has(name: string): boolean {
@@ -441,6 +458,15 @@ export class Figure {
 
   muzzle(out: THREE.Vector3): THREE.Vector3 {
     return this.guns[this.fighter.held].exit.getWorldPosition(out);
+  }
+
+  /** Where the chest is and how it is turned: x to the front, y up and z to the right. */
+  chest(place: THREE.Vector3, turn: THREE.Quaternion): void {
+    this.bones.spine2.matrixWorld.decompose(place, turn, new THREE.Vector3());
+  }
+
+  get depth(): number {
+    return this.kit.depth;
   }
 
   // `share`: how much of the next step has already passed, to draw between one step and the next.

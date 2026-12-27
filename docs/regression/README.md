@@ -61,6 +61,10 @@ It moves the clock by hand and puts the players in their places, so every run is
 
 `tests/roster.test.mjs` fails if a character of the game is missing from that test. `tests/browser/weapon.test.mjs` checks that each character holds each weapon with both hands and points it where it looks.
 
+## The flag on the back
+
+[Flag](../../tests/browser/flag.test.mjs) takes the rival flag as each of the six characters and looks at how it is drawn while standing, aiming, crouched, jogging, sprinting, hopping, reloading and switching weapon. The pole stays within 8 cm of the body and does not slide over it. It does not go through the weapon on the back, and the flag never covers the crosshair. Between them, the characters put the three weapons on the back.
+
 ## Map and assets
 
 Many missing files do not stop the match: a building turns into gray blocks, and a sound is silent. These tests make it visible.

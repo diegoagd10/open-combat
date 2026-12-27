@@ -5,8 +5,8 @@ import { DODGE, dodgeProgress } from '../dodge';
 import { GRAVITY, JUMP_SPEED } from '../physics';
 import { Stand, type Armory, type Gun } from './armas';
 import type { Fighter } from './combatiente';
-import { BLAST, CHARACTERS, RULES, SPEEDS, TEAMS, THROW, type CharacterName, type WeaponName } from './datos';
-import type { Point } from './solidos';
+import { BLAST, CHARACTERS, RULES, TEAMS, THROW, type CharacterName, type WeaponName } from './datos';
+import { GAITS, MOVING, gait } from './posture';
 
 const FILES = import.meta.glob<string>('../../art/modelos/juego/{luz,capitan,cuervo,patron,compa,comandante}.glb', { query: '?url', import: 'default', eager: true });
 
@@ -30,17 +30,6 @@ const RISE = 1.9;
 const SUFFIX: Record<WeaponName, string> = { colibri: '', jaguar: 'Jaguar', garza: 'Garza' };
 const TITLE: Record<WeaponName, string> = { colibri: 'Colibri', jaguar: 'Jaguar', garza: 'Garza' };
 const SHOT_LENGTH: Record<WeaponName, number> = { colibri: 0, jaguar: 1, garza: 1.9 };
-
-// Metres per second of each cycle, so the feet do not slide.
-const PACE: Record<string, number> = {
-  Sigilo: SPEEDS.crouch,
-  Caminar: SPEEDS.aimForward,
-  Retroceder: SPEEDS.aimSide,
-  CaminarIzquierda: SPEEDS.aimSide,
-  CaminarDerecha: SPEEDS.aimSide,
-  Trotar: SPEEDS.jog,
-  Esprintar: SPEEDS.sprint,
-};
 
 type Reader = (time: number) => ArrayLike<number>;
 
@@ -203,7 +192,7 @@ export class Kit {
     const { times } = track;
     const last = values.length - 3;
     const { name, duration } = clip;
-    if (PACE[name]) {
+    if (name in GAITS) {
       const length = times[times.length - 1] || 1;
       const [dx, dz] = [values[last] - values[0], values[last + 2] - values[2]];
       let [mx, mz] = [0, 0];
@@ -335,7 +324,7 @@ class Layer {
   // The cycles share their phase, so the feet do not cross when the step changes.
   keepPace(phase: number): void {
     for (const [name, { action, weight }] of this.entries) {
-      if (weight > 0 && PACE[name]) action.time = phase * action.getClip().duration * 0.9999;
+      if (weight > 0 && name in GAITS) action.time = phase * action.getClip().duration * 0.9999;
     }
   }
 }
@@ -353,7 +342,7 @@ export class Figure {
   private readonly mixer: THREE.AnimationMixer;
   private readonly legs: Layer;
   private readonly torso: Layer;
-  private readonly bones: Record<'hips' | 'spine' | 'spine1' | 'spine2' | 'neck' | 'head' | 'top' | 'hand' | 'leftHand', THREE.Object3D>;
+  private readonly bones: Record<'hips' | 'spine' | 'spine1' | 'spine2' | 'hand' | 'leftHand', THREE.Object3D>;
   private readonly near: THREE.Object3D[] = [];
   private readonly far: THREE.Object3D[] = [];
   private readonly stand: Stand;
@@ -387,7 +376,7 @@ export class Figure {
     const bone = (name: string) => this.model.getObjectByName(`mixamorig${name}`)!;
     this.bones = {
       hips: bone('Hips'), spine: bone('Spine'), spine1: bone('Spine1'), spine2: bone('Spine2'),
-      neck: bone('Neck'), head: bone('Head'), top: bone('HeadTop_End'), hand: bone('RightHand'), leftHand: bone('LeftHand'),
+      hand: bone('RightHand'), leftHand: bone('LeftHand'),
     };
     this.back = [this.bones.spine, this.bones.spine1, this.bones.spine2].map((bone) => ({ bone, mixed: bone.quaternion.clone() }));
     let distant: THREE.SkinnedMesh | undefined;
@@ -495,7 +484,6 @@ export class Figure {
     this.holdGuns();
     root.updateMatrixWorld(true);
     this.dropGuns(seconds);
-    this.share();
 
     const shine = fighter.alive ? Math.min(1, fighter.protection / 0.5) : 0;
     this.glow.visible = shine > 0;
@@ -516,7 +504,7 @@ export class Figure {
 
   private moveLegs(seconds: number, speed: number): void {
     const { fighter, legs } = this;
-    const { body, velocity, facing } = fighter;
+    const { body, facing } = fighter;
     if (fighter.dead !== null) {
       const behind = Math.cos(fighter.hurtAngle - facing) < -0.4;
       if (fighter.blown && !behind) {
@@ -531,7 +519,7 @@ export class Figure {
       legs.play(this.ending, this.endTime, seconds, 0.3);
       return;
     }
-    this.risen = speed > 0.35 || !body.grounded || fighter.intent.aim || fighter.intent.fire || fighter.swap || this.gesture ? Infinity : this.risen + seconds;
+    this.risen = speed > MOVING || !body.grounded || fighter.intent.aim || fighter.intent.fire || fighter.swap || this.gesture ? Infinity : this.risen + seconds;
     if (this.rising) {
       legs.play('Aparecer', this.risen, seconds, 0.1);
       return;
@@ -552,7 +540,7 @@ export class Figure {
       legs.play('Saltar', TAKEOFF + Math.min(fighter.airTime, AIRBORNE - 0.04), seconds, 0.08);
       return;
     }
-    if (speed < 0.35) {
+    if (speed < MOVING) {
       this.phase = 0;
       if (this.gesture && !fighter.crouched) legs.play(this.gesture.name, this.gesture.time, seconds, 0.12);
       else if (this.landed < 0.6 && !fighter.crouched) legs.play('Saltar', TAKEOFF + AIRBORNE + this.landed, seconds, 0.08);
@@ -561,17 +549,9 @@ export class Figure {
       else legs.play('Apuntar', 0, seconds, 0.2);
       return;
     }
-    const ahead = -velocity.x * Math.sin(facing) - velocity.z * Math.cos(facing);
-    const aside = velocity.x * Math.cos(facing) - velocity.z * Math.sin(facing);
-    let name = 'Caminar';
-    if (fighter.crouched) name = 'Sigilo';
-    else if (fighter.sprinting && speed > 5) name = 'Esprintar';
-    else if (speed > 2.6) name = 'Trotar';
-    else if (Math.abs(aside) > Math.abs(ahead) * 1.2) name = aside > 0 ? 'CaminarDerecha' : 'CaminarIzquierda';
-    else if (ahead < 0) name = 'Retroceder';
-    const way = fighter.crouched && ahead < -0.1 ? -1 : 1;
+    const { name, way } = gait(fighter);
     const length = this.kit.clips.get(name)!.legs.duration;
-    this.phase = (this.phase + (way * seconds * Math.min(speed, 9)) / PACE[name] / length + 1) % 1;
+    this.phase = (this.phase + (way * seconds * Math.min(speed, 9)) / GAITS[name].pace / length + 1) % 1;
     legs.play(name, this.phase * length, seconds);
   }
 
@@ -719,22 +699,5 @@ export class Figure {
       root.matrix.compose(place, turn, UNIT);
       root.updateMatrixWorld(true);
     }
-  }
-
-  // The hit zones and the muzzle follow the bones.
-  private share(): void {
-    const { pose } = this.fighter;
-    const { head, top, neck } = this.bones;
-    const read = (item: THREE.Object3D, out: Point) => {
-      const { elements } = item.matrixWorld;
-      [out[0], out[1], out[2]] = [elements[12], elements[13], elements[14]];
-    };
-    const crown: Point = [0, 0, 0];
-    read(head, pose.head);
-    read(top, crown);
-    for (const i of [0, 1, 2] as const) pose.head[i] += (crown[i] - pose.head[i]) * 0.45;
-    read(neck, pose.neck);
-    read(this.guns[this.fighter.held].exit, pose.muzzle);
-    pose.live = this.fighter.alive;
   }
 }

@@ -132,14 +132,16 @@ A red glow surrounds the edge of the screen without covering the center. **Decid
 
 ### Hit zones
 
-Today the character is a single cylinder 0.35 m in radius and 1.8 m tall. That one stays, for colliding with walls. Two zones that follow the bones are added for shots, so they also go down when crouching and lean when dodging.
+Today the character is a single cylinder 0.35 m in radius and 1.8 m tall. That one stays, for colliding with walls. Two zones that follow the posture are added for shots, so they also go down when crouching and lean when dodging.
 
 | Zone | Standing | Crouched |
 |---|---|---|
-| Head | Sphere 0.14 m in radius, attached to the head bone | The same |
-| Body | Capsule 0.28 m in radius, from the feet to the neck | The same, shorter: it follows the hips and the neck |
+| Head | Sphere 0.14 m in radius, where the posture, the step and the weapon put it, with or without a drawing | The same |
+| Body | Capsule 0.28 m in radius, from the feet to the neck | The same, shorter: it ends lower, at the neck |
 
 The sizes are adjusted to Luz, at 1.73 m, and El Patrón, at 1.80 m like the other four. All must offer nearly the same target, so that choosing a team or a character gives no advantage.
+
+The rules place the head and the neck, and do not look at the drawing. `src/partida/heads.json` says where they are in each posture, measured on each character by `scripts/heads.mjs`. The player's shot is checked against what the last frame showed, because that is what they aimed at.
 
 ### Movement
 
@@ -440,6 +442,7 @@ The match lives in `src/partida` and is opened from the menu, in “New match”
 |---|---|
 | The map | `node scripts/rutas.mjs`, so the bots know it |
 | A character or a weapon | `node scripts/aligerar.mjs`, with its name to do only that one, which remakes the light copies in `art/modelos/juego` |
+| A character or an animation | `npm run build` and `node scripts/heads.mjs`, so the rules know where each head is |
 | Any rule | `node scripts/check-partida.mjs`, which plays six matches of all four sizes without a screen and one in Chromium |
 | Capture the flag | `node scripts/check-bandera.mjs`, which checks its rules and plays five matches between bots |
 | How the flag is carried | `node --test tests/browser/flag.test.mjs` after `npm run build`, which looks at it on the six characters |

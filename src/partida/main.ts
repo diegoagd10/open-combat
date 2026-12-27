@@ -393,7 +393,7 @@ function placeCamera(seconds: number): void {
     }
     // The shot uses this same camera, so it lands where the crosshair is.
     const way = camera.getWorldDirection(new THREE.Vector3());
-    match!.aimFrom = { origin: camera.position.toArray() as Point, direction: way.toArray() as Point };
+    match!.aimFrom = { origin: camera.position.toArray() as Point, direction: way.toArray() as Point, drawn: { step: match!.steps, share: rest / TICK } };
   } else {
     const falling = player.dead! < FALL_VIEW;
     watch(0);
@@ -461,14 +461,14 @@ function showNames(): void {
 function covered(): boolean {
   const { player, aimFrom } = match!;
   if (!player.alive || !aimFrom || player.sprinting) return false;
-  const { origin, direction } = aimFrom;
+  const { origin, direction, drawn } = aimFrom;
   const skip = Math.max(0, player.eye.reduce((sum, value, i) => sum + (value - origin[i]) * direction[i], 0)) + 0.3;
   const from = origin.map((value, i) => value + direction[i] * skip) as Point;
-  const goal = match!.trace(player, from, direction, 80);
+  const goal = match!.trace(player, from, direction, 80, undefined, drawn);
   const { muzzle } = player;
   const reach = Math.hypot(...goal.point.map((value, i) => value - muzzle[i]));
   const way = goal.point.map((value, i) => (value - muzzle[i]) / reach) as Point;
-  return reach > 1 && match!.trace(player, muzzle, way, reach).distance < reach - 0.6;
+  return reach > 1 && match!.trace(player, muzzle, way, reach, undefined, drawn).distance < reach - 0.6;
 }
 
 function advance(): void {

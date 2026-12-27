@@ -57,6 +57,11 @@ export type Phase = 'countdown' | 'playing' | 'over';
 
 export const rival = (team: TeamName): TeamName => (team === 'red' ? 'serpiente' : 'red');
 
+export interface Drawn {
+  step: number;
+  share: number;
+}
+
 export class Match {
   readonly fighters: Fighter[] = [];
   readonly player: Fighter;
@@ -72,7 +77,9 @@ export class Match {
   phase: Phase = 'countdown';
   time = -RULES.countdown;
   winner: TeamName | null = null;
-  aimFrom: { origin: Point; direction: Point } | null = null;
+  // Where the player aims from. `drawn` says what was on the screen: the last step and how much of it was drawn.
+  aimFrom: { origin: Point; direction: Point; drawn?: Drawn } | null = null;
+  steps = 0;
   readonly projectiles: Projectile[] = [];
   private launched = 0;
   readonly brains = new Map<Fighter, Brain>();
@@ -158,6 +165,8 @@ export class Match {
     const standing = new Set(this.fighters.filter(({ alive }) => alive));
     for (const fighter of fired) this.shoot(fighter, standing);
     this.lobs(playing);
+    this.steps++;
+    for (const fighter of this.fighters) fighter.remember();
     if (playing) this.referee();
   }
 
@@ -256,7 +265,7 @@ export class Match {
 
   private shoot(shooter: Fighter, standing: Set<Fighter>): void {
     const { weapon, held } = shooter;
-    const view = shooter === this.player && this.aimFrom ? this.aimFrom : { origin: shooter.eye, direction: shooter.direction };
+    const view = shooter === this.player && this.aimFrom ? this.aimFrom : { origin: shooter.eye, direction: shooter.direction, drawn: undefined };
     const chest = shooter.chest;
     let muzzle = shooter.muzzle;
     // If the barrel is on the other side of a wall, the shot leaves from the chest.
@@ -268,11 +277,11 @@ export class Match {
       // The camera is behind: whatever is between it and the character does not count.
       const skip = Math.max(0, along(view.origin, shooter.eye, direction)) + 0.3;
       const origin = ahead(view.origin, direction, skip);
-      const seen = this.trace(shooter, origin, direction, REACH, standing);
+      const seen = this.trace(shooter, origin, direction, REACH, standing, view.drawn);
       const target = seen.fighter || seen.surface ? seen.point : ahead(origin, direction, REACH);
       const reach = Math.hypot(target[0] - muzzle[0], target[1] - muzzle[1], target[2] - muzzle[2]);
       const straight: Point = [(target[0] - muzzle[0]) / reach, (target[1] - muzzle[1]) / reach, (target[2] - muzzle[2]) / reach];
-      const hit = this.trace(shooter, muzzle, straight, reach + 0.1, standing);
+      const hit = this.trace(shooter, muzzle, straight, reach + 0.1, standing, view.drawn);
       impacts.push({ point: hit.point, normal: hit.normal, surface: hit.fighter ? 'body' : hit.surface });
       if (!hit.fighter || hit.fighter.team === shooter.team || hit.fighter.protection > 0) continue;
       const { body } = shooter;
@@ -293,17 +302,16 @@ export class Match {
     }
   }
 
-  // First hit of a shot against the map or a fighter.
-  trace(shooter: Fighter, origin: Point, direction: Point, limit: number, standing?: Set<Fighter>) {
+  // First hit of a shot against the map or a fighter. The player shoots at what the last frame showed, so with `drawn` the
+  // fighters are where they were drawn.
+  trace(shooter: Fighter, origin: Point, direction: Point, limit: number, standing?: Set<Fighter>, drawn?: Drawn) {
     const wall = this.solids.ray(...origin, ...direction, limit);
     let distance = wall.distance;
     let found: Fighter | null = null;
     let head = false;
     for (const fighter of this.fighters) {
       if (fighter === shooter || !(standing ? standing.has(fighter) : fighter.alive)) continue;
-      const top = fighter.head;
-      const neck = fighter.neck;
-      const { x, y, z } = fighter.body;
+      const { spot: [x, y, z], head: top, neck } = drawn ? fighter.zonesAgo(this.steps - drawn.step, drawn.share) : fighter.zones;
       if (alongLine(origin, direction, [x, y + 1, z]) > 1.6) continue;
       const crown = sphere(origin, direction, top, HITBOX.head);
       if (crown < distance) {

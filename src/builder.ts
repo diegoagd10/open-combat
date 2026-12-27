@@ -6,6 +6,16 @@ export type Span = readonly [side: Side, from: number, to: number];
 export type Opening = readonly [side: Side, from: number, to: number, bottom: number, top: number];
 export type Style = Partial<Pick<Box, 'solid' | 'roof' | 'outlined' | 'color' | 'surface'>>;
 
+// A window that a player can leave through. The rectangle is the hole in the wall.
+export interface Exit {
+  part?: Part;
+  side: Side;
+  area: Rect;
+  floor: number;
+  low: number;
+  high: number;
+}
+
 export interface Stair {
   axis: 'x' | 'z';
   start: number;
@@ -20,6 +30,8 @@ export interface Building {
   doors: readonly Span[];
   gates: readonly Span[];
   windows: string;
+  // Stretches of facade with another wall in front. They have no windows.
+  blind?: readonly Span[];
   stairs: readonly Stair[];
   patios?: readonly Rect[];
   top?: number;
@@ -42,6 +54,8 @@ const AWNINGS = [0x2f9d97, 0xb03a78, 0xb8812f] as const;
 const RAIL = 0.15;
 const DOOR_HEIGHT = 2.9;
 const GATE_HEIGHT = 2.7;
+// The open windows of the upper floors, in metres above that floor.
+export const WINDOW = { width: 2.4, sill: 0.9, head: 3.1 };
 
 const grow = ([x0, z0, x1, z1]: Rect, by: number): Rect => [x0 - by, z0 - by, x1 + by, z1 + by];
 
@@ -59,6 +73,7 @@ function windowSpans([x0, z0, x1, z1]: Rect, side: Side, spacing: number, size: 
 
 export function createBuilder() {
   const boxes: Box[] = [];
+  const exits: Exit[] = [];
   const vehicles: Placement[] = [];
   const props: Placement[] = [];
   let stalls = 0;
@@ -233,13 +248,18 @@ export function createBuilder() {
     const { area, shade, doors, gates, patios = [], top = EAVES + 0.4 } = spec;
     const upperArea = spec.upperArea ?? area;
     const windows = [...(spec.windows as Iterable<Side>)].flatMap((side) =>
-      windowSpans(upperArea, side, 5, 2, gates),
+      windowSpans(upperArea, side, 5, 2, [...gates, ...(spec.blind ?? [])]).map(([side, a, b]): Span => [side, (a + b - WINDOW.width) / 2, (a + b + WINDOW.width) / 2]),
     );
     walls(area, 1, 0, DECK, shade, doors.map(([side, a, b]): Opening => [side, a, b, 0, GROUND + (b - a > 3.5 ? 3.5 : DOOR_HEIGHT)]));
     walls(upperArea, 1, DECK, EAVES, shade, [
       ...gates.map(([side, a, b]): Opening => [side, a, b, UPPER, UPPER + GATE_HEIGHT]),
-      ...windows.map(([side, a, b]): Opening => [side, a, b, UPPER + 0.9, UPPER + 2.6]),
+      ...windows.map(([side, a, b]): Opening => [side, a, b, UPPER + WINDOW.sill, UPPER + WINDOW.head]),
     ], ROOF);
+    const [x0, z0, x1, z1] = upperArea;
+    for (const [side, a, b] of windows) {
+      const holes: Record<Side, Rect> = { N: [a, z0, b, z0 + 1], S: [a, z1 - 1, b, z1], W: [x0, a, x0 + 1, b], E: [x1 - 1, a, x1, b] };
+      exits.push({ part: current, side, area: holes[side], floor: UPPER, low: UPPER + WINDOW.sill, high: UPPER + WINDOW.head });
+    }
     slab(grow(upperArea, -1), [...patios, ...spec.stairs.map(stairwell)], DECK, UPPER, LIGHT, ROOF);
     slab(upperArea, patios, EAVES, top, MIDDLE, ROOF);
     for (const area of patios) patio(area, EAVES);
@@ -329,7 +349,7 @@ export function createBuilder() {
   }
 
   return {
-    boxes, vehicles, props, at, part, prop, block, turnedBlock, slab, walls, partition, steps, facadeWindows, building, bridge,
+    boxes, exits, vehicles, props, at, part, prop, block, turnedBlock, slab, walls, partition, steps, facadeWindows, building, bridge,
     tree, crates, furniture, planter, vehicle, kiosk, stall,
   };
 }

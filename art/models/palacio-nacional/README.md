@@ -6,8 +6,10 @@
 
 | Model for Three.js | Triangles | Size | Materials | Bytes |
 | --- | ---: | ---: | ---: | ---: |
-| [Walkable](palacio-nacional.glb) | 59,961 | 2.91 MB | 18 | 2,909,804 |
-| [Distant](palacio-nacional-lejos.glb) | 19,936 | 0.52 MB | 13 | 518,736 |
+| [Walkable](palacio-nacional.glb) | 60,961 | 2.92 MB | 18 | 2,924,304 |
+| [Distant](palacio-nacional-lejos.glb) | 20,936 | 0.53 MB | 13 | 533,352 |
+
+The upper windows were enlarged later, from 2 × 1.70 m to 2.40 × 2.20 m, so that players can jump out. The upper inner walls that crossed a window were moved to the solid wall beside it. The four openings that faced a corner tower were closed on the inside. The Blender file has the same change. The images, videos and reviews on this page are from before it. The [window test](../../../tests/windows.test.mjs) checks the result.
 
 The full model includes the rooms, the courtyards, the three staircases and the cover. The distant one keeps the silhouette, the eagle relief, the entrance arches, the balconies and the courtyards. It simplifies the windows, the galleries and the bell, and leaves out the interior partitions, the crates and the trees. Switch to the full one before getting close or going in.
 

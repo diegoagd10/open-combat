@@ -8,8 +8,10 @@ The Hotel occupies the southwest corner of the map. It has two entrances to the 
 
 | Model for Three.js | Triangles | Size | Materials | Bytes |
 | --- | ---: | ---: | ---: | ---: |
-| [Full](hotel.glb) | 58,445 | 2.97 MB | 35 | 2,973,796 |
-| [Distant](hotel-lejos.glb) | 19,971 | 0.74 MB | 33 | 735,540 |
+| [Full](hotel.glb) | 58,688 | 2.98 MB | 35 | 2,975,128 |
+| [Distant](hotel-lejos.glb) | 20,206 | 0.74 MB | 33 | 739,368 |
+
+The upper windows were enlarged later, from 2 × 1.70 m to 2.40 × 2.20 m, so that players can jump out. The upper inner walls that crossed a window were moved to the solid wall beside it. The Blender file has the same change. The images, videos and reviews on this page are from before it. The [window test](../../../tests/windows.test.mjs) checks the result.
 
 The [comparison of both GLBs](distancias.jpg) repeats five views with the same camera and light. The distant version keeps the entrances, the grilles, the planters, the stair carpet and the cover. It simplifies the ironwork, the moldings, the lanterns and the furniture.
 
@@ -38,7 +40,7 @@ The dimensions were taken from [the Hotel function](../../../src/zocalo.ts#L149-
 | Stairwell | X 7–13.50, Z 166.40–168.80 | 6.50 × 2.40 m, 1 m railing |
 | Portales bridge | North, X 24–27, Z 130–138 | 3 × 2.70 m passage, 8 m bridge |
 | Ayuntamiento bridge | East, X 36–52, Z 156–159 | 3 × 2.70 m passage, 16 m bridge |
-| Open windows | Five to the north and five to the east, from 5.05 to 6.75 in height | 2 × 1.70 m each |
+| Open windows | Five to the north and five to the east, from 5.05 to 7.25 in height | 2.40 × 2.20 m each |
 
 The partitions leave three passages per floor, two 2.50 m wide and one 3 m wide, all 2.90 m high. On the ground floor there are two 5 × 1.10 × 1.10 m counters and four cover crates. On the upper floor there are another five. The nine crates are four travel trunks and five boxes, all 1.40 m per side.
 
@@ -69,7 +71,7 @@ The [24-second video](paseo.mp4) gathers eight shots with supporting light. The 
 
 The Hotel was modeled in Blender with **0 Tripo credits**. Arches, windows, balconies and lanterns from the Portales and the Monte de Piedad were adapted. The stone, the checkerboard floor, the wood and the ironwork come from the project. The awnings, the signs, the carpets and the key board were prepared for the Hotel.
 
-The [Blender file](hotel.blend) holds 33 packed images and 203 objects that share 63 meshes. The eight exterior wall lamps share a mesh. The `Presentación · solo Blender` collection contains the lights and the 56 review cameras.
+The [Blender file](hotel.blend) holds 33 packed images and 203 objects that use 100 meshes. The eight exterior wall lamps share a mesh. The `Presentación · solo Blender` collection contains the lights and the 56 review cameras.
 
 The architecture views were rendered in Cycles. The [15-second turntable](giro.mp4), the floor plans and the distance comparison show the GLBs in Three.js. Both videos are 1280 × 720 H.264 at 24 frames per second.
 

@@ -6,8 +6,10 @@
 
 | Model for Three.js | Triangles | Size | Materials | Bytes |
 | --- | ---: | ---: | ---: | ---: |
-| [Walkable](ayuntamiento.glb) | 59,936 | 2.90 MB | 19 | 2,903,280 |
-| [Distant](ayuntamiento-lejos.glb) | 19,914 | 0.56 MB | 17 | 559,700 |
+| [Walkable](ayuntamiento.glb) | 60,761 | 2.92 MB | 19 | 2,915,096 |
+| [Distant](ayuntamiento-lejos.glb) | 20,725 | 0.57 MB | 17 | 571,368 |
+
+The upper windows were enlarged later, from 2 × 1.70 m to 2.40 × 2.20 m, so that players can jump out. The upper inner walls that crossed a window were moved to the solid wall beside it. The Blender file has the same change. The images, videos and reviews on this page are from before it. The [window test](../../../tests/windows.test.mjs) checks the result.
 
 Both models use meters and the map's coordinates. They are placed at the origin without rotating or changing the scale, with Y up and the main facade toward the north (−Z). The [comparison in Three.js](distancias.jpg) shows the same view of the two GLBs. The distant one keeps the courtyard, the entrances, the relief, the balconies, the bell and the beams of both floors. It reduces the detail of the moldings and leaves out the partitions, the crates and part of the lighting. Switch to the full one before going in.
 
@@ -49,7 +51,7 @@ The visual source is the [night facades kit](../../concept/zocalo/noche/kit-fach
 | North entrance | X 67.5–72.5, lintel at Y 3.65 |
 | Ground floor doors | West at Z 151–154 and east at Z 159–162. Lintels at Y 3.05 |
 | Bridges | West at Z 156–159 and east at Z 152–155. Clear height of 2.70 |
-| Windows | 2 × 1.70, from Y 5.05 to 6.75 |
+| Windows | 2.40 × 2.20, from Y 5.05 to 7.25 |
 | Courtyard | X 64–76, Z 153–164. Two galleries with twelve pillars per level |
 | South staircase | 14 steps from X 72 to 66 at Z 166.6–168.8 |
 | Cover | 4 × 4 planter with its base up to Y 0.95 and hedge up to 2.65. Four 1.40 crates per floor |
@@ -74,7 +76,7 @@ The full GLB was loaded in Chromium in a temporary build of the map. Only the vi
 
 ## Files and origin
 
-The [Blender file](ayuntamiento.blend) contains 199 mesh objects that share 40 meshes, and 17 packed images. It reuses modules for arches, pillars, windows, balconies and lanterns. The stone, the cedar, the floor slabs and other finishes come from the [Catedral](../catedral) and [Palacio Nacional](../palacio-nacional). The stucco, the flag and the checkerboard floor were prepared for the Ayuntamiento.
+The [Blender file](ayuntamiento.blend) contains 199 mesh objects that use 58 meshes, and 17 packed images. It reuses modules for arches, pillars, windows, balconies and lanterns. The stone, the cedar, the floor slabs and other finishes come from the [Catedral](../catedral) and [Palacio Nacional](../palacio-nacional). The stucco, the flag and the checkerboard floor were prepared for the Ayuntamiento.
 
 The only Tripo mesh is the Palacio Nacional bell, generated there with Tripo HD v3.5 from the project's art and reduced in Blender. It keeps 3,098 triangles in the full model and 308 in the distant one. The files preserve its origin identifiers. The Ayuntamiento used **0 new credits**. The bell's 40 were already counted in the Palacio.
 

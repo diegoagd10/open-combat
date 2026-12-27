@@ -75,6 +75,8 @@ Many missing files do not stop the match: a building turns into gray blocks, and
 
 - [Map](../../tests/map.test.mjs): the bot routes in `rutas.bin` are the ones that today's map and physics give. Every start, respawn point, flag base, hotspot and patrol point can be reached on foot and left again. Every zone can be entered.
 - [Assets](../../tests/assets.test.mjs): every file that the code asks for exists, and every model opens. Each character has its bones and the whole list of animations, each weapon its muzzle and magazine, and everything placed on the map its near and far models. Each sound that the match plays is there and is audio.
+- [Windows](../../tests/windows.test.mjs): a player jumps out of each of the 83 upper windows, jogging and sprinting, and lands unhurt. The near and far models leave the same hole. No wall stands within 1.2 m of a window, on the map or inside the models, and no model has a hole where the map has wall. The agreed number and size are in `AGREED`.
+- [Jump out of a window](../../tests/browser/windows.test.mjs): the same with the real keys in Chromium, at one window of the Hotel.
 
 If the routes fail after changing the map or the physics, run `node scripts/rutas.mjs` and commit the file. Making them again takes about 20 s, the longest part of `npm test`. These tests do not check how a model looks or how a sound is heard.
 

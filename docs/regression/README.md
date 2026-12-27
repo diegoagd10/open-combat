@@ -48,6 +48,12 @@ SEQUENCE='{"setup":…,"actions":[…]}' node tests/sequences.test.mjs
 
 Pull requests always play the same 150. The nightly run plays 2,000 new ones and prints its first seed. To repeat them, use `SEQUENCES=2000 SEED=…`. The numbers of the rules are in `AGREED`, apart from the game's data. The players are moved without walking, and the bots do not think: the [replays](../../tests/replays.test.mjs) cover that. The real pause has its own [browser test](../../tests/browser/pause.test.mjs).
 
+## Bullets and cover
+
+[Shots](../../tests/shots.test.mjs) shoots from 6,000 places of the map, with the camera of the game, and compares each bullet with the models as they are drawn. It limits the share of bullets that stop more than a metre short of the crosshair, that stop with nothing drawn within 15 cm, and that leave from somebody who cannot be hit from the target. It also compares the shape that stops the bullets of each vehicle with its model.
+
+[Bullets and cover](../../tests/browser/shots.test.mjs) plays six cases in Chromium with the mouse: beside a truck, over a crate and fully hidden. Both turn the spread off, so that each bullet has one place to go.
+
 ## The six characters
 
 [Characters](../../tests/browser/characters.test.mjs) plays the real match in Chromium as each of the six, with the keyboard and the mouse. All of them go through the same script and the same numbers: speed, rounds, reload, switch, Piñata, damage, respawn and protection. It also looks at what is drawn:

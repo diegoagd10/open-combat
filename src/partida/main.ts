@@ -12,6 +12,7 @@ import { MAP_SIZE, ZONES, buildMap } from '../zocalo';
 import { Armory } from './armas';
 import type { Fighter } from './combatiente';
 import { ShoulderCamera } from './camara';
+import { coverBoxes } from './cover';
 import { BLAST, CAPTURE, CHARACTERS, MODES, PINATA, RULES, SKILLS, SWAP, TEAMS, VIEW, WEAPONS, type CharacterName } from './datos';
 import { Controls } from './entrada';
 import { Blasts } from './estallidos';
@@ -52,7 +53,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 const map = buildMap();
 const solidBoxes = map.boxes.filter((box) => box.solid);
-const solids = new Solids(solidBoxes, MAP_SIZE.width, MAP_SIZE.depth);
+const solids = new Solids(solidBoxes, MAP_SIZE.width, MAP_SIZE.depth, coverBoxes(map));
 const world = new World(map, quality);
 const { scene } = world;
 const renderer = createRenderer(quality);
@@ -143,6 +144,9 @@ function shot(event: Extract<MatchEvent, { type: 'shot' }>): void {
   const figure = figures.get(shooter)!;
   const near = camera.position.distanceTo(from) < SPARKS_REACH;
   if (shooter.aim > 0.8 && !(own && scoped())) figure.muzzle(from);
+  // Over cover the shot does not leave from the barrel, and its trail does not cross the cover either.
+  const start = new THREE.Vector3(...event.muzzle);
+  if (start.distanceTo(from) < 0.3) start.copy(from);
   const first = new THREE.Vector3(...impacts[0].point);
   const way = first.sub(from).normalize();
   if (!(own && scoped())) (flashes.find(({ busy }, i) => !busy && (i > 0 || own)) ?? flashes[own ? 0 : 1]).fire(style, from, way);
@@ -151,7 +155,7 @@ function shot(event: Extract<MatchEvent, { type: 'shot' }>): void {
   const heard = new Set<string>();
   for (const { point, normal, surface } of impacts) {
     const end = new THREE.Vector3(...point);
-    particles.beam(from, end, style.color, beam.width * (own ? 1 : 1.6), beam.life);
+    particles.beam(start, end, style.color, beam.width * (own ? 1 : 1.6), beam.life);
     if (!surface || !near) continue;
     const ground = solids.ray(point[0], point[1] + 0.05, point[2], 0, -1, 0, 30);
     particles.impact(surface as Surface, end, new THREE.Vector3(...normal), style.color, point[1] - ground.distance, impacts.length > 1 ? 0.35 : 1);
@@ -465,7 +469,7 @@ function covered(): boolean {
   const skip = Math.max(0, player.eye.reduce((sum, value, i) => sum + (value - origin[i]) * direction[i], 0)) + 0.3;
   const from = origin.map((value, i) => value + direction[i] * skip) as Point;
   const goal = match!.trace(player, from, direction, 80, undefined, drawn);
-  const { muzzle } = player;
+  const muzzle = match!.origin(player);
   const reach = Math.hypot(...goal.point.map((value, i) => value - muzzle[i]));
   const way = goal.point.map((value, i) => (value - muzzle[i]) / reach) as Point;
   return reach > 1 && match!.trace(player, muzzle, way, reach, undefined, drawn).distance < reach - 0.6;

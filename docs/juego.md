@@ -174,9 +174,11 @@ The speeds are those of the animations, also in free roam.
 
 ### Firing
 
-- The bullet arrives instantly. First, the point under the center of the screen is found. Then the shot is traced from `SalidaDisparo` to that point. If something is in the way, it hits there and the sight warns you.
+- The bullet arrives instantly. First, the point under the center of the screen is found. Then the shot is traced from the barrel to that point.
+- If cover blocks the barrel, the shot leaves from the eyes, the side of the head or the shoulder, whichever has a clear line. **Decided.** All of them can be hit, so nobody shoots from complete hiding. If none has a clear line, the shot hits the cover and the sight warns you.
 - Dodging works because the bots predict where you are going, but notice changes of direction late. If you jog in a straight line they can hit you. If you dodge, they keep aiming where you were going until they react.
 - Bullets do not go through walls, vehicles or stalls.
+- In vehicles, bullets hit a shape close to the drawn one: they pass over a sloped hood and under the chassis. **Decided.** To walk and climb, the simpler boxes stay. After changing a vehicle model, run `node scripts/cover.mjs`.
 - When switching weapons, the new one fires after 1.5 s.
 - The reserve never runs out. **Decided.** If it did, the last ones standing could be left without bullets and the match would not end, because there are no pickups and no time limit.
 - Each life starts with full magazines.

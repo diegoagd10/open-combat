@@ -18,12 +18,16 @@ export class Solids {
   private readonly columns: number;
   private readonly rows: number;
   private query = 0;
+  private readonly cover?: Solids;
 
   constructor(
     readonly all: readonly Box[],
     width: number,
     depth: number,
+    // What stops the bullets, if it is not the same as what stops the bodies.
+    cover?: readonly Box[],
   ) {
+    if (cover) this.cover = new Solids(cover, width, depth);
     this.columns = Math.ceil(width / CELL) + 2;
     this.rows = Math.ceil(depth / CELL) + 2;
     for (let i = 0; i < this.columns * this.rows; i++) this.cells.push([]);
@@ -56,7 +60,8 @@ export class Solids {
     return found;
   }
 
-  ray(ox: number, oy: number, oz: number, dx: number, dy: number, dz: number, limit: number): RayHit {
+  ray(ox: number, oy: number, oz: number, dx: number, dy: number, dz: number, limit: number, bullet = false): RayHit {
+    if (bullet && this.cover) return this.cover.ray(ox, oy, oz, dx, dy, dz, limit);
     const hit: RayHit = { distance: limit, box: null, normal: [0, 1, 0] };
     let column = this.column(ox);
     let row = this.row(oz);

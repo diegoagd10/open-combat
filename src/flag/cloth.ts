@@ -124,6 +124,20 @@ export class Cloth {
     this.write(this.pending / STEP);
   }
 
+  /** Call it when the hoist turns about its own axis: the cloth stays where it was and follows by itself. */
+  turn(angle: number): void {
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    for (const points of [this.now, this.old, this.last]) {
+      for (let i = 0; i < points.length; i += 3) {
+        const x = points[i];
+        const z = points[i + 2];
+        points[i] = x * cos - z * sin;
+        points[i + 2] = x * sin + z * cos;
+      }
+    }
+  }
+
   step(): void {
     this.last.set(this.now);
     const h = STEP / SUBSTEPS;

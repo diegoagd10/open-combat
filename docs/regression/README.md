@@ -65,6 +65,10 @@ It moves the clock by hand and puts the players in their places, so every run is
 
 If a new character fails the first check, run `node art/modelos/fuentes/personajes/brazos.mjs <name>`. If new animations fail the second one, run `node art/modelos/fuentes/personajes/giros.mjs <name>`. Then run `node scripts/aligerar.mjs <name>`.
 
+## The flag on the back
+
+[Flag](../../tests/browser/flag.test.mjs) takes the rival flag as each of the six characters and looks at how it is drawn while standing, aiming, crouched, jogging in the four directions, sprinting, hopping, reloading and switching weapon. The pole stays within 8 cm of the body and does not slide over it. It does not go through the weapon on the back, and the flag never covers the crosshair. Between them, the characters put the three weapons on the back.
+
 ## Map and assets
 
 Many missing files do not stop the match: a building turns into gray blocks, and a sound is silent. These tests make it visible.

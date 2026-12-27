@@ -61,6 +61,10 @@ It moves the clock by hand and puts the players in their places, so every run is
 
 `tests/roster.test.mjs` fails if a character of the game is missing from that test. `tests/browser/weapon.test.mjs` checks that each character holds each weapon with both hands and points it where it looks. `tests/browser/head.test.mjs` checks that each head is hit in the same place with and without a drawing, and that a shot at the head on the screen counts, also when the rival moves. If it fails after changing a character or an animation, run `npm run build` and `node scripts/heads.mjs`, and commit `heads.json`.
 
+[Arms](../../tests/arms.test.mjs) runs without a browser. It plays the six weapon switches of each character and measures the drawn forearm between the elbow and the wrist. It has to keep at least 88% of its thickness in every frame: less means that the skin follows the wrong bone and wrings like a cloth. It also measures how long each forearm is turned more than 100 degrees on itself against the upper arm. A limit of 0.07 s lets it pass through that position, but not stay there. Luz has her own limit because her sleeve ends at the elbow and hides it.
+
+If a new character fails the first check, run `node art/modelos/fuentes/personajes/brazos.mjs <name>`. If new animations fail the second one, run `node art/modelos/fuentes/personajes/giros.mjs <name>`. Then run `node scripts/aligerar.mjs <name>`.
+
 ## Map and assets
 
 Many missing files do not stop the match: a building turns into gray blocks, and a sound is silent. These tests make it visible.

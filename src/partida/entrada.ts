@@ -7,11 +7,18 @@ const LOOK_SPEED = 0.0023;
 const TOGETHER = 4;
 const RIGHT = ['KeyD', 'ArrowRight'];
 
+export interface Sight {
+  yaw: number;
+  pitch: number;
+}
+
 // Keyboard and mouse. The match only receives what the player wants to do in each step.
 export class Controls {
   yaw = 0;
   pitch = 0;
   zoom = 1;
+  // The click of the last step read, if there was one.
+  clicked: Sight | null = null;
   plan = false;
   onPause: () => void = () => undefined;
   onRelease: () => void = () => undefined;
@@ -23,7 +30,8 @@ export class Controls {
   private toss = false;
   private swap: 0 | 1 | 'next' | null = null;
   private change = 0;
-  private clicked = false;
+  // Where the mouse pointed when the button went down, until a step reads it.
+  private click: Sight | null = null;
   private readonly keys = new Set<string>();
   private readonly buttons = new Set<number>();
   private readonly left: string[];
@@ -45,7 +53,7 @@ export class Controls {
       if (!this.active) return;
       if (document.pointerLockElement !== canvas) this.capture();
       this.buttons.add(button);
-      if (button === 0) this.clicked = true;
+      if (button === 0) this.click ??= { yaw: this.yaw, pitch: this.pitch };
       if (button !== 1) this.change = button === 0 ? 1 : -1;
     });
     window.addEventListener('mouseup', ({ button }) => this.buttons.delete(button));
@@ -106,7 +114,8 @@ export class Controls {
   release(): void {
     this.keys.clear();
     this.buttons.clear();
-    this.crouch = this.reload = this.toss = this.clicked = false;
+    this.crouch = this.reload = this.toss = false;
+    this.click = this.clicked = null;
     this.jump = 0;
     this.swap = null;
     this.change = 0;
@@ -132,14 +141,16 @@ export class Controls {
     }
     intent.crouch = held || this.crouch;
     intent.aim = this.buttons.has(2);
-    intent.fire = this.buttons.has(0) || this.clicked;
+    intent.fire = this.buttons.has(0) || this.click !== null;
     intent.reload = this.reload;
     intent.grenade = this.toss || this.keys.has('KeyG');
     // Jumping to one side dodges. Going forward as well, it is a normal jump.
     if (jumping && intent.right !== 0 && intent.forward <= 0) intent.dodge = intent.right > 0 ? 1 : -1;
     if (this.swap !== null) intent.swap = this.swap === 'next' || this.swap !== player.slot;
     if (jumping) this.jump = 0;
-    this.reload = this.toss = this.clicked = false;
+    this.reload = this.toss = false;
+    this.clicked = this.click;
+    this.click = null;
     this.swap = null;
     this.change = 0;
     return intent;

@@ -26,6 +26,8 @@ export function mix(from: Stance, to: Stance, share: number): Stance {
 // Camera behind the shoulder. The measurements are in VIEW, in datos.ts.
 export class ShoulderCamera {
   readonly eye = new THREE.Vector3();
+  // Where the eyes are before moving to the shoulder.
+  private readonly base = new THREE.Vector3();
   private crouch = 0;
   private run = 0;
   private offset = 0;
@@ -55,6 +57,14 @@ export class ShoulderCamera {
     this.last.copy(place);
     this.fresh = false;
     this.eye.set(place.x, place.y + VIEW.height - this.crouch, place.z);
+    this.base.copy(this.eye);
+  }
+
+  // Where this camera would be if it looked elsewhere, without moving it. With `scoped` it is at the eyes.
+  turned(yaw: number, pitch: number, scoped: boolean): { origin: THREE.Vector3; way: THREE.Vector3 } {
+    const turn = new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch, yaw, 0, 'YXZ'));
+    const away = scoped ? new THREE.Vector3() : new THREE.Vector3(this.offset, 0, this.distance);
+    return { origin: away.applyQuaternion(turn).add(this.base), way: new THREE.Vector3(0, 0, -1).applyQuaternion(turn) };
   }
 
   // Starts again in another place, without sliding from the previous one.

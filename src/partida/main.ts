@@ -15,7 +15,7 @@ import { ShoulderCamera } from './camara';
 import { SEEDS, chance } from './chance';
 import { coverBoxes } from './cover';
 import { BLAST, CAPTURE, CHARACTERS, MODES, PINATA, RULES, SKILLS, SWAP, TEAMS, VIEW, WEAPONS, type CharacterName } from './datos';
-import { Controls } from './entrada';
+import { Controls, type Sight } from './entrada';
 import { Blasts } from './estallidos';
 import { Figure, Kit } from './figura';
 import type { FlagNews } from './modos';
@@ -31,6 +31,8 @@ import { Board, livesLeft } from './tablero';
 import { nameOf } from './words';
 
 const LENS = VIEW.walk.lens;
+// How far up and down the player can aim.
+const TILT = 1.45;
 const FALL_VIEW = 2.9;
 const RESULTS_WAIT = 3.2;
 const COMBAT_REACH = 30;
@@ -388,7 +390,7 @@ function placeCamera(seconds: number): void {
   if (player.alive) {
     const { scope } = player.weapon;
     const yaw = controls.yaw + player.kick.yaw;
-    const pitch = THREE.MathUtils.clamp(controls.pitch + player.kick.pitch, -1.45, 1.45);
+    const pitch = THREE.MathUtils.clamp(controls.pitch + player.kick.pitch, -TILT, TILT);
     const stance = shoulder.stance(player.sprinting, player.aim, VIEW.aim, seconds);
     shoulder.look(figure.root.position, yaw, pitch, player.crouched, seconds);
     if (scope && scoped()) {
@@ -480,12 +482,22 @@ function covered(): boolean {
   return reach > 1 && match!.trace(player, muzzle, way, reach, undefined, drawn).distance < reach - 0.6;
 }
 
+// The mouse can move a lot between two frames. A click shoots where it pointed at that moment, at what the player was seeing.
+function aimClick({ yaw, pitch }: Sight): void {
+  const { player, aimFrom } = match!;
+  if (!aimFrom) return;
+  const tilt = THREE.MathUtils.clamp(pitch + player.kick.pitch, -TILT, TILT);
+  const { origin, way } = shoulder.turned(yaw + player.kick.yaw, tilt, scoped());
+  match!.aimFrom = { ...aimFrom, origin: origin.toArray() as Point, direction: way.toArray() as Point };
+}
+
 function advance(): void {
   const { player } = match!;
   clock += TICK;
   if (player.alive) {
     player.intent = controls.read(player);
     Object.assign(player.look, { yaw: controls.yaw, pitch: controls.pitch });
+    if (controls.clicked) aimClick(controls.clicked);
   } else if (player.dead! > FALL_VIEW) watch(controls.readSwitch());
   match!.step();
   const { events } = match!;

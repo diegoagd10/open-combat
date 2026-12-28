@@ -25,7 +25,7 @@ Files that are still in Spanish are being translated. Write new text in English,
 
 ## Architecture
 
-Follow the six rules in [Architecture](docs/architecture.md). If a change needs to break one, ask Diego first.
+Follow the rules in [Architecture](docs/architecture.md). If a change needs to break one, ask Diego first.
 
 ## Checks
 

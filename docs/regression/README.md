@@ -80,7 +80,7 @@ If a new character fails the first check, run `node art/modelos/fuentes/personaj
 
 ## Architecture
 
-[Architecture](../../tests/architecture.test.mjs) and [Drawing](../../tests/browser/drawing.test.mjs) check the [rules of the code](../architecture.md): what each file may know about the others, and that drawing never changes the match.
+[Architecture](../../tests/architecture.test.mjs) and [Drawing](../../tests/browser/drawing.test.mjs) check the [rules of the code](../architecture.md): what each file may know about the others, and that drawing never changes the match. [What checks them](../architecture.md#what-checks-them) lists the test of each rule.
 
 ## Map and assets
 

@@ -50,7 +50,9 @@ export interface Setup {
   lives?: number;
   south: boolean;
   human: boolean;
-  random?: () => number;
+  random: () => number;
+  // Where `random` comes from, to play the same match again.
+  seed?: number;
 }
 
 export type Phase = 'countdown' | 'playing' | 'over';
@@ -91,7 +93,7 @@ export class Match {
     readonly routes: Routes,
     readonly setup: Setup,
   ) {
-    this.random = setup.random ?? Math.random;
+    this.random = setup.random;
     this.skill = SKILLS[setup.difficulty];
     this.size = setup.size ?? STANDARD.size;
     const mode = setup.mode ?? 'combate';
@@ -104,8 +106,7 @@ export class Match {
       const lead = team === setup.team && setup.character ? characters.indexOf(setup.character) : Math.floor(this.random() * characters.length);
       for (let i = 0; i < this.size; i++) {
         const mine = team === setup.team && i === 0;
-        const name = mine && setup.human ? 'You' : names[i];
-        const fighter = new Fighter(this.fighters.length, team, name, mine ? setup.weapons : LOADOUTS[i % LOADOUTS.length], this.lives, characters[(lead + i) % characters.length]);
+        const fighter = new Fighter(this.fighters.length, team, names[i], mine ? setup.weapons : LOADOUTS[i % LOADOUTS.length], this.lives, characters[(lead + i) % characters.length]);
         fighter.human = mine && setup.human;
         const [x, z] = STARTS[side][i];
         fighter.place(x, this.floor(x, z), z, side ? 0 : Math.PI);

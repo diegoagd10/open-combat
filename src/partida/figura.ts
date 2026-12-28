@@ -423,6 +423,13 @@ export class Figure {
     for (const gun of Object.values(this.guns)) gun.detail(gunsNear);
   }
 
+  // Models, animations and weapons are shared with the next match. The skeletons and the glow are its own.
+  dispose(): void {
+    this.root.removeFromParent();
+    this.root.traverse((item) => item instanceof THREE.SkinnedMesh && item.skeleton.dispose());
+    this.glow.material.dispose();
+  }
+
   hold(grenade: THREE.Object3D): void {
     this.held = grenade;
     grenade.visible = false;

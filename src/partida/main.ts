@@ -12,6 +12,7 @@ import { MAP_SIZE, ZONES, buildMap } from '../zocalo';
 import { Armory } from './armas';
 import type { Fighter } from './combatiente';
 import { ShoulderCamera } from './camara';
+import { SEEDS, chance } from './chance';
 import { coverBoxes } from './cover';
 import { BLAST, CAPTURE, CHARACTERS, MODES, PINATA, RULES, SKILLS, SWAP, TEAMS, VIEW, WEAPONS, type CharacterName } from './datos';
 import { Controls } from './entrada';
@@ -27,6 +28,7 @@ import routesUrl from './rutas.bin?url';
 import { Solids, type Point } from './solidos';
 import { Soundscape } from './sonido';
 import { Board, livesLeft } from './tablero';
+import { nameOf } from './words';
 
 const LENS = VIEW.walk.lens;
 const FALL_VIEW = 2.9;
@@ -91,7 +93,8 @@ const shoulder = new ShoulderCamera(camera, solids);
 const watchLook = { yaw: 0, pitch: 0 };
 
 function begin(): void {
-  for (const { root } of figures.values()) root.removeFromParent();
+  for (const figure of figures.values()) figure.dispose();
+  const seed = Math.floor(Math.random() * SEEDS);
   match = new Match(solids, routes, {
     team: choice.team,
     character: choice.character,
@@ -102,6 +105,8 @@ function begin(): void {
     lives: choice.lives,
     south: choice.played % 2 === 1,
     human: true,
+    random: chance(seed),
+    seed,
   });
   figures = new Map(match.fighters.map((fighter) => [fighter, new Figure(kits[fighter.character], armory, fighter)]));
   for (const { root } of figures.values()) scene.add(root);
@@ -193,7 +198,7 @@ function report({ news, team, fighter }: Extract<MatchEvent, { type: 'news' }>):
   }
   const own = team === player.team;
   const me = fighter === player;
-  const name = fighter?.name ?? '';
+  const name = fighter ? nameOf(fighter) : '';
   const texts: Record<FlagNews, string> = {
     taken: own ? `${name} took your flag. Recover it` : me ? 'You have the flag. Take it to your base' : `${name} has their flag`,
     dropped: own ? 'Your flag is on the ground. Take it home' : 'Their flag is on the ground',
@@ -270,7 +275,7 @@ function react(event: MatchEvent): void {
         sounds.play('baja', 0.8);
       }
       if (victim === player) {
-        killer = shooter === player ? `your own ${PINATA.label}` : shooter.name;
+        killer = shooter === player ? `your own ${PINATA.label}` : nameOf(shooter);
         controls.release();
       } else if (victim.team === player.team) sounds.play('aliado', 0.6);
       break;
@@ -310,7 +315,7 @@ function react(event: MatchEvent): void {
       if (match!.size === 1) break;
       sounds.play('ultima', 0.8);
       if (event.fighter.team === player.team) {
-        board.notice(event.fighter === player ? 'You are the last one standing' : `Only ${event.fighter.name} is left`);
+        board.notice(event.fighter === player ? 'You are the last one standing' : `Only ${nameOf(event.fighter)} is left`);
       }
       break;
     case 'reveal':

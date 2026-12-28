@@ -25,6 +25,10 @@ export interface Weapon {
   // With a telescopic sight, the view goes to `lens` degrees once the weapon is up.
   scope: { lens: number } | null;
   range: readonly [best: number, longest: number];
+  // The body holds a heavy weapon in another way.
+  load: 'light' | 'heavy';
+  // How the bots use it. Chase and retreat are shares of the best distance. Closer than `least` metres they would rather switch.
+  bots: { chase: number; retreat: number; least: number; pause: number };
 }
 
 export const WEAPONS: Record<WeaponName, Weapon> = {
@@ -43,6 +47,8 @@ export const WEAPONS: Record<WeaponName, Weapon> = {
     recoil: { up: 0.45, side: 1.2, recover: 0.3 },
     scope: null,
     range: [18, 45],
+    load: 'light',
+    bots: { chase: Infinity, retreat: 0.5, least: 0, pause: 0.15 },
   },
   jaguar: {
     label: 'Jaguar',
@@ -59,6 +65,8 @@ export const WEAPONS: Record<WeaponName, Weapon> = {
     recoil: { up: 3, side: 0.5, recover: 0.45 },
     scope: null,
     range: [7, 16],
+    load: 'heavy',
+    bots: { chase: 1.6, retreat: 0, least: 0, pause: 0.15 },
   },
   garza: {
     label: 'Garza',
@@ -75,6 +83,8 @@ export const WEAPONS: Record<WeaponName, Weapon> = {
     recoil: { up: 2.8, side: 0.3, recover: 0.6 },
     scope: { lens: 20 },
     range: [38, 60],
+    load: 'heavy',
+    bots: { chase: Infinity, retreat: 0.5, least: 15, pause: 0.45 },
   },
 };
 

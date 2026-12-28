@@ -143,13 +143,12 @@ async function run(browser, server, quality, name, sample) {
   const info = await page.evaluate(({ sample, native, sweepOnly }) => {
     const t = window.prueba, renderer = t.renderer;
     t.manual();
-    // The match captures Math.random in its constructor. Separate its stream
-    // from Three.js UUIDs and particle effects once the start button is pressed.
+    // The match takes its seed from Math.random when the start button is pressed.
+    // From then on, each sample has its own chance, apart from Three.js and the effects.
     const next = (state) => () => (state = state * 48271 % 2147483647) / 2147483647;
-    let decisions = next(1);
-    if (!sweepOnly) Math.random = () => decisions();
+    if (!sweepOnly) Math.random = next(1);
     window.startSample = () => {
-      decisions = next(31827 + 137 * sample);
+      t.match.random = next(31827 + 137 * sample);
       Math.random = next(2347 + sample);
     };
     if (native) renderer.setPixelRatio(1);

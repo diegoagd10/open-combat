@@ -50,7 +50,9 @@ export interface Setup {
   lives?: number;
   south: boolean;
   human: boolean;
-  random?: () => number;
+  random: () => number;
+  // Where `random` comes from, to play the same match again.
+  seed?: number;
 }
 
 export type Phase = 'countdown' | 'playing' | 'over';
@@ -91,7 +93,7 @@ export class Match {
     readonly routes: Routes,
     readonly setup: Setup,
   ) {
-    this.random = setup.random ?? Math.random;
+    this.random = setup.random;
     this.skill = SKILLS[setup.difficulty];
     this.size = setup.size ?? STANDARD.size;
     const mode = setup.mode ?? 'combate';

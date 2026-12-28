@@ -12,6 +12,7 @@ import { MAP_SIZE, ZONES, buildMap } from '../zocalo';
 import { Armory } from './armas';
 import type { Fighter } from './combatiente';
 import { ShoulderCamera } from './camara';
+import { SEEDS, chance } from './chance';
 import { coverBoxes } from './cover';
 import { BLAST, CAPTURE, CHARACTERS, MODES, PINATA, RULES, SKILLS, SWAP, TEAMS, VIEW, WEAPONS, type CharacterName } from './datos';
 import { Controls } from './entrada';
@@ -92,6 +93,7 @@ const watchLook = { yaw: 0, pitch: 0 };
 
 function begin(): void {
   for (const { root } of figures.values()) root.removeFromParent();
+  const seed = Math.floor(Math.random() * SEEDS);
   match = new Match(solids, routes, {
     team: choice.team,
     character: choice.character,
@@ -102,6 +104,8 @@ function begin(): void {
     lives: choice.lives,
     south: choice.played % 2 === 1,
     human: true,
+    random: chance(seed),
+    seed,
   });
   figures = new Map(match.fighters.map((fighter) => [fighter, new Figure(kits[fighter.character], armory, fighter)]));
   for (const { root } of figures.values()) scene.add(root);

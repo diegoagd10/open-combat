@@ -29,7 +29,7 @@ The game takes 60 steps per second. Each step reads the keys, moves everybody, c
 4. **Every character offers nearly the same target.** Choosing a team or a character gives no advantage.
 5. **The numbers that decide how the game plays go in `datos.ts`.** A constant that only makes sense inside one algorithm stays beside it.
 6. **Each kind of file has one place**, the one in the table above.
-7. **What a player decides enters the match through one place:** the keys (`intent`), where they look (`look`), where they aim from (`aimFrom`), and putting away a held Piñata when they pause or lose the mouse (`lower()`). Nothing else outside the match changes it while it is played. So a match can be recorded, played again and, later, sent over a network.
+7. **What a player decides enters the match in four ways, and no other:** the keys (`intent`) and where they look (`look`), once per step; where they aim from (`aimFrom`), once per frame; and putting away a held Piñata (`lower()`), when the controls are released, as when they pause or lose the mouse. Nothing else outside the match changes it while it is played. So a match can be recorded, played again and, later, sent over a network.
 8. **Time and chance come from outside.** The rules only advance with `step()`, always 1/60 s, and only take chance from `match.random`, which nothing else uses. They never read a clock. So the same seed with the same keys, look and aim gives the same match.
 9. **A new weapon is data, a model, its animations and its sounds. A new mode is one class that follows `Objective`, chosen in one place.** The rules never ask for a weapon by its name: what is different about it goes in `WEAPONS`, in `datos.ts`.
 10. **No file depends on itself through others when the game runs.** Imports of types alone do not count.
@@ -58,6 +58,5 @@ The game takes 60 steps per second. Each step reads the keys, moves everybody, c
 - Rule 4: Luz is 7 cm shorter. Her body offers 6 to 11% less than the largest one, and her head 12 to 17% less.
 - Rule 5: the numbers of the jump, the gravity and the side hop are in `physics.ts` and `dodge.ts`, and those of how the bots think in `bots.ts`.
 - Rule 6: `art/modelos` and `art/models` have almost the same name. Joining them is a change of its own.
-- Rule 7: the aim enters once per frame and the rest once per step, from different places in `main.ts`.
 - Rule 8 does not cover this: the aim comes from the camera of the last frame, so the frame rate can still change where a shot goes.
 - Rule 9: the drawing and the sound still ask for a weapon by its name, in `figura.ts`, `armas.ts`, `sonido.ts` and `estilos.ts`.

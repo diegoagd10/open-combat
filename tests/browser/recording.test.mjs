@@ -1,4 +1,4 @@
-// Rule 7 of docs/architecture.md: what a player decides enters the match together, before each step, and nothing else does.
+// Rule 7 of docs/architecture.md: what a player decides enters the match in four ways, and nothing else does.
 // Records a player in the real page, plays the recording again without the page, and both matches have to be the same.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';

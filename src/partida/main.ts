@@ -92,7 +92,7 @@ const shoulder = new ShoulderCamera(camera, solids);
 const watchLook = { yaw: 0, pitch: 0 };
 
 function begin(): void {
-  for (const { root } of figures.values()) root.removeFromParent();
+  for (const figure of figures.values()) figure.dispose();
   const seed = Math.floor(Math.random() * SEEDS);
   match = new Match(solids, routes, {
     team: choice.team,

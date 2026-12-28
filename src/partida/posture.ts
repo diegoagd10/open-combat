@@ -157,7 +157,7 @@ export class Posture {
 
   private along(name: string, progress: number): readonly number[] {
     const { fighter } = this;
-    const tracks = TRACKS[fighter.character][fighter.held === 'colibri' ? 'light' : 'heavy'];
+    const tracks = TRACKS[fighter.character][fighter.weapon.load];
     const plain = plainly(name);
     const track = tracks[name] ?? tracks[plain] ?? tracks[`${plain} aiming`];
     const cyclic = isGait(name);

@@ -390,7 +390,7 @@ export class Brain {
 
     const [best, longest] = weapon.range;
     const far = distance > longest * 0.85;
-    const chasing = far || (distance > best * 1.6 && self.held === 'jaguar');
+    const chasing = far || distance > best * weapon.bots.chase;
     const blind = this.unseen > 0.3;
     if ((chasing || blind) && this.last) {
       if (!this.path && !this.pending) this.go(this.last);
@@ -417,10 +417,10 @@ export class Brain {
     if (self.swap || match.time - this.swapped < SWAP_WAIT) return;
     // It prefers its main weapon, even if it is not the best one for that distance.
     const fit = (name: Fighter['held']) => {
-      const [best, longest] = WEAPONS[name].range;
+      const { range: [best, longest], bots: { least } } = WEAPONS[name];
       const loyalty = name === self.weapons[0] ? -0.6 : 0;
       if (distance > longest) return loyalty + 0.6 + (distance - longest) / 10;
-      return loyalty + Math.abs(distance - best) / best + (name === 'garza' && distance < 15 ? 3 : 0);
+      return loyalty + Math.abs(distance - best) / best + (distance < least ? 3 : 0);
     };
     if (fit(self.stored) + 0.4 < fit(self.held)) {
       self.intent.swap = true;
@@ -475,13 +475,13 @@ export class Brain {
     if ((this.strafeIn -= seconds) <= 0) {
       this.strafeIn = 0.6 + match.random() * 0.9;
       const roll = match.random();
-      const pause = self.held === 'garza' ? 0.45 : 0.15;
+      const { pause } = self.weapon.bots;
       this.strafe = roll < pause ? 0 : roll < (1 + pause) / 2 ? -1 : 1;
       this.crouching = this.strafe === 0 && distance > 15 && match.random() < 0.6;
     }
     if (this.strafe && !this.room(this.strafe, 1)) this.strafe = this.room(-this.strafe as Side, 1) ? (-this.strafe as Side) : 0;
     self.intent.right = this.strafe;
-    if (distance < best * 0.5 && self.held !== 'jaguar') self.intent.forward = this.gap(Math.PI, 1) ? -1 : 0;
+    if (distance < best * self.weapon.bots.retreat) self.intent.forward = this.gap(Math.PI, 1) ? -1 : 0;
     self.intent.crouch = this.crouching;
   }
 

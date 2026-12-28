@@ -50,8 +50,8 @@ The game takes 60 steps per second. Each step reads the keys, moves everybody, c
 | 8 | [Chance](../tests/chance.test.mjs) looks for `Math.random`, `Date` and clocks in the rules. [Frame rate](../tests/browser/frame-rate.test.mjs) plays the same seed with the same keys, look and aim at 30, 60 and 144 frames per second |
 | 9 | [New weapon](../tests/new-weapon.test.mjs) looks for the names of weapons and modes in the rules. It also copies each weapon under another name: the bots have to play the same match with the copy |
 | 10 | [Imports](../tests/imports.test.mjs) follows the imports of every file in `src` |
-| 11 | In part. [Wording](../tests/wording.test.mjs) looks for texts that start with a capital letter in the rules. The reviewer watches the rest |
-| 12 | [Memory](../tests/browser/memory.test.mjs) plays five short matches in a row. The geometries and textures must not grow after the second |
+| 11 | In part. [Wording](../tests/wording.test.mjs) looks for texts that start with a capital letter in the rules, except those of errors. The reviewer watches the rest |
+| 12 | [Memory](../tests/browser/memory.test.mjs) plays five short matches in a row, in each mode. The geometries and textures must not grow after the second |
 
 ## What is left
 

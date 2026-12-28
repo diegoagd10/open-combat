@@ -16,15 +16,18 @@ async function named(names, files) {
   const found = [];
   for (const file of files) {
     const { program } = await tree(file);
-    const add = (name, where) => names.includes(name) && found.push({ file, name, where });
+    const add = (name, { start }) => names.includes(name) && !own.has(start) && found.push(`${file} ${name}`);
+    // A class may say its own name: `readonly name = 'punto'`.
+    const own = new Set();
     new Visitor({
-      Literal: ({ value }) => add(value, 'text'),
-      TemplateElement: ({ value }) => add(value.cooked, 'text'),
-      MemberExpression: ({ computed, property }) => !computed && add(property.name, 'property'),
-      Property: ({ computed, key }) => !computed && key.type === 'Identifier' && add(key.name, 'key'),
+      PropertyDefinition: ({ computed, key, value }) => !computed && key.name === 'name' && value && own.add(value.start),
+      Literal: (node) => add(node.value, node),
+      TemplateElement: (node) => add(node.value.cooked, node),
+      MemberExpression: ({ computed, property }) => !computed && add(property.name, property),
+      Property: ({ computed, key }) => !computed && key.type === 'Identifier' && add(key.name, key),
     }).visit(program);
   }
-  return found.map(({ file, name }) => `${file} ${name}`);
+  return found;
 }
 const DATA = 'src/partida/datos.ts';
 
@@ -34,12 +37,8 @@ test('The rules do not ask for a weapon by its name', async () => {
 });
 
 test('The rules choose the mode in one place', async () => {
-  const modes = Object.keys(MODES);
-  const found = await named(modes, (await rules()).filter((file) => file !== DATA));
-  const chosen = found.filter((one) => one.startsWith('src/partida/partida.ts'));
-  // Each class says its own name once.
-  const own = found.filter((one) => !chosen.includes(one)).map((one) => one.split(' ')[1]);
-  assert.equal(new Set(own).size, own.length, `The rules ask for a mode by its name: ${found}`);
+  const files = (await rules()).filter((file) => ![DATA, 'src/partida/partida.ts'].includes(file));
+  assert.deepEqual(await named(Object.keys(MODES), files), [], 'Only partida.ts chooses the mode');
 });
 
 // The same match with a weapon and with a copy of it under another name.

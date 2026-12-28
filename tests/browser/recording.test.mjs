@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import { visit } from './page.mjs';
 
 const SECONDS = 25;
+const SEED = 31827;
 
 // Runs in the page.
 function record(seconds) {
@@ -48,13 +49,12 @@ function record(seconds) {
   const key = (type, code) => window.dispatchEvent(new KeyboardEvent(type, { code }));
   const button = (type, number) => window.dispatchEvent(new MouseEvent(type, { button: number }));
   const SCRIPT = {
-    200: () => key('keydown', 'KeyW'), 260: () => key('keydown', 'ShiftLeft'), 380: () => key('keyup', 'ShiftLeft'),
+    // Another window takes the keyboard while the Piñata is in the hand. It goes first, right after the countdown, before anyone can shoot the player.
+    190: () => key('keydown', 'KeyG'), 240: () => window.dispatchEvent(new Event('blur')),
+    250: () => key('keydown', 'KeyW'), 260: () => key('keydown', 'ShiftLeft'), 380: () => key('keyup', 'ShiftLeft'),
     400: () => key('keydown', 'KeyD'), 420: () => key('keydown', 'Space'), 440: () => key('keyup', 'KeyD'),
     480: () => button('mousedown', 2), 500: () => button('mousedown', 0), 620: () => button('mouseup', 0), 630: () => button('mouseup', 2),
     640: () => key('keydown', 'KeyG'), 700: () => key('keyup', 'KeyG'), 860: () => key('keydown', 'KeyR'),
-    1100: () => key('keydown', 'KeyG'),
-    // Another window takes the keyboard while the Piñata is in the hand.
-    1150: () => window.dispatchEvent(new Event('blur')),
     1200: () => key('keydown', 'Digit2'), 1380: () => button('mousedown', 0), 1390: () => button('mouseup', 0),
     1410: () => key('keydown', 'KeyC'), 1440: () => key('keydown', 'KeyS'),
   };
@@ -99,8 +99,15 @@ test('A recorded player gives the same match', async (t) => {
         }, mode);
         await page.goto(new URL('partida.html?prueba', root).href);
         await page.getByRole('button', { name: 'Start' }).waitFor({ timeout: 90000 });
-        await page.evaluate(() => window.prueba.manual());
+        await page.evaluate((seed) => {
+          window.prueba.manual();
+          // The page takes the seed of the match from here: always the same match.
+          let value = seed;
+          Math.random = () => (value = (value * 48271) % 2147483647) / 2147483647;
+        }, SEED);
         await page.getByRole('button', { name: 'Start' }).click();
+        // Until the browser gives the mouse to the page, the player does not turn.
+        await page.waitForFunction(() => document.pointerLockElement, undefined, { polling: 50 });
         const { error, done, steps, differs } = await page.evaluate(record, SECONDS);
         assert.equal(error, undefined);
         assert(steps > SECONDS * 55, `Only ${steps} steps`);

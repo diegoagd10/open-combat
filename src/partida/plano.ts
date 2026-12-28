@@ -3,6 +3,7 @@ import { MAP_SIZE } from '../zocalo';
 import type { Fighter } from './combatiente';
 import { TEAMS } from './datos';
 import type { Mark } from './modos';
+import { markText, nameOf } from './words';
 
 const SCALE = 5;
 
@@ -48,11 +49,12 @@ export class Plan {
     if (!this.open) return;
     const { paint } = this;
     paint.drawImage(this.base, 0, 0);
-    for (const { team: owner, text, locked, point: [x, , z] } of marks) {
+    for (const mark of marks) {
+      const { team: owner, locked, point: [x, , z] } = mark;
       paint.fillStyle = locked ? '#8b94a5' : owner ? `#${TEAMS[owner].color.toString(16).padStart(6, '0')}` : '#ffd166';
       paint.fillRect(x * SCALE - 9, z * SCALE - 9, 18, 18);
       paint.font = 'bold 18px system-ui';
-      paint.fillText(text, x * SCALE + 16, z * SCALE - 8);
+      paint.fillText(markText(mark), x * SCALE + 16, z * SCALE - 8);
     }
     for (const fighter of team) {
       if (!fighter.alive) continue;
@@ -69,7 +71,7 @@ export class Plan {
       paint.restore();
       if (fighter === player) continue;
       paint.font = 'bold 18px system-ui';
-      paint.fillText(fighter.name, fighter.body.x * SCALE + 14, fighter.body.z * SCALE + 6);
+      paint.fillText(nameOf(fighter), fighter.body.x * SCALE + 14, fighter.body.z * SCALE + 6);
     }
   }
 }

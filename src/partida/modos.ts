@@ -8,23 +8,33 @@ export interface Order {
   urgent: boolean;
 }
 
+// What happens, for the screen to put it in words (words.ts).
+export type MarkFact =
+  | 'bring' | 'return' | 'defend' | 'escort' | 'stop' | 'recover' | 'take' | 'retake' | 'pickUp' | 'hold' | 'locked' | 'contested' | 'next';
+export type StandingFact = 'mustRecover' | 'noFlag' | 'carried' | 'takenBack' | 'dropped' | 'held' | 'scoring' | 'contested' | 'out';
+
 export interface Mark {
   id: string;
   team: TeamName | null;
-  text: string;
+  fact: MarkFact;
   point: Point;
+  // The name of the place, where there are several.
+  zone?: string;
   locked?: boolean;
 }
 
 export interface Standing {
   clock: number;
   share: number;
-  text: string;
+  fact: StandingFact;
   live: boolean;
+  who?: Fighter | null;
+  // Seconds until a flag on the ground returns.
+  left?: number;
 }
 
 export interface Task {
-  text: string;
+  fact: 'flagAway' | 'contested';
   share: number;
 }
 
@@ -36,9 +46,9 @@ export interface Objective {
   readonly name: ModeName;
   readonly respawnWait: number;
   readonly sight: number;
-  readonly tally: string;
   readonly limit: number;
-  readonly remark: string;
+  // Seconds until the zone moves, where there is one.
+  readonly moves: number | null;
   advance(seconds: number): TeamName | 'draw' | null;
   order(fighter: Fighter, index: number): Order | null;
   returnCost(fighter: Fighter, x: number, z: number): number;
@@ -83,9 +93,8 @@ export class FlagObjective implements Objective {
   readonly name = 'bandera';
   readonly respawnWait = CAPTURE.respawnWait;
   readonly sight = CAPTURE.sight;
-  readonly tally = 'Flags';
   readonly limit = CAPTURE.limit;
-  readonly remark = '';
+  readonly moves = null;
   readonly banners: Record<TeamName, Banner>;
 
   constructor(private readonly match: Match, homes: Record<TeamName, Point>) {
@@ -217,14 +226,13 @@ export class FlagObjective implements Objective {
 
   standing(team: TeamName): Standing {
     const { state, carrier, left, held } = this.banners[other(team)];
-    const holder = `${carrier?.name} ${carrier?.human ? 'have' : 'has'}`;
-    const text = {
-      home: this.locked(team) ? 'Must recover its flag' : 'No flag yet',
-      carried: carrier?.team === team ? `${holder} the flag` : `${carrier?.name} took it back`,
-      dropped: `Flag on the ground · ${Math.ceil(left)} s`,
-      held: 'Holding the flag',
-    }[state];
-    return { clock: Math.max(0, CAPTURE.hold - held), share: held / CAPTURE.hold, text, live: state === 'held' };
+    const facts = {
+      home: this.locked(team) ? 'mustRecover' : 'noFlag',
+      carried: carrier?.team === team ? 'carried' : 'takenBack',
+      dropped: 'dropped',
+      held: 'held',
+    } as const;
+    return { clock: Math.max(0, CAPTURE.hold - held), share: held / CAPTURE.hold, fact: facts[state], live: state === 'held', who: carrier, left };
   }
 
   score({ scored }: Fighter): string {
@@ -235,15 +243,15 @@ export class FlagObjective implements Objective {
     const { team } = viewer;
     const own = this.banners[team];
     const prize = this.banners[other(team)];
-    if (prize.carrier === viewer) return [{ id: 'base', team, text: 'Bring it here', point: this.stand(team) }];
-    if (own.carrier === viewer) return [{ id: 'base', team, text: 'Take it home', point: own.home }];
+    if (prize.carrier === viewer) return [{ id: 'base', team, fact: 'bring', point: this.stand(team) }];
+    if (own.carrier === viewer) return [{ id: 'base', team, fact: 'return', point: own.home }];
     const rescue = own.carrier?.team === team;
-    const mine = { home: 'Defend', carried: rescue ? 'Escort' : 'Stop', dropped: 'Recover', held: 'Recover' }[own.state];
-    const theirs = { home: 'Take', carried: prize.carrier?.team === team ? 'Escort' : 'Stop', dropped: 'Pick up', held: 'Hold' }[prize.state];
+    const mine = ({ home: 'defend', carried: rescue ? 'escort' : 'stop', dropped: 'recover', held: 'recover' } as const)[own.state];
+    const theirs = ({ home: 'take', carried: prize.carrier?.team === team ? 'escort' : 'stop', dropped: 'pickUp', held: 'hold' } as const)[prize.state];
     const locked = this.locked(team);
     return [
-      { id: prize.team, team: prize.team, text: locked ? 'Locked: recover yours first' : theirs, point: prize.point, locked },
-      { id: own.team, team, text: mine, point: own.point },
+      { id: prize.team, team: prize.team, fact: locked ? 'locked' : theirs, point: prize.point, locked },
+      { id: own.team, team, fact: mine, point: own.point },
     ];
   }
 
@@ -251,6 +259,6 @@ export class FlagObjective implements Objective {
     const { team } = viewer;
     const prize = this.banners[other(team)];
     if (!viewer.alive || !this.locked(team) || !within(viewer, prize.point, CAPTURE.warn)) return null;
-    return { text: 'You cannot take it: your flag is away', share: 0 };
+    return { fact: 'flagAway', share: 0 };
   }
 }

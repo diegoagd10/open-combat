@@ -28,6 +28,7 @@ import routesUrl from './rutas.bin?url';
 import { Solids, type Point } from './solidos';
 import { Soundscape } from './sonido';
 import { Board, livesLeft } from './tablero';
+import { nameOf } from './words';
 
 const LENS = VIEW.walk.lens;
 const FALL_VIEW = 2.9;
@@ -197,7 +198,7 @@ function report({ news, team, fighter }: Extract<MatchEvent, { type: 'news' }>):
   }
   const own = team === player.team;
   const me = fighter === player;
-  const name = fighter?.name ?? '';
+  const name = fighter ? nameOf(fighter) : '';
   const texts: Record<FlagNews, string> = {
     taken: own ? `${name} took your flag. Recover it` : me ? 'You have the flag. Take it to your base' : `${name} has their flag`,
     dropped: own ? 'Your flag is on the ground. Take it home' : 'Their flag is on the ground',
@@ -274,7 +275,7 @@ function react(event: MatchEvent): void {
         sounds.play('baja', 0.8);
       }
       if (victim === player) {
-        killer = shooter === player ? `your own ${PINATA.label}` : shooter.name;
+        killer = shooter === player ? `your own ${PINATA.label}` : nameOf(shooter);
         controls.release();
       } else if (victim.team === player.team) sounds.play('aliado', 0.6);
       break;
@@ -314,7 +315,7 @@ function react(event: MatchEvent): void {
       if (match!.size === 1) break;
       sounds.play('ultima', 0.8);
       if (event.fighter.team === player.team) {
-        board.notice(event.fighter === player ? 'You are the last one standing' : `Only ${event.fighter.name} is left`);
+        board.notice(event.fighter === player ? 'You are the last one standing' : `Only ${nameOf(event.fighter)} is left`);
       }
       break;
     case 'reveal':

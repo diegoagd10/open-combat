@@ -16,7 +16,6 @@ export class HotspotObjective implements Objective {
   readonly name = 'punto';
   readonly respawnWait = HOTSPOT.respawnWait;
   readonly sight = HOTSPOT.sight;
-  readonly tally = 'In zone';
   readonly limit = HOTSPOT.limit;
   readonly held: Record<TeamName, number> = { red: 0, serpiente: 0 };
   readonly inside: Record<TeamName, number> = { red: 0, serpiente: 0 };
@@ -48,8 +47,8 @@ export class HotspotObjective implements Objective {
     return this.contested ? null : (SIDES.find((team) => this.inside[team] > 0) ?? null);
   }
 
-  get remark(): string {
-    return `Moves in ${Math.ceil(this.left)} s`;
+  get moves(): number {
+    return this.left;
   }
 
   advance(seconds: number): TeamName | 'draw' | null {
@@ -97,8 +96,8 @@ export class HotspotObjective implements Objective {
 
   standing(team: TeamName): Standing {
     const live = this.holder === team;
-    const text = live ? 'Scoring' : this.contested ? 'Contested' : 'Out of the zone';
-    return { clock: this.held[team], share: Math.min(1, this.held[team] / HOTSPOT.goal), text, live };
+    const fact = live ? 'scoring' : this.contested ? 'contested' : 'out';
+    return { clock: this.held[team], share: Math.min(1, this.held[team] / HOTSPOT.goal), fact, live };
   }
 
   score({ scored }: Fighter): string {
@@ -109,14 +108,14 @@ export class HotspotObjective implements Objective {
     const { zone, next, holder } = this;
     const marks: Mark[] = [];
     if (!this.holds(viewer)) {
-      const text = this.contested ? 'Contested' : holder === null ? 'Take' : holder === viewer.team ? 'Defend' : 'Retake';
-      marks.push({ id: 'zone', team: holder, text: `${text} · ${zone.name}`, point: zone.point });
+      const fact = this.contested ? 'contested' : holder === null ? 'take' : holder === viewer.team ? 'defend' : 'retake';
+      marks.push({ id: 'zone', team: holder, fact, zone: zone.name, point: zone.point });
     }
-    if (next) marks.push({ id: 'next', team: null, text: `Next · ${next.name}`, point: next.point });
+    if (next) marks.push({ id: 'next', team: null, fact: 'next', zone: next.name, point: next.point });
     return marks;
   }
 
   task(viewer: Fighter): Task | null {
-    return this.contested && this.holds(viewer) ? { text: 'Contested: nobody scores', share: this.left / HOTSPOT.stay } : null;
+    return this.contested && this.holds(viewer) ? { fact: 'contested', share: this.left / HOTSPOT.stay } : null;
   }
 }

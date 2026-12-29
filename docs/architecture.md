@@ -29,7 +29,7 @@ The game takes 60 steps per second. Each step reads the keys, moves everybody, c
 4. **Every character offers nearly the same target.** Choosing a team or a character gives no advantage.
 5. **The numbers that decide how the game plays go in `datos.ts`.** A constant that only makes sense inside one algorithm stays beside it.
 6. **Each kind of file has one place**, the one in the table above.
-7. **What a player decides enters the match in four ways, and no other:** the keys (`intent`) and where they look (`look`), once per step; where they aim from (`aimFrom`), once per frame; and putting away a held Piñata (`lower()`), when the controls are released, as when they pause or lose the mouse. Nothing else outside the match changes it while it is played. So a match can be recorded, played again and, later, sent over a network.
+7. **What a player decides enters the match in four ways, and no other:** the keys (`intent`) and where they look (`look`), once per step; where they aim from (`aimFrom`), once per frame and again at each click; and putting away a held Piñata (`lower()`), when the controls are released, as when they pause or lose the mouse. Nothing else outside the match changes it while it is played. So a match can be recorded, played again and, later, sent over a network.
 8. **Time and chance come from outside.** The rules only advance with `step()`, always 1/60 s, and only take chance from `match.random`, which nothing else uses. They never read a clock. So the same seed with the same keys, look and aim gives the same match.
 9. **A new weapon is data, a model, its animations and its sounds. A new mode is one class that follows `Objective`, chosen in one place.** The rules never ask for a weapon by its name: what is different about it goes in `WEAPONS`, in `datos.ts`.
 10. **No file depends on itself through others when the game runs.** Imports of types alone do not count.
@@ -46,7 +46,7 @@ The game takes 60 steps per second. Each step reads the keys, moves everybody, c
 | 4 | Architecture shoots a grid at each character, from three sides and in five postures. The smallest target has to be at least 80% of the largest |
 | 5 | Nobody but the reviewer |
 | 6 | Architecture looks for models and sounds outside their folders. It does not tell `art/modelos` from `art/models` |
-| 7 | [Recording](../tests/browser/recording.test.mjs) records a player who moves, aims, shoots and loses the mouse with a Piñata in the hand, in each mode. It plays the recording again without drawing and compares every fighter at each second |
+| 7 | [Recording](../tests/browser/recording.test.mjs) records a player who moves, aims, shoots and loses the mouse with a Piñata in the hand, in each mode. It plays the recording again without drawing and compares every fighter at each second. [Aim](../tests/browser/aim.test.mjs) checks that a click shoots where the mouse pointed at that moment, at 30, 60 and 144 frames per second |
 | 8 | [Chance](../tests/chance.test.mjs) looks for `Math.random`, `Date` and clocks in the rules. [Frame rate](../tests/browser/frame-rate.test.mjs) plays the same seed with the same keys, look and aim at 30, 60 and 144 frames per second |
 | 9 | [New weapon](../tests/new-weapon.test.mjs) looks for the names of weapons and modes in the rules. It also copies each weapon under another name: the bots have to play the same match with the copy |
 | 10 | [Imports](../tests/imports.test.mjs) follows the imports of every file in `src` |
@@ -58,5 +58,5 @@ The game takes 60 steps per second. Each step reads the keys, moves everybody, c
 - Rule 4: Luz is 7 cm shorter. Her body offers 6 to 11% less than the largest one, and her head 12 to 17% less.
 - Rule 5: the numbers of the jump, the gravity and the side hop are in `physics.ts` and `dodge.ts`, and those of how the bots think in `bots.ts`.
 - Rule 6: `art/modelos` and `art/models` have almost the same name. Joining them is a change of its own.
-- Rule 8 does not cover this: the aim comes from the camera of the last frame, so the frame rate can still change where a shot goes.
+- Rule 8 does not cover this: a click shoots where the mouse pointed at that moment, but the shots with the button held still take the aim from the camera of the last frame.
 - Rule 9: the drawing and the sound still ask for a weapon by its name, in `figura.ts`, `armas.ts`, `sonido.ts` and `estilos.ts`.

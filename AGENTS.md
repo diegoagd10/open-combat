@@ -17,7 +17,19 @@ These names stay in Spanish, because they represent the culture:
 
 Translate the ordinary words around those names, such as “Catedral forecourt”. The teams are The Grid (Luz) and The Serpent (El Patrón).
 
-File names, URLs, identifiers in code and in the models, and saved settings keep the names they have.
+## Names
+
+File names, folder names, URLs, npm scripts, HTML ids, identifiers in code and in the models, localStorage keys and saved setting values are English.
+
+Spanish stays only in the cultural proper names listed above, and in the player-facing labels of those names. In code, without accents, those names are:
+
+- Weapons: colibri, jaguar, garza.
+- Characters: luz, patron, and the teammates capitan, cuervo, compa, comandante.
+- Buildings and the Zócalo: catedral, sagrario, palacio, nacional, ayuntamiento, monte, piedad, portales, hotel, edificio, gemelo, ruinas, templo, zocalo.
+- Places in the plaza: tianguis, ofrenda.
+- The Piñata: pinata.
+
+Ordinary Spanish words are not allowed in new names. The ordinary Spanish names that the project already has stay until a later change renames them. Do not add a new one.
 
 This rule is about what goes into the project, not about the chat. Reply to Diego in the language they use.
 

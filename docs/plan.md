@@ -215,7 +215,7 @@ The approved models replace the prototype's boxes in what is seen. The boxes sti
 
 ## 8. Ultra quality
 
-A fourth option in Graphics quality, above High. Diego saw the prototype and asked to start. The code is in `src/ultra.ts`, and `src/vista.ts` picks how each quality draws. Low, Medium and High draw the same as before.
+A fourth option in Graphics quality, above High. Diego saw the prototype and asked to start. The code is in `src/ultra.ts`, and `src/view.ts` picks how each quality draws. Low, Medium and High draw the same as before.
 
 - [x] Reflections of the map and the characters on wet floors.
 - [x] Glow on lamps, neon lights and shots, and halos around the nearest lamps.

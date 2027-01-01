@@ -114,7 +114,7 @@ try {
   const phone = await browser.newContext({ reducedMotion: 'no-preference', hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
   const direct = await phone.newPage();
   direct.on('pageerror', error => errors.push(error.message));
-  await direct.goto(new URL('partida.html', server.resolvedUrls.local[0]).href);
+  await direct.goto(new URL('match.html', server.resolvedUrls.local[0]).href);
   await direct.waitForURL(root);
   await direct.locator('#gate').tap();
   await direct.waitForFunction(() => document.querySelector('#entrance').currentTime > 0 && !document.querySelector('#theme').paused);

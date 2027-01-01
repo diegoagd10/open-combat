@@ -1141,7 +1141,31 @@ str:tests/windows.test.mjs:-lejos
 `.trim().split('\n');
 const TODAY_HASH = '436ca51694caa79b92256645034ef8bf77ad7c109f959a5dd58d0b97ce8eaebd';
 // Remove a name when it is gone. Do not add a name.
-const ALLOWED = TODAY;
+const GONE = new Set(`
+html:partida.html#prueba
+path:efectos.html
+path:mapa.html
+path:partida.html
+str:scripts/check-menu.mjs:partida.html
+str:scripts/check-return.mjs:mapa.html
+str:scripts/heads.mjs:partida.html?prueba
+str:scripts/medir-mapa.mjs:partida.html?prueba
+str:scripts/recorrer-mapa.mjs:partida.html?prueba
+str:tests/browser.mjs:partida.html?prueba
+str:tests/browser/aim.test.mjs:partida.html?prueba
+str:tests/browser/characters.test.mjs:partida.html?prueba
+str:tests/browser/drawing.test.mjs:partida.html?prueba
+str:tests/browser/flag.test.mjs:partida.html?prueba
+str:tests/browser/frame-rate.test.mjs:partida.html?prueba
+str:tests/browser/head.test.mjs:partida.html?prueba
+str:tests/browser/memory.test.mjs:partida.html?prueba
+str:tests/browser/pause.test.mjs:partida.html?prueba
+str:tests/browser/recording.test.mjs:partida.html?prueba
+str:tests/browser/shots.test.mjs:partida.html?prueba
+str:tests/browser/weapon.test.mjs:partida.html?prueba
+str:tests/browser/windows.test.mjs:partida.html?prueba
+`.trim().split('\n'));
+const ALLOWED = TODAY.filter((name) => !GONE.has(name));
 
 const tokens = (text) => String(text)
   .normalize('NFD').replace(/\p{M}/gu, '')
@@ -1227,6 +1251,6 @@ test('The allowlist of today\'s Spanish names only shrinks', () => {
 test('New paths and identifiers are English', () => {
   const found = names();
   const allowed = new Set(ALLOWED);
-  assert(found.includes('path:mapa.html') && found.includes('id:src/match/data.ts:combate') && found.includes('str:src/menu/settings.ts:Baja'), 'The Spanish names of today were not found');
+  assert(found.includes('path:src/mundo.ts') && found.includes('id:src/match/data.ts:combate') && found.includes('str:src/menu/settings.ts:Baja'), 'The Spanish names of today were not found');
   assert.deepEqual(found.filter((name) => !allowed.has(name)), [], 'Use an English name');
 });

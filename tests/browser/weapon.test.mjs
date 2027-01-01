@@ -62,7 +62,7 @@ test('Each character holds each weapon with both hands and points it where it lo
       localStorage.setItem('open-combat.settings', JSON.stringify({ quality: 'Baja' }));
       localStorage.setItem('open-combat.partida', JSON.stringify({ size: 8 }));
     });
-    await page.goto(new URL('partida.html?prueba', root).href);
+    await page.goto(new URL('match.html?test', root).href);
     await page.getByRole('button', { name: 'Start' }).waitFor({ timeout: 90000 });
     await page.evaluate(() => window.prueba.manual());
     await page.getByRole('button', { name: 'Start' }).click();

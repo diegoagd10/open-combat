@@ -37,7 +37,7 @@ npm install
 npm run dev
 ```
 
-See the [delivery plan](docs/plan.md) and the [game design](docs/juego.md). The whole game opens at `/`, from the intro to the match. The menu loads `partida.html` and `mapa.html` in a frame, so the address stays the same, and `/partida.html` on its own goes to `/`. For tests, `/partida.html?prueba` opens the match directly.
+See the [delivery plan](docs/plan.md) and the [game design](docs/juego.md). The whole game opens at `/`, from the intro to the match. The menu loads `match.html` and `map.html` in a frame, so the address stays the same, and `/match.html` on its own goes to `/`. For tests, `/match.html?test` opens the match directly. Old addresses `/partida.html`, `/mapa.html`, `/efectos.html` and `?prueba` still open the same pages.
 
 Open the address shown in the terminal, usually http://localhost:5173.
 

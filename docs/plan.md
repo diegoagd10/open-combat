@@ -18,14 +18,14 @@ The night map uses the approved buildings, Ruinas and the new plaza and street m
 
 - [x] Start, main menu, options and new match, with mouse and keyboard.
 - [x] Save volume, sensitivity, quality and controls in the browser.
-- [x] Open the current walkthrough with Play and keep the direct address `/mapa.html`.
+- [x] Open the current walkthrough with Play and keep the direct address `/map.html`.
 - [x] Go back to the main menu from the map.
 - [x] Document the [screens](menus) and check the flow in Chromium.
 - [x] Replace the static plaza with an animation of Luz standing idle, with a pause button and a reduced motion mode.
 - [x] Keep the instrumental theme On Guard looping while moving between screens.
 - [x] Diego authorized merging the menu.
 - [x] Remake the intro: the light comes back to the Zócalo and Luz takes up guard in front of the Catedral. Diego approved the sequence.
-- [x] Begin with “Press any key”, because the browser does not let music play before that. That key starts the intro and the On Guard theme together, and another key skips it. The whole game lives at `/`, and `/partida.html` goes there.
+- [x] Begin with “Press any key”, because the browser does not let music play before that. That key starts the intro and the On Guard theme together, and another key skips it. The whole game lives at `/`, and `/match.html` goes there.
 
 ## 2. Buildings
 

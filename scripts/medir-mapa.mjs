@@ -138,7 +138,7 @@ async function run(browser, server, quality, name, sample) {
     let seed = 31827;
     Math.random = () => (seed = seed * 48271 % 2147483647) / 2147483647;
   });
-  await page.goto(new URL('partida.html?prueba', server.resolvedUrls.local[0]).href);
+  await page.goto(new URL('match.html?test', server.resolvedUrls.local[0]).href);
   await page.waitForFunction(() => document.body.dataset.ready, undefined, { timeout: 90000 });
   const info = await page.evaluate(({ sample, native, sweepOnly }) => {
     const t = window.prueba, renderer = t.renderer;

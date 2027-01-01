@@ -97,7 +97,7 @@ test('A recorded player gives the same match', async (t) => {
           localStorage.setItem('open-combat.settings', JSON.stringify({ quality: 'Baja' }));
           localStorage.setItem('open-combat.partida', JSON.stringify({ size: 4, mode }));
         }, mode);
-        await page.goto(new URL('partida.html?prueba', root).href);
+        await page.goto(new URL('match.html?test', root).href);
         await page.getByRole('button', { name: 'Start' }).waitFor({ timeout: 90000 });
         await page.evaluate((seed) => {
           window.prueba.manual();

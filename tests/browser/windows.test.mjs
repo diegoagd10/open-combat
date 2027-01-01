@@ -6,7 +6,7 @@ import { visit } from './page.mjs';
 test('W and Space take the player out of a window', () => visit(async (page, root) => {
   await page.setViewportSize({ width: 480, height: 270 });
   await page.addInitScript(() => localStorage.setItem('open-combat.settings', JSON.stringify({ quality: 'Baja' })));
-  await page.goto(new URL('partida.html?prueba', root).href);
+  await page.goto(new URL('match.html?test', root).href);
   await page.getByRole('button', { name: 'Start' }).waitFor({ timeout: 90000 });
   await page.evaluate(() => window.prueba.manual());
   await page.getByRole('button', { name: 'Start' }).click();

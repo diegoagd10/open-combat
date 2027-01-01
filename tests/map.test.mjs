@@ -13,7 +13,7 @@ const { BASES, CAPTURE, HOTSPOTS, LANES, PATROL, RETURNS, SIZES, STARTS } = awai
 
 const boxes = buildZocalo().filter(({ solid }) => solid);
 const { routes, signature } = Routes.decode(Uint8Array.from(readFileSync('src/match/routes.bin')).buffer);
-const REMEDY = 'Run node scripts/rutas.mjs and commit src/match/routes.bin';
+const REMEDY = 'Run node scripts/generate-routes.mjs and commit src/match/routes.bin';
 const FLOOR = 0.15;
 
 test('The bot routes were made for this map', () => assert.equal(signature, mapSignature(boxes), REMEDY));

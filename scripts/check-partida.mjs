@@ -22,7 +22,7 @@ async function simulate() {
   const boxes = buildZocalo().filter((box) => box.solid);
   const { buffer, byteOffset, length } = fs.readFileSync('src/match/routes.bin');
   const { routes, signature } = Routes.decode(buffer.slice(byteOffset, byteOffset + length));
-  assert.equal(signature, mapSignature(boxes), 'The map changed: run node scripts/rutas.mjs');
+  assert.equal(signature, mapSignature(boxes), 'The map changed: run node scripts/generate-routes.mjs');
   for (const [x, z] of [...STARTS.flat(), ...RETURNS]) assert(routes.nearest(x, 0.15, z) >= 0, `Isolated point: ${x}, ${z}`);
 
   const solids = new Solids(boxes, MAP_SIZE.width, MAP_SIZE.depth);

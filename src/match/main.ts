@@ -662,7 +662,7 @@ async function load(): Promise<void> {
   kits = models;
   const saved = Routes.decode(data);
   if (import.meta.env.DEV && saved.signature !== mapSignature(solidBoxes)) {
-    console.warn('The map changed. Run node scripts/rutas.mjs so the bots know it.');
+    console.warn('The map changed. Run node scripts/generate-routes.mjs so the bots know it.');
   }
   routes = saved.routes;
   camera.position.set(96, 9, 118);

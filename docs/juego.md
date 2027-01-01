@@ -443,7 +443,7 @@ The match lives in `src/match` and is opened from the menu, in “New match”. 
 
 | If this changes | Run |
 |---|---|
-| The map | `node scripts/rutas.mjs`, so the bots know it |
+| The map | `node scripts/generate-routes.mjs`, so the bots know it |
 | A character or a weapon | `node scripts/aligerar.mjs`, with its name to do only that one, which remakes the light copies in `art/modelos/juego` |
 | A character or an animation | `npm run build` and `node scripts/heads.mjs`, so the rules know where each head is |
 | Any rule | `node scripts/check-partida.mjs`, which plays six matches of all four sizes without a screen and one in Chromium |

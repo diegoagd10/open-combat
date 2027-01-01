@@ -1,4 +1,4 @@
-// Generates the bot routes again when the map changes: node scripts/rutas.mjs
+// Generates the bot routes again when the map changes: node scripts/generate-routes.mjs
 import fs from 'node:fs';
 import { createServer } from 'vite';
 

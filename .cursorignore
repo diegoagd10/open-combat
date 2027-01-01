@@ -1,0 +1,25 @@
+# Build output, coverage and local test artifacts
+dist/
+coverage/
+test-results/
+node_modules/
+
+# Binary art and media. Markdown, JSON and CSV next to them stay readable.
+*.glb
+*.gltf
+*.blend
+*.fbx
+*.bin
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.wav
+*.mp3
+*.ogg
+*.mp4
+*.hdr
+*.exr
+*.ktx
+*.ktx2

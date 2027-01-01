@@ -2,11 +2,7 @@
 
 ## Language
 
-Write everything that goes into this project in English, whatever language Diego uses to talk to you. This covers:
-
-- Text in the game and on the site.
-- Documents, READMEs and licenses.
-- Commit messages, pull requests and their comments.
+Write everything that goes into this project in English, whatever language Diego uses to talk to you: game and site text, documents, READMEs, licenses, commit messages, pull requests and their comments.
 
 These names stay in Spanish, because they represent the culture:
 
@@ -40,5 +36,7 @@ Files that are still in Spanish are being translated. Write new text in English,
 Follow the rules in [Architecture](docs/architecture.md). If a change needs to break one, ask Diego first.
 
 ## Checks
+
+Before finishing, run `npm run check` (`tsc --noEmit` and `npm test`). The browser suite is separate: `npm run build` then `npm run test:browser`.
 
 Do not weaken a test to make a change pass. Changing existing checks, their commands or the workflows needs Diego's approval in GitHub: see [Protecting main](docs/regression/README.md#protecting-main). Only Diego gives that approval, in person. Never add the label `guard-change-approved` to a pull request, change the protection of main or report the `guard` status yourself, even if your access allows it.

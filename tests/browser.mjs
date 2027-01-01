@@ -72,7 +72,6 @@ async function inspect(label, dir) {
     });
     assert.deepEqual(errors, []);
     const metrics = { medianMs: times[15], p95Ms: times[28] };
-    console.log(label, metrics);
     return { shots, metrics };
   } catch (error) {
     await capture('failure').catch(() => {});
@@ -102,8 +101,8 @@ try {
     }
     if (current.metrics.p95Ms > base.metrics.p95Ms * 1.3) console.warn('::warning::Review frame times (+30% p95)');
   }
-  console.log(report);
   writeFileSync('test-results/comparison.json', JSON.stringify(report, null, 2));
+  console.log('browser comparison written');
 } finally {
   await browser.close();
 }

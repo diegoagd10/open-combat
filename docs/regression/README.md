@@ -1,9 +1,10 @@
 # Gameplay checks
 
-Run `npm test` before and after a refactor. The fast suite runs the real match simulation through [one adapter](../../tests/game.mjs). It does not need Chromium. Keep the setup in that adapter when changing engine APIs.
+Run `npm run check` before finishing a change. It runs `tsc --noEmit` and `npm test`. The fast suite runs the real match simulation through [one adapter](../../tests/game.mjs). It does not need Chromium. Keep the setup in that adapter when changing engine APIs. A normal `npm test` or `npm run test:browser` prints failures and a short summary.
 
 | Command | Scope |
 | --- | --- |
+| `npm run check` | `tsc --noEmit` and `npm test` |
 | `npm test` | Every `tests/*.test.mjs`: countdown, ammo, reload, cover, damage, respawn, victory, three seeded matches, 150 random action sequences, the map, the models and sounds, and the guard |
 | `npm run test:browser` | The browser run below and every `tests/browser/*.test.mjs`, after `npm run build` |
 | `npm run test:modes` | Rules of Capture the flag and Hotspot, and five bot matches of each |

@@ -45,7 +45,7 @@ To build the final version: `npm run build`.
 
 ## Testing gameplay
 
-Run `npm test` for a quick gameplay check or `npm run test:all` to include the build and Chromium.
+Run `npm run check` for types and the fast gameplay suite, or `npm run test:all` to include the build and Chromium.
 The [regression guide](docs/regression/README.md) covers replaying a failure, reviewing screenshots and measuring performance.
 
 ## Plans and concept art

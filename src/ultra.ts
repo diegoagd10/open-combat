@@ -3,7 +3,7 @@ import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import type { Box } from './geometry';
 import type { MapScene } from './mundo';
-import type { View } from './vista';
+import type { View } from './view';
 
 const CURB = 0.15;
 const MIRROR_SCALE = 0.6;

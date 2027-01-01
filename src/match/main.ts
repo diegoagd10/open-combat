@@ -7,7 +7,7 @@ import { connectToMenu } from '../frame';
 import { enterFullscreen } from '../fullscreen';
 import { readChoice, readSettings, saveChoice } from '../menu/settings';
 import { QUALITY, ModelLoader, World, createRenderer, type Quality } from '../mundo';
-import { createView } from '../vista';
+import { createView } from '../view';
 import { MAP_SIZE, ZONES, buildMap } from '../zocalo';
 import { Armory } from './weapons';
 import type { Fighter } from './fighter';

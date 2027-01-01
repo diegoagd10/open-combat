@@ -1146,6 +1146,7 @@ html:partida.html#prueba
 path:efectos.html
 path:mapa.html
 path:partida.html
+path:src/vista.ts
 str:scripts/check-menu.mjs:partida.html
 str:scripts/check-return.mjs:mapa.html
 str:scripts/heads.mjs:partida.html?prueba

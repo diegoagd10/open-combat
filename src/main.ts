@@ -12,7 +12,7 @@ import { Controls } from './match/input';
 import { Figure, Kit } from './match/figure';
 import { TICK } from './match/match';
 import { Solids } from './match/solids';
-import { createView } from './vista';
+import { createView } from './view';
 import { MAP_SIZE, SPAWN, ZONES, buildMap } from './zocalo';
 
 type View = 'third' | 'first' | 'aerial';

@@ -1,8 +1,8 @@
 import type { Box } from '../geometry';
 import { MAP_SIZE } from '../zocalo';
-import type { Fighter } from './combatiente';
-import { TEAMS } from './datos';
-import type { Mark } from './modos';
+import type { Fighter } from './fighter';
+import { TEAMS } from './data';
+import type { Mark } from './modes';
 import { markText, nameOf } from './words';
 
 const SCALE = 5;

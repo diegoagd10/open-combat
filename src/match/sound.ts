@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import type { Fighter } from './combatiente';
-import { CHARACTERS, type Voice, type WeaponName } from './datos';
+import type { Fighter } from './fighter';
+import { CHARACTERS, type Voice, type WeaponName } from './data';
 
 // The short loops are WAV: MP3 leaves a gap when it repeats.
 const FILES = import.meta.glob<string>(

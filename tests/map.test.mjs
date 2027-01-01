@@ -7,13 +7,13 @@ const server = await createServer({ server: { middlewareMode: true, hmr: false, 
 after(() => server.close());
 const load = (name) => server.ssrLoadModule(`/src/${name}.ts`);
 const { buildZocalo, MAP_SIZE, SPAWN, ZONES } = await load('zocalo');
-const { Solids } = await load('partida/solidos');
-const { PathFinder, Routes, mapSignature } = await load('partida/rutas');
-const { BASES, CAPTURE, HOTSPOTS, LANES, PATROL, RETURNS, SIZES, STARTS } = await load('partida/datos');
+const { Solids } = await load('match/solids');
+const { PathFinder, Routes, mapSignature } = await load('match/routes');
+const { BASES, CAPTURE, HOTSPOTS, LANES, PATROL, RETURNS, SIZES, STARTS } = await load('match/data');
 
 const boxes = buildZocalo().filter(({ solid }) => solid);
-const { routes, signature } = Routes.decode(Uint8Array.from(readFileSync('src/partida/rutas.bin')).buffer);
-const REMEDY = 'Run node scripts/rutas.mjs and commit src/partida/rutas.bin';
+const { routes, signature } = Routes.decode(Uint8Array.from(readFileSync('src/match/routes.bin')).buffer);
+const REMEDY = 'Run node scripts/rutas.mjs and commit src/match/routes.bin';
 const FLOOR = 0.15;
 
 test('The bot routes were made for this map', () => assert.equal(signature, mapSignature(boxes), REMEDY));

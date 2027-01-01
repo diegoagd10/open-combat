@@ -20,6 +20,6 @@ function circles(found) {
 test('No file depends on itself through others', async () => {
   const found = {};
   for (const file of globSync('src/**/*.ts').filter((file) => !file.endsWith('.d.ts'))) found[file] = await imports(file);
-  assert(found['src/partida/main.ts'].includes('src/partida/partida.ts'), 'The imports were not read');
+  assert(found['src/match/main.ts'].includes('src/match/match.ts'), 'The imports were not read');
   assert.deepEqual(circles(found), []);
 });

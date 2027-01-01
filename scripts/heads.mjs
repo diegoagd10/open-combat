@@ -3,7 +3,7 @@
 import { writeFileSync } from 'node:fs';
 import { visit } from '../tests/browser/page.mjs';
 
-const FILE = 'src/partida/heads.json';
+const FILE = 'src/match/heads.json';
 const aim = { aim: true };
 // Each scene: the keys held, and the keys pressed after a second.
 const SCENES = [

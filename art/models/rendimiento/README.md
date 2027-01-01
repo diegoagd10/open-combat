@@ -126,7 +126,7 @@ The benchmark measures how long the seven bots and their shared path search spen
 
 Bot work exceeded the 2 ms limit in 33 of 8,283 combat frames. The largest spike was 3.100 ms at 0.017 s in the plaza on High. The shared path search accounted for 2.655 ms of that frame. In 25 of the 31 runs that exceeded the bot budget, the peak fell within the first 50 ms of combat. The separate native Low control had 17 frames over 2 ms out of 2,588, with a 3.44 ms peak.
 
-The match runs [the shared search](../../../src/partida/rutas.ts#L301) with a [4,000-step budget](../../../src/partida/partida.ts#L13) before each of the seven bots decides what to do. That budget is the first place to check. This map change leaves the bots, match rules, health and weapons untouched.
+The match runs [the shared search](../../../src/match/routes.ts#L301) with a [4,000-step budget](../../../src/match/match.ts#L13) before each of the seven bots decides what to do. That budget is the first place to check. This map change leaves the bots, match rules, health and weapons untouched.
 
 ## Integration check
 

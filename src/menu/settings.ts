@@ -1,4 +1,4 @@
-import { LIVES, MODES, SIZES, SKILLS, STANDARD, TEAMS, WEAPONS, type CharacterName, type Difficulty, type ModeName, type Size, type TeamName, type WeaponName } from '../partida/datos';
+import { LIVES, MODES, SIZES, SKILLS, STANDARD, TEAMS, WEAPONS, type CharacterName, type Difficulty, type ModeName, type Size, type TeamName, type WeaponName } from '../match/data';
 
 const key = 'open-combat.settings';
 const touch = matchMedia('(pointer: coarse)').matches;

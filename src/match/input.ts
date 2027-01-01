@@ -1,6 +1,6 @@
 import { controlCrouches, watchPage } from '../fullscreen';
 import type { readSettings } from '../menu/settings';
-import { still, type Fighter, type Intent } from './combatiente';
+import { still, type Fighter, type Intent } from './fighter';
 
 const LOOK_SPEED = 0.0023;
 // Steps of 1/60 s.

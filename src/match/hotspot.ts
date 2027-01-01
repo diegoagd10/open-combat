@@ -1,8 +1,8 @@
-import type { Fighter } from './combatiente';
-import { HOTSPOT, HOTSPOTS, type TeamName } from './datos';
-import { SIDES, clockFace, other, roam, within, type Mark, type Objective, type Order, type Standing, type Task } from './modos';
-import type { Match } from './partida';
-import type { Point } from './solidos';
+import type { Fighter } from './fighter';
+import { HOTSPOT, HOTSPOTS, type TeamName } from './data';
+import { SIDES, clockFace, other, roam, within, type Mark, type Objective, type Order, type Standing, type Task } from './modes';
+import type { Match } from './match';
+import type { Point } from './solids';
 
 export interface Zone {
   readonly name: string;

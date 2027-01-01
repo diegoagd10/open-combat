@@ -6,13 +6,13 @@ import { createServer } from 'vite';
 const server = await createServer({ server: { middlewareMode: true, ws: false, watch: null }, logLevel: 'error' });
 after(() => server.close());
 const load = path => server.ssrLoadModule('/src/' + path + '.ts');
-const { Routes } = await load('partida/rutas');
-const { Solids } = await load('partida/solidos');
+const { Routes } = await load('match/routes');
+const { Solids } = await load('match/solids');
 const { rayDistance } = await load('physics');
 const { buildZocalo, MAP_SIZE } = await load('zocalo');
 const boxes = buildZocalo().filter(box => box.solid);
 const solids = new Solids(boxes, MAP_SIZE.width, MAP_SIZE.depth);
-const { routes } = Routes.decode(Uint8Array.from(readFileSync('src/partida/rutas.bin')).buffer);
+const { routes } = Routes.decode(Uint8Array.from(readFileSync('src/match/routes.bin')).buffer);
 
 function seeded(state) {
   return () => (state = state * 48271 % 2147483647) / 2147483647;

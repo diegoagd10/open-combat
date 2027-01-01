@@ -1,11 +1,11 @@
 import type { Side } from '../dodge';
-import { still, type Fighter } from './combatiente';
-import { BLAST, PATROL, PINATA, SENSES, WEAPONS } from './datos';
-import { solveLob, type Projectile } from './granadas';
-import type { Order } from './modos';
-import type { Match } from './partida';
-import type { Path } from './rutas';
-import type { Point } from './solidos';
+import { still, type Fighter } from './fighter';
+import { BLAST, PATROL, PINATA, SENSES, WEAPONS } from './data';
+import { solveLob, type Projectile } from './grenades';
+import type { Order } from './modes';
+import type { Match } from './match';
+import type { Path } from './routes';
+import type { Point } from './solids';
 
 type State = 'patrol' | 'search' | 'attack' | 'cover' | 'flee';
 

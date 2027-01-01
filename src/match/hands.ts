@@ -1,5 +1,5 @@
-import type { Fighter } from './combatiente';
-import { SWAP, THROW, type WeaponName } from './datos';
+import type { Fighter } from './fighter';
+import { SWAP, THROW, type WeaponName } from './data';
 
 // What the hands do. They do one thing at a time, so there is always exactly one state.
 export abstract class HandsState {

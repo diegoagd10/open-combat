@@ -7,8 +7,8 @@ import { rules, tree } from './rules-code.mjs';
 
 const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false, watch: null }, logLevel: 'error' });
 after(() => server.close());
-const { Match } = await server.ssrLoadModule('/src/partida/partida.ts');
-const { LOADOUTS, MODES, WEAPONS } = await server.ssrLoadModule('/src/partida/datos.ts');
+const { Match } = await server.ssrLoadModule('/src/match/match.ts');
+const { LOADOUTS, MODES, WEAPONS } = await server.ssrLoadModule('/src/match/data.ts');
 const NAMES = Object.keys(WEAPONS);
 
 // The names written as a text, a property or a key of a table.
@@ -29,7 +29,7 @@ async function named(names, files) {
   }
   return found;
 }
-const DATA = 'src/partida/datos.ts';
+const DATA = 'src/match/data.ts';
 
 test('The rules do not ask for a weapon by its name', async () => {
   assert(NAMES.length >= 3);
@@ -37,8 +37,8 @@ test('The rules do not ask for a weapon by its name', async () => {
 });
 
 test('The rules choose the mode in one place', async () => {
-  const files = (await rules()).filter((file) => ![DATA, 'src/partida/partida.ts'].includes(file));
-  assert.deepEqual(await named(Object.keys(MODES), files), [], 'Only partida.ts chooses the mode');
+  const files = (await rules()).filter((file) => ![DATA, 'src/match/match.ts'].includes(file));
+  assert.deepEqual(await named(Object.keys(MODES), files), [], 'Only match.ts chooses the mode');
 });
 
 // The same match with a weapon and with a copy of it under another name.

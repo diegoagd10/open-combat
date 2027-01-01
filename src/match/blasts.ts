@@ -2,11 +2,11 @@ import * as THREE from 'three';
 import type { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { Confetti } from '../efectos/confeti';
 import type { Particles } from '../efectos/particulas';
-import type { Fighter } from './combatiente';
-import { PINATA, THROW } from './datos';
-import type { Figure } from './figura';
-import { arc, toss, type Projectile } from './granadas';
-import type { Solids } from './solidos';
+import type { Fighter } from './fighter';
+import { PINATA, THROW } from './data';
+import type { Figure } from './figure';
+import { arc, toss, type Projectile } from './grenades';
+import type { Solids } from './solids';
 
 import modelUrl from '../../art/modelos/pinata.glb?url';
 

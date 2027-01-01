@@ -15,12 +15,12 @@ let browser;
 async function simulate() {
   const load = (path) => server.ssrLoadModule(path);
   const { buildZocalo, MAP_SIZE } = await load('/src/zocalo.ts');
-  const { Solids } = await load('/src/partida/solidos.ts');
-  const { Routes, mapSignature } = await load('/src/partida/rutas.ts');
-  const { Match } = await load('/src/partida/partida.ts');
-  const { RETURNS, SIZES, STANDARD, STARTS } = await load('/src/partida/datos.ts');
+  const { Solids } = await load('/src/match/solids.ts');
+  const { Routes, mapSignature } = await load('/src/match/routes.ts');
+  const { Match } = await load('/src/match/match.ts');
+  const { RETURNS, SIZES, STANDARD, STARTS } = await load('/src/match/data.ts');
   const boxes = buildZocalo().filter((box) => box.solid);
-  const { buffer, byteOffset, length } = fs.readFileSync('src/partida/rutas.bin');
+  const { buffer, byteOffset, length } = fs.readFileSync('src/match/routes.bin');
   const { routes, signature } = Routes.decode(buffer.slice(byteOffset, byteOffset + length));
   assert.equal(signature, mapSignature(boxes), 'The map changed: run node scripts/rutas.mjs');
   for (const [x, z] of [...STARTS.flat(), ...RETURNS]) assert(routes.nearest(x, 0.15, z) >= 0, `Isolated point: ${x}, ${z}`);
@@ -74,10 +74,10 @@ async function simulate() {
 async function crowd() {
   const load = (path) => server.ssrLoadModule(path);
   const { buildZocalo, MAP_SIZE } = await load('/src/zocalo.ts');
-  const { Solids } = await load('/src/partida/solidos.ts');
-  const { Routes } = await load('/src/partida/rutas.ts');
-  const { Match } = await load('/src/partida/partida.ts');
-  const { buffer, byteOffset, length } = fs.readFileSync('src/partida/rutas.bin');
+  const { Solids } = await load('/src/match/solids.ts');
+  const { Routes } = await load('/src/match/routes.ts');
+  const { Match } = await load('/src/match/match.ts');
+  const { buffer, byteOffset, length } = fs.readFileSync('src/match/routes.bin');
   const { routes } = Routes.decode(buffer.slice(byteOffset, byteOffset + length));
   const solids = new Solids(buildZocalo().filter((box) => box.solid), MAP_SIZE.width, MAP_SIZE.depth);
   let least = Infinity;
@@ -117,12 +117,12 @@ async function crowd() {
 async function frame() {
   const load = (path) => server.ssrLoadModule(path);
   const { buildZocalo, MAP_SIZE } = await load('/src/zocalo.ts');
-  const { Solids } = await load('/src/partida/solidos.ts');
-  const { Routes } = await load('/src/partida/rutas.ts');
-  const { ShoulderCamera } = await load('/src/partida/camara.ts');
-  const { VIEW } = await load('/src/partida/datos.ts');
+  const { Solids } = await load('/src/match/solids.ts');
+  const { Routes } = await load('/src/match/routes.ts');
+  const { ShoulderCamera } = await load('/src/match/camera.ts');
+  const { VIEW } = await load('/src/match/data.ts');
   const solids = new Solids(buildZocalo().filter((box) => box.solid), MAP_SIZE.width, MAP_SIZE.depth);
-  const { buffer, byteOffset, length } = fs.readFileSync('src/partida/rutas.bin');
+  const { buffer, byteOffset, length } = fs.readFileSync('src/match/routes.bin');
   const { routes } = Routes.decode(buffer.slice(byteOffset, byteOffset + length));
   const camera = new PerspectiveCamera(VIEW.walk.lens, 16 / 9, 0.05, 600);
   const shoulder = new ShoulderCamera(camera, solids);
@@ -183,14 +183,14 @@ async function frame() {
 
 // Walls, reloading in the middle of a sprint and the 2 s of protection, without a browser.
 async function movement() {
-  const { Fighter, still } = await server.ssrLoadModule('/src/partida/combatiente.ts');
-  const { SPEEDS } = await server.ssrLoadModule('/src/partida/datos.ts');
-  const { Match } = await server.ssrLoadModule('/src/partida/partida.ts');
+  const { Fighter, still } = await server.ssrLoadModule('/src/match/fighter.ts');
+  const { SPEEDS } = await server.ssrLoadModule('/src/match/data.ts');
+  const { Match } = await server.ssrLoadModule('/src/match/match.ts');
   const { buildZocalo, MAP_SIZE } = await server.ssrLoadModule('/src/zocalo.ts');
-  const { Solids } = await server.ssrLoadModule('/src/partida/solidos.ts');
-  const { Routes } = await server.ssrLoadModule('/src/partida/rutas.ts');
+  const { Solids } = await server.ssrLoadModule('/src/match/solids.ts');
+  const { Routes } = await server.ssrLoadModule('/src/match/routes.ts');
   const solids = new Solids(buildZocalo().filter((box) => box.solid), MAP_SIZE.width, MAP_SIZE.depth);
-  const { buffer, byteOffset, length } = fs.readFileSync('src/partida/rutas.bin');
+  const { buffer, byteOffset, length } = fs.readFileSync('src/match/routes.bin');
   const { routes } = Routes.decode(buffer.slice(byteOffset, byteOffset + length));
   const box = (x, y, z, width, height, depth) => ({ x, y, z, width, height, depth, yaw: 0, solid: true });
   const floor = box(0, -0.5, 0, 200, 1, 200);

@@ -1,4 +1,4 @@
-// The files of the rules of the match, for the checks that read code: src/partida/partida.ts and everything it runs.
+// The files of the rules of the match, for the checks that read code: src/match/match.ts and everything it runs.
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { Visitor, parseSync, transformWithOxc } from 'vite';
@@ -22,7 +22,7 @@ export async function imports(file) {
 }
 
 export async function rules() {
-  const files = new Set(['src/partida/partida.ts']);
+  const files = new Set(['src/match/match.ts']);
   for (const file of files) for (const next of await imports(file)) files.add(next);
   return [...files];
 }

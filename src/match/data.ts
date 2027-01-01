@@ -1,4 +1,4 @@
-import type { Point } from './solidos';
+import type { Point } from './solids';
 
 export type WeaponName = 'colibri' | 'jaguar' | 'garza';
 export type TeamName = 'red' | 'serpiente';

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { Cloth } from '../flag/cloth';
-import { TEAMS, type TeamName } from './datos';
-import type { Figure } from './figura';
+import { TEAMS, type TeamName } from './data';
+import type { Figure } from './figure';
 
 // Metres. `butt` is how much of the pole goes into the holder.
 const POLE = { length: 1.24, butt: 0.06, radius: 0.017 };

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { WEAPONS, type WeaponName } from './datos';
+import { WEAPONS, type WeaponName } from './data';
 
 const FILES = import.meta.glob<string>(
   ['../../art/modelos/{colibri,jaguar,garza}.glb', '../../art/modelos/juego/{colibri,jaguar,garza}-lejos.glb'],

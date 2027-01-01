@@ -1,6 +1,6 @@
-import type { Fighter } from './combatiente';
-import { BLAST, THROW } from './datos';
-import type { Point, Solids } from './solidos';
+import type { Fighter } from './fighter';
+import { BLAST, THROW } from './data';
+import type { Point, Solids } from './solids';
 
 export interface Flight {
   position: Point;

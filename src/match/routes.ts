@@ -1,6 +1,6 @@
 import type { Box } from '../geometry';
 import { PLAYER_HEIGHT, move, overlapsCircle, type Body } from '../physics';
-import type { Solids } from './solidos';
+import type { Solids } from './solids';
 
 export const CELL = 0.5;
 const CLIMB = 0.62;

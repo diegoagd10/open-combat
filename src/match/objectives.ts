@@ -1,11 +1,11 @@
 import * as THREE from 'three';
 import { CarriedFlag, Sheet } from './carried';
-import type { Fighter } from './combatiente';
-import { CAPTURE, HOTSPOT, TEAMS, type TeamName } from './datos';
-import type { Figure } from './figura';
-import type { FlagObjective, Objective } from './modos';
-import type { HotspotObjective } from './punto';
-import type { Point } from './solidos';
+import type { Fighter } from './fighter';
+import { CAPTURE, HOTSPOT, TEAMS, type TeamName } from './data';
+import type { Figure } from './figure';
+import type { FlagObjective, Objective } from './modes';
+import type { HotspotObjective } from './hotspot';
+import type { Point } from './solids';
 
 const POLE = 2.5;
 const SHEET = { width: 1.5, height: 0.95 };

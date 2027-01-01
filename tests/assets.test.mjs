@@ -12,7 +12,7 @@ const server = await createServer({ server: { middlewareMode: true, hmr: false, 
 after(() => server.close());
 const load = (name) => server.ssrLoadModule(`/src/${name}.ts`);
 const { buildMap } = await load('zocalo');
-const { CHARACTERS, WEAPONS } = await load('partida/datos');
+const { CHARACTERS, WEAPONS } = await load('match/data');
 
 function expand(pattern) {
   const [whole, list] = pattern.match(/\{([^{}]*)\}/) ?? [];
@@ -116,7 +116,7 @@ test('Everything placed on the map has its model, near and far', async () => {
 test('Every sound that the match plays exists and is audio', () => {
   const paths = filesOf(/\.(mp3|wav)$/);
   const names = new Set(paths.map((path) => basename(path).split('.')[0]));
-  const played = globSync('src/partida/*.ts').flatMap((source) =>
+  const played = globSync('src/match/*.ts').flatMap((source) =>
     [...readFileSync(source, 'utf8').matchAll(/sounds\.(?:play|at|music)\((?:[^'(),]*\? )?'([\w-]+)'(?: : '([\w-]+)')?/g)].flatMap(([, a, b]) => (b ? [a, b] : [a])));
   assert(played.length > 0);
   // The names that the code puts together.

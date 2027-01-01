@@ -95,7 +95,7 @@ Many missing files do not stop the match: a building turns into gray blocks, and
 - [Windows](../../tests/windows.test.mjs): a player jumps out of each of the 83 upper windows, jogging and sprinting, and lands unhurt. The near and far models leave the same hole. No wall stands within 1.2 m of a window, on the map or inside the models, and no model has a hole where the map has wall. The agreed number and size are in `AGREED`.
 - [Jump out of a window](../../tests/browser/windows.test.mjs): the same with the real keys in Chromium, at one window of the Hotel.
 
-If the routes fail after changing the map or the physics, run `node scripts/rutas.mjs` and commit the file. Making them again takes about 20 s, the longest part of `npm test`. These tests do not check how a model looks or how a sound is heard.
+If the routes fail after changing the map or the physics, run `node scripts/generate-routes.mjs` and commit the file. Making them again takes about 20 s, the longest part of `npm test`. These tests do not check how a model looks or how a sound is heard.
 
 ## Protecting main
 

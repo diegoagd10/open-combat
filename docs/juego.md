@@ -329,7 +329,7 @@ Astra made them, in [PR #21](https://github.com/diegoagd10/open-combat/pull/21).
 
 Everything is done in code, with Three.js for what is in the map and HTML and CSS for the screen.
 
-There is already a demo of the red ring, the hit and takedown markers, the muzzle flash and shot trail of each weapon, the sparks, the dust and the marks on stone, wood and metal. Diego approved how they look. **Decided.** It opens with `npm run dev` at `/efectos.html`, and the code is in `src/efectos`. The game uses that same code, but the demo page is not built with it.
+There is already a demo of the red ring, the hit and takedown markers, the muzzle flash and shot trail of each weapon, the sparks, the dust and the marks on stone, wood and metal. Diego approved how they look. **Decided.** It opens with `npm run dev` at `/effects.html`, and the code is in `src/efectos`. The game uses that same code, but the demo page is not built with it.
 
 | Piece | How |
 |---|---|

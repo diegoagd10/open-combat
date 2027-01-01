@@ -95,7 +95,7 @@ try {
     localStorage.setItem('open-combat.partida', JSON.stringify({ played: 1 }));
     sessionStorage.setItem('open-combat-entrada', '1');
   });
-  await page.goto(new URL('partida.html?prueba', server.resolvedUrls.local[0]).href);
+  await page.goto(new URL('match.html?test', server.resolvedUrls.local[0]).href);
   await page.waitForFunction(() => document.body.dataset.ready, undefined, { timeout: 90000 });
   const hardware = await page.evaluate((route) => {
     const t = window.prueba, { renderer, controls } = t;

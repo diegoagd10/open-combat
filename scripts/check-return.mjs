@@ -14,7 +14,7 @@ try {
     if (response.status() >= 400) errors.push(response.url());
   });
   const press = key => page.keyboard.press(key);
-  await page.goto(new URL('mapa.html', server.resolvedUrls.local[0]).href);
+  await page.goto(new URL('map.html', server.resolvedUrls.local[0]).href);
   const start = page.locator('#start');
   await start.click();
   await page.waitForTimeout(500);
@@ -34,7 +34,7 @@ try {
   await press('Enter');
   await page.locator('#principal').waitFor();
   assert(await page.locator('#principal button').first().evaluate(button => button === document.activeElement));
-  await page.goto(new URL('mapa.html', server.resolvedUrls.local[0]).href);
+  await page.goto(new URL('map.html', server.resolvedUrls.local[0]).href);
   // It is also possible to leave before entering the map.
   await page.getByRole('link', { name: 'Back to main menu' }).click();
   await page.locator('#principal').waitFor();
@@ -42,7 +42,7 @@ try {
   await page.addInitScript(() => {
     HTMLCanvasElement.prototype.requestPointerLock = () => Promise.reject(new Error('No capture'));
   });
-  await page.goto(new URL('mapa.html', server.resolvedUrls.local[0]).href);
+  await page.goto(new URL('map.html', server.resolvedUrls.local[0]).href);
   await start.click();
   await start.waitFor({ state: 'hidden' });
   await press('Escape');
@@ -74,7 +74,7 @@ try {
     };
   });
   // With another page before the game, one step back too many leaves the site.
-  await player.goto(new URL('mapa.html', root).href);
+  await player.goto(new URL('map.html', root).href);
   await player.goto(root + '#principal');
   models.length = 0;
   await player.waitForTimeout(1000);
@@ -123,7 +123,7 @@ try {
         return answer;
       };
     }, moment);
-    await early.goto(new URL('mapa.html', root).href);
+    await early.goto(new URL('map.html', root).href);
     await early.locator('#start').click();
     await early.getByRole('button', { name: 'Resume' }).waitFor();
     await early.evaluate(() => window.answered);

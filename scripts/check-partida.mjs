@@ -265,7 +265,7 @@ async function play() {
     if (response.status() >= 400) errors.push(response.url());
   });
   await page.addInitScript(() => localStorage.setItem('open-combat.settings', JSON.stringify({ quality: 'Baja' })));
-  await page.goto(`http://127.0.0.1:${port}/partida.html?prueba`);
+  await page.goto(`http://127.0.0.1:${port}/match.html?test`);
   await page.locator('body[data-ready]').waitFor({ timeout: 60000 });
   const go = page.locator('#go');
   const advance = (seconds) => page.evaluate((frames) => {
@@ -505,7 +505,7 @@ async function play() {
     localStorage.setItem('open-combat.settings', JSON.stringify({ quality: 'Baja' }));
     localStorage.setItem('open-combat.partida', JSON.stringify({ size: 8, lives: 5 }));
   });
-  await other.goto(`http://127.0.0.1:${port}/partida.html?prueba`);
+  await other.goto(`http://127.0.0.1:${port}/match.html?test`);
   await other.locator('body[data-ready]').waitFor({ timeout: 90000 });
   assert.match(await other.locator('#help').textContent(), /· press C to crouch/);
   await other.evaluate(() => prueba.manual());

@@ -74,7 +74,7 @@ test('Drawing and sound do not change the match', async () => {
       let state = 7919;
       Math.random = () => (state = (state * 48271) % 2147483647) / 2147483647;
     });
-    await page.goto(new URL('partida.html?prueba', root).href);
+    await page.goto(new URL('match.html?test', root).href);
     await page.getByRole('button', { name: 'Start' }).waitFor({ timeout: 90000 });
     await page.evaluate(() => window.prueba.manual());
     await page.getByRole('button', { name: 'Start' }).click();

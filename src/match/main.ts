@@ -696,7 +696,7 @@ load().catch((error) => {
 });
 
 // The tests advance the game by hand, without depending on the speed of the computer.
-if (new URLSearchParams(location.search).has('prueba')) {
+if (new URLSearchParams(location.search).has('test') || new URLSearchParams(location.search).has('prueba')) {
   Object.assign(window, {
     prueba: {
       get match() {

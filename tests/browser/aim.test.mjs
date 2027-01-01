@@ -54,7 +54,7 @@ function clicks(rate) {
 test('A click shoots where the mouse pointed', async (t) => {
   await visit(async (page, root) => {
     for (const rate of [30, 60, 144]) {
-      await page.goto(new URL('partida.html?prueba', root).href);
+      await page.goto(new URL('match.html?test', root).href);
       await page.getByRole('button', { name: 'Start' }).waitFor({ timeout: 90000 });
       await page.evaluate(() => {
         window.prueba.manual();

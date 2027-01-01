@@ -130,7 +130,7 @@ describe('The flag is held by the player who carries it', { concurrency: 2 }, ()
         localStorage.setItem('open-combat.settings', JSON.stringify({ quality: 'Baja' }));
         localStorage.setItem('open-combat.partida', JSON.stringify({ team, character, size: 1, mode: 'bandera', weapons }));
       }, [team, name, weapons]);
-      await page.goto(new URL('partida.html?prueba', root).href);
+      await page.goto(new URL('match.html?test', root).href);
       await page.getByRole('button', { name: 'Start' }).waitFor({ timeout: 90000 });
       await page.evaluate(() => window.prueba.manual());
       await page.getByRole('button', { name: 'Start' }).click();

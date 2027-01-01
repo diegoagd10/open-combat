@@ -51,7 +51,7 @@ test('The frame rate does not change the match', async (t) => {
     });
     const played = [];
     for (const rate of RATES) {
-      await page.goto(new URL('partida.html?prueba', root).href);
+      await page.goto(new URL('match.html?test', root).href);
       await page.getByRole('button', { name: 'Start' }).waitFor({ timeout: 90000 });
       played.push(await page.evaluate(`(() => {
         window.prueba.manual();

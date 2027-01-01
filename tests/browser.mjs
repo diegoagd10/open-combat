@@ -31,7 +31,7 @@ async function inspect(label, dir) {
   }
   try {
     await page.addInitScript(() => localStorage.setItem('open-combat.settings', JSON.stringify({ quality: 'Baja' })));
-    await page.goto(new URL('partida.html?prueba', server.resolvedUrls.local[0]).href);
+    await page.goto(new URL('match.html?test', server.resolvedUrls.local[0]).href);
     await page.getByRole('button', { name: 'Start' }).waitFor({ timeout: 90000 });
     await page.evaluate(() => window.prueba.manual());
     await page.getByRole('button', { name: 'Start' }).click();

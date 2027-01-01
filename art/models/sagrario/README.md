@@ -76,7 +76,7 @@ The continuity of the arches and the joint of the jambs with the moldings were r
 - After decompressing each GLB, 46 checks were made of the building's openings and surfaces. The maximum deviation measured in the steps, railings and cover was less than 0.25 mm.
 - The space the character takes up, 0.35 m in radius and 1.80 m tall, was compared with the map's collisions on a 2 cm grid. In 2,121,379 positions per version, no new gaps or obstacles appeared with a 3 mm tolerance.
 - With the [game's physics](../../../src/physics.ts), 132 tests with Luz were completed. They include the entrances, the partitions, the 14 steps, the four sides of the chests, the alley and the bridges.
-- In a temporary build of `mapa.html` in Chromium, Luz walked **319.63 m in a row with each GLB**. She went through the three entrances and under the Catedral bridge, up and down the staircase and across both bridges and back. The 61 segments matched in both versions and Luz kept contact with the ground during the 4,460 simulation steps.
+- In a temporary build of `map.html` in Chromium, Luz walked **319.63 m in a row with each GLB**. She went through the three entrances and under the Catedral bridge, up and down the staircase and across both bridges and back. The 61 segments matched in both versions and Luz kept contact with the ground during the 4,460 simulation steps.
 
 The [34-second video](paseo.mp4) gathers 13 shots with supporting light. The [walkthrough sheet](recorrido.jpg) marks where eight captures were taken. The last two rows show the entrance and the nave with the game's original lighting, first with the map's boxes and then with each GLB.
 

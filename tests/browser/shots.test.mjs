@@ -24,7 +24,7 @@ for (const character of ['luz', 'patron']) {
         localStorage.setItem('open-combat.settings', JSON.stringify({ quality: 'Baja' }));
         localStorage.setItem('open-combat.partida', JSON.stringify({ team: character === 'luz' ? 'red' : 'serpiente', character, size: 1, lives: 3 }));
       }, character);
-      await page.goto(new URL('partida.html?prueba', url).href);
+      await page.goto(new URL('match.html?test', url).href);
       await page.getByRole('button', { name: 'Start' }).waitFor({ timeout: 90000 });
       await page.evaluate(() => window.prueba.manual());
       await page.getByRole('button', { name: 'Start' }).click();

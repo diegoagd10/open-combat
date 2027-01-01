@@ -3,9 +3,9 @@ import type { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { DODGE, dodgeProgress } from '../dodge';
 import { GRAVITY, JUMP_SPEED } from '../physics';
-import { Stand, type Armory, type Gun } from './armas';
-import type { Fighter } from './combatiente';
-import { BLAST, CHARACTERS, RULES, TEAMS, THROW, type CharacterName, type WeaponName } from './datos';
+import { Stand, type Armory, type Gun } from './weapons';
+import type { Fighter } from './fighter';
+import { BLAST, CHARACTERS, RULES, TEAMS, THROW, type CharacterName, type WeaponName } from './data';
 import { GAITS, MOVING, gait } from './posture';
 
 const FILES = import.meta.glob<string>('../../art/modelos/juego/{luz,capitan,cuervo,patron,compa,comandante}.glb', { query: '?url', import: 'default', eager: true });

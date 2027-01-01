@@ -10,16 +10,16 @@ const server = await createServer({ server: { middlewareMode: true, hmr: false, 
 after(() => server.close());
 const load = (name) => server.ssrLoadModule(`/src/${name}.ts`);
 const { buildMap, MAP_SIZE } = await load('zocalo');
-const { Solids } = await load('partida/solidos');
-const { Match, TICK } = await load('partida/partida');
-const { Routes } = await load('partida/rutas');
+const { Solids } = await load('match/solids');
+const { Match, TICK } = await load('match/match');
+const { Routes } = await load('match/routes');
 
 // Agreed with Diego, apart from the game's data.
 const AGREED = { windows: 83, width: 2.4, height: 2.2, seconds: 3, clear: 1.2 };
 
 const { boxes, exits } = buildMap();
 const solids = new Solids(boxes.filter(({ solid }) => solid), MAP_SIZE.width, MAP_SIZE.depth);
-const { routes } = Routes.decode(Uint8Array.from(readFileSync('src/partida/rutas.bin')).buffer);
+const { routes } = Routes.decode(Uint8Array.from(readFileSync('src/match/routes.bin')).buffer);
 const OUT = { N: [0, -1], S: [0, 1], W: [-1, 0], E: [1, 0] };
 const name = ({ part, side, area: [x0, z0, x1, z1] }) => `${part} ${side} at ${((x0 + x1) / 2).toFixed(1)}, ${((z0 + z1) / 2).toFixed(1)}`;
 

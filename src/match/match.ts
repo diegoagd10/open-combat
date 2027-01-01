@@ -1,16 +1,16 @@
 import type { Surface } from '../geometry';
 import { PLAYER_HEIGHT, move } from '../physics';
 import { Brain } from './bots';
-import { Fighter, type FighterEvent } from './combatiente';
+import { Fighter, type FighterEvent } from './fighter';
 import {
   BASES, BLAST, HITBOX, LOADOUTS, PINATA, RETURNS, RETURN_DISTANCE, RULES, SENSES, SKILLS, STANDARD, STARTS, TEAMS,
   type CharacterName, type Difficulty, type ModeName, type Size, type TeamName, type WeaponName,
-} from './datos';
-import { blastDamage, exposed, fly, reachTo, toss, type Projectile } from './granadas';
-import { FlagObjective, type News, type Objective } from './modos';
-import { HotspotObjective } from './punto';
-import { PathFinder, type Routes } from './rutas';
-import type { Point, Solids } from './solidos';
+} from './data';
+import { blastDamage, exposed, fly, reachTo, toss, type Projectile } from './grenades';
+import { FlagObjective, type News, type Objective } from './modes';
+import { HotspotObjective } from './hotspot';
+import { PathFinder, type Routes } from './routes';
+import type { Point, Solids } from './solids';
 
 export const TICK = 1 / 60;
 const PATH_WORK = 4000;

@@ -14,8 +14,8 @@ const edited = (from, to) => {
 test('New tests and game code need no approval', () => {
   assert(!asks('tests/another.test.mjs', null, 'anything'));
   assert(!asks('tests/browser/another.test.mjs', null, 'anything'));
-  assert(!asks('src/partida/partida.ts', 'old', 'new'));
-  assert(!asks('src/partida/partida.ts', 'old', null));
+  assert(!asks('src/match/match.ts', 'old', 'new'));
+  assert(!asks('src/match/match.ts', 'old', null));
   assert(!asks(existing, before, '// A comment\n' + before.replaceAll('  ', '\t')));
   assert(!asks('scripts/check-partida.mjs', 'old', 'new'));
 });

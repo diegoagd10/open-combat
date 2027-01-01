@@ -10,12 +10,12 @@ const server = await createServer({ server: { middlewareMode: true, hmr: false, 
 after(() => server.close());
 const load = (name) => server.ssrLoadModule(`/src/${name}.ts`);
 const { buildMap, MAP_SIZE } = await load('zocalo');
-const { Solids } = await load('partida/solidos');
-const { Routes } = await load('partida/rutas');
-const { Match, TICK } = await load('partida/partida');
-const { ShoulderCamera } = await load('partida/camara');
-const { VIEW } = await load('partida/datos');
-const { coverBoxes } = await load('partida/cover');
+const { Solids } = await load('match/solids');
+const { Routes } = await load('match/routes');
+const { Match, TICK } = await load('match/match');
+const { ShoulderCamera } = await load('match/camera');
+const { VIEW } = await load('match/data');
+const { coverBoxes } = await load('match/cover');
 
 const map = buildMap();
 const drawn = await Drawn.build(map);
@@ -23,7 +23,7 @@ const world = (boxes, cover) => new Solids(boxes, MAP_SIZE.width, MAP_SIZE.depth
 const cover = coverBoxes(map);
 const solids = world(map.boxes.filter(({ solid }) => solid), cover);
 const bullets = world(cover);
-const { routes } = Routes.decode(Uint8Array.from(readFileSync('src/partida/rutas.bin')).buffer);
+const { routes } = Routes.decode(Uint8Array.from(readFileSync('src/match/routes.bin')).buffer);
 
 // The agreed numbers, apart from the game's data: metres, and shares of the shots.
 const AGREED = { short: 1, air: 0.15, stopShort: 0.035, inTheAir: 0.008, hiding: 0.025 };

@@ -1,7 +1,7 @@
-import type { Fighter } from './combatiente';
-import { CAPTURE, LANES, type ModeName, type TeamName } from './datos';
-import type { Match } from './partida';
-import type { Point } from './solidos';
+import type { Fighter } from './fighter';
+import { CAPTURE, LANES, type ModeName, type TeamName } from './data';
+import type { Match } from './match';
+import type { Point } from './solids';
 
 export interface Order {
   point: Point;

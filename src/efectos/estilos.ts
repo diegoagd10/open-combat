@@ -1,4 +1,4 @@
-import type { WeaponName } from '../partida/datos';
+import type { WeaponName } from '../match/data';
 import type { FlashStyle } from './fogonazo';
 
 export const SHOTS: Record<WeaponName, { beam: { width: number; life: number }; flash: FlashStyle; kick: number }> = {

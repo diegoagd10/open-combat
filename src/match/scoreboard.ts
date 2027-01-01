@@ -1,8 +1,8 @@
 import { Aim, DamageRing } from '../efectos/pantalla';
-import type { Fighter } from './combatiente';
-import { RULES, TEAMS, THROW, WEAPONS, type TeamName } from './datos';
-import { clockFace, type Mark, type Objective } from './modos';
-import type { Match } from './partida';
+import type { Fighter } from './fighter';
+import { RULES, TEAMS, THROW, WEAPONS, type TeamName } from './data';
+import { clockFace, type Mark, type Objective } from './modes';
+import type { Match } from './match';
 import { TALLY, markText, moveText, nameOf, standingText, taskText } from './words';
 
 const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;

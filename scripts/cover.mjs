@@ -1,4 +1,4 @@
-// Reads from the vehicle models what stops a bullet, and writes the table of src/partida/cover.ts: node scripts/cover.mjs
+// Reads from the vehicle models what stops a bullet, and writes the table of src/match/cover.ts: node scripts/cover.mjs
 // It cuts the side view of each vehicle in squares of 25 cm, keeps those with something drawn and joins the equal ones.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { Drawn } from '../tests/drawn.mjs';
@@ -55,7 +55,7 @@ async function shapes() {
   }));
 }
 
-const FILE = 'src/partida/cover.ts';
+const FILE = 'src/match/cover.ts';
 const lines = Object.entries(await shapes()).flatMap(([name, list]) => [
   `  ${name.includes('-') ? `'${name}'` : name}: [`,
   ...Array.from({ length: Math.ceil(list.length / 5) }, (_, i) => `    ${list.slice(i * 5, i * 5 + 5).map((slice) => `[${slice.join(', ')}]`).join(', ')},`),

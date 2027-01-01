@@ -1,10 +1,10 @@
 import type { Box } from '../geometry';
 import { Dodge, type Side } from '../dodge';
 import { JUMP_SPEED, PLAYER_HEIGHT, canStand, jump, move, type Body } from '../physics';
-import { BLAST, CHARACTERS, CROUCH_DROP, RULES, SPEEDS, STANDARD, TEAMS, THROW, WEAPONS, type CharacterName, type TeamName, type Weapon, type WeaponName } from './datos';
+import { BLAST, CHARACTERS, CROUCH_DROP, RULES, SPEEDS, STANDARD, TEAMS, THROW, WEAPONS, type CharacterName, type TeamName, type Weapon, type WeaponName } from './data';
 import { Hands, Ready, Reloading, Swapping, Throwing } from './hands';
 import { Posture } from './posture';
-import type { Point } from './solidos';
+import type { Point } from './solids';
 
 const TURN = 14;
 // Share of the asked speed that is left along a wall. Below the first value the fighter stops, above the second it slides freely.

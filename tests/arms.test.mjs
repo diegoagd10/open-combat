@@ -15,7 +15,7 @@ const FRAME = 1 / 30;
 
 const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: 'custom', logLevel: 'error' });
 after(() => server.close());
-const { CHARACTERS, SWAP } = await server.ssrLoadModule('/src/partida/datos.ts');
+const { CHARACTERS, SWAP } = await server.ssrLoadModule('/src/match/data.ts');
 
 await MeshoptDecoder.ready;
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });

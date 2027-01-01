@@ -6,14 +6,14 @@ Twelve rules for the code of the game. Diego approved the first six on December 
 
 | What | Where |
 | --- | --- |
-| Rules of the match: movement, collisions, weapons, damage, bots and modes | `src/partida/partida.ts` and everything it imports, with `src/physics.ts` and `src/dodge.ts` |
-| Numbers of the game: damage, times, speeds, characters and teams | `src/partida/datos.ts` |
-| The chance of each match, from its seed | `src/partida/chance.ts` |
-| Keyboard and mouse | `src/partida/entrada.ts` |
-| What you see: bodies, camera, scoreboard and effects | `figura.ts`, `camara.ts`, `tablero.ts` and their neighbours in `src/partida`, and `src/efectos` |
-| What the screen says about the match | `src/partida/words.ts` |
-| What you hear | `src/partida/sonido.ts` |
-| Game loop, which joins all of the above | `src/partida/main.ts` |
+| Rules of the match: movement, collisions, weapons, damage, bots and modes | `src/match/match.ts` and everything it imports, with `src/physics.ts` and `src/dodge.ts` |
+| Numbers of the game: damage, times, speeds, characters and teams | `src/match/data.ts` |
+| The chance of each match, from its seed | `src/match/chance.ts` |
+| Keyboard and mouse | `src/match/input.ts` |
+| What you see: bodies, camera, scoreboard and effects | `figure.ts`, `camera.ts`, `scoreboard.ts` and their neighbours in `src/match`, and `src/efectos` |
+| What the screen says about the match | `src/match/words.ts` |
+| What you hear | `src/match/sound.ts` |
+| Game loop, which joins all of the above | `src/match/main.ts` |
 | The map | `src/zocalo.ts` says what is where, and `src/mundo.ts` draws it |
 | Models of characters, weapons, vehicles and props | `art/modelos` |
 | Models of buildings, streets and lights | `art/models` |
@@ -25,15 +25,15 @@ The game takes 60 steps per second. Each step reads the keys, moves everybody, c
 
 1. **The rules of the match do not know Three.js, the screen or the sound.** So the match also runs without a browser, and the graphics can change without touching who wins.
 2. **Drawing and sound show what happened and never decide it.** The screen only takes the news of the match (`events`) and says where the player aims from (`aimFrom`).
-3. **A new character is data, a model and a voice, without code of its own.** What is different about each one goes in `CHARACTERS`, in `datos.ts`.
+3. **A new character is data, a model and a voice, without code of its own.** What is different about each one goes in `CHARACTERS`, in `data.ts`.
 4. **Every character offers nearly the same target.** Choosing a team or a character gives no advantage.
-5. **The numbers that decide how the game plays go in `datos.ts`.** A constant that only makes sense inside one algorithm stays beside it.
+5. **The numbers that decide how the game plays go in `data.ts`.** A constant that only makes sense inside one algorithm stays beside it.
 6. **Each kind of file has one place**, the one in the table above.
 7. **What a player decides enters the match in four ways, and no other:** the keys (`intent`) and where they look (`look`), once per step; where they aim from (`aimFrom`), once per frame and again at each click; and putting away a held Piñata (`lower()`), when the controls are released, as when they pause or lose the mouse. Nothing else outside the match changes it while it is played. So a match can be recorded, played again and, later, sent over a network.
 8. **Time and chance come from outside.** The rules only advance with `step()`, always 1/60 s, and only take chance from `match.random`, which nothing else uses. They never read a clock. So the same seed with the same keys, look and aim gives the same match.
-9. **A new weapon is data, a model, its animations and its sounds. A new mode is one class that follows `Objective`, chosen in one place.** The rules never ask for a weapon by its name: what is different about it goes in `WEAPONS`, in `datos.ts`.
+9. **A new weapon is data, a model, its animations and its sounds. A new mode is one class that follows `Objective`, chosen in one place.** The rules never ask for a weapon by its name: what is different about it goes in `WEAPONS`, in `data.ts`.
 10. **No file depends on itself through others when the game runs.** Imports of types alone do not count.
-11. **The match gives facts, and the screen puts the words.** The rules say `taken` or `contested`, never a sentence. The names and the texts of the modes in `datos.ts` are data and stay there.
+11. **The match gives facts, and the screen puts the words.** The rules say `taken` or `contested`, never a sentence. The names and the texts of the modes in `data.ts` are data and stay there.
 12. **What is made for a match is released before the next one:** geometries, materials, textures and skeletons that the next match does not reuse.
 
 ## What checks them
@@ -59,4 +59,4 @@ The game takes 60 steps per second. Each step reads the keys, moves everybody, c
 - Rule 5: the numbers of the jump, the gravity and the side hop are in `physics.ts` and `dodge.ts`, and those of how the bots think in `bots.ts`.
 - Rule 6: `art/modelos` and `art/models` have almost the same name. Joining them is a change of its own.
 - Rule 8 does not cover this: a click shoots where the mouse pointed at that moment, but the shots with the button held still take the aim from the camera of the last frame.
-- Rule 9: the drawing and the sound still ask for a weapon by its name, in `figura.ts`, `armas.ts`, `sonido.ts` and `estilos.ts`.
+- Rule 9: the drawing and the sound still ask for a weapon by its name, in `figure.ts`, `weapons.ts`, `sound.ts` and `estilos.ts`.

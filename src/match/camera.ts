@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { CROUCH_DROP, VIEW } from './datos';
-import type { Solids } from './solidos';
+import { CROUCH_DROP, VIEW } from './data';
+import type { Solids } from './solids';
 
 const WALL = 0.25;
 const EDGE = 0.09;
@@ -23,7 +23,7 @@ export function mix(from: Stance, to: Stance, share: number): Stance {
   return { distance: between('distance'), shoulder: between('shoulder'), lens: between('lens') };
 }
 
-// Camera behind the shoulder. The measurements are in VIEW, in datos.ts.
+// Camera behind the shoulder. The measurements are in VIEW, in data.ts.
 export class ShoulderCamera {
   readonly eye = new THREE.Vector3();
   // Where the eyes are before moving to the shoulder.

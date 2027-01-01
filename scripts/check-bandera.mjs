@@ -5,12 +5,12 @@ import { createServer } from 'vite';
 const server = await createServer({ server: { middlewareMode: true, ws: false, hmr: false }, appType: 'custom', logLevel: 'error' });
 const load = (path) => server.ssrLoadModule(path);
 const { buildZocalo, MAP_SIZE } = await load('/src/zocalo.ts');
-const { Solids } = await load('/src/partida/solidos.ts');
-const { Routes } = await load('/src/partida/rutas.ts');
-const { Match } = await load('/src/partida/partida.ts');
-const { BASES, LANES } = await load('/src/partida/datos.ts');
+const { Solids } = await load('/src/match/solids.ts');
+const { Routes } = await load('/src/match/routes.ts');
+const { Match } = await load('/src/match/match.ts');
+const { BASES, LANES } = await load('/src/match/data.ts');
 const AGREED = { hold: 120, limit: 600, lost: 30, respawnWait: 12 };
-const { buffer, byteOffset, length } = fs.readFileSync('src/partida/rutas.bin');
+const { buffer, byteOffset, length } = fs.readFileSync('src/match/routes.bin');
 const { routes } = Routes.decode(buffer.slice(byteOffset, byteOffset + length));
 const solids = new Solids(buildZocalo().filter((box) => box.solid), MAP_SIZE.width, MAP_SIZE.depth);
 

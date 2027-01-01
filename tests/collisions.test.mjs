@@ -8,12 +8,12 @@ import { createServer } from 'vite';
 const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: 'custom', logLevel: 'error' });
 const load = (name) => server.ssrLoadModule(`/src/${name}.ts`);
 const { move, jump } = await load('physics');
-const { Solids } = await load('partida/solidos');
-const { toss, fly } = await load('partida/granadas');
-const { Routes } = await load('partida/rutas');
+const { Solids } = await load('match/solids');
+const { toss, fly } = await load('match/grenades');
+const { Routes } = await load('match/routes');
 const { buildZocalo, MAP_SIZE } = await load('zocalo');
 await server.close();
-const { routes } = Routes.decode(Uint8Array.from(readFileSync('src/partida/rutas.bin')).buffer);
+const { routes } = Routes.decode(Uint8Array.from(readFileSync('src/match/routes.bin')).buffer);
 
 // The agreed numbers, apart from the game's data.
 const AGREED = { radius: 0.35, height: 1.8, crouched: 1.45, step: 0.45, reach: 1.45, jog: 4.3, sprint: 7.5, hop: 7 };

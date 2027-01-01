@@ -4,13 +4,13 @@ import { createServer } from 'vite';
 
 const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false, watch: null }, logLevel: 'error' });
 const load = name => server.ssrLoadModule('/src/' + name + '.ts');
-const { Match, TICK } = await load('partida/partida');
-const { Routes } = await load('partida/rutas');
-const { Solids } = await load('partida/solidos');
+const { Match, TICK } = await load('match/match');
+const { Routes } = await load('match/routes');
+const { Solids } = await load('match/solids');
 const { buildZocalo, MAP_SIZE } = await load('zocalo');
 await server.close();
 
-const { routes } = Routes.decode(Uint8Array.from(readFileSync('src/partida/rutas.bin')).buffer);
+const { routes } = Routes.decode(Uint8Array.from(readFileSync('src/match/routes.bin')).buffer);
 const boxes = buildZocalo().filter(box => box.solid);
 const world = extra => new Solids([...boxes, ...extra], MAP_SIZE.width, MAP_SIZE.depth);
 const arena = world([]);

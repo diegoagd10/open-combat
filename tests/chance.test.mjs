@@ -8,7 +8,7 @@ const CLOCKS = ['Date', 'performance', 'setTimeout', 'setInterval', 'requestAnim
 
 test('The rules do not make their own chance or read a clock', async () => {
   const files = await rules();
-  assert(files.includes('src/partida/bots.ts'), 'The files of the rules were not found');
+  assert(files.includes('src/match/bots.ts'), 'The files of the rules were not found');
   const own = [];
   for (const file of files) {
     const { program, line } = await tree(file);

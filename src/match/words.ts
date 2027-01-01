@@ -1,6 +1,6 @@
-import type { Fighter } from './combatiente';
-import type { ModeName } from './datos';
-import type { Mark, MarkFact, Objective, Standing, Task } from './modos';
+import type { Fighter } from './fighter';
+import type { ModeName } from './data';
+import type { Mark, MarkFact, Objective, Standing, Task } from './modes';
 
 // What the screen says about the facts of the match.
 export const nameOf = ({ human, name }: Fighter) => (human ? 'You' : name);

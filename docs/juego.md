@@ -56,7 +56,7 @@ This table is for Team combat. The other two modes change only what their sectio
 
 ### Capture the flag
 
-Take the rival flag to your base and hold it there for two minutes. The rules are **decided**; the numbers are in `CAPTURE`, in `src/partida/datos.ts`.
+Take the rival flag to your base and hold it there for two minutes. The rules are **decided**; the numbers are in `CAPTURE`, in `src/match/data.ts`.
 
 | Rule | Value |
 |---|---|
@@ -73,7 +73,7 @@ The bases are at `95, 42` and `95, 161`, and the teams switch sides every match.
 
 ### Hotspot
 
-Hold the zone to score. The first team with two minutes wins. The numbers are in `HOTSPOT` and the zones in `HOTSPOTS`, in `src/partida/datos.ts`.
+Hold the zone to score. The first team with two minutes wins. The numbers are in `HOTSPOT` and the zones in `HOTSPOTS`, in `src/match/data.ts`.
 
 | Rule | Value |
 |---|---|
@@ -141,7 +141,7 @@ Today the character is a single cylinder 0.35 m in radius and 1.8 m tall. That o
 
 The sizes are adjusted to Luz, at 1.73 m, and El Patrón, at 1.80 m like the other four. All must offer nearly the same target, so that choosing a team or a character gives no advantage.
 
-The rules place the head and the neck, and do not look at the drawing. `src/partida/heads.json` says where they are in each posture, measured on each character by `scripts/heads.mjs`. The player's shot is checked against what the last frame showed, because that is what they aimed at.
+The rules place the head and the neck, and do not look at the drawing. `src/match/heads.json` says where they are in each posture, measured on each character by `scripts/heads.mjs`. The player's shot is checked against what the last frame showed, because that is what they aimed at.
 
 ### Movement
 
@@ -186,7 +186,7 @@ The speeds are those of the animations, also in free roam.
 
 ### Piñata
 
-A piñata that bursts into confetti. Diego chose it among three prototypes. **Decided.** The key, the amount, the times and the damage are the prototype's, and are tuned by playing. They are in `PINATA`, `THROW` and `BLAST`, inside [`src/partida/datos.ts`](../src/partida/datos.ts).
+A piñata that bursts into confetti. Diego chose it among three prototypes. **Decided.** The key, the amount, the times and the damage are the prototype's, and are tuned by playing. They are in `PINATA`, `THROW` and `BLAST`, inside [`src/match/data.ts`](../src/match/data.ts).
 
 | Rule | Value |
 |---|---|
@@ -205,7 +205,7 @@ A piñata that bursts into confetti. Diego chose it among three prototypes. **De
 
 ### Camera
 
-It stays close to the right shoulder, like Leon's in Resident Evil Requiem. **Requested by Diego.** The measurements are ours and are adjusted in `VIEW`, inside [`src/partida/datos.ts`](../src/partida/datos.ts).
+It stays close to the right shoulder, like Leon's in Resident Evil Requiem. **Requested by Diego.** The measurements are ours and are adjusted in `VIEW`, inside [`src/match/data.ts`](../src/match/data.ts).
 
 | View | Distance | To the side of the shoulder | Field of view |
 |---|---|---|---|
@@ -424,7 +424,7 @@ The [complete night map](../art/models/rendimiento/comparacion.jpg) uses the ori
 
 ## How it turned out
 
-The match lives in `src/partida` and is opened from the menu, in “New match”. The values for weapons, health, bots and match are in `src/partida/datos.ts`.
+The match lives in `src/match` and is opened from the menu, in “New match”. The values for weapons, health, bots and match are in `src/match/data.ts`.
 
 - **Spread:** the degrees in the table are the full width of the cone. The recoil returns to its place when you stop firing.
 - **Hits:** the torso jolts in code away from the shot, with any weapon. `RecibirDano` and the three short hits are not used yet, because they were made with the Colibrí in hand.

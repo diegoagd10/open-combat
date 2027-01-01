@@ -1,6 +1,6 @@
 import { DODGE } from '../dodge';
-import type { Fighter } from './combatiente';
-import { CHARACTERS, SPEEDS, type CharacterName } from './datos';
+import type { Fighter } from './fighter';
+import { CHARACTERS, SPEEDS, type CharacterName } from './data';
 import measured from './heads.json';
 
 const RADIANS = Math.PI / 180;

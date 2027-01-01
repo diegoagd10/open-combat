@@ -1,5 +1,5 @@
 import './style.css';
-import { CHARACTERS, LIVES, MODES, SIZES, SKILLS, TEAMS, WEAPONS, type CharacterName, type Difficulty, type ModeName, type Size, type TeamName, type WeaponName } from '../partida/datos';
+import { CHARACTERS, LIVES, MODES, SIZES, SKILLS, TEAMS, WEAPONS, type CharacterName, type Difficulty, type ModeName, type Size, type TeamName, type WeaponName } from '../match/data';
 import { LEAVE } from '../frame';
 import { leaveFullscreen } from '../fullscreen';
 import { readChoice, readSettings, saveChoice, saveSettings } from './settings';
